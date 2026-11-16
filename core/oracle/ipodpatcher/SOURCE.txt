@@ -1,0 +1,13 @@
+These four files are ipodpatcher's own, unchanged, from the RockWheel firmware
+tree (Rockbox fork), utils/ipodpatcher, as of commit 45c1eb23b9 (the tree the
+RockWheel 1.4.1 ipodpatcher binary was built from). GPL-2.0-or-later, by Dave
+Chapman and the Rockbox project. Git blob ids:
+
+  04fbf0180b049ee301e0bbc4708f2615768e355f  ipodpatcher.c
+  271274cb0f64847e140fde937c2370d1d74fc820  ipodpatcher.h
+  3873c556460ea119058c4a58f908a557f97747dc  ipodio.h
+  f8de303553523e704eacffbe645bdc6bf8cd877c  parttypes.h
+
+They are compiled only by the oracle test (core/src/bootwrite/oracle.rs),
+never into the app: ../ipodio-file.c stands in for ipodio-posix.c, on an
+image file, without ioctl() or diskutil.

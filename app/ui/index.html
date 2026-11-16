@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RockWheel</title>
+<link rel="stylesheet" href="style.css">
+<script src="strings.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<!-- The device card's drawings: the Photo/Color, the Video and the classic, at
+     one scale (0.58 px per mm of the real front). app.js shows the one for the
+     model it knows; other models take the nearest of these -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ipod-video" viewBox="0 0 36 60" fill="none">
+    <rect x="1" y="1" width="34" height="58" rx="7" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+    <rect x="5" y="5" width="26" height="20" rx="1.5" fill="currentColor" fill-opacity=".22"/>
+    <path fill-rule="evenodd" fill="currentColor" fill-opacity=".16" d="M18 30a12 12 0 1 1 0 24a12 12 0 1 1 0 -24zM18 37.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9z"/>
+  </symbol>
+  <symbol id="ipod-photo" viewBox="0 0 36 60" fill="none">
+    <rect x="1" y="1" width="34" height="58" rx="7" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+    <rect x="7" y="6" width="22" height="17" rx="1.5" fill="currentColor" fill-opacity=".22"/>
+    <path fill-rule="evenodd" fill="currentColor" fill-opacity=".16" d="M18 29a12.5 12.5 0 1 1 0 25a12.5 12.5 0 1 1 0 -25zM18 36.5a5 5 0 1 0 0 10a5 5 0 1 0 0 -10z"/>
+  </symbol>
+  <symbol id="ipod-classic" viewBox="0 0 36 60" fill="none">
+    <rect x="1" y="1" width="34" height="58" rx="7" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+    <rect x="3.5" y="3.5" width="29" height="53" rx="5" stroke="currentColor" stroke-opacity=".28"/>
+    <rect x="6" y="6" width="24" height="19" rx="1.5" fill="currentColor" fill-opacity=".22"/>
+    <path fill-rule="evenodd" fill="currentColor" fill-opacity=".16" d="M18 30a12 12 0 1 1 0 24a12 12 0 1 1 0 -24zM18 37.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9z"/>
+  </symbol>
+</svg>
+<!-- 1. The main screen (mockups.html, screen 1) -->
+<main class="body" id="screen-main">
+  <div class="scroll">
+  <div class="device" id="device">
+    <span class="pic" id="device-pic"><svg width="36" height="60" viewBox="0 0 36 60" aria-hidden="true"><use href="#ipod-video"/></svg></span>
+    <div>
+      <div class="name"><span class="dot" id="dot" hidden></span><span id="device-name"></span></div>
+      <div class="meta" id="device-meta"></div>
+    </div>
+  </div>
+
+  <div class="message" id="message" hidden>
+    <p class="heads" id="message-head"></p>
+    <p class="sub" id="message-text"></p>
+    <button class="link" type="button" id="message-link" hidden></button>
+  </div>
+
+  <div class="versions" id="versions" hidden>
+    <div class="ver"><div class="k" id="ver-on-label"></div><div class="v" id="ver-on"></div><div class="d" id="ver-on-kind"></div></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="ver new"><div class="k" id="ver-latest-label"></div><div class="v" id="ver-latest"></div><div class="d" id="ver-latest-date"></div></div>
+  </div>
+  <p class="keep" id="note"></p>
+  <p class="keep small" id="games-note" hidden></p>
+
+  <section class="result" id="result" hidden>
+    <h2 id="result-head"></h2>
+    <dl id="result-rows"></dl>
+    <details id="result-details">
+      <summary id="result-raw-label"></summary>
+      <pre id="result-raw"></pre>
+    </details>
+  </section>
+  </div>
+
+  <div class="bottom">
+  <p class="hint" id="hint"></p>
+  <button class="btn" type="button" id="go" hidden></button>
+  <div class="row">
+    <button class="link" type="button" id="check"></button>
+    <button class="link" type="button" id="options-open"></button>
+  </div>
+  <div class="foot"><span id="foot-left"></span><span><span id="foot-right"></span> · <button class="link small" type="button" id="about-open"></button></span></div>
+  </div>
+</main>
+
+<!-- 2. An install or update going on (mockups.html, screen 3) -->
+<main class="body" id="screen-run" hidden>
+  <div class="scroll">
+  <p class="heads big-head" id="run-head"></p>
+  <p class="sub" id="run-sub"></p>
+  <ul class="steps" id="steps">
+    <li data-step="files"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+    <li data-step="ipod"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+    <li data-step="prepare" hidden><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+    <li data-step="copy"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+    <li data-step="check"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+    <li data-step="eject"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+  </ul>
+  </div>
+  <div class="split bottom"><span class="sub" id="run-note"></span><button class="ghost" type="button" id="stop"></button></div>
+</main>
+
+<!-- 3. Done (mockups.html, screen 3b) -->
+<main class="body center" id="screen-done" hidden>
+  <div class="scroll">
+  <div class="done-mark"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.6 4.6L20.5 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <p class="big" id="done-head"></p>
+  <p class="sub" id="done-sub"></p>
+  <div class="next"><p id="done-next"></p><ol id="done-steps" hidden></ol><p class="sub" id="done-extra" hidden></p></div>
+  </div>
+  <div class="bottom"><button class="btn" type="button" id="done-ok"></button></div>
+</main>
+
+<!-- 4. An error, with Copy Report (plan §7.6) -->
+<main class="body" id="screen-error" hidden>
+  <div class="scroll">
+  <div class="err-mark" aria-hidden="true">!</div>
+  <p class="heads big-head" id="err-head"></p>
+  <p class="sub" id="err-text"></p>
+  <details class="err-details" id="err-details">
+    <summary id="err-details-label"></summary>
+    <pre id="err-detail"></pre>
+  </details>
+  </div>
+  <div class="two bottom">
+    <button class="btn sec" type="button" id="err-copy"></button>
+    <button class="btn sec" type="button" id="err-back"></button>
+    <button class="btn" type="button" id="err-continue"></button>
+  </div>
+</main>
+
+<!-- 5. Full Disk Access, when macOS refuses the disk -->
+<main class="body" id="screen-fda" hidden>
+  <div class="scroll">
+  <p class="heads big-head" id="fda-head"></p>
+  <p class="sub" id="fda-text"></p>
+  <ol class="next fda-steps" id="fda-steps"></ol>
+  <p class="sub" id="fda-note"></p>
+  </div>
+  <div class="two bottom">
+    <button class="btn sec" type="button" id="fda-back"></button>
+    <button class="btn sec" type="button" id="fda-open"></button>
+    <button class="btn" type="button" id="fda-again"></button>
+  </div>
+</main>
+
+<!-- 6. Options (mockups.html, screen 2): a sheet over the main screen on a
+     Mac, a dialog in the middle of the window on Windows -->
+<div class="scrim" id="options" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="options-title">
+    <h3 id="options-title"></h3>
+    <div class="opt">
+      <div class="txt">
+        <div class="t" id="games-title"></div>
+        <div class="s" id="games-text"></div>
+        <div class="hint" id="games-hint" hidden></div>
+      </div>
+      <button class="sw" type="button" role="switch" aria-checked="false" id="games-switch" aria-labelledby="games-title" aria-describedby="games-text"></button>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <div class="t" id="folders-title"></div>
+        <div class="s" id="folders-text"></div>
+        <div class="s more" id="folders-more"></div>
+        <div class="hint" id="folders-hint"></div>
+        <div class="opt-act">
+          <button class="ghost" type="button" id="folders-go" aria-describedby="folders-status"></button>
+          <button class="link small" type="button" id="folders-open" hidden></button>
+        </div>
+        <div class="status" id="folders-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <div class="t" id="covers-title"></div>
+        <div class="s" id="covers-text"></div>
+        <div class="hint" id="covers-hint"></div>
+      </div>
+    </div>
+    <div class="adv">
+      <button class="ghost" type="button" id="from-folder"></button>
+    </div>
+    <div class="actions"><button class="small-btn" type="button" id="options-done"></button></div>
+  </div>
+</div>
+
+<!-- About -->
+<div class="scrim" id="about" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <h3 id="about-title"></h3>
+    <p class="sub" id="about-version"></p>
+    <p id="about-licence"></p>
+    <p class="sub" id="about-network"></p>
+    <div class="actions"><button class="small-btn" type="button" id="about-close"></button></div>
+  </div>
+</div>
+</body>
+</html>

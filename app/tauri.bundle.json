@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": "cargo xtask prepare"
+  },
+  "bundle": {
+    "externalBin": ["binaries/rw-helper", "binaries/ipodpatcher"]
+  }
+}

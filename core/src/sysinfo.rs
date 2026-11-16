@@ -1,0 +1,134 @@
+//! Which iPod a volume belongs to, from the description the iPod's software
+//! keeps on it: `iPod_Control/Device/SysInfoExtended`, an XML property list.
+//! Read as the user, without opening the disk, for the device card's drawing
+//! only: nothing else depends on it.
+//!
+//! - `FamilyID` 6 is the Video (5G and 5.5G), and 5 the Photo/Color: both are
+//!   read from real descriptions (RockWheel's `ipod_sysinfo_5g.h`, made from a
+//!   5G's, and a Photo's captured for the Photo port).
+//! - The classic (6G, 6.5G, 7G) is `FamilyID` 11, or a serial number ending in
+//!   one of its model codes, as libgpod's tables give them. Neither has been
+//!   seen on a classic here yet.
+//!
+//! A missing, oversized or malformed file says nothing. The plist reader
+//! expands no entities beyond XML's own.
+
+use serde::Serialize;
+use std::io::Read;
+use std::path::Path;
+
+pub const SYSINFO_EXTENDED: &str = "iPod_Control/Device/SysInfoExtended";
+/// A real one is 10 to 40 KB
+pub const MAX_BYTES: u64 = 1 << 20;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Family {
+    Photo,
+    Video,
+    Classic,
+}
+
+/// The last three characters of a classic's serial number (libgpod's table):
+/// the 6G's 80 and 160 GB, the 6.5G's 120 GB and the 7G's 160 GB, each in
+/// silver and in black
+const CLASSIC_SERIAL_ENDINGS: &[&str] = &["Y5N", "YMV", "YMU", "YMX", "2C5", "2C7", "9ZS", "9ZU"];
+
+/// The family a description names, if it names one of the three
+pub fn family_from(bytes: &[u8]) -> Option<Family> {
+    let v = plist::Value::from_reader_xml(std::io::Cursor::new(bytes)).ok()?;
+    let d = v.as_dictionary()?;
+    let family = d.get("FamilyID").and_then(plist::Value::as_unsigned_integer);
+    match family {
+        Some(5) => return Some(Family::Photo),
+        Some(6) => return Some(Family::Video),
+        Some(11) => return Some(Family::Classic),
+        _ => {}
+    }
+    let serial = d.get("SerialNumber").and_then(plist::Value::as_string)?;
+    let tail = serial.get(serial.len().checked_sub(3)?..)?;
+    CLASSIC_SERIAL_ENDINGS.contains(&tail.to_ascii_uppercase().as_str()).then_some(Family::Classic)
+}
+
+/// The family of the iPod whose music volume is mounted at `root`
+pub fn read_family(root: &Path) -> Option<Family> {
+    let path = root.join(SYSINFO_EXTENDED);
+    let meta = std::fs::symlink_metadata(&path).ok()?;
+    if !meta.is_file() || meta.len() > MAX_BYTES {
+        return None;
+    }
+    let mut bytes = Vec::new();
+    std::fs::File::open(&path).ok()?.take(MAX_BYTES + 1).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 > MAX_BYTES {
+        return None;
+    }
+    family_from(&bytes)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn plist(body: &str) -> Vec<u8> {
+        format!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
+             \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n{body}\n</dict>\n</plist>\n"
+        )
+        .into_bytes()
+    }
+
+    #[test]
+    fn families() {
+        // the keys as a 5G's and a Photo's descriptions have them
+        let video = plist("<key>BuildID</key><string>6.3</string><key>FamilyID</key><integer>6</integer>\
+            <key>SerialNumber</key><string>8K6290ABCDE</string><key>UpdaterFamilyID</key><integer>25</integer>");
+        assert_eq!(family_from(&video), Some(Family::Video));
+        let photo = plist("<key>FamilyID</key><integer>5</integer><key>SerialNumber</key><string>8K6290XXSAY</string>");
+        assert_eq!(family_from(&photo), Some(Family::Photo));
+        let classic = plist("<key>FamilyID</key><integer>11</integer>");
+        assert_eq!(family_from(&classic), Some(Family::Classic));
+        // a classic by its serial alone, any case
+        for s in ["8J842XYZ2C7", "abcdefgh9zs"] {
+            let p = plist(&format!("<key>SerialNumber</key><string>{s}</string>"));
+            assert_eq!(family_from(&p), Some(Family::Classic), "{s}");
+        }
+        // other families and other serials name nothing
+        assert_eq!(family_from(&plist("<key>FamilyID</key><integer>12</integer><key>SerialNumber</key><string>X1</string>")), None);
+        assert_eq!(family_from(&plist("<key>FamilyID</key><string>6</string>")), None);
+        assert_eq!(family_from(&plist("")), None);
+    }
+
+    #[test]
+    fn broken_or_hostile_descriptions_say_nothing() {
+        assert_eq!(family_from(b""), None);
+        assert_eq!(family_from(b"not a plist"), None);
+        assert_eq!(family_from(b"<plist version=\"1.0\"><array><integer>6</integer></array></plist>"), None);
+        // an external entity is never fetched or expanded
+        let xxe = b"<?xml version=\"1.0\"?><!DOCTYPE plist [<!ENTITY x SYSTEM \"file:///etc/passwd\">]>\
+            <plist version=\"1.0\"><dict><key>SerialNumber</key><string>&x;</string></dict></plist>";
+        assert_eq!(family_from(xxe), None);
+        // a binary plist isn't what the iPod writes
+        assert_eq!(family_from(b"bplist00\xd1\x01\x02"), None);
+    }
+
+    #[test]
+    fn reads_the_volume() {
+        let root = std::env::temp_dir().join(format!("rw-core-sysinfo-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("iPod_Control/Device")).unwrap();
+        assert_eq!(read_family(&root), None, "missing");
+        let file = root.join(SYSINFO_EXTENDED);
+        std::fs::write(&file, plist("<key>FamilyID</key><integer>11</integer>")).unwrap();
+        assert_eq!(read_family(&root), Some(Family::Classic));
+        // too large: not read
+        let mut big = plist("<key>FamilyID</key><integer>11</integer>");
+        big.resize(MAX_BYTES as usize + 1, b' ');
+        std::fs::write(&file, big).unwrap();
+        assert_eq!(read_family(&root), None);
+        // a folder in its place
+        std::fs::remove_file(&file).unwrap();
+        std::fs::create_dir(&file).unwrap();
+        assert_eq!(read_family(&root), None);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+}

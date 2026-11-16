@@ -1,0 +1,768 @@
+//! Copying a release onto the iPod and checking the copy (plan §3.3 steps 3,
+//! 5 and 6; §7.4).
+//!
+//! - **Room first.** The scripts' formula decides before anything is written.
+//! - **Another Rockbox** (a `.rockbox` without RockWheel's marker and without
+//!   this installer's mark) is renamed to `.rockbox-old-<date>`.
+//! - **The mark** `.rockbox/.install-incomplete` names the target version
+//!   before any file is written, and goes only after the check. While it is
+//!   there the main screen offers "Finish the update".
+//! - **Each file** is written under a temporary name, flushed to the disk and
+//!   renamed over the old one, so a cut never leaves half of one. It leaves
+//!   the old file, the new one, or (a cut inside the rename itself, which FAT
+//!   does in more than one directory write) the new one still under its
+//!   temporary name with the old one gone; the next run sweeps that and
+//!   writes the file again. rockbox-info.txt, then rockbox.ipod come last of
+//!   the firmware, then the games.
+//! - `._*` files (a Mac's extended attributes on FAT) and leftover temporary
+//!   files are removed from `.rockbox`.
+//! - **The check** reads every file back past the computer's cache and
+//!   compares its CRC32 and size with the zip's central directory. A mismatch
+//!   is written once more and checked again; a read error stops, for the
+//!   person to reconnect the iPod and press Continue.
+
+use crate::archive::{Archive, Entry, FIRMWARE_FILE, INFO_FILE};
+use crate::state::ROCKWHEEL_MARKER;
+use crate::version::RockboxInfo;
+use crate::volume::{Meta, Volume};
+use serde::Serialize;
+use std::fmt;
+use std::io::{self, Read, Write};
+use std::sync::atomic::{AtomicBool, Ordering};
+
+pub const MARK: &str = ".rockbox/.install-incomplete";
+pub const GAMES_DECLINED: &str = ".rockbox/no-extra-games";
+pub const TEMP_SUFFIX: &str = ".rw-new";
+/// Kept free beyond what the files need, as install.sh and install.ps1 keep:
+/// the file system's clusters, and the `._` files a Mac writes until removed
+pub const SPARE: u64 = 40 * 1024 * 1024;
+
+/// What the mark says
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Mark {
+    /// The version being installed
+    pub to: String,
+    /// rockbox-info.txt's version before, if there was one
+    pub from: Option<String>,
+    /// The release tag, or none for a folder
+    pub tag: Option<String>,
+    pub started: String,
+}
+
+impl Mark {
+    pub fn render(&self) -> String {
+        let mut s = String::from(
+            "# The RockWheel app: an install that hasn't finished.\n\
+             # The installer offers to finish it; it removes this file when done.\n",
+        );
+        s += &format!("To: {}\n", self.to);
+        if let Some(f) = &self.from {
+            s += &format!("From: {f}\n");
+        }
+        if let Some(t) = &self.tag {
+            s += &format!("Tag: {t}\n");
+        }
+        s += &format!("Started: {}\n", self.started);
+        s
+    }
+
+    pub fn parse(text: &str) -> Option<Mark> {
+        let mut m = Mark { to: String::new(), from: None, tag: None, started: String::new() };
+        for line in text.lines() {
+            if line.starts_with('#') {
+                continue;
+            }
+            let Some((k, v)) = line.split_once(':') else { continue };
+            let v = v.trim().to_string();
+            match k.trim() {
+                "To" => m.to = v,
+                "From" => m.from = Some(v).filter(|v| !v.is_empty()),
+                "Tag" => m.tag = Some(v).filter(|v| !v.is_empty()),
+                "Started" => m.started = v,
+                _ => {}
+            }
+        }
+        (!m.to.is_empty()).then_some(m)
+    }
+
+    /// Whether the volume is still in the state this mark describes: its
+    /// rockbox-info.txt says the old version, the new one, or nothing (a
+    /// moved-aside Rockbox). Anything else means another tool installed since.
+    pub fn applies_to(&self, current: Option<&str>) -> bool {
+        match current {
+            None => true,
+            Some(v) => v == self.to || Some(v) == self.from.as_deref(),
+        }
+    }
+}
+
+/// The mark on a volume, if there is one that parses
+pub fn read_mark(vol: &dyn Volume) -> io::Result<Option<Mark>> {
+    match read_small(vol, MARK)? {
+        Some(b) => Ok(Mark::parse(&String::from_utf8_lossy(&b))),
+        None => Ok(None),
+    }
+}
+
+fn read_small(vol: &dyn Volume, path: &str) -> io::Result<Option<Vec<u8>>> {
+    match vol.stat(path)? {
+        Some(Meta { is_dir: false, .. }) => {}
+        _ => return Ok(None),
+    }
+    let mut v = Vec::new();
+    vol.open_read(path)?.take(64 * 1024).read_to_end(&mut v)?;
+    Ok(Some(v))
+}
+
+/// The games: what the person chose (stage 2 has the switch; until then the
+/// app keeps what is there)
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GamesChoice {
+    /// Update them if they are on the iPod; don't add them
+    Keep,
+    /// `--games`: add or update them
+    Add,
+    /// `--no-games`: take them off and note the choice in `no-extra-games`
+    Remove,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GamesAction {
+    None,
+    Copy,
+    Remove,
+}
+
+/// What a run will do, decided before anything is written
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Plan {
+    /// Another Rockbox's `.rockbox` goes aside
+    pub moving_aside: bool,
+    /// A mark from an unfinished run is there
+    pub unfinished: Option<Mark>,
+    /// rockbox-info.txt's version now
+    pub current: Option<String>,
+    pub games: GamesAction,
+    pub files: usize,
+    pub bytes: u64,
+}
+
+pub fn plan(vol: &dyn Volume, firmware: &Archive, games: Option<&Archive>, choice: GamesChoice) -> io::Result<Plan> {
+    let rockbox = matches!(vol.stat(".rockbox")?, Some(Meta { is_dir: true, .. }));
+    let marker = matches!(vol.stat(ROCKWHEEL_MARKER)?, Some(Meta { is_dir: false, .. }));
+    let unfinished = if rockbox { read_mark(vol)? } else { None };
+    let moving_aside = rockbox && !marker && unfinished.is_none();
+    let current = if rockbox {
+        read_small(vol, INFO_FILE)?
+            .and_then(|b| RockboxInfo::parse(&String::from_utf8_lossy(&b)).version)
+    } else {
+        None
+    };
+    let games_action = match (games, choice) {
+        (None, _) => GamesAction::None,
+        (Some(_), GamesChoice::Add) => GamesAction::Copy,
+        (Some(_), GamesChoice::Remove) => GamesAction::Remove,
+        (Some(g), GamesChoice::Keep) => {
+            // as the scripts: any of its games on the iPod means they were added
+            let mut have = false;
+            if !moving_aside {
+                for e in g.files().iter().filter(|e| e.name.ends_with(".rock")) {
+                    if matches!(vol.stat(&e.name)?, Some(Meta { is_dir: false, .. })) {
+                        have = true;
+                        break;
+                    }
+                }
+            }
+            if have {
+                GamesAction::Copy
+            } else {
+                GamesAction::None
+            }
+        }
+    };
+    let mut files = firmware.files().len();
+    let mut bytes = firmware.total_bytes();
+    if games_action == GamesAction::Copy {
+        if let Some(g) = games {
+            files += g.files().len();
+            bytes += g.total_bytes();
+        }
+    }
+    Ok(Plan { moving_aside, unfinished, current, games: games_action, files, bytes })
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Space {
+    pub need: u64,
+    pub free: u64,
+}
+
+impl Space {
+    pub fn short_by(&self) -> u64 {
+        self.need.saturating_sub(self.free)
+    }
+
+    /// Whole MB, rounded up, as the scripts say it
+    pub fn short_mb(&self) -> u64 {
+        self.short_by().div_ceil(1024 * 1024)
+    }
+}
+
+/// install.sh's and install.ps1's formula: the archive's bytes, minus those
+/// of the files it replaces (none when the old folder goes aside), plus 40 MB.
+/// Writing under a temporary name keeps one old file beside its new copy
+/// until the rename, so the largest of the replaced files is added.
+pub fn space(vol: &dyn Volume, plan: &Plan, firmware: &Archive, games: Option<&Archive>) -> io::Result<Space> {
+    let mut new = 0u64;
+    let mut old = 0u64;
+    let mut peak = 0u64;
+    let mut sets = vec![firmware];
+    if plan.games == GamesAction::Copy {
+        sets.extend(games);
+    }
+    for a in sets {
+        for e in a.files() {
+            new += e.size;
+            if !plan.moving_aside {
+                if let Some(Meta { is_dir: false, len }) = vol.stat(&e.name)? {
+                    old += len;
+                    peak = peak.max(len);
+                }
+            }
+        }
+    }
+    Ok(Space { need: new.saturating_sub(old) + SPARE + peak, free: vol.free_bytes()? })
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Phase {
+    Copy,
+    Check,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Progress {
+    pub phase: Phase,
+    pub files_done: usize,
+    pub files_total: usize,
+    pub bytes_done: u64,
+    pub bytes_total: u64,
+    /// The file being written or read
+    pub current: String,
+}
+
+#[derive(Debug)]
+pub enum EngineError {
+    /// Not enough free space; nothing was written
+    NoRoom(Space),
+    /// Writing to the iPod failed (a cut cable, a refused rename)
+    Write { path: String, error: io::Error },
+    /// The iPod is full, although the check before said it had room
+    Full { path: String },
+    /// Reading back failed: the person reconnects and presses Continue
+    Read { path: String, error: io::Error },
+    /// The volume couldn't be remounted for the check
+    Reload(io::Error),
+    /// A file still differs after it was written again
+    Mismatch { path: String },
+    /// rockbox.zip couldn't be read while copying
+    Archive { path: String, error: io::Error },
+    /// Stop was pressed: the mark stays, the next run finishes
+    Stopped,
+}
+
+impl EngineError {
+    /// A short code for the report
+    pub fn code(&self) -> &'static str {
+        match self {
+            EngineError::NoRoom(_) => "no-room",
+            EngineError::Write { .. } => "write",
+            EngineError::Full { .. } => "full",
+            EngineError::Read { .. } => "read",
+            EngineError::Reload(_) => "remount",
+            EngineError::Mismatch { .. } => "mismatch",
+            EngineError::Archive { .. } => "archive",
+            EngineError::Stopped => "stopped",
+        }
+    }
+}
+
+impl fmt::Display for EngineError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            EngineError::NoRoom(s) => write!(f, "the iPod needs {} MB more free space", s.short_mb()),
+            EngineError::Write { path, error } => write!(f, "writing {path} failed: {error}"),
+            EngineError::Full { path } => write!(f, "the iPod became full while writing {path}"),
+            EngineError::Read { path, error } => write!(f, "reading {path} back failed: {error}"),
+            EngineError::Reload(e) => write!(f, "the iPod's volume couldn't be mounted again: {e}"),
+            EngineError::Mismatch { path } => write!(f, "{path} differs from the release after being written twice"),
+            EngineError::Archive { path, error } => write!(f, "reading {path} from the archive failed: {error}"),
+            EngineError::Stopped => f.write_str("stopped"),
+        }
+    }
+}
+
+impl std::error::Error for EngineError {}
+
+fn is_full(e: &io::Error) -> bool {
+    if e.kind() == io::ErrorKind::StorageFull {
+        return true;
+    }
+    // ENOSPC; Windows' ERROR_HANDLE_DISK_FULL and ERROR_DISK_FULL
+    #[cfg(unix)]
+    let codes: &[i32] = &[libc::ENOSPC];
+    #[cfg(windows)]
+    let codes: &[i32] = &[39, 112];
+    #[cfg(not(any(unix, windows)))]
+    let codes: &[i32] = &[];
+    e.raw_os_error().is_some_and(|c| codes.contains(&c))
+}
+
+fn write_err(path: &str, error: io::Error) -> EngineError {
+    if is_full(&error) {
+        EngineError::Full { path: path.to_string() }
+    } else {
+        EngineError::Write { path: path.to_string(), error }
+    }
+}
+
+/// What a finished run did
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct Outcome {
+    pub files_written: usize,
+    pub bytes_written: u64,
+    /// `.rockbox-old-<date>`, when another Rockbox was moved aside
+    pub moved_aside: Option<String>,
+    /// Files whose check failed once and passed after a second write
+    pub rewritten: Vec<String>,
+}
+
+/// One run's inputs
+pub struct Job<'a> {
+    pub firmware: &'a mut Archive,
+    pub games: Option<&'a mut Archive>,
+    pub plan: Plan,
+    /// The version going on, for the mark
+    pub to: String,
+    pub tag: Option<String>,
+}
+
+/// The firmware's files in the order they are written: everything else,
+/// then rockbox-info.txt, then rockbox.ipod
+pub fn firmware_order(files: &[Entry]) -> Vec<Entry> {
+    let rank = |e: &Entry| match e.name.as_str() {
+        INFO_FILE => 1,
+        FIRMWARE_FILE => 2,
+        _ => 0,
+    };
+    let mut v = files.to_vec();
+    v.sort_by_key(rank); // stable: the zip's order otherwise
+    v
+}
+
+struct Counter<'p> {
+    p: Progress,
+    each: &'p mut dyn FnMut(&Progress),
+}
+
+impl Counter<'_> {
+    fn tell(&mut self) {
+        (self.each)(&self.p);
+    }
+}
+
+/// Room, copy, check and finish: steps 3, 5 and 6 (the app checks the room
+/// earlier too, before the password)
+pub fn install(
+    vol: &mut dyn Volume,
+    job: &mut Job,
+    stop: &AtomicBool,
+    each: &mut dyn FnMut(&Progress),
+) -> Result<Outcome, EngineError> {
+    let room = space(&*vol, &job.plan, job.firmware, job.games.as_deref())
+        .map_err(|error| EngineError::Read { path: String::new(), error })?;
+    if room.short_by() > 0 {
+        return Err(EngineError::NoRoom(room));
+    }
+    let mut out = copy(&*vol, job, stop, each)?;
+    out.rewritten = check(vol, job, stop, each)?;
+    finish(&*vol)?;
+    Ok(out)
+}
+
+/// Step 5: the copy. Leaves the mark in place.
+pub fn copy(vol: &dyn Volume, job: &mut Job, stop: &AtomicBool, each: &mut dyn FnMut(&Progress)) -> Result<Outcome, EngineError> {
+    let mut out = Outcome::default();
+    if stop.load(Ordering::SeqCst) {
+        return Err(EngineError::Stopped);
+    }
+    // what an earlier cut left
+    sweep(vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
+
+    if job.plan.moving_aside {
+        let old = free_old_name(vol, &stamp()).map_err(|e| write_err(".rockbox", e))?;
+        vol.rename(".rockbox", &old).map_err(|e| write_err(".rockbox", e))?;
+        out.moved_aside = Some(old);
+    }
+    vol.create_dir_all(".rockbox").map_err(|e| write_err(".rockbox", e))?;
+    let mark = Mark {
+        to: job.to.clone(),
+        from: job.plan.current.clone().filter(|_| !job.plan.moving_aside),
+        tag: job.tag.clone(),
+        started: stamp_readable(),
+    };
+    write_bytes(vol, MARK, mark.render().as_bytes()).map_err(|e| write_err(MARK, e))?;
+
+    let mut c = Counter {
+        p: Progress {
+            phase: Phase::Copy,
+            files_done: 0,
+            files_total: job.plan.files,
+            bytes_done: 0,
+            bytes_total: job.plan.bytes,
+            current: String::new(),
+        },
+        each,
+    };
+    c.tell();
+
+    for d in job.firmware.dirs().to_vec() {
+        vol.create_dir_all(&d).map_err(|e| write_err(&d, e))?;
+    }
+    let files = firmware_order(job.firmware.files());
+    for e in &files {
+        if stop.load(Ordering::SeqCst) {
+            return Err(EngineError::Stopped);
+        }
+        write_entry(vol, job.firmware, e, &mut c)?;
+        out.files_written += 1;
+        out.bytes_written += e.size;
+    }
+
+    match (job.plan.games, job.games.as_deref_mut()) {
+        (GamesAction::Copy, Some(g)) => {
+            for d in g.dirs().to_vec() {
+                vol.create_dir_all(&d).map_err(|e| write_err(&d, e))?;
+            }
+            for e in g.files().to_vec() {
+                if stop.load(Ordering::SeqCst) {
+                    return Err(EngineError::Stopped);
+                }
+                write_entry(vol, g, &e, &mut c)?;
+                out.files_written += 1;
+                out.bytes_written += e.size;
+            }
+            if vol.stat(GAMES_DECLINED).map_err(|e| write_err(GAMES_DECLINED, e))?.is_some() {
+                vol.remove_file(GAMES_DECLINED).map_err(|e| write_err(GAMES_DECLINED, e))?;
+            }
+        }
+        (GamesAction::Remove, Some(g)) => {
+            for e in g.files() {
+                if vol.stat(&e.name).map_err(|x| write_err(&e.name, x))?.is_some() {
+                    vol.remove_file(&e.name).map_err(|x| write_err(&e.name, x))?;
+                }
+            }
+            write_bytes(vol, GAMES_DECLINED, b"").map_err(|e| write_err(GAMES_DECLINED, e))?;
+        }
+        _ => {}
+    }
+
+    sweep(vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
+    vol.sync().map_err(|e| write_err("", e))?;
+    Ok(out)
+}
+
+/// The files a run wrote, for the check
+fn written(job: &Job) -> Vec<(bool, Entry)> {
+    let mut v: Vec<(bool, Entry)> = firmware_order(job.firmware.files()).into_iter().map(|e| (false, e)).collect();
+    if job.plan.games == GamesAction::Copy {
+        if let Some(g) = job.games.as_deref() {
+            v.extend(g.files().iter().cloned().map(|e| (true, e)));
+        }
+    }
+    v
+}
+
+/// Step 6: the check. Returns the files written a second time.
+pub fn check(
+    vol: &mut dyn Volume,
+    job: &mut Job,
+    stop: &AtomicBool,
+    each: &mut dyn FnMut(&Progress),
+) -> Result<Vec<String>, EngineError> {
+    let all = written(job);
+    vol.reload().map_err(EngineError::Reload)?;
+    let bad = check_files(&*vol, &all, stop, each)?;
+    if bad.is_empty() {
+        return Ok(Vec::new());
+    }
+    // one more write of each, then one more check
+    {
+        let mut c = Counter {
+            p: Progress {
+                phase: Phase::Copy,
+                files_done: 0,
+                files_total: bad.len(),
+                bytes_done: 0,
+                bytes_total: bad.iter().map(|(_, e)| e.size).sum(),
+                current: String::new(),
+            },
+            each,
+        };
+        for (is_game, e) in &bad {
+            let arc: &mut Archive = if *is_game {
+                job.games.as_deref_mut().expect("games were written")
+            } else {
+                &mut *job.firmware
+            };
+            write_entry(&*vol, arc, e, &mut c)?;
+        }
+        sweep(&*vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
+        vol.sync().map_err(|e| write_err("", e))?;
+    }
+    vol.reload().map_err(EngineError::Reload)?;
+    let still = check_files(&*vol, &bad, stop, each)?;
+    if let Some((_, e)) = still.first() {
+        return Err(EngineError::Mismatch { path: e.name.clone() });
+    }
+    Ok(bad.into_iter().map(|(_, e)| e.name).collect())
+}
+
+fn check_files(
+    vol: &dyn Volume,
+    files: &[(bool, Entry)],
+    stop: &AtomicBool,
+    each: &mut dyn FnMut(&Progress),
+) -> Result<Vec<(bool, Entry)>, EngineError> {
+    let mut c = Counter {
+        p: Progress {
+            phase: Phase::Check,
+            files_done: 0,
+            files_total: files.len(),
+            bytes_done: 0,
+            bytes_total: files.iter().map(|(_, e)| e.size).sum(),
+            current: String::new(),
+        },
+        each,
+    };
+    c.tell();
+    let mut bad = Vec::new();
+    let mut buf = vec![0u8; 256 * 1024];
+    for (is_game, e) in files {
+        if stop.load(Ordering::SeqCst) {
+            return Err(EngineError::Stopped);
+        }
+        c.p.current = e.name.clone();
+        let read_err = |error| EngineError::Read { path: e.name.clone(), error };
+        let mut r = match vol.open_read_uncached(&e.name) {
+            Ok(r) => r,
+            // a file that isn't there is a wrong copy, not a failed read
+            Err(x) if x.kind() == io::ErrorKind::NotFound => {
+                bad.push((*is_game, e.clone()));
+                continue;
+            }
+            Err(x) => return Err(read_err(x)),
+        };
+        let mut h = crc32fast::Hasher::new();
+        let mut len = 0u64;
+        let base = c.p.bytes_done;
+        loop {
+            let n = r.read(&mut buf).map_err(read_err)?;
+            if n == 0 {
+                break;
+            }
+            h.update(&buf[..n]);
+            len += n as u64;
+            c.p.bytes_done = base + len.min(e.size);
+            c.tell();
+        }
+        if len != e.size || h.finalize() != e.crc32 {
+            bad.push((*is_game, e.clone()));
+        }
+        c.p.bytes_done = base + e.size;
+        c.p.files_done += 1;
+        c.tell();
+    }
+    Ok(bad)
+}
+
+/// Step 7's first half: the mark goes, and what a Mac left beside it
+pub fn finish(vol: &dyn Volume) -> Result<(), EngineError> {
+    if vol.stat(MARK).map_err(|e| write_err(MARK, e))?.is_some() {
+        vol.remove_file(MARK).map_err(|e| write_err(MARK, e))?;
+    }
+    sweep(vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
+    vol.sync().map_err(|e| write_err("", e))
+}
+
+/// One file: a temporary name, flushed, then renamed over the old one
+fn write_entry(vol: &dyn Volume, arc: &mut Archive, e: &Entry, c: &mut Counter) -> Result<(), EngineError> {
+    c.p.current = e.name.clone();
+    c.tell();
+    if let Some(parent) = e.name.rsplit_once('/').map(|(p, _)| p) {
+        vol.create_dir_all(parent).map_err(|x| write_err(parent, x))?;
+    }
+    let tmp = format!("{}{TEMP_SUFFIX}", e.name);
+    let base = c.p.bytes_done;
+    let res = (|| {
+        let w = vol.create(&tmp).map_err(|x| write_err(&e.name, x))?;
+        let mut w = Tracked { inner: w, failed: None };
+        let r = arc.extract(e, &mut w, &mut |n| {
+            c.p.bytes_done = base + n;
+            c.tell();
+            Ok(())
+        });
+        if let Err(x) = r {
+            return Err(match w.failed.take() {
+                Some(we) => write_err(&e.name, we),
+                None => EngineError::Archive { path: e.name.clone(), error: x },
+            });
+        }
+        w.inner.finish().map_err(|x| write_err(&e.name, x))?;
+        vol.rename(&tmp, &e.name).map_err(|x| write_err(&e.name, x))
+    })();
+    if res.is_err() {
+        // best effort: after a cut this fails too, and the next run sweeps it
+        let _ = vol.remove_file(&tmp);
+    }
+    res?;
+    c.p.bytes_done = base + e.size;
+    c.p.files_done += 1;
+    c.tell();
+    Ok(())
+}
+
+/// Remembers the first write error, to tell it from a damaged archive
+struct Tracked<'a> {
+    inner: Box<dyn crate::volume::FileWriter + 'a>,
+    failed: Option<io::Error>,
+}
+
+impl Write for Tracked<'_> {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        match self.inner.write(buf) {
+            Ok(n) => Ok(n),
+            Err(e) => {
+                let copy = io::Error::new(e.kind(), e.to_string());
+                if self.failed.is_none() {
+                    self.failed = Some(match e.raw_os_error() {
+                        Some(code) => io::Error::from_raw_os_error(code),
+                        None => copy,
+                    });
+                }
+                Err(e)
+            }
+        }
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        self.inner.flush()
+    }
+}
+
+/// A small file, written the same way
+fn write_bytes(vol: &dyn Volume, path: &str, bytes: &[u8]) -> io::Result<()> {
+    let tmp = format!("{path}{TEMP_SUFFIX}");
+    let mut w = vol.create(&tmp)?;
+    w.write_all(bytes)?;
+    w.finish()?;
+    vol.rename(&tmp, path)
+}
+
+/// Removes `._*` files and leftover temporary files under `dir`
+pub fn sweep(vol: &dyn Volume, dir: &str) -> io::Result<()> {
+    if !matches!(vol.stat(dir)?, Some(Meta { is_dir: true, .. })) {
+        return Ok(());
+    }
+    let mut stack = vec![dir.to_string()];
+    while let Some(d) = stack.pop() {
+        for e in vol.list_dir(&d)? {
+            let path = format!("{d}/{}", e.name);
+            if e.is_dir {
+                if e.name != "." && e.name != ".." {
+                    stack.push(path);
+                }
+            } else if e.name.starts_with("._") || e.name.ends_with(TEMP_SUFFIX) {
+                match vol.remove_file(&path) {
+                    Ok(()) => {}
+                    // a `._` file the driver already took with its owner
+                    Err(x) if x.kind() == io::ErrorKind::NotFound => {}
+                    Err(x) => return Err(x),
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn free_old_name(vol: &dyn Volume, stamp: &str) -> io::Result<String> {
+    let base = format!(".rockbox-old-{stamp}");
+    if vol.stat(&base)?.is_none() {
+        return Ok(base);
+    }
+    for i in 2..100 {
+        let name = format!("{base}-{i}");
+        if vol.stat(&name)?.is_none() {
+            return Ok(name);
+        }
+    }
+    Err(io::Error::other("no free name for the old .rockbox folder"))
+}
+
+/// The local time, as the fields the scripts' `date +%Y%m%d-%H%M%S` uses
+fn local_now() -> (i32, u32, u32, u32, u32, u32) {
+    #[cfg(unix)]
+    {
+        let t = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs() as libc::time_t)
+            .unwrap_or(0);
+        // SAFETY: a zeroed tm for localtime_r to fill
+        let mut tm: libc::tm = unsafe { std::mem::zeroed() };
+        // SAFETY: valid pointers to a time_t and a tm
+        unsafe { libc::localtime_r(&t, &mut tm) };
+        (
+            tm.tm_year + 1900,
+            (tm.tm_mon + 1) as u32,
+            tm.tm_mday as u32,
+            tm.tm_hour as u32,
+            tm.tm_min as u32,
+            tm.tm_sec as u32,
+        )
+    }
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::System::SystemInformation::GetLocalTime;
+        // SAFETY: GetLocalTime fills the struct
+        let mut st = unsafe { std::mem::zeroed() };
+        unsafe { GetLocalTime(&mut st) };
+        (
+            st.wYear as i32,
+            st.wMonth as u32,
+            st.wDay as u32,
+            st.wHour as u32,
+            st.wMinute as u32,
+            st.wSecond as u32,
+        )
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        (1970, 1, 1, 0, 0, 0)
+    }
+}
+
+/// `20261116-031200`
+pub fn stamp() -> String {
+    let (y, mo, d, h, mi, s) = local_now();
+    format!("{y:04}{mo:02}{d:02}-{h:02}{mi:02}{s:02}")
+}
+
+fn stamp_readable() -> String {
+    let (y, mo, d, h, mi, s) = local_now();
+    format!("{y:04}-{mo:02}-{d:02} {h:02}:{mi:02}:{s:02}")
+}
+
+#[cfg(test)]
+mod tests;

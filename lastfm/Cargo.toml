@@ -1,0 +1,41 @@
+[package]
+name = "rw-lastfm"
+description = "RockWheel Installer's Last.fm helper core: reads the iPod's .scrobbler.log, sends its plays, empties the log"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "rw_lastfm"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rw-lastfm"
+path = "src/bin/rw-lastfm.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+# Same client and TLS as rw-core: the system's TLS and trust store
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default"] }
+# The system's zone database on a Mac (/usr/share/zoneinfo); on Windows the
+# system zone's name with jiff's bundled copy of the IANA database
+jiff = "0.2"
+md-5 = "0.10"
+sha2 = "0.10"
+dirs = "7"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+] }

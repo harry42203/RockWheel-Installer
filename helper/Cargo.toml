@@ -1,0 +1,23 @@
+[package]
+name = "rw-helper"
+description = "RockWheel Installer's privileged helper: a fixed list of actions on one iPod disk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[dependencies]
+rw-core = { path = "../core", default-features = false }
+serde_json.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_System_IO"] }
+
+[build-dependencies]
+# Only used when building for Windows: the requireAdministrator manifest
+embed-resource = "3"

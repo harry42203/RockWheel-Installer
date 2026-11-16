@@ -1,0 +1,301 @@
+//! rw-helper: the one part of the installer that runs with administrator
+//! rights, started once per run by the app (osascript's administrator
+//! privileges on a Mac, UAC on Windows).
+//!
+//!   rw-helper inspect disk4                   (Mac)
+//!   rw-helper inspect PhysicalDrive2          (Windows; or just 2)
+//!   rw-helper add-bootloader PhysicalDrive2   (Windows; a Mac where authopen
+//!                                              can't write)
+//!
+//! It takes an action and a disk number (and, for add-bootloader, the music
+//! volume's serial number), nothing else, and writes its report as
+//! `result.json` into its working directory, which must be an empty, fresh
+//! `rw-run-<16 hex>` folder the app made. Every file it writes there is
+//! created new, never through a link and never over anything.
+//!
+//! - `inspect` only reads: the bundled ipodpatcher's `--list` (the scripts'
+//!   recognition, and the RAM size) and the directory read directly. It
+//!   needs ipodpatcher beside it, so the app uses it only on Windows: a Mac
+//!   reads through authopen in the app itself, and root there runs a private
+//!   copy of the helper with nothing beside it.
+//! - `add-bootloader` writes the bootloader built into the helper with
+//!   rw_core::bootwrite on its own descriptor: the same 27 sectors, identity
+//!   check, read-back and putting back as the app's own write on a Mac. It
+//!   runs no ipodpatcher.
+
+#![cfg_attr(windows, windows_subsystem = "windows")]
+
+mod device;
+
+use rw_core::bootwrite;
+use rw_core::fwpart;
+use rw_core::inspect::{
+    is_run_dir_name, parse_args, Action, ArgError, DirectRead, Disk, PatcherRun, Platform, Report, RESULT_FILE,
+};
+use rw_core::patcher::parse_list;
+use std::fs::OpenOptions;
+use std::io::{Read, Write};
+use std::path::PathBuf;
+use std::process::{Command, ExitCode, Stdio};
+use std::time::{Duration, Instant};
+
+const PATCHER_TIMEOUT: Duration = Duration::from_secs(60);
+
+fn main() -> ExitCode {
+    let args: Result<Vec<String>, _> = std::env::args_os().skip(1).map(|a| a.into_string()).collect();
+    let parsed = args
+        .map_err(|_| ArgError::Usage)
+        .and_then(|a| parse_args(&a, Platform::current()));
+    let (action, disk) = match parsed {
+        Ok(x) => x,
+        Err(e) => {
+            eprintln!("rw-helper: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    if let Err(e) = check_run_dir() {
+        eprintln!("rw-helper: {e}");
+        return ExitCode::from(3);
+    }
+    let report = match action {
+        Action::Inspect => inspect(disk),
+        Action::AddBootloader { serial } => add_bootloader(disk, serial),
+    };
+    let ok = report.refused.is_none()
+        && report.patcher.error.is_none()
+        && report.direct.error.is_none()
+        && report.write.as_ref().is_none_or(|w| w.outcome == "written");
+    if let Err(e) = write_report(&report) {
+        eprintln!("rw-helper: couldn't write {RESULT_FILE}: {e}");
+        return ExitCode::from(4);
+    }
+    if ok {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(1)
+    }
+}
+
+/// The working directory is the app's launch folder: `rw-run-<16 hex>`, a
+/// real folder, not writable by others, and empty: nothing planted in it
+fn check_run_dir() -> Result<(), String> {
+    let cwd = std::env::current_dir().map_err(|e| format!("no working directory: {e}"))?;
+    let name = cwd.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    if !is_run_dir_name(name) {
+        return Err(format!("not started in a launch folder: {}", cwd.display()));
+    }
+    let meta = std::fs::symlink_metadata(&cwd).map_err(|e| e.to_string())?;
+    if !meta.is_dir() {
+        return Err("the launch folder isn't a folder".into());
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if meta.mode() & 0o022 != 0 {
+            return Err("the launch folder is writable by others".into());
+        }
+    }
+    let mut entries = std::fs::read_dir(&cwd).map_err(|e| e.to_string())?;
+    if entries.next().is_some() {
+        return Err("the launch folder isn't fresh: it isn't empty".into());
+    }
+    Ok(())
+}
+
+/// Written only as a new file: never over an existing one or through a link
+fn write_report(report: &Report) -> std::io::Result<()> {
+    let json = serde_json::to_vec_pretty(report).map_err(std::io::Error::other)?;
+    let mut o = OpenOptions::new();
+    o.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        o.custom_flags(libc::O_NOFOLLOW);
+    }
+    let mut f = o.open(RESULT_FILE)?;
+    f.write_all(&json)?;
+    f.sync_all()
+}
+
+fn patcher_path() -> Result<PathBuf, String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let dir = exe.parent().ok_or("no folder for the helper")?;
+    let name = if cfg!(windows) { "ipodpatcher.exe" } else { "ipodpatcher" };
+    let path = dir.join(name);
+    if !path.is_file() {
+        return Err(format!("{name} isn't beside the helper"));
+    }
+    Ok(path)
+}
+
+fn new_report(action: Action, disk: &Disk) -> Report {
+    Report {
+        helper_version: env!("CARGO_PKG_VERSION").into(),
+        action: action.name().into(),
+        disk: disk.name(),
+        ..Default::default()
+    }
+}
+
+/// The disk must be one discovery calls an iPod, before anything is read
+fn check_disk(report: &mut Report, disk: &Disk) -> bool {
+    match rw_core::discover::find_ipods() {
+        Ok(found) if found.iter().any(|d| d.disk == disk.name()) => {
+            report.disk_checked = Some(format!("{} is an external iPod disk", disk.name()));
+            true
+        }
+        Ok(_) => {
+            report.refused = Some(format!("{} isn't an external iPod disk", disk.name()));
+            false
+        }
+        Err(e) => {
+            report.refused = Some(format!("couldn't list the disks: {e}"));
+            false
+        }
+    }
+}
+
+fn inspect(disk: Disk) -> Report {
+    let mut report = new_report(Action::Inspect, &disk);
+    if !check_disk(&mut report, &disk) {
+        return report;
+    }
+    report.patcher = run_patcher(&disk, &["--list"], Some(PATCHER_TIMEOUT));
+    report.direct = read_direct(&disk);
+    report
+}
+
+/// The bootloader built into the helper, by rw_core::bootwrite::first_install
+/// on the raw device opened here:
+/// 1. the disk is one discovery calls an external iPod;
+/// 2. the built-in file is in the table (never a file from the user's folder);
+/// 3. the plan: a Video, FAT32, OSOS first, no bootloader, room without
+///    moving images, and the music volume's serial is the one the app gave;
+/// 4. the backup kept in the launch folder (created new, no links), then
+///    the write: identity, 27 sectors, read-back, putting back on failure.
+///
+/// A Mac's volumes must be unmounted by the app first, for the read-write open.
+fn add_bootloader(disk: Disk, serial: u32) -> Report {
+    let mut report = new_report(Action::AddBootloader { serial }, &disk);
+    if !check_disk(&mut report, &disk) {
+        return report;
+    }
+    let boot = match rw_core::bootloaders::embedded().map(bootwrite::known_file) {
+        Some(Ok(b)) => b,
+        Some(Err(e)) => {
+            report.refused = Some(format!("the built-in bootloader: {e}"));
+            return report;
+        }
+        None => {
+            report.refused = Some("this helper was built without a bootloader".into());
+            return report;
+        }
+    };
+    let mut dev = match device::RawDisk::open_rw(&disk) {
+        Ok(d) => d,
+        Err(e) => {
+            report.refused = Some(format!("couldn't open {} for writing: {e}", disk.raw_device_path()));
+            return report;
+        }
+    };
+    let (sector, bytes) = (dev.sector_size(), dev.bytes());
+    let outcome = bootwrite::first_install(&mut dev, sector, bytes, &boot, serial, std::path::Path::new("."));
+    drop(dev);
+    report.write = Some(outcome);
+    report.direct = read_direct(&disk);
+    report
+}
+
+/// `ipodpatcher <disk> <args>`, as install.sh and install.ps1 run it
+fn run_patcher(disk: &Disk, args: &[&str], timeout: Option<Duration>) -> PatcherRun {
+    let mut run = PatcherRun::default();
+    let path = match patcher_path() {
+        Ok(p) => p,
+        Err(e) => {
+            run.error = Some(e);
+            return run;
+        }
+    };
+    let mut cmd = Command::new(&path);
+    cmd.arg(disk.patcher_arg())
+        .args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    let mut child = match cmd.spawn() {
+        Ok(c) => c,
+        Err(e) => {
+            run.error = Some(format!("couldn't start ipodpatcher: {e}"));
+            return run;
+        }
+    };
+    run.ran = true;
+    let mut out = child.stdout.take().unwrap();
+    let mut err = child.stderr.take().unwrap();
+    let out_t = std::thread::spawn(move || {
+        let mut s = Vec::new();
+        let _ = out.by_ref().take(1 << 20).read_to_end(&mut s);
+        s
+    });
+    let err_t = std::thread::spawn(move || {
+        let mut s = Vec::new();
+        let _ = err.by_ref().take(1 << 20).read_to_end(&mut s);
+        s
+    });
+    let start = Instant::now();
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(s)) => break Some(s),
+            Ok(None) if timeout.is_some_and(|t| start.elapsed() > t) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                run.timed_out = true;
+                break None;
+            }
+            Ok(None) => std::thread::sleep(Duration::from_millis(50)),
+            Err(e) => {
+                run.error = Some(e.to_string());
+                break None;
+            }
+        }
+    };
+    run.exit_code = status.and_then(|s| s.code());
+    run.stdout = String::from_utf8_lossy(&out_t.join().unwrap_or_default()).into_owned();
+    run.stderr = String::from_utf8_lossy(&err_t.join().unwrap_or_default()).into_owned();
+    let list = parse_list(&format!("{}\n{}", run.stdout, run.stderr));
+    if run.timed_out {
+        run.error = Some("ipodpatcher took too long and was stopped".into());
+    } else if !list.recognised() && run.error.is_none() {
+        run.error = Some("ipodpatcher didn't recognise the disk as an iPod".into());
+    }
+    run.list = Some(list);
+    run
+}
+
+/// The partition table and image directory, read here: a few sectors
+fn read_direct(disk: &Disk) -> DirectRead {
+    let mut direct = DirectRead::default();
+    let mut dev = match device::RawDisk::open(disk) {
+        Ok(d) => d,
+        Err(e) => {
+            direct.error = Some(format!("couldn't open {}: {e}", disk.device_path()));
+            return direct;
+        }
+    };
+    let sector = dev.sector_size();
+    direct.sector_size = Some(sector);
+    match fwpart::read_layout(&mut dev, sector) {
+        Ok(layout) => {
+            direct.gap = Some(layout.gap());
+            direct.layout = Some(layout);
+        }
+        Err(e) => direct.error = Some(e.to_string()),
+    }
+    direct
+}

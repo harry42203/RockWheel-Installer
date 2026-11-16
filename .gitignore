@@ -1,0 +1,11 @@
+/target/
+# Bundle inputs made by `cargo xtask prepare`: binaries are never committed
+/app/binaries/
+/vendor/ipodpatcher/ipodpatcher
+/vendor/ipodpatcher/ipodpatcher.exe
+/vendor/bootloader/bootloader-ipodvideo.ipod
+/app/gen/
+.DS_Store
+# The Last.fm API key and shared secret for local builds, passed with
+# `cargo --config .cargo/lastfm-secrets.toml …`: never committed
+/.cargo/lastfm-secrets.toml

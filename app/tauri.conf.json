@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RockWheel",
+  "mainBinaryName": "RockWheel",
+  "version": "0.1.0",
+  "identifier": "io.github.ssarkisy.rockwheel-installer",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "RockWheel",
+        "width": 560,
+        "height": 680,
+        "minWidth": 480,
+        "minHeight": 520,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "nsis"],
+    "category": "Utility",
+    "copyright": "Free software under the GNU General Public License, version 3 or later",
+    "shortDescription": "Installs and updates RockWheel on an iPod Video",
+    "license": "GPL-3.0-or-later",
+    "resources": {
+      "../LICENSE-GPL-3.0": "LICENSE-GPL-3.0.txt",
+      "../LICENSE": "LICENSE-GPL-2.0.txt"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "hardenedRuntime": true,
+      "entitlements": "Entitlements.plist",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "perMachine",
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

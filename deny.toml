@@ -1,0 +1,53 @@
+# cargo deny check
+#
+# The whole workspace, the window included. The source is GPL-2.0-or-later,
+# but the built app links Tauri's window library `tao` (Apache-2.0 only) and
+# `dpi` ("Apache-2.0 AND MIT"). Apache-2.0 is compatible with GPLv3, not with
+# GPLv2, so the built installer is distributed under GPLv3, which "or later"
+# permits (the owner's decision, 2026-11-15). Hence Apache-2.0 is allowed
+# here, for the app's tree.
+#
+# The engine, the helper and the Last.fm crate must stay GPLv2-compatible on
+# their own: deny-gplv2.toml checks each of them without Apache-2.0.
+
+[graph]
+# Only what is built: the two Mac architectures and Windows
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "x86_64-pc-windows-gnu",
+]
+
+[licenses]
+allow = [
+    "GPL-2.0-or-later",
+    "MIT",
+    "MIT-0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unlicense",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    # compatible with GPL-2.0-or-later through its "Secondary License" clause
+    "MPL-2.0",
+    # compatible with GPLv3, under which the built app is distributed
+    "Apache-2.0",
+]
+confidence-threshold = 0.9
+# The workspace's own crates are publish = false and GPL-2.0-or-later
+private = { ignore = true }
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

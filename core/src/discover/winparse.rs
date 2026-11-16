@@ -1,0 +1,190 @@
+//! Windows structures read from byte buffers, so that the parsing is tested on
+//! every system. The layouts are those of winioctl.h.
+
+/// From a STORAGE_DEVICE_DESCRIPTOR (IOCTL_STORAGE_QUERY_PROPERTY,
+/// StorageDeviceProperty)
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct DeviceDescriptor {
+    pub vendor: String,
+    pub product: String,
+    pub removable: bool,
+    /// STORAGE_BUS_TYPE: 7 is USB
+    pub bus_type: u32,
+}
+
+pub const BUS_TYPE_USB: u32 = 7;
+
+fn u32_at(b: &[u8], at: usize) -> Option<u32> {
+    Some(u32::from_le_bytes(b.get(at..at + 4)?.try_into().ok()?))
+}
+
+/// A NUL-terminated ASCII string at `offset`, trimmed; offset 0 means none
+fn string_at(b: &[u8], offset: u32) -> String {
+    if offset == 0 {
+        return String::new();
+    }
+    let Some(rest) = b.get(offset as usize..) else { return String::new() };
+    let end = rest.iter().position(|&c| c == 0).unwrap_or(rest.len());
+    String::from_utf8_lossy(&rest[..end]).trim().to_string()
+}
+
+/// Version @0, Size @4, DeviceType @8, DeviceTypeModifier @9, RemovableMedia
+/// @10, CommandQueueing @11, VendorIdOffset @12, ProductIdOffset @16,
+/// ProductRevisionOffset @20, SerialNumberOffset @24, BusType @28
+pub fn parse_device_descriptor(b: &[u8]) -> Option<DeviceDescriptor> {
+    let size = u32_at(b, 4)? as usize;
+    let b = &b[..size.min(b.len())];
+    Some(DeviceDescriptor {
+        removable: *b.get(10)? != 0,
+        vendor: string_at(b, u32_at(b, 12)?),
+        product: string_at(b, u32_at(b, 16)?),
+        bus_type: u32_at(b, 28)?,
+    })
+}
+
+impl DeviceDescriptor {
+    /// install.ps1's `Model -match 'iPod' -or PNPDeviceID -match 'PROD_IPOD'`:
+    /// WMI's Model is the vendor and product together
+    pub fn is_ipod(&self) -> bool {
+        format!("{} {}", self.vendor, self.product).to_ascii_lowercase().contains("ipod")
+    }
+}
+
+/// From a DISK_GEOMETRY_EX: BytesPerSector @20, DiskSize @24
+pub fn parse_geometry_ex(b: &[u8]) -> Option<(u32, u64)> {
+    let sector = u32_at(b, 20)?;
+    let size = u64::from_le_bytes(b.get(24..32)?.try_into().ok()?);
+    Some((sector, size))
+}
+
+/// From a STORAGE_DEVICE_NUMBER: DeviceType @0, DeviceNumber @4
+pub fn parse_device_number(b: &[u8]) -> Option<u32> {
+    u32_at(b, 4)
+}
+
+/// DRIVE_LAYOUT_INFORMATION_EX's PartitionStyle (@0)
+pub const PARTITION_STYLE_MBR: u32 = 0;
+pub const PARTITION_STYLE_GPT: u32 = 1;
+/// No partition table Windows knows: an Apple partition map, or a blank disk
+pub const PARTITION_STYLE_RAW: u32 = 2;
+
+/// From a DRIVE_LAYOUT_INFORMATION_EX (IOCTL_DISK_GET_DRIVE_LAYOUT_EX):
+/// PartitionStyle @0, PartitionCount @4
+pub fn parse_layout_style(b: &[u8]) -> Option<u32> {
+    u32_at(b, 4)?;
+    u32_at(b, 0)
+}
+
+/// How an iPod disk is formatted, from what Windows shows without
+/// administrator rights: the file systems of its volumes, and its partition
+/// style when it has none.
+///
+/// Windows doesn't read an Apple partition map, so a Mac-formatted iPod is a
+/// disk with no partition table it knows and no volume. A blank disk looks the
+/// same; either is restored in iTunes on the PC, which formats it as FAT32.
+/// An HFS+ driver of another maker can mount a Mac-formatted iPod; its volume
+/// says HFS.
+pub fn windows_format(file_systems: &[&str], layout_style: Option<u32>) -> crate::state::DiskFormat {
+    use crate::state::DiskFormat;
+    if file_systems.iter().any(|f| f.eq_ignore_ascii_case("FAT32")) {
+        DiskFormat::Fat32
+    } else if file_systems.iter().any(|f| f.to_ascii_uppercase().starts_with("HFS")) {
+        DiskFormat::MacHfs
+    } else if !file_systems.is_empty() {
+        DiskFormat::Other
+    } else if layout_style == Some(PARTITION_STYLE_RAW) {
+        DiskFormat::MacHfs
+    } else {
+        DiskFormat::NoVolume
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn descriptor(vendor: &str, product: &str, removable: bool, bus: u32) -> Vec<u8> {
+        let mut b = vec![0u8; 64];
+        let vo = 40u32;
+        let po = vo + vendor.len() as u32 + 1;
+        b[0..4].copy_from_slice(&1u32.to_le_bytes());
+        b[10] = removable as u8;
+        b[12..16].copy_from_slice(&vo.to_le_bytes());
+        b[16..20].copy_from_slice(&po.to_le_bytes());
+        b[28..32].copy_from_slice(&bus.to_le_bytes());
+        b.resize(po as usize + product.len() + 1, 0);
+        b[vo as usize..vo as usize + vendor.len()].copy_from_slice(vendor.as_bytes());
+        b[po as usize..po as usize + product.len()].copy_from_slice(product.as_bytes());
+        let size = b.len() as u32;
+        b[4..8].copy_from_slice(&size.to_le_bytes());
+        b
+    }
+
+    #[test]
+    fn ipod_descriptor() {
+        // SCSI INQUIRY pads vendor to 8 and product to 16 characters
+        let d = parse_device_descriptor(&descriptor("Apple   ", "iPod            ", true, 7)).unwrap();
+        assert_eq!(d.vendor, "Apple");
+        assert_eq!(d.product, "iPod");
+        assert!(d.removable);
+        assert_eq!(d.bus_type, BUS_TYPE_USB);
+        assert!(d.is_ipod());
+    }
+
+    #[test]
+    fn other_disks() {
+        let d = parse_device_descriptor(&descriptor("Samsung", "SSD 980 PRO", false, 17)).unwrap();
+        assert!(!d.is_ipod());
+        // no vendor string at all
+        let mut b = descriptor("", "Flash Disk", true, 7);
+        b[12..16].copy_from_slice(&0u32.to_le_bytes());
+        let d = parse_device_descriptor(&b).unwrap();
+        assert_eq!(d.vendor, "");
+        assert!(!d.is_ipod());
+        // offsets past the end are empty, not a panic
+        let mut b = descriptor("Apple", "iPod", true, 7);
+        b[16..20].copy_from_slice(&9999u32.to_le_bytes());
+        assert_eq!(parse_device_descriptor(&b).unwrap().product, "");
+        assert_eq!(parse_device_descriptor(&[0u8; 8]), None);
+    }
+
+    #[test]
+    fn layout_and_format() {
+        use crate::state::DiskFormat;
+        let layout = |style: u32, count: u32| {
+            let mut b = vec![0u8; 48];
+            b[0..4].copy_from_slice(&style.to_le_bytes());
+            b[4..8].copy_from_slice(&count.to_le_bytes());
+            b
+        };
+        assert_eq!(parse_layout_style(&layout(PARTITION_STYLE_RAW, 0)), Some(2));
+        assert_eq!(parse_layout_style(&layout(PARTITION_STYLE_MBR, 4)), Some(0));
+        assert_eq!(parse_layout_style(&[2, 0, 0, 0]), None);
+
+        // a winpod: its FAT32 volume, whatever else is mounted from it
+        assert_eq!(windows_format(&["FAT32"], Some(PARTITION_STYLE_MBR)), DiskFormat::Fat32);
+        assert_eq!(windows_format(&["NTFS", "fat32"], None), DiskFormat::Fat32);
+        // a macpod: no volume and a raw disk, or an HFS+ driver's volume
+        assert_eq!(windows_format(&[], Some(PARTITION_STYLE_RAW)), DiskFormat::MacHfs);
+        assert_eq!(windows_format(&["HFS+"], None), DiskFormat::MacHfs);
+        assert_eq!(windows_format(&["HFSX"], Some(PARTITION_STYLE_RAW)), DiskFormat::MacHfs);
+        // a partition table but nothing mounted: no drive letter, not Mac
+        assert_eq!(windows_format(&[], Some(PARTITION_STYLE_MBR)), DiskFormat::NoVolume);
+        assert_eq!(windows_format(&[], Some(PARTITION_STYLE_GPT)), DiskFormat::NoVolume);
+        // the layout refused: unknown, as before
+        assert_eq!(windows_format(&[], None), DiskFormat::NoVolume);
+        assert_eq!(windows_format(&["exFAT"], Some(PARTITION_STYLE_MBR)), DiskFormat::Other);
+    }
+
+    #[test]
+    fn geometry_and_number() {
+        let mut g = vec![0u8; 40];
+        g[20..24].copy_from_slice(&2048u32.to_le_bytes());
+        g[24..32].copy_from_slice(&80_026_361_856u64.to_le_bytes());
+        assert_eq!(parse_geometry_ex(&g), Some((2048, 80_026_361_856)));
+        let mut n = vec![0u8; 12];
+        n[4..8].copy_from_slice(&3u32.to_le_bytes());
+        assert_eq!(parse_device_number(&n), Some(3));
+        assert_eq!(parse_device_number(&[0u8; 4]), None);
+    }
+}
