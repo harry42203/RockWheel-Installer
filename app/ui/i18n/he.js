@@ -21,13 +21,26 @@ I18N.add("he", {
   "windows": "ה-iPod הזה אינו מפורמט עבור Windows"
  },
  "macText": {
-  "mac": "RockWheel צריך את הפורמט של Windows‏ (FAT32). כדי לשנות את הפורמט יש למחוק את ה-iPod: קודם יש לסנכרן אותו, ואת השאר מסביר קובץ ה-README.",
+  "mac": "RockWheel צריך את פורמט Windows ‏(FAT32). המעבר מוחק את כל מה שב-iPod; אחרי ש-RockWheel יותקן, סנכרון עם Finder יחזיר את המוזיקה.",
   "windows": "RockWheel צריך את הפורמט של Windows‏ (FAT32). יש לשחזר את ה-iPod ב-iTunes במחשב הזה: כך הוא יפורמט ל-FAT32 וימחק. קודם יש לסנכרן אותו, ואז להתקין את RockWheel."
  },
- "macLink": "איך משנים את הפורמט",
+ "eraseHint": "שום דבר לא נמחק עד שמקלידים ERASE במסך הבא.",
+ "erase": {
+  "head": "למחוק את ה-iPod הזה בשביל RockWheel?",
+  "text": "{name, select, none {העברת ה-iPod לפורמט Windows ‏(FAT32) מוחקת את כל מה שעליו: מוזיקה, תמונות, פודקאסטים וכל קובץ ששמור עליו.} other {העברת „{name}” לפורמט Windows ‏(FAT32) מוחקת את כל מה שעליו: מוזיקה, תמונות, פודקאסטים וכל קובץ ששמור עליו.}}",
+  "steps": [
+   "יש לסנכרן אותו קודם עם Finder: רק כך ההשמעות והדירוגים מאז הסנכרון האחרון יגיעו ל-Mac.",
+   "אחרי ש-RockWheel יותקן, יש לסנכרן אותו שוב: המוזיקה חוזרת מה-Mac. תמונות וקבצים שנמצאים רק ב-iPod לא חוזרים."
+  ],
+  "stays": "{model, select, photo {התוכנה של Apple נשארת ב-iPod photo, לצד RockWheel.} other {התוכנה של Apple נשארת ב-iPod Video, לצד RockWheel.}}",
+  "label": "יש להקליד ERASE לאישור",
+  "note": "macOS מבקש את הסיסמה לפני שמשהו נמחק. יש להשאיר את ה-iPod מחובר עד ש-RockWheel יודיע שסיים.",
+  "cancel": "ביטול",
+  "button": "מחיקה והתקנה"
+ },
  "noVolumeHead": "אמצעי האחסון של המוזיקה ב-iPod חסר",
  "noVolumeText": {
-  "mac": "ה-Mac רואה את ה-iPod אבל לא חיבר את אמצעי האחסון של המוזיקה שלו. יש להמתין רגע, או לנתק ולחבר אותו שוב.",
+  "mac": "ה-Mac רואה את ה-iPod אבל לא חיבר את אמצעי האחסון של המוזיקה שלו. יש להמתין רגע, או לנתק ולחבר אותו שוב. אם הוא עדיין לא מופיע, למשל אחרי מחיקה שלא הסתיימה, יש לשחזר את ה-iPod ב-Finder: לבחור אותו וללחוץ „שחזור iPod”.",
   "windows": "Windows רואה את ה-iPod אבל לא נתן לו אות כונן. ייתכן שהוא מפורמט עבור Mac: „בדיקת iPod” תגלה זאת."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("he", {
   "install": "התקנת RockWheel {to}",
   "update": "עדכון ל-{to}",
   "reinstall": "התקנה מחדש של {version}",
-  "finish": "השלמת העדכון ל-{to}"
+  "finish": "השלמת העדכון ל-{to}",
+  "erase": "מחיקה והתקנה של RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS יבקש את הסיסמה כדי לקרוא את הדיסק של ה-iPod. „בדיקת iPod” לא כותבת דבר.",
@@ -135,6 +149,12 @@ I18N.add("he", {
    "doneNote": "{model, select, photo {iPod photo, מוכן לעדכון} other {iPod Video, מוכן לעדכון}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, מוכן ל-RockWheel} other {iPod Video, מוכן ל-RockWheel}}"
   },
+  "erase": {
+   "now": "מחיקת ה-iPod ופרמוט ל-Windows",
+   "nowNote": "אין לנתק את ה-iPod",
+   "done": "נמחק ופורמט ל-Windows",
+   "checked": "{model, select, photo {iPod photo, מפורמט ל-Mac} other {iPod Video, מפורמט ל-Mac}}"
+  },
   "prepare": {
    "now": "מכין את ה-iPod להפעלת RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("he", {
     "יש לנתק אותו. הספרייה נטענת בזמן שסרגל ההתקדמות פועל."
    ]
   },
+  "convertedStep": "יש לחבר אותו שוב. הוא יופיע ב-Finder כ-iPod: יש לסנכרן אותו שם, והמוזיקה חוזרת מה-Mac. אין לבחור „שחזור” ב-Finder: זה מוחק את ה-iPod ומסיר את RockWheel.",
   "firstNote": "{model, select, photo {כדי להפעיל במקום זאת את הקושחה המקורית, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.} other {כדי להפעיל במקום זאת את הקושחה המקורית, למשל לווידאו, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.}}",
   "rewritten": "{n, plural, one {קובץ אחד נכתב פעמיים: ההעתק הראשון לא נקרא בחזרה זהה.} two {שני קבצים נכתבו פעמיים: ההעתק הראשון לא נקרא בחזרה זהה.} other {# קבצים נכתבו פעמיים: ההעתק הראשון לא נקרא בחזרה זהה.}}",
   "gamesMissing": "בקבצים האלה אין את המשחקים הנוספים, ולכן המשחקים נשארו כפי שהיו.",
@@ -233,9 +254,29 @@ I18N.add("he", {
     "windows": "ה-iPod הזה אינו מפורמט עבור Windows"
    },
    "text": {
-    "mac": "RockWheel צריך את הפורמט של Windows‏ (FAT32). שינויו מוחק את ה-iPod: קובץ ה-README מסביר איך. דבר לא השתנה.",
+    "mac": "RockWheel צריך את פורמט Windows ‏(FAT32). יש לחזור ולבחור „מחיקה והתקנה של RockWheel…” כדי לשנות אותו. דבר לא השתנה.",
     "windows": "RockWheel צריך את הפורמט של Windows‏ (FAT32). יש לשחזר את ה-iPod ב-iTunes במחשב הזה: כך הוא יפורמט ל-FAT32 וימחק. דבר לא השתנה."
    }
+  },
+  "erase_failed": {
+   "head": "לא ניתן היה למחוק את ה-iPod",
+   "text": "הפורמט החדש לא נכתב, ולכן RockWheel החזיר את הישן: ה-iPod כמו שהיה, מפורמט ל-Mac, עם המוזיקה. יש לחבר אותו מחדש ולנסות שוב."
+  },
+  "erase_half": {
+   "head": "ה-iPod נמחק רק בחלקו",
+   "text": "בדיסק שלו אין עכשיו אף פורמט שלם. יש לשחזר אותו ב-Finder: לבחור את ה-iPod וללחוץ „שחזור iPod”, וכך הוא יקבל שוב את התוכנה של Apple ואת פורמט ה-Mac. אחר כך יש להפעיל שוב את RockWheel. אם Finder לא רואה את ה-iPod, יש להעביר אותו קודם למצב דיסק: להחזיק Menu ו-Select עד שיופעל מחדש, ואז Select ו-Play."
+  },
+  "format_failed": {
+   "head": "לא ניתן היה לפרמט את ה-iPod",
+   "text": "הוא נמחק, ולא ניתן היה לכתוב את אמצעי האחסון החדש למוזיקה. יש לשחזר אותו ב-Finder: לבחור את ה-iPod וללחוץ „שחזור iPod”. אחר כך יש להפעיל שוב את RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "ה-Mac לא זיהה את הפורמט החדש של ה-iPod",
+   "text": "ה-iPod נמחק ופורמט ל-Windows, והתוכנה של Apple עדיין עולה עליו. יש לנתק אותו, לחבר שוב ולהפעיל את RockWheel: ההתקנה ממשיכה משם. אחרי ש-RockWheel יותקן, יש לסנכרן את ה-iPod עם Finder כדי להחזיר את המוזיקה."
+  },
+  "convert_refused": {
+   "head": "RockWheel לא יכול לשנות את הפורמט של ה-iPod הזה",
+   "text": "הדיסק שלו לא מחולק כפי ש-RockWheel מצפה, ולכן שום דבר לא נמחק. יש להעתיק את הדוח בשביל issue."
   },
   "other_model": {
    "head": "ב-iPod הזה יש קושחה לנגן אחר",
@@ -335,7 +376,11 @@ I18N.add("he", {
   "generic": {
    "head": "משהו השתבש",
    "text": "יש להעתיק את הדוח עבור issue."
-  }
+  },
+  "afterErase": "ה-iPod נמחק ועכשיו הוא בפורמט Windows; התוכנה של Apple עדיין עולה עליו. יש ללחוץ „המשך” כדי להתקין את RockWheel. אחרי שיותקן, יש לסנכרן את ה-iPod עם Finder כדי להחזיר את המוזיקה.",
+  "erasedNote": "ה-iPod כבר נמחק ויש לו פורמט Windows: אחרי ש-RockWheel יותקן, יש לסנכרן אותו עם Finder כדי להחזיר את המוזיקה.",
+  "nothingChanged": "דבר לא השתנה.",
+  "cancelledHead": "חלון הסיסמה בוטל"
  },
  "stopped": {
   "head": "נעצר",
@@ -551,8 +596,10 @@ I18N.add("he", {
   "prompt_check": "RockWheel רוצה לקרוא את הדיסק של ה-iPod שלך, כדי לראות איזו קושחה הוא מפעיל.",
   "prompt_install": "RockWheel רוצה לבדוק את הדיסק של ה-iPod שלך ולהכין אותו להפעלת RockWheel.",
   "prompt_prepare": "RockWheel רוצה להכין את הדיסק של ה-iPod שלך להפעלת RockWheel.",
+  "prompt_convert": "RockWheel רוצה למחוק את הדיסק של ה-iPod, לפרמט אותו ל-Windows ולהכין אותו להפעלת RockWheel.",
   "prompt_admin_read": "RockWheel רוצה לקרוא ישירות את הדיסק של ה-iPod שלך.",
   "prompt_admin_prepare": "RockWheel רוצה להכין את הדיסק של ה-iPod שלך להפעלת RockWheel.",
+  "prompt_admin_convert": "RockWheel רוצה למחוק את הדיסק של ה-iPod ולפרמט אותו ל-Windows.",
   "picker_title": "יש לבחור תיקיית גרסה של RockWheel, או תיקיית בנייה שיש בה rockbox.zip",
   "plist_apple_events": "RockWheel קורא את תיקיות רשימות ההשמעה מ„מוזיקה”, כדי להציג אותן ב-iPod שלך.",
   "plist_removable_volumes": "RockWheel קורא איזו גרסה של הקושחה שלו נמצאת ב-iPod שלך.",

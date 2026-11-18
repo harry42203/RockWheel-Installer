@@ -15,7 +15,9 @@ pub const KEYS: &[&str] = &[
     "prompt_check",
     "prompt_install",
     "prompt_prepare",
+    "prompt_convert",
     "prompt_admin_read",
+    "prompt_admin_convert",
     "prompt_admin_prepare",
     "picker_title",
 ];

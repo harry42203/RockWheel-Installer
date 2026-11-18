@@ -21,13 +21,26 @@ I18N.add("lt", {
   "windows": "Šis iPod nesuformatuotas „Windows“ sistemai"
  },
  "macText": {
-  "mac": "RockWheel reikia „Windows“ formato (FAT32). Norint pakeisti formatą, iPod reikia ištrinti: pirmiausia jį sinchronizuokite, o likusią dalį paaiškina README.",
+  "mac": "RockWheel reikia Windows formato (FAT32). Keičiant jį ištrinama viskas iPod; kai RockWheel bus įdiegtas, sinchronizavimas su Finder sugrąžins jūsų muziką.",
   "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Pirmiausia jį sinchronizuokite, tada įdiekite RockWheel."
  },
- "macLink": "Kaip pakeisti formatą",
+ "eraseHint": "Niekas neištrinama, kol kitame ekrane neįvesite ERASE.",
+ "erase": {
+  "head": "Ištrinti šį iPod RockWheel?",
+  "text": "{name, select, none {Keičiant iPod į Windows formatą (FAT32) ištrinama viskas jame: muzika, nuotraukos, tinklalaidės ir visi failai, kuriuos jame laikote.} other {Keičiant „{name}“ į Windows formatą (FAT32) ištrinama viskas jame: muzika, nuotraukos, tinklalaidės ir visi failai, kuriuos jame laikote.}}",
+  "steps": [
+   "Pirmiausia sinchronizuokite jį su Finder: tik taip klausymai ir įvertinimai nuo paskutinio sinchronizavimo pasieks jūsų Mac.",
+   "Kai RockWheel bus įdiegtas, sinchronizuokite jį vėl: muzika grįš iš jūsų Mac. Nuotraukos ir failai, kurie yra tik iPod, negrįš."
+  ],
+  "stays": "{model, select, photo {Apple programinė įranga lieka iPod photo, šalia RockWheel.} other {Apple programinė įranga lieka iPod Video, šalia RockWheel.}}",
+  "label": "Patvirtinkite įvesdami ERASE",
+  "note": "macOS paprašo slaptažodžio prieš ištrinant ką nors. Laikykite iPod prijungtą, kol RockWheel pasakys, kad baigė.",
+  "cancel": "Atšaukti",
+  "button": "Ištrinti ir įdiegti"
+ },
  "noVolumeHead": "Nėra iPod muzikos tomo",
  "noVolumeText": {
-  "mac": "„Mac“ mato iPod, bet neprijungė jo muzikos tomo. Palaukite akimirką arba atjunkite jį ir prijunkite iš naujo.",
+  "mac": "„Mac“ mato iPod, bet neprijungė jo muzikos tomo. Palaukite akimirką arba atjunkite jį ir prijunkite iš naujo. Jei jis vis tiek nepasirodo, pavyzdžiui, po nebaigto trynimo, atkurkite iPod programoje Finder: pasirinkite jį ir spustelėkite Atkurti iPod.",
   "windows": "„Windows“ mato iPod, bet nepriskyrė jam disko raidės. Galbūt jis suformatuotas „Mac“ kompiuteriui: „Tikrinti iPod“ tai parodys."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("lt", {
   "install": "Įdiegti RockWheel {to}",
   "update": "Atnaujinti į {to}",
   "reinstall": "Įdiegti {version} iš naujo",
-  "finish": "Baigti atnaujinimą į {to}"
+  "finish": "Baigti atnaujinimą į {to}",
+  "erase": "Ištrinti ir įdiegti RockWheel…"
  },
  "passwordNote": {
   "mac": "„macOS“ paprašys jūsų slaptažodžio, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo.",
@@ -135,6 +149,12 @@ I18N.add("lt", {
    "doneNote": "{model, select, photo {iPod photo, paruoštas atnaujinimui} other {iPod Video, paruoštas atnaujinimui}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, paruoštas RockWheel} other {iPod Video, paruoštas RockWheel}}"
   },
+  "erase": {
+   "now": "Trinamas iPod ir formatuojamas Windows",
+   "nowNote": "Neatjunkite iPod",
+   "done": "Ištrintas ir suformatuotas Windows",
+   "checked": "{model, select, photo {iPod photo, suformatuotas Mac} other {iPod Video, suformatuotas Mac}}"
+  },
   "prepare": {
    "now": "iPod ruošiamas paleisti RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("lt", {
     "Atjunkite jį. Biblioteka įkeliama, kol slenka eigos juosta."
    ]
   },
+  "convertedStep": "Prijunkite jį vėl. Programoje Finder jis rodomas kaip iPod: sinchronizuokite jį ten, ir muzika grįš iš jūsų Mac. Nesirinkite programoje Finder Atkurti: tai ištrina iPod ir pašalina RockWheel.",
   "firstNote": "{model, select, photo {Jei vietoj to norite paleisti originalią programinę įrangą, paleidimo metu įjunkite jungiklį Hold.} other {Jei vietoj to norite paleisti originalią programinę įrangą, pavyzdžiui, vaizdo įrašams, paleidimo metu įjunkite jungiklį Hold.}}",
   "rewritten": "{n, plural, one {# failas įrašytas du kartus: pirmoji kopija nenusiskaitė taip pat.} few {# failai įrašyti du kartus: pirmoji kopija nenusiskaitė taip pat.} many {# failo įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.} other {# failų įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.}}",
   "gamesMissing": "Šiuose failuose nėra papildomų žaidimų, todėl žaidimai liko tokie, kokie buvo.",
@@ -233,9 +254,29 @@ I18N.add("lt", {
     "windows": "Šis iPod nesuformatuotas „Windows“ sistemai"
    },
    "text": {
-    "mac": "RockWheel reikia „Windows“ formato (FAT32). Jį pakeitus iPod ištrinamas: README paaiškina kaip. Niekas nepakeista.",
+    "mac": "RockWheel reikia Windows formato (FAT32). Grįžkite ir pasirinkite Ištrinti ir įdiegti RockWheel…, kad jį pakeistumėte. Niekas nepakeista.",
     "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Niekas nepakeista."
    }
+  },
+  "erase_failed": {
+   "head": "Nepavyko ištrinti iPod",
+   "text": "Naujas formatas neįsirašė, tad RockWheel grąžino senąjį: iPod toks, koks buvo, suformatuotas Mac, su jūsų muzika. Prijunkite jį iš naujo ir bandykite dar kartą."
+  },
+  "erase_half": {
+   "head": "iPod liko ištrintas tik iš dalies",
+   "text": "Jo diske dabar nėra nė vieno sveiko formato. Atkurkite jį Finder: pasirinkite iPod ir spustelėkite Atkurti iPod, tada jis vėl gaus Apple programinę įrangą ir Mac formatą. Paskui vėl paleiskite RockWheel. Jei Finder nemato iPod, pirmiausia įjunkite disko režimą: laikykite Menu ir Select, kol jis persikraus, tada Select ir Play."
+  },
+  "format_failed": {
+   "head": "Nepavyko suformatuoti iPod",
+   "text": "Jis ištrintas, o naujo muzikos tomo įrašyti nepavyko. Atkurkite jį Finder: pasirinkite iPod ir spustelėkite Atkurti iPod. Paskui vėl paleiskite RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Mac nepamatė naujo iPod formato",
+   "text": "iPod ištrintas ir suformatuotas Windows, o Apple programinė įranga jame vis dar paleidžiama. Atjunkite jį, vėl prijunkite ir paleiskite RockWheel: diegimas tęsis nuo ten. Kai RockWheel bus įdiegtas, sinchronizuokite iPod su Finder, kad grąžintumėte muziką."
+  },
+  "convert_refused": {
+   "head": "RockWheel negali pakeisti šio iPod formato",
+   "text": "Jo diskas suskirstytas ne taip, kaip tikisi RockWheel, todėl niekas neištrinta. Nukopijuokite ataskaitą issue pranešimui."
   },
   "other_model": {
    "head": "Šiame iPod yra programinė įranga kitam grotuvui",
@@ -335,7 +376,11 @@ I18N.add("lt", {
   "generic": {
    "head": "Kažkas nepavyko",
    "text": "Nukopijuokite ataskaitą ir praneškite apie problemą."
-  }
+  },
+  "afterErase": "iPod ištrintas ir dabar turi Windows formatą; Apple programinė įranga jame vis dar paleidžiama. Spustelėkite Tęsti, kad įdiegtumėte RockWheel. Kai jis bus įdiegtas, sinchronizuokite iPod su Finder, kad grąžintumėte muziką.",
+  "erasedNote": "iPod jau ištrintas ir turi Windows formatą: kai RockWheel bus įdiegtas, sinchronizuokite jį su Finder, kad grąžintumėte muziką.",
+  "nothingChanged": "Niekas nepakeista.",
+  "cancelledHead": "Slaptažodžio langas atšauktas"
  },
  "stopped": {
   "head": "Sustabdyta",
@@ -551,8 +596,10 @@ I18N.add("lt", {
   "prompt_check": "RockWheel nori nuskaityti jūsų iPod diską, kad pamatytų, kurią programinę įrangą jis paleidžia.",
   "prompt_install": "RockWheel nori patikrinti jūsų iPod diską ir paruošti jį paleisti RockWheel.",
   "prompt_prepare": "RockWheel nori paruošti jūsų iPod diską paleisti RockWheel.",
+  "prompt_convert": "RockWheel nori ištrinti jūsų iPod diską, suformatuoti jį Windows ir paruošti paleisti RockWheel.",
   "prompt_admin_read": "RockWheel nori tiesiogiai nuskaityti jūsų iPod diską.",
   "prompt_admin_prepare": "RockWheel nori paruošti jūsų iPod diską paleisti RockWheel.",
+  "prompt_admin_convert": "RockWheel nori ištrinti jūsų iPod diską ir suformatuoti jį Windows.",
   "picker_title": "Pasirinkite RockWheel versijos aplanką arba kompiliavimo aplanką su rockbox.zip",
   "plist_apple_events": "RockWheel nuskaito jūsų grojaraščių aplankus iš Music, kad parodytų juos jūsų iPod.",
   "plist_removable_volumes": "RockWheel nuskaito, kuri jo programinės įrangos versija yra jūsų iPod.",

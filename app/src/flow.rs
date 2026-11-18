@@ -11,6 +11,12 @@
 //! run takes that model's files, checks the room for them again, and checks
 //! the disk again (a second password on a Mac; on Windows a second UAC for
 //! the helper's inspect, so a first install asks three times).
+//!
+//! A Mac-formatted iPod is converted only in a run the window started after
+//! the person typed ERASE for that iPod ([`Erase`]: its disk and size, as
+//! the window showed it); the run takes no other. Once the conversion has
+//! begun writing, a failure says the iPod is erased (`erased`), whatever
+//! step it is in.
 
 use crate::{cache_dir, dev_volume, find_ipods};
 use rw_core::archive::Archive;
@@ -32,6 +38,14 @@ pub enum Src {
     Folder(PathBuf),
 }
 
+/// The Mac-formatted iPod the person typed ERASE for: its disk and size as
+/// the window showed them
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Erase {
+    pub disk: String,
+    pub bytes: Option<u64>,
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 enum Event {
@@ -48,6 +62,9 @@ enum Event {
         moved_aside: Option<String>,
         rewritten: usize,
         first_install: bool,
+        /// The iPod was converted from the Mac's format: its music comes back
+        /// with a sync
+        converted: bool,
         /// What the run did with the extra games
         games: GamesAction,
         /// The person chose in the Options column, but these files have no
@@ -76,6 +93,8 @@ struct Failure {
     short_mb: Option<u64>,
     /// The app holding the iPod, when the system named it
     by: Option<String>,
+    /// The run's conversion had begun writing: the iPod is erased
+    erased: bool,
     /// Apple's firmware on the iPod, and the one RockWheel needs (old_firmware)
     #[serde(skip_serializing_if = "Option::is_none")]
     has: Option<String>,
@@ -111,6 +130,8 @@ pub(crate) struct Ctx<'a> {
     pub(crate) details: Vec<(String, String)>,
     private: Vec<String>,
     last_emit: Instant,
+    /// The conversion began writing: the iPod's music is gone
+    pub(crate) erased: bool,
 }
 
 impl Ctx<'_> {
@@ -123,7 +144,7 @@ impl Ctx<'_> {
     }
 
     /// At most ten a second, and always the last one
-    fn progress(&mut self, step: &'static str, done: u64, total: u64, files: (usize, usize)) {
+    pub(crate) fn progress(&mut self, step: &'static str, done: u64, total: u64, files: (usize, usize)) {
         let end = done >= total && total > 0;
         if end || self.last_emit.elapsed() >= Duration::from_millis(100) {
             self.last_emit = Instant::now();
@@ -138,18 +159,20 @@ fn home() -> Option<PathBuf> {
 
 /// `games` is the Options column's switch, when the person changed it; else
 /// the iPod's own choice is kept
-pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, hwnd: isize) {
+#[allow(clippy::too_many_arguments)]
+pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, erase: Option<Erase>, hwnd: isize) {
     let from_folder = matches!(src, Src::Folder(_));
     let mut cx = Ctx {
         app,
         details: vec![("Source".into(), if from_folder { "a folder".into() } else { "a release".into() })],
         private: Vec::new(),
         last_emit: Instant::now() - Duration::from_secs(1),
+        erased: false,
     };
     // flow takes the other model's files once; a second time is a failure
-    let res = flow(&mut cx, src, games, stop, check_only, after_fda, hwnd).map_err(|e| match e {
+    let res = flow(&mut cx, src, games, stop, check_only, after_fda, erase.as_ref(), hwnd).map_err(|e| match e {
         Stop::WrongModel(m) => fail("ipod", "generic", format!("the disk is an iPod {m:?}'s, again another model than the files")),
-        e => e,
+        e => after_erase(e, cx.erased),
     });
     match res {
         Ok(done) => cx.emit(done),
@@ -176,12 +199,16 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
                 check_only: false,
                 short_mb: None,
                 by: None,
+                erased: cx.erased,
                 has: Some(has),
                 needs: Some(needs),
                 report,
             }));
         }
         Err(Stop::Failed { step, code, detail, can_continue, check_only, short_mb, by }) => {
+            if cx.erased {
+                cx.details.push(("Erased".into(), "the conversion had begun: the iPod's music is gone".into()));
+            }
             let report = Report {
                 installer: env!("CARGO_PKG_VERSION").into(),
                 system: rw_core::report::system(),
@@ -192,8 +219,22 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
             }
             .render(home().as_deref(), &cx.private);
             let detail = rw_core::report::scrub(&detail, home().as_deref(), &cx.private);
-            cx.emit(Event::Failed(Failure { step, code, detail, can_continue, check_only, short_mb, by, has: None, needs: None, report }));
+            cx.emit(Event::Failed(Failure { step, code, detail, can_continue, check_only, short_mb, by, erased: cx.erased, has: None, needs: None, report }));
         }
+    }
+}
+
+/// Stop pressed, or a password dialog cancelled, after the conversion began
+/// writing: the iPod is erased, so the run ends as a failure that says so
+/// (and offers Continue, a first install), never as "nothing was changed"
+fn after_erase(e: Stop, erased: bool) -> Stop {
+    if !erased {
+        return e;
+    }
+    match e {
+        Stop::Stopped { step, .. } => fail_continue(step, "stopped", "Stop was pressed after the iPod was erased", false),
+        Stop::Cancelled => fail_continue("prepare", "cancelled", "the password dialog was cancelled after the iPod was erased", false),
+        e => e,
     }
 }
 
@@ -224,6 +265,25 @@ fn files_for(cx: &mut Ctx, src: &Src, model: Model, cache: &std::path::Path, sto
             source::fetch_release(&source::Http, &crate::origin(), tag, model, cache, stop, &mut each).map_err(source_stop)
         }
         Src::Folder(p) => source::from_folder(p, model).map_err(source_stop),
+    }
+}
+
+/// The run's iPod at its start: for a conversion, the one Mac-formatted
+/// iPod the person typed ERASE for (its disk and size), or that iPod already
+/// FAT32 (a first install then); otherwise [`one_ipod`]
+fn the_ipod(erase: Option<&Erase>) -> Result<IpodDisk, Stop> {
+    let Some(e) = erase else { return one_ipod() };
+    let found = find_ipods().map_err(|e| fail("ipod", "no_ipod", e))?;
+    match found.as_slice() {
+        [] => Err(fail_continue("ipod", "no_ipod", "no iPod connected", false)),
+        [one] if one.format == DiskFormat::MacHfs || (one.format == DiskFormat::Fat32 && one.mount_point.is_some()) => {
+            if one.disk != e.disk || one.disk_bytes != e.bytes {
+                return Err(fail("ipod", "ipod_changed", format!("ERASE was typed for {} ({:?} bytes), and {} ({:?} bytes) is connected", e.disk, e.bytes, one.disk, one.disk_bytes)));
+            }
+            Ok(one.clone())
+        }
+        [_] => Err(fail_continue("ipod", "no_volume", "the iPod's music volume isn't mounted", false)),
+        _ => Err(fail("ipod", "more_than_one", "more than one iPod is connected")),
     }
 }
 
@@ -338,33 +398,53 @@ fn installing(files: &Files) -> String {
     format!("{}, {} {}", files.version_text(), files.model.firmware_zip(), files.firmware_sha256)
 }
 
-fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, hwnd: isize) -> Result<Event, Stop> {
+#[allow(clippy::too_many_arguments)]
+fn flow(
+    cx: &mut Ctx,
+    src: Src,
+    asked: Option<GamesChoice>,
+    stop: &AtomicBool,
+    check_only: bool,
+    after_fda: bool,
+    erase: Option<&Erase>,
+    hwnd: isize,
+) -> Result<Event, Stop> {
     // 1. The files
     cx.step("files", "now", None);
     let cache = cache_dir(cx.app).map_err(|e| fail("files", "files", e))?;
     let data = cx.app.path().app_data_dir().map_err(|e| fail("files", "files", e.to_string()))?;
     let from_folder = matches!(src, Src::Folder(_));
-    // the model the volume says, without a password; the Video's otherwise
-    let said = one_ipod().ok().and_then(|i| i.mount_point).and_then(|m| model_of(&m));
+    // the model the volume says, without a password (a Mac-formatted
+    // iPod's HFS+ volume too); the Video's otherwise
+    let said = the_ipod(erase).ok().and_then(|i| i.mount_point).and_then(|m| model_of(&m));
     let mut files = files_for(cx, &src, said.unwrap_or(Model::Video), &cache, stop)?;
     let version = files.version_text();
     cx.details.push(("Installing".into(), installing(&files)));
     cx.emit(Event::Begin { version: version.clone(), from_folder, model: files.model });
     cx.step("files", "done", None);
 
-    // 2. The iPod, and the room on it: before any password
-    let ipod = one_ipod()?;
-    let mount = ipod.mount_point.clone().expect("one_ipod");
-    cx.private.push(mount.to_string_lossy().into_owned());
+    // 2. The iPod, and the room on it: before any password. A Mac-formatted
+    // one is converted (the person typed ERASE for it): its volume is
+    // erased, so nothing on it is read but its model, and the room is the
+    // whole partition's, which the copy checks again
+    let ipod = the_ipod(erase)?;
+    let converting = ipod.format == DiskFormat::MacHfs;
+    cx.private.extend(ipod.mount_point.as_ref().map(|m| m.to_string_lossy().into_owned()));
     cx.private.extend(ipod.volume_name.clone());
     // No RockWheel on the volume: likely a first install, so the password
     // asks to write as well as to read
-    let want_write = match read_installed(&mount) {
-        Installed::OtherModel { target } => return Err(fail("ipod", "other_model", target)),
-        Installed::Unreadable { error } => return Err(fail_continue("ipod", "unreadable", error, false)),
-        i => {
-            cx.details.push(("On the iPod".into(), format!("{i:?}")));
-            matches!(i, Installed::StockOnly | Installed::Rockbox { .. })
+    let want_write = if converting {
+        cx.details.push(("On the iPod".into(), "formatted for Mac: to be converted".into()));
+        true
+    } else {
+        let mount = ipod.mount_point.clone().expect("one_ipod");
+        match read_installed(&mount) {
+            Installed::OtherModel { target } => return Err(fail("ipod", "other_model", target)),
+            Installed::Unreadable { error } => return Err(fail_continue("ipod", "unreadable", error, false)),
+            i => {
+                cx.details.push(("On the iPod".into(), format!("{i:?}")));
+                matches!(i, Installed::StockOnly | Installed::Rockbox { .. })
+            }
         }
     };
     cx.details.push((
@@ -378,16 +458,22 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
     let mut fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
     // the Options column's choice, or the iPod's own: an update keeps what it has
-    let choice = read_games(&mount).choice(asked);
+    let found = match (&ipod.mount_point, converting) {
+        (Some(m), false) => read_games(m),
+        _ => rw_core::state::GamesFound::NotChosen,
+    };
+    let choice = found.choice(asked);
     cx.details.push(("Games".into(), format!("{choice:?}{}", if asked.is_some() { ", chosen" } else { "" })));
     let mut games_missing = asked.is_some() && games.is_none();
-    room_for(&mount, &fw, games.as_ref(), choice)?;
+    if let (Some(m), false) = (&ipod.mount_point, converting) {
+        room_for(m, &fw, games.as_ref(), choice)?;
+    }
 
     // 3. The disk check: a Video or a photo, FAT32, with a bootloader,
     // written now for a first install
     cx.step("ipod", "now", None);
     let first_install = if dev_volume().is_none() {
-        match crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, &files, &data, &cache, hwnd) {
+        match crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd) {
             // the volume said nothing, or something else than the disk:
             // nothing was written; that model's files, and the check again
             Err(Stop::WrongModel(model)) => {
@@ -404,9 +490,11 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
                 games_missing = asked.is_some() && games.is_none();
                 cx.step("files", "done", None);
                 // the room for these files, before their bootloader is written
-                room_for(&mount, &fw, games.as_ref(), choice)?;
+                if let (Some(m), false) = (&ipod.mount_point, converting) {
+                    room_for(m, &fw, games.as_ref(), choice)?;
+                }
                 cx.step("ipod", "now", None);
-                crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, &files, &data, &cache, hwnd)?
+                crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd)?
             }
             r => r?,
         }
@@ -415,15 +503,23 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
         false
     };
     // the same iPod as before the password; after the bootloader's write
-    // its volume was mounted again, perhaps elsewhere
+    // its volume was mounted again, perhaps elsewhere. A converted iPod has
+    // a new volume on the same disk, which its disk check read as such.
     let again = one_ipod()?;
-    let moved = again.mount_point != ipod.mount_point && !first_install;
-    // Windows: the volume's serial number too (the helper's write was tied to it)
-    let other_volume = matches!((ipod.volume_serial, again.volume_serial), (Some(a), Some(b)) if a != b);
-    if again.disk != ipod.disk || again.partition != ipod.partition || moved || other_volume {
-        return Err(fail_continue("ipod", "ipod_changed", "the iPod changed during the check", false));
+    if converting {
+        if again.disk != ipod.disk {
+            return Err(fail_continue("ipod", "ipod_changed", "another disk after the conversion", false));
+        }
+    } else {
+        let moved = again.mount_point != ipod.mount_point && !first_install;
+        // Windows: the volume's serial number too (the helper's write was tied to it)
+        let other_volume = matches!((ipod.volume_serial, again.volume_serial), (Some(a), Some(b)) if a != b);
+        if again.disk != ipod.disk || again.partition != ipod.partition || moved || other_volume {
+            return Err(fail_continue("ipod", "ipod_changed", "the iPod changed during the check", false));
+        }
     }
     let ipod = again;
+    cx.private.extend(ipod.mount_point.as_ref().map(|m| m.to_string_lossy().into_owned()));
 
     // 4. The copy
     let mut vol = open_volume(&ipod).map_err(|e| fail_continue("copy", "ipod_changed", e, false))?;
@@ -478,8 +574,43 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
         ejected,
         moved_aside: outcome.moved_aside,
         rewritten: outcome.rewritten.len(),
-        first_install,
+        first_install: first_install || converting,
+        converted: converting,
         games: games_action,
         games_missing,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn code(s: &Stop) -> Option<(&str, bool)> {
+        match s {
+            Stop::Failed { code, can_continue, .. } => Some((code.as_str(), *can_continue)),
+            _ => None,
+        }
+    }
+
+    /// The reviewer's traces: Stop during the password or the check before
+    /// the erase is a plain Stopped ("nothing was changed"); Stop or a
+    /// cancelled password after it is an erased failure, with Continue
+    #[test]
+    fn a_stop_or_a_cancel_after_the_erase_says_the_ipod_is_erased() {
+        // before the erase: as it was
+        let before = crate::prepare::not_stopped(&AtomicBool::new(true), "ipod").unwrap_err();
+        assert!(matches!(before, Stop::Stopped { step: "ipod", unfinished: false }));
+        assert!(matches!(after_erase(before, false), Stop::Stopped { unfinished: false, .. }));
+        assert!(crate::prepare::not_stopped(&AtomicBool::new(false), "ipod").is_ok());
+        assert!(matches!(after_erase(Stop::Cancelled, false), Stop::Cancelled));
+        // (a) the app's path: Stop seen before the bootloader, after the erase
+        let st = after_erase(crate::prepare::not_stopped(&AtomicBool::new(true), "prepare").unwrap_err(), true);
+        assert_eq!(code(&st), Some(("stopped", true)));
+        // the copy's own Stop after an erase too
+        assert_eq!(code(&after_erase(Stop::Stopped { step: "copy", unfinished: true }, true)), Some(("stopped", true)));
+        // (b) the helper's path: add-bootloader's prompt cancelled after its convert
+        assert_eq!(code(&after_erase(Stop::Cancelled, true)), Some(("cancelled", true)));
+        // other failures keep their codes (the window adds the erased sentence)
+        assert_eq!(code(&after_erase(fail("prepare", "unmount", "Finder"), true)), Some(("unmount", false)));
+    }
 }

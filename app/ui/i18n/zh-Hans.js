@@ -21,13 +21,26 @@ I18N.add("zh-Hans", {
   "windows": "这台 iPod 未格式化为 Windows 格式"
  },
  "macText": {
-  "mac": "RockWheel 需要 Windows 格式（FAT32）。更改格式需要抹掉 iPod：请先同步它，其余步骤见 README。",
+  "mac": "RockWheel 需要 Windows 格式（FAT32）。更换格式会抹掉 iPod 上的所有内容；RockWheel 安装好后，与“访达”同步即可找回音乐。",
   "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。请先同步它，然后安装 RockWheel。"
  },
- "macLink": "如何更改格式",
+ "eraseHint": "在下一屏输入 ERASE 之前，不会抹掉任何内容。",
+ "erase": {
+  "head": "要为 RockWheel 抹掉这台 iPod 吗？",
+  "text": "{name, select, none {将 iPod 改为 Windows 格式（FAT32）会抹掉上面的所有内容：音乐、照片、播客以及你存放在上面的任何文件。} other {将“{name}”改为 Windows 格式（FAT32）会抹掉上面的所有内容：音乐、照片、播客以及你存放在上面的任何文件。}}",
+  "steps": [
+   "请先与“访达”同步：只有这样，上次同步以来的播放次数和评分才会传到 Mac。",
+   "RockWheel 安装好后，请再同步一次：音乐会从 Mac 回来。只存在 iPod 上的照片和文件不会回来。"
+  ],
+  "stays": "{model, select, photo {Apple 的软件会保留在 iPod photo 上，与 RockWheel 并存。} other {Apple 的软件会保留在 iPod Video 上，与 RockWheel 并存。}}",
+  "label": "输入 ERASE 以确认",
+  "note": "在抹掉任何内容之前，macOS 会询问你的密码。在 RockWheel 提示完成之前，请保持 iPod 连接。",
+  "cancel": "取消",
+  "button": "抹掉并安装"
+ },
  "noVolumeHead": "找不到 iPod 的音乐宗卷",
  "noVolumeText": {
-  "mac": "Mac 能看到 iPod，但没有装载它的音乐宗卷。请稍等片刻，或拔下后重新连接。",
+  "mac": "Mac 能看到 iPod，但没有装载它的音乐宗卷。请稍等片刻，或拔下后重新连接。如果仍然没有出现（例如抹掉未完成之后），请在“访达”中恢复 iPod：选择它并点按“恢复 iPod”。",
   "windows": "Windows 能看到 iPod，但没有给它分配驱动器号。它可能是 Mac 格式：“检查 iPod”会告诉你。"
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("zh-Hans", {
   "install": "安装 RockWheel {to}",
   "update": "更新到 {to}",
   "reinstall": "重新安装 {version}",
-  "finish": "完成更新到 {to}"
+  "finish": "完成更新到 {to}",
+  "erase": "抹掉并安装 RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS 会要求输入你的密码以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。",
@@ -135,6 +149,12 @@ I18N.add("zh-Hans", {
    "doneNote": "{model, select, photo {iPod photo，已准备好更新} other {iPod Video，已准备好更新}}",
    "doneNoteFirst": "{model, select, photo {iPod photo，已准备好安装 RockWheel} other {iPod Video，已准备好安装 RockWheel}}"
   },
+  "erase": {
+   "now": "正在抹掉 iPod 并格式化为 Windows 格式",
+   "nowNote": "请勿拔下 iPod",
+   "done": "已抹掉并格式化为 Windows 格式",
+   "checked": "{model, select, photo {iPod photo，Mac 格式} other {iPod Video，Mac 格式}}"
+  },
   "prepare": {
    "now": "正在准备 iPod 以启动 RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("zh-Hans", {
     "拔下它。进度条运行时会载入资料库。"
    ]
   },
+  "convertedStep": "重新连接它。它会在“访达”中显示为 iPod：在那里同步，你的音乐就会从 Mac 回来。不要在“访达”中选择“恢复”：那会抹掉 iPod 并移除 RockWheel。",
   "firstNote": "{model, select, photo {如果要改为启动原厂固件，请在启动时打开 Hold 开关。} other {如果要改为启动原厂固件（例如为了视频），请在启动时打开 Hold 开关。}}",
   "rewritten": "{n, plural, other {有 # 个文件写入了两次：第一次的拷贝读回时不一致。}}",
   "gamesMissing": "这些文件不含额外游戏，因此游戏保持原样。",
@@ -233,9 +254,29 @@ I18N.add("zh-Hans", {
     "windows": "这台 iPod 未格式化为 Windows 格式"
    },
    "text": {
-    "mac": "RockWheel 需要 Windows 格式（FAT32）。更改格式会抹掉 iPod：README 中有说明。没有更改任何内容。",
+    "mac": "RockWheel 需要 Windows 格式（FAT32）。请返回并选择“抹掉并安装 RockWheel…”来更改。没有更改任何内容。",
     "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。没有更改任何内容。"
    }
+  },
+  "erase_failed": {
+   "head": "无法抹掉 iPod",
+   "text": "新格式没有写入，因此 RockWheel 恢复了原来的格式：iPod 保持原样，仍为 Mac 格式，音乐也还在。请重新连接后再试一次。"
+  },
+  "erase_half": {
+   "head": "iPod 只抹掉了一半",
+   "text": "它的磁盘上现在没有任何一种完整的格式。请在“访达”中恢复：选择 iPod 并点按“恢复 iPod”，它会重新获得 Apple 的软件和 Mac 格式。然后再次运行 RockWheel。如果“访达”看不到 iPod，请先让它进入磁盘模式：按住 Menu 和 Select 直到它重启，然后按住 Select 和 Play。"
+  },
+  "format_failed": {
+   "head": "无法格式化 iPod",
+   "text": "它已被抹掉，但新的音乐宗卷无法写入。请在“访达”中恢复：选择 iPod 并点按“恢复 iPod”。然后再次运行 RockWheel。"
+  },
+  "erase_not_seen": {
+   "head": "Mac 没有识别到 iPod 的新格式",
+   "text": "iPod 已被抹掉并格式化为 Windows 格式，Apple 的软件仍能在上面启动。请拔下后重新连接，再运行 RockWheel：安装会从那里继续。RockWheel 安装好后，请将 iPod 与“访达”同步以找回音乐。"
+  },
+  "convert_refused": {
+   "head": "RockWheel 无法更改这台 iPod 的格式",
+   "text": "它的磁盘布局与 RockWheel 预期的不同，因此没有抹掉任何内容。请复制报告用于 issue。"
   },
   "other_model": {
    "head": "这台 iPod 装有其他播放器的固件",
@@ -335,7 +376,11 @@ I18N.add("zh-Hans", {
   "generic": {
    "head": "出了点问题",
    "text": "请拷贝报告以提交问题。"
-  }
+  },
+  "afterErase": "iPod 已被抹掉，现在是 Windows 格式；Apple 的软件仍能在上面启动。点按“继续”以安装 RockWheel。安装好后，请将 iPod 与“访达”同步以找回音乐。",
+  "erasedNote": "iPod 已被抹掉，现在是 Windows 格式：RockWheel 安装好后，请与“访达”同步以找回音乐。",
+  "nothingChanged": "没有更改任何内容。",
+  "cancelledHead": "密码对话框已取消"
  },
  "stopped": {
   "head": "已停止",
@@ -551,8 +596,10 @@ I18N.add("zh-Hans", {
   "prompt_check": "RockWheel 想要读取你的 iPod 的磁盘，以查看它启动的是哪个固件。",
   "prompt_install": "RockWheel 想要检查你的 iPod 的磁盘，并准备让它启动 RockWheel。",
   "prompt_prepare": "RockWheel 想要准备你的 iPod 的磁盘，让它启动 RockWheel。",
+  "prompt_convert": "RockWheel 想要抹掉 iPod 的磁盘，将其格式化为 Windows 格式，并准备好启动 RockWheel。",
   "prompt_admin_read": "RockWheel 想要直接读取你的 iPod 的磁盘。",
   "prompt_admin_prepare": "RockWheel 想要准备你的 iPod 的磁盘，让它启动 RockWheel。",
+  "prompt_admin_convert": "RockWheel 想要抹掉 iPod 的磁盘并将其格式化为 Windows 格式。",
   "picker_title": "选择 RockWheel 的版本文件夹，或包含 rockbox.zip 的构建文件夹",
   "plist_apple_events": "RockWheel 会从“音乐”读取你的播放列表文件夹，以便在你的 iPod 上显示它们。",
   "plist_removable_volumes": "RockWheel 会读取你的 iPod 上装有哪个版本的固件。",

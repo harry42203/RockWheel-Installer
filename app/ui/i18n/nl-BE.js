@@ -21,13 +21,26 @@ I18N.add("nl-BE", {
   "windows": "Deze iPod is niet geformatteerd voor Windows"
  },
  "macText": {
-  "mac": "RockWheel heeft de Windows-structuur (FAT32) nodig. Om die te wijzigen moet de iPod gewist worden: synchroniseer hem eerst; de README legt de rest uit.",
+  "mac": "RockWheel heeft de Windows-indeling (FAT32) nodig. De overstap wist alles op de iPod; zodra RockWheel geïnstalleerd is, brengt synchroniseren met de Finder uw muziek terug.",
   "windows": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op deze pc: zo krijgt hij FAT32 en wordt hij gewist. Synchroniseer hem eerst en installeer daarna RockWheel."
  },
- "macLink": "Zo wijzigt u de structuur",
+ "eraseHint": "Er wordt niets gewist voordat u op het volgende scherm ERASE typt.",
+ "erase": {
+  "head": "Deze iPod wissen voor RockWheel?",
+  "text": "{name, select, none {De iPod omzetten naar de Windows-indeling (FAT32) wist alles erop: muziek, foto’s, podcasts en alle bestanden die u erop bewaart.} other {‘{name}’ omzetten naar de Windows-indeling (FAT32) wist alles erop: muziek, foto’s, podcasts en alle bestanden die u erop bewaart.}}",
+  "steps": [
+   "Synchroniseer hem eerst met de Finder: alleen zo komen afspeelaantallen en beoordelingen sinds de laatste synchronisatie op uw Mac.",
+   "Zodra RockWheel geïnstalleerd is, synchroniseert u hem opnieuw: uw muziek komt terug van uw Mac. Foto’s en bestanden die alleen op de iPod staan niet."
+  ],
+  "stays": "{model, select, photo {De software van Apple blijft op de iPod photo, naast RockWheel.} other {De software van Apple blijft op de iPod Video, naast RockWheel.}}",
+  "label": "Typ ERASE om te bevestigen",
+  "note": "macOS vraagt om uw wachtwoord voordat er iets gewist wordt. Houd de iPod aangesloten tot RockWheel zegt dat het klaar is.",
+  "cancel": "Annuleer",
+  "button": "Wis en installeer"
+ },
  "noVolumeHead": "Het muziekvolume van de iPod ontbreekt",
  "noVolumeText": {
-  "mac": "De Mac ziet de iPod, maar heeft zijn muziekvolume niet geactiveerd. Wacht even, of koppel hem los en sluit hem opnieuw aan.",
+  "mac": "De Mac ziet de iPod, maar heeft zijn muziekvolume niet geactiveerd. Wacht even, of koppel hem los en sluit hem opnieuw aan. Verschijnt hij dan nog niet, bijvoorbeeld na wissen dat niet afkwam, zet de iPod dan terug in de Finder: selecteer hem en klik op ‘Zet iPod terug’.",
   "windows": "Windows ziet de iPod, maar heeft hem geen stationsletter gegeven. Misschien is hij geformatteerd voor Mac: 'Controleer iPod' zegt het u."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("nl-BE", {
   "install": "Installeer RockWheel {to}",
   "update": "Werk bij naar {to}",
   "reinstall": "Installeer {version} opnieuw",
-  "finish": "Voltooi de update naar {to}"
+  "finish": "Voltooi de update naar {to}",
+  "erase": "Wis en installeer RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS vraagt om uw wachtwoord om de schijf van de iPod te lezen. 'Controleer iPod' schrijft niets.",
@@ -135,6 +149,12 @@ I18N.add("nl-BE", {
    "doneNote": "{model, select, photo {iPod photo, klaar voor de update} other {iPod Video, klaar voor de update}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, klaar voor RockWheel} other {iPod Video, klaar voor RockWheel}}"
   },
+  "erase": {
+   "now": "De iPod wordt gewist en voor Windows ingedeeld",
+   "nowNote": "Koppel de iPod niet los",
+   "done": "Gewist en voor Windows ingedeeld",
+   "checked": "{model, select, photo {iPod photo, ingedeeld voor Mac} other {iPod Video, ingedeeld voor Mac}}"
+  },
   "prepare": {
    "now": "De iPod voorbereiden om RockWheel te starten",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("nl-BE", {
     "Koppel hem los. De bibliotheek wordt geladen terwijl de voortgangsbalk loopt."
    ]
   },
+  "convertedStep": "Sluit hem opnieuw aan. Hij verschijnt in de Finder als iPod: synchroniseer hem daar, dan komt uw muziek terug van uw Mac. Kies niet Zet terug in de Finder: dat wist de iPod en verwijdert RockWheel.",
   "firstNote": "{model, select, photo {Wilt u in plaats daarvan de originele firmware starten, zet dan de Hold-schakelaar aan tijdens het opstarten.} other {Wilt u in plaats daarvan de originele firmware starten, bijvoorbeeld voor video, zet dan de Hold-schakelaar aan tijdens het opstarten.}}",
   "rewritten": "{n, plural, one {# bestand is twee keer geschreven: de eerste kopie las niet hetzelfde terug.} other {# bestanden zijn twee keer geschreven: de eerste kopie las niet hetzelfde terug.}}",
   "gamesMissing": "Deze bestanden hebben geen extra spellen, dus de spellen zijn gelaten zoals ze waren.",
@@ -233,9 +254,29 @@ I18N.add("nl-BE", {
     "windows": "Deze iPod is niet geformatteerd voor Windows"
    },
    "text": {
-    "mac": "RockWheel heeft de Windows-structuur (FAT32) nodig. Die wijzigen wist de iPod: de README legt uit hoe. Er is niets gewijzigd.",
+    "mac": "RockWheel heeft de Windows-indeling (FAT32) nodig. Ga terug en kies ‘Wis en installeer RockWheel…’ om die te wijzigen. Er is niets gewijzigd.",
     "windows": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op deze pc: zo krijgt hij FAT32 en wordt hij gewist. Er is niets gewijzigd."
    }
+  },
+  "erase_failed": {
+   "head": "De iPod kon niet worden gewist",
+   "text": "De nieuwe indeling is niet overgenomen, dus heeft RockWheel de oude teruggezet: de iPod is zoals hij was, ingedeeld voor Mac, met uw muziek. Sluit hem opnieuw aan en probeer het nog eens."
+  },
+  "erase_half": {
+   "head": "De iPod is half gewist",
+   "text": "Op de schijf staat nu geen van beide indelingen meer volledig. Zet hem terug in de Finder: selecteer de iPod en klik op ‘Zet iPod terug’, dan krijgt hij de software van Apple en de Mac-indeling terug. Start daarna RockWheel opnieuw. Ziet de Finder de iPod niet, zet hem dan eerst in de schijfmodus: houd Menu en Select ingedrukt tot hij herstart, daarna Select en Play."
+  },
+  "format_failed": {
+   "head": "De iPod kon niet worden ingedeeld",
+   "text": "Hij is gewist en zijn nieuwe muziekvolume kon niet worden geschreven. Zet hem terug in de Finder: selecteer de iPod en klik op ‘Zet iPod terug’. Start daarna RockWheel opnieuw."
+  },
+  "erase_not_seen": {
+   "head": "De Mac heeft de nieuwe indeling van de iPod niet gezien",
+   "text": "De iPod is gewist en voor Windows ingedeeld, en de software van Apple start er nog steeds op. Koppel hem los, sluit hem opnieuw aan en start RockWheel: de installatie gaat daar verder. Zodra RockWheel geïnstalleerd is, synchroniseert u de iPod met de Finder om uw muziek terug te krijgen."
+  },
+  "convert_refused": {
+   "head": "RockWheel kan de indeling van deze iPod niet wijzigen",
+   "text": "Zijn schijf is niet ingedeeld zoals RockWheel verwacht, dus is er niets gewist. Kopieer het rapport voor een issue."
   },
   "other_model": {
    "head": "Deze iPod heeft firmware voor een andere speler",
@@ -335,7 +376,11 @@ I18N.add("nl-BE", {
   "generic": {
    "head": "Er is iets misgegaan",
    "text": "Kopieer het rapport voor een probleemmelding."
-  }
+  },
+  "afterErase": "De iPod is gewist en heeft nu de Windows-indeling; de software van Apple start er nog steeds op. Klik op ‘Ga door’ om RockWheel te installeren. Zodra het geïnstalleerd is, synchroniseert u de iPod met de Finder om uw muziek terug te krijgen.",
+  "erasedNote": "De iPod is al gewist en heeft de Windows-indeling: zodra RockWheel geïnstalleerd is, synchroniseert u hem met de Finder om uw muziek terug te krijgen.",
+  "nothingChanged": "Er is niets gewijzigd.",
+  "cancelledHead": "Het wachtwoordvenster is geannuleerd"
  },
  "stopped": {
   "head": "Gestopt",
@@ -551,8 +596,10 @@ I18N.add("nl-BE", {
   "prompt_check": "RockWheel wil de schijf van uw iPod lezen, om te zien welke firmware hij start.",
   "prompt_install": "RockWheel wil de schijf van uw iPod controleren en voorbereiden om RockWheel te starten.",
   "prompt_prepare": "RockWheel wil de schijf van uw iPod voorbereiden om RockWheel te starten.",
+  "prompt_convert": "RockWheel wil de schijf van uw iPod wissen, voor Windows indelen en voorbereiden om RockWheel te starten.",
   "prompt_admin_read": "RockWheel wil de schijf van uw iPod direct lezen.",
   "prompt_admin_prepare": "RockWheel wil de schijf van uw iPod voorbereiden om RockWheel te starten.",
+  "prompt_admin_convert": "RockWheel wil de schijf van uw iPod wissen en voor Windows indelen.",
   "picker_title": "Kies een versiemap van RockWheel, of een buildmap met rockbox.zip",
   "plist_apple_events": "RockWheel leest uw afspeellijstmappen uit Muziek, om ze op uw iPod te tonen.",
   "plist_removable_volumes": "RockWheel leest welke versie van zijn firmware op uw iPod staat.",

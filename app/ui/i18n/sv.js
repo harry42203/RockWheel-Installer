@@ -21,13 +21,26 @@ I18N.add("sv", {
   "windows": "Den här iPoden är inte formaterad för Windows"
  },
  "macText": {
-  "mac": "RockWheel behöver Windows-formatet (FAT32). För att byta format måste iPoden raderas: synkronisera den först, README förklarar resten.",
+  "mac": "RockWheel behöver Windows-formatet (FAT32). Bytet raderar allt på iPoden; när RockWheel är installerat får du tillbaka musiken med en synkronisering i Finder.",
   "windows": "RockWheel behöver Windows-formatet (FAT32). Återställ iPoden i iTunes på den här datorn: då får den FAT32 och raderas. Synkronisera den först och installera sedan RockWheel."
  },
- "macLink": "Så byter du format",
+ "eraseHint": "Ingenting raderas förrän du skriver ERASE på nästa skärm.",
+ "erase": {
+  "head": "Radera den här iPoden för RockWheel?",
+  "text": "{name, select, none {Att byta iPoden till Windows-formatet (FAT32) raderar allt på den: musik, bilder, podcaster och alla filer du har på den.} other {Att byta ”{name}” till Windows-formatet (FAT32) raderar allt på den: musik, bilder, podcaster och alla filer du har på den.}}",
+  "steps": [
+   "Synkronisera den med Finder först: bara så når uppspelningar och betyg sedan senaste synkroniseringen din Mac.",
+   "När RockWheel är installerat synkroniserar du den igen: musiken kommer tillbaka från din Mac. Bilder och filer som bara finns på iPoden gör det inte."
+  ],
+  "stays": "{model, select, photo {Apples programvara finns kvar på iPod photo, bredvid RockWheel.} other {Apples programvara finns kvar på iPod Video, bredvid RockWheel.}}",
+  "label": "Skriv ERASE för att bekräfta",
+  "note": "macOS ber om ditt lösenord innan något raderas. Låt iPoden vara ansluten tills RockWheel säger att den är klar.",
+  "cancel": "Avbryt",
+  "button": "Radera och installera"
+ },
  "noVolumeHead": "iPodens musikvolym saknas",
  "noVolumeText": {
-  "mac": "Macen ser iPoden men har inte monterat dess musikvolym. Vänta en stund, eller koppla från den och anslut den igen.",
+  "mac": "Macen ser iPoden men har inte monterat dess musikvolym. Vänta en stund, eller koppla från den och anslut den igen. Om den fortfarande inte visas, till exempel efter en radering som inte blev klar, återställer du iPoden i Finder: markera den och klicka på Återställ iPod.",
   "windows": "Windows ser iPoden men har inte gett den någon enhetsbokstav. Den kanske är formaterad för Mac: ”Kontrollera iPod” visar det."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("sv", {
   "install": "Installera RockWheel {to}",
   "update": "Uppdatera till {to}",
   "reinstall": "Installera om {version}",
-  "finish": "Slutför uppdateringen till {to}"
+  "finish": "Slutför uppdateringen till {to}",
+  "erase": "Radera och installera RockWheel …"
  },
  "passwordNote": {
   "mac": "macOS ber om ditt lösenord för att läsa iPodens skiva. ”Kontrollera iPod” skriver ingenting.",
@@ -135,6 +149,12 @@ I18N.add("sv", {
    "doneNote": "{model, select, photo {iPod photo, redo för uppdateringen} other {iPod Video, redo för uppdateringen}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, redo för RockWheel} other {iPod Video, redo för RockWheel}}"
   },
+  "erase": {
+   "now": "Raderar iPoden och formaterar den för Windows",
+   "nowNote": "Koppla inte från iPoden",
+   "done": "Raderad och formaterad för Windows",
+   "checked": "{model, select, photo {iPod photo, formaterad för Mac} other {iPod Video, formaterad för Mac}}"
+  },
   "prepare": {
    "now": "Förbereder iPoden för att starta RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("sv", {
     "Koppla från den. Biblioteket läses in medan förloppsindikatorn går."
    ]
   },
+  "convertedStep": "Anslut den igen. Den visas i Finder som en iPod: synkronisera den där, så kommer din musik tillbaka från din Mac. Välj inte Återställ i Finder: det raderar iPoden och tar bort RockWheel.",
   "firstNote": "{model, select, photo {Om du i stället vill starta originalprogramvaran slår du på Hold-reglaget medan den startar.} other {Om du i stället vill starta originalprogramvaran, till exempel för video, slår du på Hold-reglaget medan den startar.}}",
   "rewritten": "{n, plural, one {# fil skrevs två gånger: den första kopian lästes inte tillbaka likadant.} other {# filer skrevs två gånger: den första kopian lästes inte tillbaka likadant.}}",
   "gamesMissing": "De här filerna har inte de extra spelen, så spelen lämnades som de var.",
@@ -233,9 +254,29 @@ I18N.add("sv", {
     "windows": "Den här iPoden är inte formaterad för Windows"
    },
    "text": {
-    "mac": "RockWheel behöver Windows-formatet (FAT32). Att byta det raderar iPoden: README förklarar hur. Ingenting ändrades.",
+    "mac": "RockWheel behöver Windows-formatet (FAT32). Gå tillbaka och välj Radera och installera RockWheel … för att byta det. Ingenting ändrades.",
     "windows": "RockWheel behöver Windows-formatet (FAT32). Återställ iPoden i iTunes på den här datorn: då får den FAT32 och raderas. Ingenting ändrades."
    }
+  },
+  "erase_failed": {
+   "head": "iPoden kunde inte raderas",
+   "text": "Det nya formatet sparades inte, så RockWheel satte tillbaka det gamla: iPoden är som förut, formaterad för Mac, med din musik. Anslut den igen och försök igen."
+  },
+  "erase_half": {
+   "head": "iPoden blev halvt raderad",
+   "text": "Dess skiva har nu inget av formaten helt. Återställ den i Finder: markera iPoden och klicka på Återställ iPod, så får den Apples programvara och Mac-formatet igen. Kör sedan RockWheel igen. Om Finder inte ser iPoden sätter du den först i skivläge: håll ner Menu och Select tills den startar om, sedan Select och Play."
+  },
+  "format_failed": {
+   "head": "iPoden kunde inte formateras",
+   "text": "Den är raderad och dess nya musikvolym kunde inte skrivas. Återställ den i Finder: markera iPoden och klicka på Återställ iPod. Kör sedan RockWheel igen."
+  },
+  "erase_not_seen": {
+   "head": "Macen har inte sett iPodens nya format",
+   "text": "iPoden är raderad och formaterad för Windows, och Apples programvara startar fortfarande på den. Koppla från den, anslut den igen och kör RockWheel: installationen fortsätter därifrån. När RockWheel är installerat synkroniserar du iPoden med Finder för att få tillbaka din musik."
+  },
+  "convert_refused": {
+   "head": "RockWheel kan inte byta format på den här iPoden",
+   "text": "Dess skiva är inte indelad som RockWheel väntar sig, så ingenting raderades. Kopiera rapporten till ett issue."
   },
   "other_model": {
    "head": "Den här iPoden har programvara för en annan spelare",
@@ -335,7 +376,11 @@ I18N.add("sv", {
   "generic": {
    "head": "Något gick fel",
    "text": "Kopiera rapporten till en felrapport."
-  }
+  },
+  "afterErase": "iPoden är raderad och har nu Windows-formatet; Apples programvara startar fortfarande på den. Klicka på Fortsätt för att installera RockWheel. När det är installerat synkroniserar du iPoden med Finder för att få tillbaka din musik.",
+  "erasedNote": "iPoden är redan raderad och har Windows-formatet: när RockWheel är installerat synkroniserar du den med Finder för att få tillbaka din musik.",
+  "nothingChanged": "Ingenting ändrades.",
+  "cancelledHead": "Lösenordsrutan avbröts"
  },
  "stopped": {
   "head": "Stoppad",
@@ -551,8 +596,10 @@ I18N.add("sv", {
   "prompt_check": "RockWheel vill läsa din iPods skiva för att se vilken programvara den startar.",
   "prompt_install": "RockWheel vill kontrollera din iPods skiva och förbereda den för att starta RockWheel.",
   "prompt_prepare": "RockWheel vill förbereda din iPods skiva för att starta RockWheel.",
+  "prompt_convert": "RockWheel vill radera iPodens skiva, formatera den för Windows och förbereda den för att starta RockWheel.",
   "prompt_admin_read": "RockWheel vill läsa din iPods skiva direkt.",
   "prompt_admin_prepare": "RockWheel vill förbereda din iPods skiva för att starta RockWheel.",
+  "prompt_admin_convert": "RockWheel vill radera iPodens skiva och formatera den för Windows.",
   "picker_title": "Välj en versionsmapp för RockWheel eller en byggmapp med rockbox.zip",
   "plist_apple_events": "RockWheel läser dina spellistmappar från Musik för att visa dem på din iPod.",
   "plist_removable_volumes": "RockWheel läser vilken version av dess programvara som finns på din iPod.",

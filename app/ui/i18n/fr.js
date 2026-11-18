@@ -21,13 +21,26 @@ I18N.add("fr", {
   "windows": "Cet iPod n’est pas formaté pour Windows"
  },
  "macText": {
-  "mac": "RockWheel a besoin du format Windows (FAT32). Pour changer de format, l’iPod doit être effacé : synchronisez-le d’abord, le README explique le reste.",
+  "mac": "RockWheel a besoin du format Windows (FAT32). Ce changement efface tout sur l’iPod ; une fois RockWheel installé, une synchronisation avec le Finder ramène votre musique.",
   "windows": "RockWheel a besoin du format Windows (FAT32). Restaurez l’iPod dans iTunes sur ce PC : il sera formaté en FAT32, et effacé. Synchronisez-le d’abord, puis installez RockWheel."
  },
- "macLink": "Comment changer de format",
+ "eraseHint": "Rien n’est effacé tant que vous n’avez pas tapé ERASE sur l’écran suivant.",
+ "erase": {
+  "head": "Effacer cet iPod pour RockWheel ?",
+  "text": "{name, select, none {Passer l’iPod au format Windows (FAT32) efface tout ce qu’il contient : sa musique, ses photos, ses podcasts et tous les fichiers que vous y gardez.} other {Passer « {name} » au format Windows (FAT32) efface tout ce qu’il contient : sa musique, ses photos, ses podcasts et tous les fichiers que vous y gardez.}}",
+  "steps": [
+   "Synchronisez-le d’abord avec le Finder : c’est le seul moyen pour que les lectures et les notes depuis la dernière synchronisation arrivent sur votre Mac.",
+   "Une fois RockWheel installé, synchronisez-le à nouveau : votre musique revient depuis votre Mac. Les photos et les fichiers présents uniquement sur l’iPod, non."
+  ],
+  "stays": "{model, select, photo {Le logiciel d’Apple reste sur l’iPod photo, à côté de RockWheel.} other {Le logiciel d’Apple reste sur l’iPod Video, à côté de RockWheel.}}",
+  "label": "Tapez ERASE pour confirmer",
+  "note": "macOS demande votre mot de passe avant que quoi que ce soit ne soit effacé. Laissez l’iPod connecté jusqu’à ce que RockWheel indique que c’est terminé.",
+  "cancel": "Annuler",
+  "button": "Effacer et installer"
+ },
  "noVolumeHead": "Le volume de musique de l’iPod est absent",
  "noVolumeText": {
-  "mac": "Le Mac voit l’iPod, mais n’a pas monté son volume de musique. Patientez un instant, ou débranchez-le et reconnectez-le.",
+  "mac": "Le Mac voit l’iPod, mais n’a pas monté son volume de musique. Patientez un instant, ou débranchez-le et reconnectez-le. S’il n’apparaît toujours pas, par exemple après un effacement inachevé, restaurez l’iPod dans le Finder : sélectionnez-le et cliquez sur Restaurer l’iPod.",
   "windows": "Windows voit l’iPod, mais ne lui a donné aucune lettre de lecteur. Il est peut-être formaté pour Mac : « Vérifier l’iPod » vous le dira."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("fr", {
   "install": "Installer RockWheel {to}",
   "update": "Mettre à jour vers {to}",
   "reinstall": "Réinstaller {version}",
-  "finish": "Terminer la mise à jour vers {to}"
+  "finish": "Terminer la mise à jour vers {to}",
+  "erase": "Effacer et installer RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS demande votre mot de passe pour lire le disque de l’iPod. « Vérifier l’iPod » n’écrit rien.",
@@ -135,6 +149,12 @@ I18N.add("fr", {
    "doneNote": "{model, select, photo {iPod photo, prêt pour la mise à jour} other {iPod Video, prêt pour la mise à jour}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, prêt pour RockWheel} other {iPod Video, prêt pour RockWheel}}"
   },
+  "erase": {
+   "now": "Effacement de l’iPod et formatage pour Windows",
+   "nowNote": "Ne débranchez pas l’iPod",
+   "done": "Effacé et formaté pour Windows",
+   "checked": "{model, select, photo {iPod photo, formaté pour Mac} other {iPod Video, formaté pour Mac}}"
+  },
   "prepare": {
    "now": "Préparation de l’iPod pour démarrer RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("fr", {
     "Débranchez-le. La bibliothèque se charge pendant la barre de progression."
    ]
   },
+  "convertedStep": "Reconnectez-le. Il apparaît dans le Finder comme un iPod : synchronisez-le là, et votre musique revient depuis votre Mac. Ne choisissez pas Restaurer dans le Finder : cela efface l’iPod et retire RockWheel.",
   "firstNote": "{model, select, photo {Pour démarrer plutôt le logiciel d’origine, activez le bouton Hold pendant le démarrage.} other {Pour démarrer plutôt le logiciel d’origine, pour la vidéo par exemple, activez le bouton Hold pendant le démarrage.}}",
   "rewritten": "{n, plural, one {# fichier a été écrit deux fois : la première copie ne se relisait pas à l’identique.} many {# de fichiers ont été écrits deux fois : la première copie ne se relisait pas à l’identique.} other {# fichiers ont été écrits deux fois : la première copie ne se relisait pas à l’identique.}}",
   "gamesMissing": "Ces fichiers n’ont pas les jeux supplémentaires, les jeux ont donc été laissés tels quels.",
@@ -233,9 +254,29 @@ I18N.add("fr", {
     "windows": "Cet iPod n’est pas formaté pour Windows"
    },
    "text": {
-    "mac": "RockWheel a besoin du format Windows (FAT32). Le changer efface l’iPod : le README explique comment. Rien n’a été modifié.",
+    "mac": "RockWheel a besoin du format Windows (FAT32). Revenez en arrière et choisissez Effacer et installer RockWheel… pour le changer. Rien n’a été modifié.",
     "windows": "RockWheel a besoin du format Windows (FAT32). Restaurez l’iPod dans iTunes sur ce PC : il sera formaté en FAT32, et effacé. Rien n’a été modifié."
    }
+  },
+  "erase_failed": {
+   "head": "L’iPod n’a pas pu être effacé",
+   "text": "Son nouveau format n’a pas pris, RockWheel a donc remis l’ancien : l’iPod est comme avant, formaté pour Mac, avec votre musique. Reconnectez-le et réessayez."
+  },
+  "erase_half": {
+   "head": "L’iPod est à moitié effacé",
+   "text": "Son disque n’a plus aucun des deux formats en entier. Restaurez-le dans le Finder : sélectionnez l’iPod et cliquez sur Restaurer l’iPod, ce qui lui redonne le logiciel d’Apple et le format Mac. Puis relancez RockWheel. Si le Finder ne voit pas l’iPod, mettez-le d’abord en mode disque : maintenez Menu et Select jusqu’au redémarrage, puis Select et Play."
+  },
+  "format_failed": {
+   "head": "L’iPod n’a pas pu être formaté",
+   "text": "Il est effacé, et son nouveau volume de musique n’a pas pu être écrit. Restaurez-le dans le Finder : sélectionnez l’iPod et cliquez sur Restaurer l’iPod. Puis relancez RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Le Mac n’a pas vu le nouveau format de l’iPod",
+   "text": "L’iPod est effacé et formaté pour Windows, et le logiciel d’Apple démarre toujours dessus. Débranchez-le, rebranchez-le et lancez RockWheel : l’installation reprend de là. Une fois RockWheel installé, synchronisez l’iPod avec le Finder pour récupérer votre musique."
+  },
+  "convert_refused": {
+   "head": "RockWheel ne peut pas changer le format de cet iPod",
+   "text": "Son disque n’est pas organisé comme RockWheel s’y attend, rien n’a donc été effacé. Copiez le rapport pour un ticket."
   },
   "other_model": {
    "head": "Cet iPod a un logiciel pour un autre baladeur",
@@ -335,7 +376,11 @@ I18N.add("fr", {
   "generic": {
    "head": "Un problème est survenu",
    "text": "Copiez le rapport pour signaler le problème."
-  }
+  },
+  "afterErase": "L’iPod est effacé et au format Windows désormais ; le logiciel d’Apple démarre toujours dessus. Appuyez sur Continuer pour installer RockWheel. Une fois installé, synchronisez l’iPod avec le Finder pour récupérer votre musique.",
+  "erasedNote": "L’iPod est déjà effacé et au format Windows : une fois RockWheel installé, synchronisez-le avec le Finder pour récupérer votre musique.",
+  "nothingChanged": "Rien n’a été modifié.",
+  "cancelledHead": "La fenêtre du mot de passe a été annulée"
  },
  "stopped": {
   "head": "Arrêté",
@@ -551,8 +596,10 @@ I18N.add("fr", {
   "prompt_check": "RockWheel veut lire le disque de votre iPod, pour voir quel logiciel il démarre.",
   "prompt_install": "RockWheel veut vérifier le disque de votre iPod et le préparer à démarrer RockWheel.",
   "prompt_prepare": "RockWheel veut préparer le disque de votre iPod à démarrer RockWheel.",
+  "prompt_convert": "RockWheel veut effacer le disque de votre iPod, le formater pour Windows et le préparer à démarrer RockWheel.",
   "prompt_admin_read": "RockWheel veut lire directement le disque de votre iPod.",
   "prompt_admin_prepare": "RockWheel veut préparer le disque de votre iPod à démarrer RockWheel.",
+  "prompt_admin_convert": "RockWheel veut effacer le disque de votre iPod et le formater pour Windows.",
   "picker_title": "Choisissez le dossier d’une version de RockWheel, ou un dossier de compilation avec rockbox.zip",
   "plist_apple_events": "RockWheel lit vos dossiers de listes de lecture dans Musique, pour les afficher sur votre iPod.",
   "plist_removable_volumes": "RockWheel lit quelle version de son logiciel se trouve sur votre iPod.",

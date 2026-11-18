@@ -36,6 +36,13 @@ pub enum Action {
     /// settled first. The new backup is kept in the launch folder (files
     /// created new, never through a link) and returned in the report.
     AddBootloader { serial: u32 },
+    /// A Mac-formatted iPod converted to FAT32 (a Mac where authopen can't
+    /// write), with rw_core::convert on the helper's own descriptor: only a
+    /// disk whose conversion plan has this identity (the SHA-256 the app
+    /// computed from what it read and showed: the map's sectors and the
+    /// HFS+ volume's head), so that a disk swapped or changed since is left
+    /// alone. Mac only; the app asks for it only after the person typed ERASE.
+    Convert { identity: [u8; 32] },
 }
 
 impl Action {
@@ -43,6 +50,7 @@ impl Action {
         match self {
             Action::Inspect => "inspect",
             Action::AddBootloader { .. } => "add-bootloader",
+            Action::Convert { .. } => "convert",
         }
     }
 }
@@ -111,16 +119,20 @@ pub enum ArgError {
     UnknownAction(String),
     BadDisk(String),
     BadSerial(String),
+    BadIdentity(String),
     TooMany,
 }
 
 impl fmt::Display for ArgError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            ArgError::Usage => f.write_str("usage: rw-helper inspect <disk> | add-bootloader <disk> <volume serial, 8 hex digits>"),
+            ArgError::Usage => f.write_str(
+                "usage: rw-helper inspect <disk> | add-bootloader <disk> <volume serial, 8 hex digits> | convert <disk> <identity, 64 hex digits>",
+            ),
             ArgError::UnknownAction(a) => write!(f, "unknown action {a:?}"),
             ArgError::BadDisk(d) => write!(f, "not a disk number: {d:?}"),
             ArgError::BadSerial(d) => write!(f, "not a volume serial: {d:?}"),
+            ArgError::BadIdentity(d) => write!(f, "not a conversion's identity: {d:?}"),
             ArgError::TooMany => f.write_str("too many arguments"),
         }
     }
@@ -161,10 +173,24 @@ pub fn parse_serial(text: &str) -> Result<u32, ArgError> {
         .ok_or_else(|| ArgError::BadSerial(text.to_string()))
 }
 
+/// A conversion's identity as the helper takes it: 64 lowercase hex digits
+pub fn parse_identity(text: &str) -> Result<[u8; 32], ArgError> {
+    let bad = || ArgError::BadIdentity(text.to_string());
+    if text.len() != 64 || !text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')) {
+        return Err(bad());
+    }
+    let mut out = [0u8; 32];
+    for (i, o) in out.iter_mut().enumerate() {
+        *o = u8::from_str_radix(&text[2 * i..2 * i + 2], 16).map_err(|_| bad())?;
+    }
+    Ok(out)
+}
+
 /// The helper's command line without the program name:
-/// `inspect <disk>` or `add-bootloader <disk> <serial>`
+/// `inspect <disk>`, `add-bootloader <disk> <serial>` or (Mac) `convert
+/// <disk> <identity>`
 pub fn parse_args(args: &[String], platform: Platform) -> Result<(Action, Disk), ArgError> {
-    let known = |a: &str| a == "inspect" || a == "add-bootloader";
+    let known = |a: &str| a == "inspect" || a == "add-bootloader" || (a == "convert" && platform == Platform::Mac);
     match args {
         [] | [_] => Err(ArgError::Usage),
         [action, ..] if !known(action) => Err(ArgError::UnknownAction(action.to_string())),
@@ -173,6 +199,11 @@ pub fn parse_args(args: &[String], platform: Platform) -> Result<(Action, Disk),
         [action, disk, serial] if action == "add-bootloader" => {
             let disk = parse_disk(disk, platform)?;
             Ok((Action::AddBootloader { serial: parse_serial(serial)? }, disk))
+        }
+        [action, _] if action == "convert" => Err(ArgError::Usage),
+        [action, disk, id] if action == "convert" => {
+            let disk = parse_disk(disk, platform)?;
+            Ok((Action::Convert { identity: parse_identity(id)? }, disk))
         }
         _ => Err(ArgError::TooMany),
     }
@@ -232,6 +263,21 @@ pub struct Report {
     /// add-bootloader: what happened to the app's pending backup, first
     #[serde(default)]
     pub settled: Option<crate::bootwrite::Settled>,
+    /// convert: what happened to the disk
+    #[serde(default)]
+    pub convert: Option<ConvertOutcome>,
+}
+
+/// The helper's conversion: "converted"; nothing written: "busy" and
+/// "not_opened" (the disk couldn't be opened for writing), "refused_layout"
+/// (not a disk to convert), "refused_bootloader" (the bootloader couldn't
+/// follow), "not_the_same_disk"; "table_restored" (the old map back,
+/// nothing erased); "table_half" and "format_failed" (erased). A disk
+/// discovery doesn't call an iPod is the report's `refused`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ConvertOutcome {
+    pub outcome: String,
+    pub detail: Option<String>,
 }
 
 /// The summary the window shows, read back from a report's JSON
@@ -494,6 +540,17 @@ mod tests {
                 Err(ArgError::UnknownAction(a.to_string()))
             );
         }
+        // convert: a Mac's, with a 64-digit identity
+        let id = "0123456789abcdef".repeat(4);
+        let (a, d) = parse_args(&args(&["convert", "disk4", &id]), Platform::Mac).unwrap();
+        assert_eq!(a.name(), "convert");
+        assert_eq!(d.name(), "disk4");
+        assert!(matches!(a, Action::Convert { identity } if identity[0] == 0x01 && identity[31] == 0xef));
+        for bad in [&id[..63], &id.to_uppercase(), &format!("{}g", &id[..63]), ""] {
+            assert_eq!(parse_args(&args(&["convert", "disk4", bad]), Platform::Mac), Err(ArgError::BadIdentity(bad.to_string())));
+        }
+        assert_eq!(parse_args(&args(&["convert", "disk4"]), Platform::Mac), Err(ArgError::Usage));
+        assert_eq!(parse_args(&args(&["convert", "2", &id]), Platform::Windows), Err(ArgError::UnknownAction("convert".into())));
         assert_eq!(
             parse_args(&args(&["inspect", "disk4", "/tmp/out"]), Platform::Mac),
             Err(ArgError::TooMany)
@@ -570,6 +627,7 @@ mod tests {
             refused: None,
             write: None,
             settled: None,
+            convert: None,
         };
         let json = serde_json::to_string(&report).unwrap();
         let s = summarize(&json).unwrap();

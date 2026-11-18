@@ -21,13 +21,26 @@ I18N.add("ja", {
   "windows": "このiPodはWindows用にフォーマットされていません"
  },
  "macText": {
-  "mac": "RockWheelにはWindows形式（FAT32）が必要です。形式を変えるにはiPodを消去しなければなりません。先に同期してください。残りはREADMEで説明しています。",
+  "mac": "RockWheelにはWindowsフォーマット（FAT32）が必要です。変更するとiPodの中身はすべて消去されます。RockWheelのインストール後にFinderと同期すれば、音楽は戻ります。",
   "windows": "RockWheelにはWindows形式（FAT32）が必要です。このPCのiTunesでiPodを復元してください。FAT32でフォーマットされ、内容は消去されます。先に同期してから、RockWheelをインストールしてください。"
  },
- "macLink": "形式の変え方",
+ "eraseHint": "次の画面でERASEと入力するまで、何も消去されません。",
+ "erase": {
+  "head": "このiPodをRockWheel用に消去しますか？",
+  "text": "{name, select, none {iPodをWindowsフォーマット（FAT32）に変更すると、音楽、写真、Podcast、保存しているファイルなど、すべてが消去されます。} other {「{name}」をWindowsフォーマット（FAT32）に変更すると、音楽、写真、Podcast、保存しているファイルなど、すべてが消去されます。}}",
+  "steps": [
+   "先にFinderと同期してください。前回の同期以降の再生回数と評価は、そうしないとMacに届きません。",
+   "RockWheelのインストール後にもう一度同期してください。音楽はMacから戻ります。iPodにしかない写真やファイルは戻りません。"
+  ],
+  "stays": "{model, select, photo {iPod photoにはAppleのソフトウェアがRockWheelと並んで残ります。} other {iPod VideoにはAppleのソフトウェアがRockWheelと並んで残ります。}}",
+  "label": "確認のためERASEと入力",
+  "note": "何かを消去する前にmacOSがパスワードを尋ねます。RockWheelが完了を伝えるまでiPodを接続したままにしてください。",
+  "cancel": "キャンセル",
+  "button": "消去してインストール"
+ },
  "noVolumeHead": "iPodのミュージックボリュームが見つかりません",
  "noVolumeText": {
-  "mac": "MacはiPodを認識していますが、ミュージックボリュームをマウントしていません。少し待つか、取り外してもう一度接続してください。",
+  "mac": "MacはiPodを認識していますが、ミュージックボリュームをマウントしていません。少し待つか、取り外してもう一度接続してください。それでも表示されない場合（途中で止まった消去のあとなど）は、FinderでiPodを復元してください。iPodを選択して「iPodを復元」をクリックします。",
   "windows": "WindowsはiPodを認識していますが、ドライブ文字を割り当てていません。Mac用にフォーマットされている可能性があります。「iPodを確認」で分かります。"
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("ja", {
   "install": "RockWheel {to}をインストール",
   "update": "{to}にアップデート",
   "reinstall": "{version}を再インストール",
-  "finish": "{to}へのアップデートを完了"
+  "finish": "{to}へのアップデートを完了",
+  "erase": "消去してRockWheelをインストール…"
  },
  "passwordNote": {
   "mac": "iPodのディスクを読むため、macOSがパスワードを求めます。「iPodを確認」は何も書き込みません。",
@@ -135,6 +149,12 @@ I18N.add("ja", {
    "doneNote": "{model, select, photo {iPod photo、アップデートの準備ができています} other {iPod Video、アップデートの準備ができています}}",
    "doneNoteFirst": "{model, select, photo {iPod photo、RockWheelの準備ができています} other {iPod Video、RockWheelの準備ができています}}"
   },
+  "erase": {
+   "now": "iPodを消去してWindows用にフォーマットしています",
+   "nowNote": "iPodを取り外さないでください",
+   "done": "消去してWindows用にフォーマットしました",
+   "checked": "{model, select, photo {iPod photo、Mac用フォーマット} other {iPod Video、Mac用フォーマット}}"
+  },
   "prepare": {
    "now": "RockWheelを起動できるようiPodを準備中",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("ja", {
     "外してください。進行状況バーが表示されている間にライブラリが読み込まれます。"
    ]
   },
+  "convertedStep": "もう一度接続してください。FinderにiPodとして表示されます。そこで同期すると、音楽がMacから戻ります。Finderで「復元」を選ばないでください。iPodが消去され、RockWheelも削除されます。",
   "firstNote": "{model, select, photo {代わりに純正ファームウェアを起動するには、起動中にHoldスイッチをオンにしてください。} other {代わりに純正ファームウェアを起動するには（ビデオを見るときなど）、起動中にHoldスイッチをオンにしてください。}}",
   "rewritten": "{n, plural, other {#個のファイルを2回書き込みました：最初のコピーが同じに読み戻せなかったためです。}}",
   "gamesMissing": "これらのファイルには追加ゲームがないため、ゲームはそのままです。",
@@ -233,9 +254,29 @@ I18N.add("ja", {
     "windows": "このiPodはWindows用にフォーマットされていません"
    },
    "text": {
-    "mac": "RockWheelにはWindows形式（FAT32）が必要です。形式を変えるとiPodは消去されます。方法はREADMEで説明しています。何も変更されていません。",
+    "mac": "RockWheelにはWindowsフォーマット（FAT32）が必要です。戻って「消去してRockWheelをインストール…」を選ぶと変更できます。何も変更されていません。",
     "windows": "RockWheelにはWindows形式（FAT32）が必要です。このPCのiTunesでiPodを復元してください。FAT32でフォーマットされ、内容は消去されます。何も変更されていません。"
    }
+  },
+  "erase_failed": {
+   "head": "iPodを消去できませんでした",
+   "text": "新しいフォーマットが書き込まれなかったため、RockWheelは元に戻しました。iPodは以前のまま、Mac用フォーマットで音楽もそのままです。接続し直して、もう一度試してください。"
+  },
+  "erase_half": {
+   "head": "iPodが中途半端に消去されました",
+   "text": "ディスクにはどちらのフォーマットも完全には残っていません。Finderで復元してください。iPodを選択して「iPodを復元」をクリックすると、AppleのソフトウェアとMac用フォーマットに戻ります。そのあとRockWheelをもう一度実行してください。FinderにiPodが表示されない場合は、先にディスクモードにしてください。再起動するまでMenuとSelectを押し続け、続けてSelectとPlayを押し続けます。"
+  },
+  "format_failed": {
+   "head": "iPodをフォーマットできませんでした",
+   "text": "iPodは消去されましたが、新しい音楽用ボリュームを書き込めませんでした。Finderで復元してください。iPodを選択して「iPodを復元」をクリックします。そのあとRockWheelをもう一度実行してください。"
+  },
+  "erase_not_seen": {
+   "head": "MacがiPodの新しいフォーマットを認識していません",
+   "text": "iPodは消去されてWindows用にフォーマットされ、Appleのソフトウェアは引き続き起動します。いったん取り外して接続し直し、RockWheelを実行してください。そこからインストールが続きます。RockWheelのインストール後にiPodをFinderと同期すると、音楽が戻ります。"
+  },
+  "convert_refused": {
+   "head": "RockWheelはこのiPodのフォーマットを変更できません",
+   "text": "ディスクの構成がRockWheelの想定と異なるため、何も消去していません。issue用にレポートをコピーしてください。"
   },
   "other_model": {
    "head": "このiPodには別のプレーヤー用のファームウェアが入っています",
@@ -335,7 +376,11 @@ I18N.add("ja", {
   "generic": {
    "head": "問題が発生しました",
    "text": "issue用にレポートをコピーしてください。"
-  }
+  },
+  "afterErase": "iPodは消去され、現在はWindowsフォーマットです。Appleのソフトウェアは引き続き起動します。「続ける」をクリックしてRockWheelをインストールしてください。インストール後にiPodをFinderと同期すると、音楽が戻ります。",
+  "erasedNote": "iPodはすでに消去され、Windowsフォーマットになっています。RockWheelのインストール後にFinderと同期すると、音楽が戻ります。",
+  "nothingChanged": "何も変更されていません。",
+  "cancelledHead": "パスワードのダイアログがキャンセルされました"
  },
  "stopped": {
   "head": "停止しました",
@@ -551,8 +596,10 @@ I18N.add("ja", {
   "prompt_check": "RockWheelが、iPodが起動するファームウェアを調べるためにiPodのディスクを読もうとしています。",
   "prompt_install": "RockWheelが、iPodのディスクを確認し、RockWheelを起動できるよう準備しようとしています。",
   "prompt_prepare": "RockWheelが、RockWheelを起動できるようiPodのディスクを準備しようとしています。",
+  "prompt_convert": "RockWheelがiPodのディスクを消去し、Windows用にフォーマットして、RockWheelを起動できるよう準備しようとしています。",
   "prompt_admin_read": "RockWheelがiPodのディスクを直接読もうとしています。",
   "prompt_admin_prepare": "RockWheelが、RockWheelを起動できるようiPodのディスクを準備しようとしています。",
+  "prompt_admin_convert": "RockWheelがiPodのディスクを消去し、Windows用にフォーマットしようとしています。",
   "picker_title": "RockWheelのリリースフォルダか、rockbox.zipのあるビルドフォルダを選んでください",
   "plist_apple_events": "RockWheelは、iPodに表示するため、ミュージックのプレイリストフォルダを読み取ります。",
   "plist_removable_volumes": "RockWheelは、iPodに入っているファームウェアのバージョンを読み取ります。",

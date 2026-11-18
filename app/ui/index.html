@@ -51,7 +51,6 @@
   <div class="message" id="message" hidden>
     <p class="heads" id="message-head"></p>
     <p class="sub" id="message-text"></p>
-    <button class="link" type="button" id="message-link" hidden></button>
   </div>
 
   <div class="versions" id="versions" hidden>
@@ -90,6 +89,7 @@
   <ul class="steps" id="steps">
     <li data-step="files"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
     <li data-step="ipod"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
+    <li data-step="erase" hidden><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
     <li data-step="prepare" hidden><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
     <li data-step="copy"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
     <li data-step="check"><span class="ic"></span><div class="st"><span class="t"></span><div class="bar2" hidden><i></i></div><div class="m"></div></div></li>
@@ -146,7 +146,33 @@
   </div>
 </main>
 
-<!-- 6. Options: always a column beside the screens (part 2, mockup A),
+<!-- 6. A Mac-formatted iPod's conversion, on a Mac (the owner's variant A):
+     the iPod, what is erased, and the word typed before anything is -->
+<main class="body" id="screen-erase" hidden>
+  <div class="scroll">
+  <div class="device">
+    <span class="pic" id="erase-pic"><svg width="36" height="60" viewBox="0 0 36 60" aria-hidden="true"><use href="#ipod-video"/></svg></span>
+    <div>
+      <div class="name"><span class="dot"></span><span id="erase-name"></span></div>
+      <div class="meta" id="erase-meta"></div>
+    </div>
+  </div>
+  <p class="heads big-head erase-head" id="erase-head"></p>
+  <p class="sub" id="erase-text"></p>
+  <ol class="next erase-steps" id="erase-steps"></ol>
+  <div class="erase-field">
+    <label for="erase-word" id="erase-label"></label>
+    <input id="erase-word" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="erase-note">
+  </div>
+  <p class="sub small-note" id="erase-note"></p>
+  </div>
+  <div class="two bottom">
+    <button class="btn sec" type="button" id="erase-cancel"></button>
+    <button class="btn danger" type="button" id="erase-go" disabled></button>
+  </div>
+</main>
+
+<!-- 7. Options: always a column beside the screens (part 2, mockup A),
      after them in the tab order; a landmark of its own. During an install or
      update what touches the iPod or starts a run is disabled; what lives on
      the computer only (the language, Last.fm's account and switches) isn't. -->

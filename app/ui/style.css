@@ -126,7 +126,6 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .keep { color: var(--muted); margin: 10px 0 0; min-height: 1.45em; }
 .keep.warn { color: var(--warn); }
 .keep.small { margin-top: 4px; font-size: 12px; min-height: 0; }
-.message .link { margin-top: 8px; }
 
 .result {
   margin-top: 14px; background: var(--card); border: 1px solid var(--card-rule);
@@ -206,6 +205,22 @@ ol.next li { margin: 4px 0; }
   width: 44px; height: 44px; border-radius: 50%; background: var(--danger); color: #fff;
   display: grid; place-items: center; font-size: 24px; font-weight: 700; margin: 8px 0 14px;
 }
+
+/* A Mac-formatted iPod's conversion: the iPod's card, what is erased, the
+   word, and the button that erases, red */
+.btn.danger { background: var(--danger); color: #fff; }
+.erase-head { margin-top: 18px; }
+ol.erase-steps { padding-inline-start: 34px; margin-top: 14px; }
+.erase-steps li { margin: 4px 0; }
+.erase-field { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.erase-field label { font-weight: 600; }
+.erase-field input {
+  font: 600 15px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em;
+  width: 220px; max-width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-rule);
+  background: var(--card); color: var(--fg); -webkit-user-select: text; user-select: text;
+}
+.erase-field input:focus { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+.small-note { font-size: 12px; margin-top: 12px; }
 
 /* About: a sheet over the window */
 .scrim { position: fixed; inset: 0; background: var(--scrim); display: flex; align-items: flex-start; justify-content: center; z-index: 5; }

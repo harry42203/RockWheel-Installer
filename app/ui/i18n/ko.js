@@ -21,13 +21,26 @@ I18N.add("ko", {
   "windows": "이 iPod은 Windows용으로 포맷되어 있지 않습니다"
  },
  "macText": {
-  "mac": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 포맷을 바꾸려면 iPod을 지워야 합니다. 먼저 동기화하세요. 나머지는 README에서 설명합니다.",
+  "mac": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 포맷을 바꾸면 iPod의 모든 내용이 지워지며, RockWheel이 설치된 후 Finder와 동기화하면 음악이 돌아옵니다.",
   "windows": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 이 PC의 iTunes에서 iPod을 복원하세요. 그러면 FAT32로 포맷되고 지워집니다. 먼저 동기화한 다음 RockWheel을 설치하세요."
  },
- "macLink": "포맷을 바꾸는 방법",
+ "eraseHint": "다음 화면에서 ERASE를 입력하기 전에는 아무것도 지워지지 않습니다.",
+ "erase": {
+  "head": "RockWheel을 위해 이 iPod을 지우시겠습니까?",
+  "text": "{name, select, none {iPod을 Windows 포맷(FAT32)으로 바꾸면 음악, 사진, 팟캐스트, 저장해 둔 모든 파일이 지워집니다.} other {‘{name}’을(를) Windows 포맷(FAT32)으로 바꾸면 음악, 사진, 팟캐스트, 저장해 둔 모든 파일이 지워집니다.}}",
+  "steps": [
+   "먼저 Finder와 동기화하세요. 그래야 마지막 동기화 이후의 재생 횟수와 등급이 Mac에 전달됩니다.",
+   "RockWheel이 설치되면 다시 동기화하세요. 음악은 Mac에서 돌아옵니다. iPod에만 있는 사진과 파일은 돌아오지 않습니다."
+  ],
+  "stays": "{model, select, photo {iPod photo에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.} other {iPod Video에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.}}",
+  "label": "확인하려면 ERASE 입력",
+  "note": "무엇이든 지우기 전에 macOS가 암호를 묻습니다. RockWheel이 완료되었다고 알릴 때까지 iPod을 연결해 두세요.",
+  "cancel": "취소",
+  "button": "지우고 설치"
+ },
  "noVolumeHead": "iPod의 음악 볼륨이 없습니다",
  "noVolumeText": {
-  "mac": "Mac이 iPod을 인식했지만 음악 볼륨을 마운트하지 않았습니다. 잠시 기다리거나, 분리했다가 다시 연결하세요.",
+  "mac": "Mac이 iPod을 인식했지만 음악 볼륨을 마운트하지 않았습니다. 잠시 기다리거나, 분리했다가 다시 연결하세요. 그래도 나타나지 않으면(예: 끝나지 않은 지우기 후) Finder에서 iPod을 복원하세요. iPod을 선택하고 iPod 복원을 클릭합니다.",
   "windows": "Windows가 iPod을 인식했지만 드라이브 문자를 지정하지 않았습니다. Mac용으로 포맷되어 있을 수 있습니다. ‘iPod 확인’으로 알 수 있습니다."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("ko", {
   "install": "RockWheel {to} 설치",
   "update": "{to}(으)로 업데이트",
   "reinstall": "{version} 다시 설치",
-  "finish": "{to}(으)로의 업데이트 완료"
+  "finish": "{to}(으)로의 업데이트 완료",
+  "erase": "지우고 RockWheel 설치…"
  },
  "passwordNote": {
   "mac": "iPod의 디스크를 읽기 위해 macOS가 암호를 묻습니다. ‘iPod 확인’은 아무것도 쓰지 않습니다.",
@@ -135,6 +149,12 @@ I18N.add("ko", {
    "doneNote": "{model, select, photo {iPod photo, 업데이트 준비 완료} other {iPod Video, 업데이트 준비 완료}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel 준비 완료} other {iPod Video, RockWheel 준비 완료}}"
   },
+  "erase": {
+   "now": "iPod을 지우고 Windows용으로 포맷하는 중",
+   "nowNote": "iPod을 분리하지 마세요",
+   "done": "지우고 Windows용으로 포맷함",
+   "checked": "{model, select, photo {iPod photo, Mac용으로 포맷됨} other {iPod Video, Mac용으로 포맷됨}}"
+  },
   "prepare": {
    "now": "RockWheel을 시작하도록 iPod 준비 중",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("ko", {
     "분리하세요. 진행 막대가 움직이는 동안 보관함을 불러옵니다."
    ]
   },
+  "convertedStep": "다시 연결하세요. Finder에 iPod으로 나타납니다. 거기서 동기화하면 음악이 Mac에서 돌아옵니다. Finder에서 복원을 선택하지 마세요. iPod이 지워지고 RockWheel이 제거됩니다.",
   "firstNote": "{model, select, photo {대신 기본 펌웨어를 시작하려면 시작하는 동안 Hold 스위치를 켜세요.} other {대신 기본 펌웨어를 시작하려면(예: 동영상) 시작하는 동안 Hold 스위치를 켜세요.}}",
   "rewritten": "{n, plural, other {파일 #개를 두 번 썼습니다. 첫 번째 복사본을 다시 읽었을 때 같지 않았습니다.}}",
   "gamesMissing": "이 파일에는 추가 게임이 없어서 게임은 그대로 두었습니다.",
@@ -233,9 +254,29 @@ I18N.add("ko", {
     "windows": "이 iPod은 Windows용으로 포맷되어 있지 않습니다"
    },
    "text": {
-    "mac": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 포맷을 바꾸면 iPod이 지워집니다. 방법은 README에 있습니다. 아무것도 변경되지 않았습니다.",
+    "mac": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 돌아가서 ‘지우고 RockWheel 설치…’를 선택해 바꾸세요. 아무것도 변경되지 않았습니다.",
     "windows": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 이 PC의 iTunes에서 iPod을 복원하세요. 그러면 FAT32로 포맷되고 지워집니다. 아무것도 변경되지 않았습니다."
    }
+  },
+  "erase_failed": {
+   "head": "iPod을 지울 수 없습니다",
+   "text": "새 포맷이 기록되지 않아 RockWheel이 이전 포맷을 되돌렸습니다. iPod은 이전 그대로 Mac용 포맷이며 음악도 그대로입니다. 다시 연결한 후 다시 시도하세요."
+  },
+  "erase_half": {
+   "head": "iPod이 절반만 지워졌습니다",
+   "text": "이제 디스크에 온전한 포맷이 없습니다. Finder에서 복원하세요. iPod을 선택하고 iPod 복원을 클릭하면 Apple 소프트웨어와 Mac 포맷이 다시 설치됩니다. 그런 다음 RockWheel을 다시 실행하세요. Finder에 iPod이 보이지 않으면 먼저 디스크 모드로 전환하세요. 다시 시작될 때까지 Menu와 Select를 누른 다음 Select와 Play를 누릅니다."
+  },
+  "format_failed": {
+   "head": "iPod을 포맷할 수 없습니다",
+   "text": "iPod은 지워졌고 새 음악 볼륨을 기록하지 못했습니다. Finder에서 복원하세요. iPod을 선택하고 iPod 복원을 클릭합니다. 그런 다음 RockWheel을 다시 실행하세요."
+  },
+  "erase_not_seen": {
+   "head": "Mac이 iPod의 새 포맷을 인식하지 못했습니다",
+   "text": "iPod은 지워지고 Windows용으로 포맷되었으며 Apple 소프트웨어는 계속 시작됩니다. 분리했다가 다시 연결하고 RockWheel을 실행하세요. 거기서부터 설치가 이어집니다. RockWheel이 설치되면 iPod을 Finder와 동기화해 음악을 되찾으세요."
+  },
+  "convert_refused": {
+   "head": "RockWheel이 이 iPod의 포맷을 바꿀 수 없습니다",
+   "text": "디스크가 RockWheel이 예상하는 구조가 아니어서 아무것도 지우지 않았습니다. issue용 보고서를 복사하세요."
   },
   "other_model": {
    "head": "이 iPod에는 다른 플레이어용 펌웨어가 있습니다",
@@ -335,7 +376,11 @@ I18N.add("ko", {
   "generic": {
    "head": "문제가 발생했습니다",
    "text": "문제를 알리려면 보고서를 복사하세요."
-  }
+  },
+  "afterErase": "iPod은 지워졌고 이제 Windows 포맷입니다. Apple 소프트웨어는 계속 시작됩니다. 계속을 클릭해 RockWheel을 설치하세요. 설치되면 iPod을 Finder와 동기화해 음악을 되찾으세요.",
+  "erasedNote": "iPod은 이미 지워졌고 Windows 포맷입니다. RockWheel이 설치되면 Finder와 동기화해 음악을 되찾으세요.",
+  "nothingChanged": "아무것도 변경되지 않았습니다.",
+  "cancelledHead": "암호 대화상자가 취소되었습니다"
  },
  "stopped": {
   "head": "중단됨",
@@ -551,8 +596,10 @@ I18N.add("ko", {
   "prompt_check": "RockWheel이 iPod이 어떤 펌웨어로 시작하는지 보기 위해 iPod의 디스크를 읽으려고 합니다.",
   "prompt_install": "RockWheel이 iPod의 디스크를 확인하고 RockWheel을 시작하도록 준비하려고 합니다.",
   "prompt_prepare": "RockWheel이 RockWheel을 시작하도록 iPod의 디스크를 준비하려고 합니다.",
+  "prompt_convert": "RockWheel이 iPod 디스크를 지우고 Windows용으로 포맷한 다음 RockWheel을 시작하도록 준비하려고 합니다.",
   "prompt_admin_read": "RockWheel이 iPod의 디스크를 직접 읽으려고 합니다.",
   "prompt_admin_prepare": "RockWheel이 RockWheel을 시작하도록 iPod의 디스크를 준비하려고 합니다.",
+  "prompt_admin_convert": "RockWheel이 iPod 디스크를 지우고 Windows용으로 포맷하려고 합니다.",
   "picker_title": "RockWheel 릴리스 폴더나 rockbox.zip이 있는 빌드 폴더를 선택하세요",
   "plist_apple_events": "RockWheel이 iPod에 표시하기 위해 음악 앱에서 플레이리스트 폴더를 읽습니다.",
   "plist_removable_volumes": "RockWheel이 iPod에 있는 펌웨어 버전을 읽습니다.",

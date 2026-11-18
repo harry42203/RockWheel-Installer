@@ -21,13 +21,26 @@ I18N.add("ro", {
   "windows": "Acest iPod nu este formatat pentru Windows"
  },
  "macText": {
-  "mac": "RockWheel are nevoie de formatul Windows (FAT32). Pentru a schimba formatul, iPodul trebuie șters: sincronizează-l mai întâi, iar restul îl explică README.",
+  "mac": "RockWheel are nevoie de formatul Windows (FAT32). Schimbarea șterge tot de pe iPod; după ce RockWheel este instalat, o sincronizare cu Finder îți aduce înapoi muzica.",
   "windows": "RockWheel are nevoie de formatul Windows (FAT32). Restaurează iPodul în iTunes pe acest PC: așa primește FAT32 și se șterge. Sincronizează-l mai întâi, apoi instalează RockWheel."
  },
- "macLink": "Cum schimbi formatul",
+ "eraseHint": "Nimic nu se șterge până nu tastezi ERASE pe ecranul următor.",
+ "erase": {
+  "head": "Ștergi acest iPod pentru RockWheel?",
+  "text": "{name, select, none {Trecerea iPodului la formatul Windows (FAT32) șterge tot de pe el: muzica, pozele, podcasturile și orice fișiere ții pe el.} other {Trecerea „{name}” la formatul Windows (FAT32) șterge tot de pe el: muzica, pozele, podcasturile și orice fișiere ții pe el.}}",
+  "steps": [
+   "Sincronizează-l întâi cu Finder: doar așa redările și evaluările de la ultima sincronizare ajung pe Mac.",
+   "După ce RockWheel este instalat, sincronizează-l din nou: muzica revine de pe Mac. Pozele și fișierele care sunt doar pe iPod nu revin."
+  ],
+  "stays": "{model, select, photo {Software-ul Apple rămâne pe iPod photo, alături de RockWheel.} other {Software-ul Apple rămâne pe iPod Video, alături de RockWheel.}}",
+  "label": "Tastează ERASE pentru confirmare",
+  "note": "macOS îți cere parola înainte să se șteargă ceva. Ține iPodul conectat până când RockWheel spune că a terminat.",
+  "cancel": "Anulează",
+  "button": "Șterge și instalează"
+ },
  "noVolumeHead": "Volumul de muzică al iPodului lipsește",
  "noVolumeText": {
-  "mac": "Mac-ul vede iPodul, dar nu i-a montat volumul de muzică. Așteaptă puțin sau deconectează-l și conectează-l din nou.",
+  "mac": "Mac-ul vede iPodul, dar nu i-a montat volumul de muzică. Așteaptă puțin sau deconectează-l și conectează-l din nou. Dacă tot nu apare, de exemplu după o ștergere care nu s-a terminat, restaurează iPodul în Finder: selectează-l și fă clic pe Restaurează iPodul.",
   "windows": "Windows vede iPodul, dar nu i-a dat o literă de unitate. Poate că e formatat pentru Mac: „Verifică iPodul” îți va spune."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("ro", {
   "install": "Instalează RockWheel {to}",
   "update": "Actualizează la {to}",
   "reinstall": "Reinstalează {version}",
-  "finish": "Termină actualizarea la {to}"
+  "finish": "Termină actualizarea la {to}",
+  "erase": "Șterge și instalează RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS îți cere parola pentru a citi discul iPodului. „Verifică iPodul” nu scrie nimic.",
@@ -135,6 +149,12 @@ I18N.add("ro", {
    "doneNote": "{model, select, photo {iPod photo, gata pentru actualizare} other {iPod Video, gata pentru actualizare}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, gata pentru RockWheel} other {iPod Video, gata pentru RockWheel}}"
   },
+  "erase": {
+   "now": "Se șterge iPodul și se formatează pentru Windows",
+   "nowNote": "Nu deconecta iPodul",
+   "done": "Șters și formatat pentru Windows",
+   "checked": "{model, select, photo {iPod photo, formatat pentru Mac} other {iPod Video, formatat pentru Mac}}"
+  },
   "prepare": {
    "now": "Se pregătește iPodul să pornească RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("ro", {
     "Deconectează-l. Biblioteca se încarcă în timp ce avansează bara de progres."
    ]
   },
+  "convertedStep": "Conectează-l din nou. Apare în Finder ca un iPod: sincronizează-l acolo, iar muzica revine de pe Mac. Nu alege Restaurează în Finder: șterge iPodul și elimină RockWheel.",
   "firstNote": "{model, select, photo {Pentru a porni în schimb firmware-ul original, activează comutatorul Hold în timpul pornirii.} other {Pentru a porni în schimb firmware-ul original, de exemplu pentru video, activează comutatorul Hold în timpul pornirii.}}",
   "rewritten": "{n, plural, one {# fișier a fost scris de două ori: prima copie nu s-a recitit la fel.} few {# fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.} other {# de fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.}}",
   "gamesMissing": "Aceste fișiere nu au jocurile suplimentare, așa că jocurile au rămas cum erau.",
@@ -233,9 +254,29 @@ I18N.add("ro", {
     "windows": "Acest iPod nu este formatat pentru Windows"
    },
    "text": {
-    "mac": "RockWheel are nevoie de formatul Windows (FAT32). Schimbarea lui șterge iPodul: README explică cum. Nu s-a schimbat nimic.",
+    "mac": "RockWheel are nevoie de formatul Windows (FAT32). Întoarce-te și alege Șterge și instalează RockWheel… ca să-l schimbi. Nu s-a schimbat nimic.",
     "windows": "RockWheel are nevoie de formatul Windows (FAT32). Restaurează iPodul în iTunes pe acest PC: așa primește FAT32 și se șterge. Nu s-a schimbat nimic."
    }
+  },
+  "erase_failed": {
+   "head": "iPodul nu a putut fi șters",
+   "text": "Noul format nu s-a scris, așa că RockWheel l-a pus înapoi pe cel vechi: iPodul este ca înainte, formatat pentru Mac, cu muzica ta. Reconectează-l și încearcă din nou."
+  },
+  "erase_half": {
+   "head": "iPodul a rămas șters pe jumătate",
+   "text": "Discul lui nu mai are niciun format întreg. Restaurează-l în Finder: selectează iPodul și fă clic pe Restaurează iPodul, ceea ce îi redă software-ul Apple și formatul Mac. Apoi pornește din nou RockWheel. Dacă Finder nu vede iPodul, pune-l întâi în modul disc: ține apăsate Menu și Select până repornește, apoi Select și Play."
+  },
+  "format_failed": {
+   "head": "iPodul nu a putut fi formatat",
+   "text": "Este șters, iar noul lui volum de muzică nu a putut fi scris. Restaurează-l în Finder: selectează iPodul și fă clic pe Restaurează iPodul. Apoi pornește din nou RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Mac-ul nu a văzut noul format al iPodului",
+   "text": "iPodul este șters și formatat pentru Windows, iar software-ul Apple încă pornește pe el. Deconectează-l, conectează-l din nou și pornește RockWheel: instalarea continuă de acolo. După ce RockWheel este instalat, sincronizează iPodul cu Finder ca să-ți recuperezi muzica."
+  },
+  "convert_refused": {
+   "head": "RockWheel nu poate schimba formatul acestui iPod",
+   "text": "Discul lui nu este împărțit cum se așteaptă RockWheel, așa că nu s-a șters nimic. Copiază raportul pentru un issue."
   },
   "other_model": {
    "head": "Acest iPod are firmware pentru alt player",
@@ -335,7 +376,11 @@ I18N.add("ro", {
   "generic": {
    "head": "Ceva nu a mers bine",
    "text": "Copiază raportul pentru a semnala problema."
-  }
+  },
+  "afterErase": "iPodul este șters și are acum formatul Windows; software-ul Apple încă pornește pe el. Apasă Continuă pentru a instala RockWheel. După ce este instalat, sincronizează iPodul cu Finder ca să-ți recuperezi muzica.",
+  "erasedNote": "iPodul este deja șters și are formatul Windows: după ce RockWheel este instalat, sincronizează-l cu Finder ca să-ți recuperezi muzica.",
+  "nothingChanged": "Nu s-a schimbat nimic.",
+  "cancelledHead": "Fereastra parolei a fost anulată"
  },
  "stopped": {
   "head": "Oprit",
@@ -551,8 +596,10 @@ I18N.add("ro", {
   "prompt_check": "RockWheel vrea să citească discul iPodului tău, pentru a vedea ce firmware pornește.",
   "prompt_install": "RockWheel vrea să verifice discul iPodului tău și să-l pregătească să pornească RockWheel.",
   "prompt_prepare": "RockWheel vrea să pregătească discul iPodului tău să pornească RockWheel.",
+  "prompt_convert": "RockWheel vrea să șteargă discul iPodului tău, să-l formateze pentru Windows și să-l pregătească să pornească RockWheel.",
   "prompt_admin_read": "RockWheel vrea să citească direct discul iPodului tău.",
   "prompt_admin_prepare": "RockWheel vrea să pregătească discul iPodului tău să pornească RockWheel.",
+  "prompt_admin_convert": "RockWheel vrea să șteargă discul iPodului tău și să-l formateze pentru Windows.",
   "picker_title": "Alege dosarul unei versiuni RockWheel sau un dosar de compilare cu rockbox.zip",
   "plist_apple_events": "RockWheel îți citește dosarele de liste de redare din Muzică, pentru a le afișa pe iPodul tău.",
   "plist_removable_volumes": "RockWheel citește ce versiune a firmware-ului său este pe iPodul tău.",

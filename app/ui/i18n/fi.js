@@ -21,13 +21,26 @@ I18N.add("fi", {
   "windows": "Tätä iPodia ei ole alustettu Windowsille"
  },
  "macText": {
-  "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Muodon vaihtaminen vaatii iPodin tyhjentämisen: synkronoi se ensin, ja README kertoo loput.",
+  "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Vaihto tyhjentää iPodin kokonaan; kun RockWheel on asennettu, synkronointi Finderin kanssa tuo musiikkisi takaisin.",
   "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Synkronoi se ensin ja asenna sitten RockWheel."
  },
- "macLink": "Näin vaihdat muodon",
+ "eraseHint": "Mitään ei tyhjennetä, ennen kuin kirjoitat ERASE seuraavalla näytöllä.",
+ "erase": {
+  "head": "Tyhjennetäänkö tämä iPod RockWheeliä varten?",
+  "text": "{name, select, none {iPodin vaihtaminen Windows-muotoon (FAT32) tyhjentää siitä kaiken: musiikin, kuvat, podcastit ja kaikki tiedostot, joita säilytät siinä.} other {Laitteen ”{name}” vaihtaminen Windows-muotoon (FAT32) tyhjentää siitä kaiken: musiikin, kuvat, podcastit ja kaikki tiedostot, joita säilytät siinä.}}",
+  "steps": [
+   "Synkronoi se ensin Finderin kanssa: vain niin toistot ja arviot viime synkronoinnin jälkeen päätyvät Maciisi.",
+   "Kun RockWheel on asennettu, synkronoi se uudelleen: musiikkisi palaa Macista. Kuvat ja tiedostot, jotka ovat vain iPodissa, eivät palaa."
+  ],
+  "stays": "{model, select, photo {Applen ohjelmisto jää iPod photo:een RockWheelin rinnalle.} other {Applen ohjelmisto jää iPod Video:een RockWheelin rinnalle.}}",
+  "label": "Vahvista kirjoittamalla ERASE",
+  "note": "macOS kysyy salasanaasi ennen kuin mitään tyhjennetään. Pidä iPod liitettynä, kunnes RockWheel kertoo, että se on valmis.",
+  "cancel": "Kumoa",
+  "button": "Tyhjennä ja asenna"
+ },
  "noVolumeHead": "iPodin musiikkitaltio puuttuu",
  "noVolumeText": {
-  "mac": "Mac näkee iPodin, mutta ei ole liittänyt sen musiikkitaltiota. Odota hetki tai irrota se ja liitä uudelleen.",
+  "mac": "Mac näkee iPodin, mutta ei ole liittänyt sen musiikkitaltiota. Odota hetki tai irrota se ja liitä uudelleen. Jos se ei vieläkään näy, esimerkiksi kesken jääneen tyhjennyksen jälkeen, palauta iPod Finderissa: valitse se ja osoita Palauta iPod.",
   "windows": "Windows näkee iPodin, mutta ei ole antanut sille asemakirjainta. Se voi olla alustettu Macille: ”Tarkista iPod” kertoo."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("fi", {
   "install": "Asenna RockWheel {to}",
   "update": "Päivitä versioon {to}",
   "reinstall": "Asenna {version} uudelleen",
-  "finish": "Viimeistele päivitys versioon {to}"
+  "finish": "Viimeistele päivitys versioon {to}",
+  "erase": "Tyhjennä ja asenna RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS kysyy salasanaasi lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään.",
@@ -135,6 +149,12 @@ I18N.add("fi", {
    "doneNote": "{model, select, photo {iPod photo, valmis päivitykseen} other {iPod Video, valmis päivitykseen}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, valmis RockWheeliin} other {iPod Video, valmis RockWheeliin}}"
   },
+  "erase": {
+   "now": "Tyhjennetään iPodia ja alustetaan se Windowsille",
+   "nowNote": "Älä irrota iPodia",
+   "done": "Tyhjennetty ja alustettu Windowsille",
+   "checked": "{model, select, photo {iPod photo, alustettu Macille} other {iPod Video, alustettu Macille}}"
+  },
   "prepare": {
    "now": "Valmistellaan iPodia käynnistämään RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("fi", {
     "Irrota se. Kirjasto luetaan, kun edistymispalkki näkyy."
    ]
   },
+  "convertedStep": "Liitä se uudelleen. Se näkyy Finderissa iPodina: synkronoi se siellä, niin musiikkisi palaa Macista. Älä valitse Finderissa ”Palauta”: se tyhjentää iPodin ja poistaa RockWheelin.",
   "firstNote": "{model, select, photo {Jos haluat käynnistää alkuperäisen laiteohjelmiston, laita Hold-kytkin päälle käynnistyksen aikana.} other {Jos haluat käynnistää alkuperäisen laiteohjelmiston, esimerkiksi videota varten, laita Hold-kytkin päälle käynnistyksen aikana.}}",
   "rewritten": "{n, plural, one {# tiedosto kirjoitettiin kahdesti: ensimmäinen kopio ei lukeutunut samana.} other {# tiedostoa kirjoitettiin kahdesti: ensimmäinen kopio ei lukeutunut samana.}}",
   "gamesMissing": "Näissä tiedostoissa ei ole lisäpelejä, joten pelit jäivät ennalleen.",
@@ -233,9 +254,29 @@ I18N.add("fi", {
     "windows": "Tätä iPodia ei ole alustettu Windowsille"
    },
    "text": {
-    "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Sen vaihtaminen tyhjentää iPodin: README kertoo miten. Mitään ei muutettu.",
+    "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Palaa takaisin ja valitse Tyhjennä ja asenna RockWheel… vaihtaaksesi sen. Mitään ei muutettu.",
     "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Mitään ei muutettu."
    }
+  },
+  "erase_failed": {
+   "head": "iPodia ei voitu tyhjentää",
+   "text": "Uusi muoto ei tallentunut, joten RockWheel palautti vanhan: iPod on ennallaan, Macille alustettu, musiikkisi tallessa. Liitä se uudelleen ja yritä uudestaan."
+  },
+  "erase_half": {
+   "head": "iPod jäi puoliksi tyhjennetyksi",
+   "text": "Sen levyllä ei nyt ole kumpaakaan muotoa ehjänä. Palauta se Finderissa: valitse iPod ja osoita Palauta iPod, jolloin se saa taas Applen ohjelmiston ja Mac-muodon. Käynnistä sitten RockWheel uudelleen. Jos Finder ei näe iPodia, laita se ensin levytilaan: pidä Menu- ja Select-painikkeita, kunnes se käynnistyy uudelleen, ja sitten Select- ja Play-painikkeita."
+  },
+  "format_failed": {
+   "head": "iPodia ei voitu alustaa",
+   "text": "Se on tyhjennetty, eikä sen uutta musiikkitaltiota voitu kirjoittaa. Palauta se Finderissa: valitse iPod ja osoita Palauta iPod. Käynnistä sitten RockWheel uudelleen."
+  },
+  "erase_not_seen": {
+   "head": "Mac ei ole nähnyt iPodin uutta muotoa",
+   "text": "iPod on tyhjennetty ja alustettu Windowsille, ja Applen ohjelmisto käynnistyy siinä yhä. Irrota se, liitä se uudelleen ja käynnistä RockWheel: asennus jatkuu siitä. Kun RockWheel on asennettu, synkronoi iPod Finderin kanssa saadaksesi musiikkisi takaisin."
+  },
+  "convert_refused": {
+   "head": "RockWheel ei voi vaihtaa tämän iPodin muotoa",
+   "text": "Sen levyä ei ole jaettu niin kuin RockWheel odottaa, joten mitään ei tyhjennetty. Kopioi raportti issueta varten."
   },
   "other_model": {
    "head": "Tässä iPodissa on toisen soittimen laiteohjelmisto",
@@ -335,7 +376,11 @@ I18N.add("fi", {
   "generic": {
    "head": "Jokin meni pieleen",
    "text": "Kopioi raportti issueta varten."
-  }
+  },
+  "afterErase": "iPod on tyhjennetty ja nyt Windows-muodossa; Applen ohjelmisto käynnistyy siinä yhä. Asenna RockWheel valitsemalla Jatka. Kun se on asennettu, synkronoi iPod Finderin kanssa saadaksesi musiikkisi takaisin.",
+  "erasedNote": "iPod on jo tyhjennetty ja Windows-muodossa: kun RockWheel on asennettu, synkronoi se Finderin kanssa saadaksesi musiikkisi takaisin.",
+  "nothingChanged": "Mitään ei muutettu.",
+  "cancelledHead": "Salasanaikkuna kumottiin"
  },
  "stopped": {
   "head": "Pysäytetty",
@@ -551,8 +596,10 @@ I18N.add("fi", {
   "prompt_check": "RockWheel haluaa lukea iPodisi levyn nähdäkseen, minkä laiteohjelmiston se käynnistää.",
   "prompt_install": "RockWheel haluaa tarkistaa iPodisi levyn ja valmistella sen käynnistämään RockWheelin.",
   "prompt_prepare": "RockWheel haluaa valmistella iPodisi levyn käynnistämään RockWheelin.",
+  "prompt_convert": "RockWheel haluaa tyhjentää iPodisi levyn, alustaa sen Windowsille ja valmistella sen käynnistämään RockWheelin.",
   "prompt_admin_read": "RockWheel haluaa lukea iPodisi levyä suoraan.",
   "prompt_admin_prepare": "RockWheel haluaa valmistella iPodisi levyn käynnistämään RockWheelin.",
+  "prompt_admin_convert": "RockWheel haluaa tyhjentää iPodisi levyn ja alustaa sen Windowsille.",
   "picker_title": "Valitse RockWheelin versiokansio tai käännöskansio, jossa on rockbox.zip",
   "plist_apple_events": "RockWheel lukee soittolistakansiosi Musiikista näyttääkseen ne iPodissasi.",
   "plist_removable_volumes": "RockWheel lukee, mikä sen laiteohjelmiston versio iPodissasi on.",

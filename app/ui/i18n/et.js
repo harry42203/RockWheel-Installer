@@ -21,13 +21,26 @@ I18N.add("et", {
   "windows": "See iPod pole vormindatud Windowsi jaoks"
  },
  "macText": {
-  "mac": "RockWheel vajab Windowsi vormingut (FAT32). Vormingu muutmiseks tuleb iPod kustutada: sünkrooni see esmalt, ülejäänu selgitab README.",
+  "mac": "RockWheel vajab Windowsi vormingut (FAT32). Vahetus kustutab iPodist kõik; kui RockWheel on paigaldatud, toob sünkroonimine Finderiga su muusika tagasi.",
   "windows": "RockWheel vajab Windowsi vormingut (FAT32). Taasta iPod iTunesis selles arvutis: nii saab see FAT32 vormingu ja kustutatakse. Sünkrooni see esmalt, seejärel paigalda RockWheel."
  },
- "macLink": "Kuidas vormingut muuta",
+ "eraseHint": "Midagi ei kustutata enne, kui sisestad järgmisel ekraanil ERASE.",
+ "erase": {
+  "head": "Kas kustutada see iPod RockWheeli jaoks?",
+  "text": "{name, select, none {iPodi vahetamine Windowsi vormingusse (FAT32) kustutab sellelt kõik: muusika, fotod, taskuhäälingud ja kõik failid, mida sa sellel hoiad.} other {Seadme „{name}” vahetamine Windowsi vormingusse (FAT32) kustutab sellelt kõik: muusika, fotod, taskuhäälingud ja kõik failid, mida sa sellel hoiad.}}",
+  "steps": [
+   "Sünkrooni see kõigepealt Finderiga: ainult nii jõuavad viimasest sünkroonimisest saadik tehtud kuulamised ja hinnangud sinu Maci.",
+   "Kui RockWheel on paigaldatud, sünkrooni see uuesti: muusika tuleb Macist tagasi. Fotod ja failid, mis on ainult iPodis, ei tule."
+  ],
+  "stays": "{model, select, photo {Apple'i tarkvara jääb iPod photo-sse RockWheeli kõrvale.} other {Apple'i tarkvara jääb iPod Video-sse RockWheeli kõrvale.}}",
+  "label": "Kinnitamiseks sisesta ERASE",
+  "note": "macOS küsib parooli enne, kui midagi kustutatakse. Hoia iPod ühendatud, kuni RockWheel ütleb, et on valmis.",
+  "cancel": "Tühista",
+  "button": "Kustuta ja paigalda"
+ },
  "noVolumeHead": "iPodi muusikaketast pole",
  "noVolumeText": {
-  "mac": "Mac näeb iPodi, kuid pole selle muusikaketast ühendanud. Oota hetk või ühenda see lahti ja uuesti.",
+  "mac": "Mac näeb iPodi, kuid pole selle muusikaketast ühendanud. Oota hetk või ühenda see lahti ja uuesti. Kui see ikka ei ilmu, näiteks pärast lõpetamata kustutamist, taasta iPod Finderis: vali see ja klõpsa Taasta iPod.",
   "windows": "Windows näeb iPodi, kuid pole andnud sellele draivitähte. Võib-olla on see vormindatud Maci jaoks: „Kontrolli iPodi” ütleb seda."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("et", {
   "install": "Paigalda RockWheel {to}",
   "update": "Uuenda versioonile {to}",
   "reinstall": "Paigalda {version} uuesti",
-  "finish": "Lõpeta uuendus versioonile {to}"
+  "finish": "Lõpeta uuendus versioonile {to}",
+  "erase": "Kustuta ja paigalda RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS küsib iPodi ketta lugemiseks sinu parooli. „Kontrolli iPodi” ei kirjuta midagi.",
@@ -135,6 +149,12 @@ I18N.add("et", {
    "doneNote": "{model, select, photo {iPod photo, valmis uuenduseks} other {iPod Video, valmis uuenduseks}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, valmis RockWheeli jaoks} other {iPod Video, valmis RockWheeli jaoks}}"
   },
+  "erase": {
+   "now": "iPodi kustutamine ja Windowsi jaoks vormindamine",
+   "nowNote": "Ära ühenda iPodi lahti",
+   "done": "Kustutatud ja Windowsi jaoks vormindatud",
+   "checked": "{model, select, photo {iPod photo, vormindatud Maci jaoks} other {iPod Video, vormindatud Maci jaoks}}"
+  },
   "prepare": {
    "now": "Valmistan iPodi RockWheeli käivitamiseks ette",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("et", {
     "Ühenda see lahti. Muusikakogu laaditakse edenemisriba ajal."
    ]
   },
+  "convertedStep": "Ühenda see uuesti. See ilmub Finderisse iPodina: sünkrooni see seal ja su muusika tuleb Macist tagasi. Ära vali Finderis Taasta: see kustutab iPodi ja eemaldab RockWheeli.",
   "firstNote": "{model, select, photo {Originaalpüsivara käivitamiseks lülita käivitamise ajal sisse Hold-lüliti.} other {Originaalpüsivara käivitamiseks, näiteks video jaoks, lülita käivitamise ajal sisse Hold-lüliti.}}",
   "rewritten": "{n, plural, one {# fail kirjutati kaks korda: esimene koopia ei lugenud samamoodi.} other {# faili kirjutati kaks korda: esimene koopia ei lugenud samamoodi.}}",
   "gamesMissing": "Nendes failides pole lisamänge, seega jäeti mängud nii, nagu need olid.",
@@ -233,9 +254,29 @@ I18N.add("et", {
     "windows": "See iPod pole vormindatud Windowsi jaoks"
    },
    "text": {
-    "mac": "RockWheel vajab Windowsi vormingut (FAT32). Selle muutmine kustutab iPodi: README selgitab, kuidas. Midagi ei muudetud.",
+    "mac": "RockWheel vajab Windowsi vormingut (FAT32). Mine tagasi ja vali selle vahetamiseks Kustuta ja paigalda RockWheel… Midagi ei muudetud.",
     "windows": "RockWheel vajab Windowsi vormingut (FAT32). Taasta iPod iTunesis selles arvutis: nii saab see FAT32 vormingu ja kustutatakse. Midagi ei muudetud."
    }
+  },
+  "erase_failed": {
+   "head": "iPodi ei saanud kustutada",
+   "text": "Uus vorming ei jäänud püsima, seega pani RockWheel vana tagasi: iPod on nagu enne, Maci jaoks vormindatud ja sinu muusikaga. Ühenda see uuesti ja proovi uuesti."
+  },
+  "erase_half": {
+   "head": "iPod jäi pooleldi kustutatuks",
+   "text": "Selle kettal pole nüüd kumbagi vormingut tervena. Taasta see Finderis: vali iPod ja klõpsa Taasta iPod, siis saab see tagasi Apple'i tarkvara ja Maci vormingu. Seejärel käivita RockWheel uuesti. Kui Finder iPodi ei näe, pane see kõigepealt kettarežiimi: hoia Menu ja Select all, kuni see taaskäivitub, siis Select ja Play."
+  },
+  "format_failed": {
+   "head": "iPodi ei saanud vormindada",
+   "text": "See on kustutatud ja selle uut muusikaköidet ei saanud kirjutada. Taasta see Finderis: vali iPod ja klõpsa Taasta iPod. Seejärel käivita RockWheel uuesti."
+  },
+  "erase_not_seen": {
+   "head": "Mac pole iPodi uut vormingut näinud",
+   "text": "iPod on kustutatud ja Windowsi jaoks vormindatud ning Apple'i tarkvara käivitub sellel endiselt. Ühenda see lahti, ühenda uuesti ja käivita RockWheel: paigaldus jätkub sealt. Kui RockWheel on paigaldatud, sünkrooni iPod Finderiga, et muusika tagasi saada."
+  },
+  "convert_refused": {
+   "head": "RockWheel ei saa selle iPodi vormingut vahetada",
+   "text": "Selle ketas pole jaotatud nii, nagu RockWheel ootab, seega midagi ei kustutatud. Kopeeri aruanne issue jaoks."
   },
   "other_model": {
    "head": "Selles iPodis on teise mängija püsivara",
@@ -335,7 +376,11 @@ I18N.add("et", {
   "generic": {
    "head": "Midagi läks valesti",
    "text": "Kopeeri aruanne probleemist teatamiseks."
-  }
+  },
+  "afterErase": "iPod on kustutatud ja nüüd Windowsi vormingus; Apple'i tarkvara käivitub sellel endiselt. RockWheeli paigaldamiseks klõpsa Jätka. Kui see on paigaldatud, sünkrooni iPod Finderiga, et muusika tagasi saada.",
+  "erasedNote": "iPod on juba kustutatud ja Windowsi vormingus: kui RockWheel on paigaldatud, sünkrooni see Finderiga, et muusika tagasi saada.",
+  "nothingChanged": "Midagi ei muudetud.",
+  "cancelledHead": "Paroolidialoog tühistati"
  },
  "stopped": {
   "head": "Peatatud",
@@ -551,8 +596,10 @@ I18N.add("et", {
   "prompt_check": "RockWheel soovib lugeda sinu iPodi ketast, et näha, millise püsivara see käivitab.",
   "prompt_install": "RockWheel soovib kontrollida sinu iPodi ketast ja valmistada selle ette RockWheeli käivitamiseks.",
   "prompt_prepare": "RockWheel soovib valmistada sinu iPodi ketta ette RockWheeli käivitamiseks.",
+  "prompt_convert": "RockWheel soovib iPodi ketta kustutada, Windowsi jaoks vormindada ja RockWheeli käivitamiseks ette valmistada.",
   "prompt_admin_read": "RockWheel soovib otse lugeda sinu iPodi ketast.",
   "prompt_admin_prepare": "RockWheel soovib valmistada sinu iPodi ketta ette RockWheeli käivitamiseks.",
+  "prompt_admin_convert": "RockWheel soovib iPodi ketta kustutada ja Windowsi jaoks vormindada.",
   "picker_title": "Vali RockWheeli väljalaske kaust või ehituskaust, milles on rockbox.zip",
   "plist_apple_events": "RockWheel loeb sinu esitusloendite kaustu rakendusest Music, et näidata neid sinu iPodis.",
   "plist_removable_volumes": "RockWheel loeb, milline selle püsivara versioon on sinu iPodis.",

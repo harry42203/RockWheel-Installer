@@ -21,13 +21,26 @@ I18N.add("sk", {
   "windows": "Tento iPod nie je naformátovaný pre Windows"
  },
  "macText": {
-  "mac": "RockWheel potrebuje formát Windows (FAT32). Na zmenu formátu treba iPod vymazať: najprv ho synchronizujte, zvyšok vysvetľuje README.",
+  "mac": "RockWheel potrebuje formát Windows (FAT32). Zmena vymaže z iPodu všetko; keď bude RockWheel nainštalovaný, synchronizácia s Finderom vám hudbu vráti.",
   "windows": "RockWheel potrebuje formát Windows (FAT32). Obnovte iPod v iTunes na tomto počítači: tak dostane FAT32 a vymaže sa. Najprv ho synchronizujte, potom nainštalujte RockWheel."
  },
- "macLink": "Ako zmeniť formát",
+ "eraseHint": "Nič sa nevymaže, kým na ďalšej obrazovke nenapíšete ERASE.",
+ "erase": {
+  "head": "Vymazať tento iPod pre RockWheel?",
+  "text": "{name, select, none {Zmena formátu iPodu na Windows (FAT32) z neho vymaže všetko: hudbu, fotky, podcasty a všetky súbory, ktoré na ňom máte.} other {Zmena formátu „{name}“ na Windows (FAT32) z neho vymaže všetko: hudbu, fotky, podcasty a všetky súbory, ktoré na ňom máte.}}",
+  "steps": [
+   "Najprv ho synchronizujte s Finderom: len tak sa prehrania a hodnotenia od poslednej synchronizácie dostanú do vášho Macu.",
+   "Keď bude RockWheel nainštalovaný, synchronizujte ho znova: hudba sa vráti z Macu. Fotky a súbory, ktoré sú len na iPode, nie."
+  ],
+  "stays": "{model, select, photo {Softvér od Apple zostáva na iPod photo vedľa RockWheelu.} other {Softvér od Apple zostáva na iPod Video vedľa RockWheelu.}}",
+  "label": "Na potvrdenie napíšte ERASE",
+  "note": "macOS sa spýta na heslo skôr, ako sa čokoľvek vymaže. Nechajte iPod pripojený, kým RockWheel nepovie, že je hotovo.",
+  "cancel": "Zrušiť",
+  "button": "Vymazať a nainštalovať"
+ },
  "noVolumeHead": "Hudobný zväzok iPodu chýba",
  "noVolumeText": {
-  "mac": "Mac vidí iPod, ale nepripojil jeho hudobný zväzok. Chvíľu počkajte alebo ho odpojte a znova pripojte.",
+  "mac": "Mac vidí iPod, ale nepripojil jeho hudobný zväzok. Chvíľu počkajte alebo ho odpojte a znova pripojte. Ak sa ani potom nezobrazí, napríklad po vymazaní, ktoré nedobehlo, obnovte iPod vo Finderi: vyberte ho a kliknite na Obnoviť iPod.",
   "windows": "Windows vidí iPod, ale nepriradil mu písmeno jednotky. Možno je naformátovaný pre Mac: „Skontrolovať iPod“ to ukáže."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("sk", {
   "install": "Inštalovať RockWheel {to}",
   "update": "Aktualizovať na {to}",
   "reinstall": "Preinštalovať {version}",
-  "finish": "Dokončiť aktualizáciu na {to}"
+  "finish": "Dokončiť aktualizáciu na {to}",
+  "erase": "Vymazať a nainštalovať RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS si vypýta vaše heslo, aby mohol čítať disk iPodu. „Skontrolovať iPod“ nič nezapisuje.",
@@ -135,6 +149,12 @@ I18N.add("sk", {
    "doneNote": "{model, select, photo {iPod photo, pripravený na aktualizáciu} other {iPod Video, pripravený na aktualizáciu}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, pripravený na RockWheel} other {iPod Video, pripravený na RockWheel}}"
   },
+  "erase": {
+   "now": "Vymazávanie iPodu a formátovanie pre Windows",
+   "nowNote": "Neodpájajte iPod",
+   "done": "Vymazaný a naformátovaný pre Windows",
+   "checked": "{model, select, photo {iPod photo, naformátovaný pre Mac} other {iPod Video, naformátovaný pre Mac}}"
+  },
   "prepare": {
    "now": "iPod sa pripravuje na spúšťanie RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("sk", {
     "Odpojte ho. Knižnica sa načíta, kým beží ukazovateľ priebehu."
    ]
   },
+  "convertedStep": "Znova ho pripojte. Vo Finderi sa zobrazí ako iPod: synchronizujte ho tam a hudba sa vráti z vášho Macu. Vo Finderi nevyberajte Obnoviť: to iPod vymaže a odstráni RockWheel.",
   "firstNote": "{model, select, photo {Ak chcete namiesto toho spustiť pôvodný firmvér, pri štarte zapnite prepínač Hold.} other {Ak chcete namiesto toho spustiť pôvodný firmvér, napríklad kvôli videu, pri štarte zapnite prepínač Hold.}}",
   "rewritten": "{n, plural, one {# súbor sa zapísal dvakrát: prvá kópia sa neprečítala rovnako.} few {# súbory sa zapísali dvakrát: prvá kópia sa neprečítala rovnako.} many {# súboru sa zapísalo dvakrát: prvá kópia sa neprečítala rovnako.} other {# súborov sa zapísalo dvakrát: prvá kópia sa neprečítala rovnako.}}",
   "gamesMissing": "Tieto súbory nemajú hry navyše, takže hry zostali, ako boli.",
@@ -233,9 +254,29 @@ I18N.add("sk", {
     "windows": "Tento iPod nie je naformátovaný pre Windows"
    },
    "text": {
-    "mac": "RockWheel potrebuje formát Windows (FAT32). Jeho zmena iPod vymaže: README vysvetľuje ako. Nič sa nezmenilo.",
+    "mac": "RockWheel potrebuje formát Windows (FAT32). Vráťte sa a zvoľte Vymazať a nainštalovať RockWheel…, aby ste ho zmenili. Nič sa nezmenilo.",
     "windows": "RockWheel potrebuje formát Windows (FAT32). Obnovte iPod v iTunes na tomto počítači: tak dostane FAT32 a vymaže sa. Nič sa nezmenilo."
    }
+  },
+  "erase_failed": {
+   "head": "iPod sa nepodarilo vymazať",
+   "text": "Nový formát sa nezapísal, takže RockWheel vrátil starý: iPod je ako predtým, naformátovaný pre Mac, s vašou hudbou. Znova ho pripojte a skúste to znova."
+  },
+  "erase_half": {
+   "head": "iPod zostal napoly vymazaný",
+   "text": "Na jeho disku teraz nie je celý ani jeden formát. Obnovte ho vo Finderi: vyberte iPod a kliknite na Obnoviť iPod, čím znova dostane softvér od Apple a formát Mac. Potom RockWheel spustite znova. Ak Finder iPod nevidí, najprv ho prepnite do diskového režimu: držte Menu a Select, kým sa nereštartuje, potom Select a Play."
+  },
+  "format_failed": {
+   "head": "iPod sa nepodarilo naformátovať",
+   "text": "Je vymazaný a jeho nový zväzok s hudbou sa nepodarilo zapísať. Obnovte ho vo Finderi: vyberte iPod a kliknite na Obnoviť iPod. Potom RockWheel spustite znova."
+  },
+  "erase_not_seen": {
+   "head": "Mac nevidel nový formát iPodu",
+   "text": "iPod je vymazaný a naformátovaný pre Windows a softvér od Apple sa na ňom ďalej spúšťa. Odpojte ho, znova pripojte a spustite RockWheel: inštalácia bude pokračovať odtiaľ. Keď bude RockWheel nainštalovaný, synchronizujte iPod s Finderom, aby ste dostali hudbu späť."
+  },
+  "convert_refused": {
+   "head": "RockWheel nemôže zmeniť formát tohto iPodu",
+   "text": "Jeho disk nie je rozdelený tak, ako RockWheel čaká, takže sa nič nevymazalo. Skopírujte správu pre issue."
   },
   "other_model": {
    "head": "Tento iPod má firmvér pre iný prehrávač",
@@ -335,7 +376,11 @@ I18N.add("sk", {
   "generic": {
    "head": "Niečo sa pokazilo",
    "text": "Skopírujte správu na nahlásenie problému."
-  }
+  },
+  "afterErase": "iPod je vymazaný a má teraz formát Windows; softvér od Apple sa na ňom ďalej spúšťa. Kliknite na Pokračovať a nainštalujte RockWheel. Keď bude nainštalovaný, synchronizujte iPod s Finderom, aby ste dostali hudbu späť.",
+  "erasedNote": "iPod je už vymazaný a má formát Windows: keď bude RockWheel nainštalovaný, synchronizujte ho s Finderom, aby ste dostali hudbu späť.",
+  "nothingChanged": "Nič sa nezmenilo.",
+  "cancelledHead": "Okno s heslom bolo zrušené"
  },
  "stopped": {
   "head": "Zastavené",
@@ -551,8 +596,10 @@ I18N.add("sk", {
   "prompt_check": "RockWheel chce čítať disk vášho iPodu, aby zistil, aký firmvér spúšťa.",
   "prompt_install": "RockWheel chce skontrolovať disk vášho iPodu a pripraviť ho na spúšťanie RockWheel.",
   "prompt_prepare": "RockWheel chce pripraviť disk vášho iPodu na spúšťanie RockWheel.",
+  "prompt_convert": "RockWheel chce vymazať disk vášho iPodu, naformátovať ho pre Windows a pripraviť ho na spustenie RockWheelu.",
   "prompt_admin_read": "RockWheel chce priamo čítať disk vášho iPodu.",
   "prompt_admin_prepare": "RockWheel chce pripraviť disk vášho iPodu na spúšťanie RockWheel.",
+  "prompt_admin_convert": "RockWheel chce vymazať disk vášho iPodu a naformátovať ho pre Windows.",
   "picker_title": "Vyberte priečinok verzie RockWheel alebo priečinok zostavy s rockbox.zip",
   "plist_apple_events": "RockWheel číta vaše priečinky playlistov z Hudby, aby ich ukázal na vašom iPode.",
   "plist_removable_volumes": "RockWheel číta, aká verzia jeho firmvéru je na vašom iPode.",

@@ -21,13 +21,26 @@ I18N.add("tl", {
   "windows": "Hindi naka-format para sa Windows ang iPod na ito"
  },
  "macText": {
-  "mac": "Kailangan ng RockWheel ang Windows format (FAT32). Para palitan ang format, kailangang burahin ang iPod: i-sync muna ito, at ipinapaliwanag ng README ang iba pa.",
+  "mac": "Kailangan ng RockWheel ang format ng Windows (FAT32). Binubura ng pagpapalit ang lahat sa iPod; kapag naka-install na ang RockWheel, ibabalik ng sync sa Finder ang musika mo.",
   "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. I-sync muna ito, saka i-install ang RockWheel."
  },
- "macLink": "Paano palitan ang format",
+ "eraseHint": "Walang mabubura hangga't hindi mo tina-type ang ERASE sa susunod na screen.",
+ "erase": {
+  "head": "Burahin ang iPod na ito para sa RockWheel?",
+  "text": "{name, select, none {Ang paglipat ng iPod sa format ng Windows (FAT32) ay bumubura sa lahat ng nasa loob nito: musika, larawan, podcast at anumang file na itinatago mo roon.} other {Ang paglipat ng “{name}” sa format ng Windows (FAT32) ay bumubura sa lahat ng nasa loob nito: musika, larawan, podcast at anumang file na itinatago mo roon.}}",
+  "steps": [
+   "I-sync muna ito sa Finder: sa ganitong paraan lang makakarating sa Mac mo ang mga play at rating mula sa huling sync.",
+   "Kapag naka-install na ang RockWheel, i-sync itong muli: babalik ang musika mo mula sa Mac. Hindi babalik ang mga larawan at file na nasa iPod lang."
+  ],
+  "stays": "{model, select, photo {Mananatili ang software ng Apple sa iPod photo, katabi ng RockWheel.} other {Mananatili ang software ng Apple sa iPod Video, katabi ng RockWheel.}}",
+  "label": "I-type ang ERASE para kumpirmahin",
+  "note": "Hihingin ng macOS ang password mo bago may mabura. Panatilihing nakakonekta ang iPod hanggang sabihin ng RockWheel na tapos na.",
+  "cancel": "Kanselahin",
+  "button": "Burahin at I-install"
+ },
  "noVolumeHead": "Wala ang music volume ng iPod",
  "noVolumeText": {
-  "mac": "Nakikita ng Mac ang iPod pero hindi pa nito na-mount ang music volume. Maghintay sandali, o tanggalin ito at ikonekta ulit.",
+  "mac": "Nakikita ng Mac ang iPod pero hindi pa nito na-mount ang music volume. Maghintay sandali, o tanggalin ito at ikonekta ulit. Kung hindi pa rin ito lumalabas, halimbawa pagkatapos ng pagbura na hindi natapos, i-restore ang iPod sa Finder: piliin ito at i-click ang Restore iPod.",
   "windows": "Nakikita ng Windows ang iPod pero wala itong ibinigay na drive letter. Baka naka-format ito para sa Mac: sasabihin ng Suriin ang iPod."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("tl", {
   "install": "I-install ang RockWheel {to}",
   "update": "I-update sa {to}",
   "reinstall": "I-install Ulit ang {version}",
-  "finish": "Tapusin ang Update sa {to}"
+  "finish": "Tapusin ang Update sa {to}",
+  "erase": "Burahin at I-install ang RockWheel…"
  },
  "passwordNote": {
   "mac": "Hihingin ng macOS ang iyong password para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod.",
@@ -135,6 +149,12 @@ I18N.add("tl", {
    "doneNote": "{model, select, photo {iPod photo, handa na sa update} other {iPod Video, handa na sa update}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, handa na para sa RockWheel} other {iPod Video, handa na para sa RockWheel}}"
   },
+  "erase": {
+   "now": "Binubura ang iPod at ifino-format para sa Windows",
+   "nowNote": "Huwag tanggalin ang iPod",
+   "done": "Nabura at na-format para sa Windows",
+   "checked": "{model, select, photo {iPod photo, naka-format para sa Mac} other {iPod Video, naka-format para sa Mac}}"
+  },
   "prepare": {
    "now": "Inihahanda ang iPod para buksan ang RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("tl", {
     "Tanggalin ito. Naglo-load ang aklatan habang tumatakbo ang progress bar."
    ]
   },
+  "convertedStep": "Ikonekta ito ulit. Lalabas ito sa Finder bilang iPod: doon ito i-sync, at babalik ang musika mo mula sa Mac. Huwag piliin ang Restore sa Finder: binubura nito ang iPod at tinatanggal ang RockWheel.",
   "firstNote": "{model, select, photo {Para buksan ang orihinal na firmware, i-on ang Hold switch habang nagbubukas ito.} other {Para buksan ang orihinal na firmware, halimbawa para sa video, i-on ang Hold switch habang nagbubukas ito.}}",
   "rewritten": "{n, plural, one {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.} other {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.}}",
   "gamesMissing": "Walang dagdag na laro ang mga file na ito, kaya hindi ginalaw ang mga laro.",
@@ -233,9 +254,29 @@ I18N.add("tl", {
     "windows": "Hindi naka-format para sa Windows ang iPod na ito"
    },
    "text": {
-    "mac": "Kailangan ng RockWheel ang Windows format (FAT32). Mabubura ang iPod kapag pinalitan ito: ipinapaliwanag ng README kung paano. Walang binago.",
+    "mac": "Kailangan ng RockWheel ang format ng Windows (FAT32). Bumalik at piliin ang Burahin at I-install ang RockWheel… para palitan ito. Walang binago.",
     "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. Walang binago."
    }
+  },
+  "erase_failed": {
+   "head": "Hindi nabura ang iPod",
+   "text": "Hindi na-save ang bagong format, kaya ibinalik ng RockWheel ang luma: gaya pa rin ng dati ang iPod, naka-format para sa Mac at nandoon ang musika mo. Ikonekta itong muli at subukan ulit."
+  },
+  "erase_half": {
+   "head": "Kalahati lang ang nabura sa iPod",
+   "text": "Wala nang buong format sa disk nito. I-restore ito sa Finder: piliin ang iPod at i-click ang Restore iPod, para maibalik ang software ng Apple at ang format ng Mac. Pagkatapos, patakbuhin muli ang RockWheel. Kung hindi nakikita ng Finder ang iPod, ilagay muna ito sa disk mode: pindutin nang matagal ang Menu at Select hanggang mag-restart ito, saka ang Select at Play."
+  },
+  "format_failed": {
+   "head": "Hindi na-format ang iPod",
+   "text": "Nabura na ito, at hindi naisulat ang bago nitong volume para sa musika. I-restore ito sa Finder: piliin ang iPod at i-click ang Restore iPod. Pagkatapos, patakbuhin muli ang RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Hindi pa nakikita ng Mac ang bagong format ng iPod",
+   "text": "Nabura na ang iPod at na-format para sa Windows, at tumatakbo pa rin dito ang software ng Apple. Tanggalin ito, ikonekta muli at patakbuhin ang RockWheel: doon magpapatuloy ang pag-install. Kapag naka-install na ang RockWheel, i-sync ang iPod sa Finder para maibalik ang musika mo."
+  },
+  "convert_refused": {
+   "head": "Hindi mapalitan ng RockWheel ang format ng iPod na ito",
+   "text": "Hindi nakaayos ang disk nito gaya ng inaasahan ng RockWheel, kaya walang nabura. Kopyahin ang ulat para sa isang issue."
   },
   "other_model": {
    "head": "May firmware para sa ibang player ang iPod na ito",
@@ -335,7 +376,11 @@ I18N.add("tl", {
   "generic": {
    "head": "May nangyaring mali",
    "text": "Kopyahin ang ulat para sa isang issue."
-  }
+  },
+  "afterErase": "Nabura na ang iPod at nasa format na ng Windows; tumatakbo pa rin dito ang software ng Apple. Pindutin ang Magpatuloy para i-install ang RockWheel. Kapag naka-install na, i-sync ang iPod sa Finder para maibalik ang musika mo.",
+  "erasedNote": "Nabura na ang iPod at nasa format na ng Windows: kapag naka-install na ang RockWheel, i-sync ito sa Finder para maibalik ang musika mo.",
+  "nothingChanged": "Walang binago.",
+  "cancelledHead": "Kinansela ang dialog ng password"
  },
  "stopped": {
   "head": "Itinigil",
@@ -551,8 +596,10 @@ I18N.add("tl", {
   "prompt_check": "Gustong basahin ng RockWheel ang disk ng iyong iPod, para makita kung aling firmware ang binubuksan nito.",
   "prompt_install": "Gustong suriin ng RockWheel ang disk ng iyong iPod at ihanda ito para buksan ang RockWheel.",
   "prompt_prepare": "Gustong ihanda ng RockWheel ang disk ng iyong iPod para buksan ang RockWheel.",
+  "prompt_convert": "Gusto ng RockWheel na burahin ang disk ng iPod mo, i-format ito para sa Windows at ihanda ito para patakbuhin ang RockWheel.",
   "prompt_admin_read": "Gustong direktang basahin ng RockWheel ang disk ng iyong iPod.",
   "prompt_admin_prepare": "Gustong ihanda ng RockWheel ang disk ng iyong iPod para buksan ang RockWheel.",
+  "prompt_admin_convert": "Gusto ng RockWheel na burahin ang disk ng iPod mo at i-format ito para sa Windows.",
   "picker_title": "Pumili ng release folder ng RockWheel, o ng build folder na may rockbox.zip",
   "plist_apple_events": "Binabasa ng RockWheel ang iyong mga folder ng playlist mula sa Music, para maipakita ang mga ito sa iyong iPod.",
   "plist_removable_volumes": "Binabasa ng RockWheel kung aling bersyon ng firmware nito ang nasa iyong iPod.",

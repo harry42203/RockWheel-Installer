@@ -21,13 +21,26 @@ I18N.add("sl", {
   "windows": "Ta iPod ni formatiran za Windows"
  },
  "macText": {
-  "mac": "RockWheel potrebuje format Windows (FAT32). Za spremembo formata je treba iPod izbrisati: najprej ga sinhronizirajte, ostalo pojasni README.",
+  "mac": "RockWheel potrebuje obliko zapisa Windows (FAT32). Sprememba izbriše vse z iPoda; ko bo RockWheel nameščen, vam bo sinhronizacija s Finderjem vrnila glasbo.",
   "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Najprej ga sinhronizirajte, nato namestite RockWheel."
  },
- "macLink": "Kako spremeniti format",
+ "eraseHint": "Nič se ne izbriše, dokler na naslednjem zaslonu ne vtipkate ERASE.",
+ "erase": {
+  "head": "Želite izbrisati ta iPod za RockWheel?",
+  "text": "{name, select, none {Sprememba oblike zapisa iPoda v Windows (FAT32) izbriše vse na njem: glasbo, fotografije, podcaste in vse datoteke, ki jih hranite na njem.} other {Sprememba oblike zapisa »{name}« v Windows (FAT32) izbriše vse na njem: glasbo, fotografije, podcaste in vse datoteke, ki jih hranite na njem.}}",
+  "steps": [
+   "Najprej ga sinhronizirajte s Finderjem: le tako predvajanja in ocene od zadnje sinhronizacije pridejo v vaš Mac.",
+   "Ko bo RockWheel nameščen, ga znova sinhronizirajte: glasba se vrne iz Maca. Fotografije in datoteke, ki so samo na iPodu, se ne."
+  ],
+  "stays": "{model, select, photo {Applova programska oprema ostane na iPod photo, poleg RockWheela.} other {Applova programska oprema ostane na iPod Video, poleg RockWheela.}}",
+  "label": "Za potrditev vtipkajte ERASE",
+  "note": "macOS vpraša za geslo, preden se karkoli izbriše. iPod naj bo priključen, dokler RockWheel ne pove, da je končal.",
+  "cancel": "Prekliči",
+  "button": "Izbriši in namesti"
+ },
  "noVolumeHead": "Glasbenega nosilca iPoda ni",
  "noVolumeText": {
-  "mac": "Mac vidi iPod, vendar ni priklopil njegovega glasbenega nosilca. Počakajte trenutek ali ga izključite in znova priključite.",
+  "mac": "Mac vidi iPod, vendar ni priklopil njegovega glasbenega nosilca. Počakajte trenutek ali ga izključite in znova priključite. Če se še vedno ne prikaže, na primer po brisanju, ki se ni končalo, obnovite iPod v Finderju: izberite ga in kliknite Obnovi iPod.",
   "windows": "Windows vidi iPod, vendar mu ni dodelil črke pogona. Morda je formatiran za Mac: »Preveri iPod« bo pokazal."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("sl", {
   "install": "Namesti RockWheel {to}",
   "update": "Posodobi na {to}",
   "reinstall": "Znova namesti {version}",
-  "finish": "Dokončaj posodobitev na {to}"
+  "finish": "Dokončaj posodobitev na {to}",
+  "erase": "Izbriši in namesti RockWheel …"
  },
  "passwordNote": {
   "mac": "macOS zahteva vaše geslo za branje diska iPoda. »Preveri iPod« ničesar ne zapiše.",
@@ -135,6 +149,12 @@ I18N.add("sl", {
    "doneNote": "{model, select, photo {iPod photo, pripravljen na posodobitev} other {iPod Video, pripravljen na posodobitev}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, pripravljen na RockWheel} other {iPod Video, pripravljen na RockWheel}}"
   },
+  "erase": {
+   "now": "Brisanje iPoda in formatiranje za Windows",
+   "nowNote": "Ne izključite iPoda",
+   "done": "Izbrisano in formatirano za Windows",
+   "checked": "{model, select, photo {iPod photo, formatiran za Mac} other {iPod Video, formatiran za Mac}}"
+  },
   "prepare": {
    "now": "Pripravljanje iPoda za zagon RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("sl", {
     "Izključite ga. Knjižnica se naloži, medtem ko teče vrstica napredka."
    ]
   },
+  "convertedStep": "Znova ga priključite. V Finderju se prikaže kot iPod: tam ga sinhronizirajte in glasba se vrne iz Maca. V Finderju ne izberite Obnovi: to izbriše iPod in odstrani RockWheel.",
   "firstNote": "{model, select, photo {Če želite namesto tega zagnati izvirno strojno programsko opremo, med zagonom vklopite stikalo Hold.} other {Če želite namesto tega zagnati izvirno strojno programsko opremo, na primer za video, med zagonom vklopite stikalo Hold.}}",
   "rewritten": "{n, plural, one {# datoteka je bila zapisana dvakrat: prva kopija se ni prebrala enako.} two {# datoteki sta bili zapisani dvakrat: prva kopija se ni prebrala enako.} few {# datoteke so bile zapisane dvakrat: prva kopija se ni prebrala enako.} other {# datotek je bilo zapisanih dvakrat: prva kopija se ni prebrala enako.}}",
   "gamesMissing": "Te datoteke nimajo dodatnih iger, zato so igre ostale, kot so bile.",
@@ -233,9 +254,29 @@ I18N.add("sl", {
     "windows": "Ta iPod ni formatiran za Windows"
    },
    "text": {
-    "mac": "RockWheel potrebuje format Windows (FAT32). Sprememba formata izbriše iPod: README pojasni kako. Nič ni bilo spremenjeno.",
+    "mac": "RockWheel potrebuje obliko zapisa Windows (FAT32). Vrnite se in izberite Izbriši in namesti RockWheel …, da jo spremenite. Nič ni bilo spremenjeno.",
     "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Nič ni bilo spremenjeno."
    }
+  },
+  "erase_failed": {
+   "head": "iPoda ni bilo mogoče izbrisati",
+   "text": "Nova oblika zapisa se ni zapisala, zato je RockWheel vrnil staro: iPod je takšen kot prej, formatiran za Mac, z vašo glasbo. Znova ga priključite in poskusite znova."
+  },
+  "erase_half": {
+   "head": "iPod je ostal napol izbrisan",
+   "text": "Na njegovem disku zdaj ni cele nobene oblike zapisa. Obnovite ga v Finderju: izberite iPod in kliknite Obnovi iPod, s čimer znova dobi Applovo programsko opremo in obliko Mac. Nato znova zaženite RockWheel. Če Finder iPoda ne vidi, ga najprej preklopite v diskovni način: držite Menu in Select, dokler se ne zažene znova, nato Select in Play."
+  },
+  "format_failed": {
+   "head": "iPoda ni bilo mogoče formatirati",
+   "text": "Izbrisan je, njegovega novega nosilca za glasbo pa ni bilo mogoče zapisati. Obnovite ga v Finderju: izberite iPod in kliknite Obnovi iPod. Nato znova zaženite RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Mac ni videl nove oblike zapisa iPoda",
+   "text": "iPod je izbrisan in formatiran za Windows, Applova programska oprema pa se na njem še vedno zažene. Izključite ga, ga znova priključite in zaženite RockWheel: namestitev se nadaljuje od tam. Ko bo RockWheel nameščen, sinhronizirajte iPod s Finderjem, da dobite glasbo nazaj."
+  },
+  "convert_refused": {
+   "head": "RockWheel ne more spremeniti oblike zapisa tega iPoda",
+   "text": "Njegov disk ni razdeljen tako, kot pričakuje RockWheel, zato ni bilo nič izbrisano. Kopirajte poročilo za issue."
   },
   "other_model": {
    "head": "Ta iPod ima strojno programsko opremo za drug predvajalnik",
@@ -335,7 +376,11 @@ I18N.add("sl", {
   "generic": {
    "head": "Nekaj je šlo narobe",
    "text": "Kopirajte poročilo za prijavo težave."
-  }
+  },
+  "afterErase": "iPod je izbrisan in ima zdaj obliko zapisa Windows; Applova programska oprema se na njem še vedno zažene. Kliknite Nadaljuj, da namestite RockWheel. Ko bo nameščen, sinhronizirajte iPod s Finderjem, da dobite glasbo nazaj.",
+  "erasedNote": "iPod je že izbrisan in ima obliko zapisa Windows: ko bo RockWheel nameščen, ga sinhronizirajte s Finderjem, da dobite glasbo nazaj.",
+  "nothingChanged": "Nič ni bilo spremenjeno.",
+  "cancelledHead": "Okno za geslo je bilo preklicano"
  },
  "stopped": {
   "head": "Ustavljeno",
@@ -551,8 +596,10 @@ I18N.add("sl", {
   "prompt_check": "RockWheel želi prebrati disk vašega iPoda, da vidi, katero strojno programsko opremo zažene.",
   "prompt_install": "RockWheel želi preveriti disk vašega iPoda in ga pripraviti za zagon RockWheel.",
   "prompt_prepare": "RockWheel želi pripraviti disk vašega iPoda za zagon RockWheel.",
+  "prompt_convert": "RockWheel želi izbrisati disk vašega iPoda, ga formatirati za Windows in ga pripraviti za zagon RockWheela.",
   "prompt_admin_read": "RockWheel želi neposredno prebrati disk vašega iPoda.",
   "prompt_admin_prepare": "RockWheel želi pripraviti disk vašega iPoda za zagon RockWheel.",
+  "prompt_admin_convert": "RockWheel želi izbrisati disk vašega iPoda in ga formatirati za Windows.",
   "picker_title": "Izberite mapo izdaje RockWheel ali mapo gradnje z rockbox.zip",
   "plist_apple_events": "RockWheel bere vaše mape seznamov predvajanja iz Music, da jih pokaže na vašem iPodu.",
   "plist_removable_volumes": "RockWheel prebere, katera različica njegove strojne programske opreme je na vašem iPodu.",

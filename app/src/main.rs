@@ -412,9 +412,19 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
 /// Starts an install or update in the background; its progress comes as
 /// "install" events. `tag` is the release to install (the latest, or the
 /// mark's for Finish); `folder` takes the files from a folder instead.
+/// The conversion screen's answer: the iPod it showed, and the word typed
+#[derive(Debug, Clone, serde::Deserialize)]
+struct EraseRequest {
+    disk: String,
+    bytes: Option<u64>,
+    word: String,
+}
+
 /// `check_only` is Continue after a failed read of the copy; `after_fda` is
 /// Try Again on the Full Disk Access screen. `games` is the Options column's
-/// switch, "add" or "remove", when the person changed it.
+/// switch, "add" or "remove", when the person changed it. `erase`: the
+/// conversion screen's, for a Mac-formatted iPod; refused unless the word
+/// typed is ERASE (rw_core::convert::confirmed), and a Mac's only.
 #[tauri::command]
 #[allow(clippy::too_many_arguments)]
 fn start_install(
@@ -426,7 +436,14 @@ fn start_install(
     games: Option<String>,
     check_only: bool,
     after_fda: bool,
+    erase: Option<EraseRequest>,
 ) -> Result<(), String> {
+    let erase = match erase {
+        None => None,
+        Some(_) if cfg!(not(target_os = "macos")) => return Err("converting is a Mac's only".into()),
+        Some(e) if !rw_core::convert::confirmed(&e.word) => return Err("ERASE wasn't typed".into()),
+        Some(e) => Some(flow::Erase { disk: e.disk, bytes: e.bytes }),
+    };
     let src = match (tag, folder) {
         (_, Some(f)) => flow::Src::Folder(PathBuf::from(f)),
         (Some(t), None) => flow::Src::Release(t),
@@ -457,7 +474,7 @@ fn start_install(
         // the Last.fm helper doesn't send while the iPod is being written:
         // a send that finds this held tries again a minute later
         let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
-        flow::run(&app, src, games, &stop, check_only, after_fda, hwnd);
+        flow::run(&app, src, games, &stop, check_only, after_fda, erase, hwnd);
     });
     Ok(())
 }
@@ -564,17 +581,6 @@ fn open_privacy_settings(pane: Option<String>) -> Result<(), String> {
         Some(other) => return Err(format!("unknown pane {other}")),
     };
     open_url(&format!("x-apple.systempreferences:com.apple.preference.security?{anchor}"))
-}
-
-/// A page of the README, by a fixed name: the window never passes a URL
-#[tauri::command]
-fn open_help(topic: String) -> Result<(), String> {
-    let section = match topic.as_str() {
-        // a Mac-formatted iPod: what converting means, and install.sh's way
-        "mac_format" => "before-you-install",
-        _ => return Err(format!("unknown topic {topic}")),
-    };
-    open_url(&format!("https://github.com/{}#{section}", release::FIRMWARE_REPO))
 }
 
 fn open_url(url: &str) -> Result<(), String> {
@@ -731,7 +737,6 @@ fn main() {
             stop_install,
             pick_folder,
             open_privacy_settings,
-            open_help,
             bring_folders,
             eject_ipod,
             covers::start_covers,

@@ -35,7 +35,10 @@ let ejected = null; // the last eject worked ("rockwheel", "plain"): said until 
 let ejectAsked = false; // Eject's refresh before it ejects
 
 // the run in progress or just ended
-let run = null; // { tag, folder, games, version, finishing, checkOnly, fromFolder }
+let run = null; // { tag, folder, games, version, finishing, checkOnly, fromFolder, erase }
+// the conversion screen's iPod (a Mac-formatted one, on a Mac): the disk and
+// size it shows, and the release it would install
+let erasing = null; // { disk, bytes, tag }
 let lastFailure = null;
 let fdaRun = null; // the run the Full Disk Access screen came from, for Try Again
 
@@ -80,7 +83,7 @@ function setText(id, text) {
 }
 
 function screen(name) {
-  for (const s of ["main", "run", "done", "error", "fda"]) show(`screen-${s}`, s === name);
+  for (const s of ["main", "run", "done", "error", "fda", "erase"]) show(`screen-${s}`, s === name);
   // the Options column stays: what waits for a run follows it
   renderOptions();
   if (!$("ahead").hidden) renderAhead();
@@ -162,8 +165,8 @@ function modelPic(st) {
   return "video";
 }
 
-function devicePic(key) {
-  const svg = $("device-pic").querySelector("svg");
+function devicePic(key, id = "device-pic") {
+  const svg = $(id).querySelector("svg");
   const pic = own(PICS, key) ? key : "video";
   const [w, h] = PICS[pic];
   svg.setAttribute("width", w);
@@ -189,16 +192,19 @@ function deviceCard(ipod) {
   const named = (view && view.state && view.state.ipod === ipod && view.name) || ipod.volume_name;
   $("device-name").dir = named ? "auto" : "";
   setText("device-name", named || S.deviceName);
-  const size = gb(ipod.disk_bytes);
-  setText("device-meta", size ? S.deviceMeta(size, gb(ipod.free_bytes)) : "");
+  setText("device-meta", metaOf(ipod));
 }
 
-function message(head, text, link) {
+// The card's second line: the disk's size, and its free space
+function metaOf(ipod) {
+  const size = gb(ipod.disk_bytes);
+  return size ? S.deviceMeta(size, gb(ipod.free_bytes)) : "";
+}
+
+function message(head, text) {
   show("message", !!head);
   setText("message-head", head);
   setText("message-text", text);
-  show("message-link", !!link);
-  setText("message-link", link);
 }
 
 // [value, kind, small, a code (a version), not words]
@@ -289,6 +295,83 @@ function goFor(offer) {
   }
 }
 
+// A Mac-formatted iPod, on a Mac: the button that leads to the conversion,
+// when the latest release is known and has RockWheel for this iPod
+function eraseOffer() {
+  const rel = latest && latest.release;
+  if (platform !== "mac" || !rel || !rel.tag) return null;
+  if (Array.isArray(rel.assets) && rel.assets.length > 0 && !releaseAsset()) return null;
+  return [S.go.erase, { tag: rel.tag }, false];
+}
+
+// ---------------------------------------------------------------- the conversion
+
+const eraseTyped = () => $("erase-word").value.trim() === "ERASE";
+
+function showErase(afterFda) {
+  const st = view && view.state;
+  const go = eraseOffer();
+  if (!st || st.kind !== "mac_formatted" || !go || run || busy || bringing || covering || ejecting) return;
+  erasing = { disk: st.ipod.disk, bytes: st.ipod.disk_bytes ?? null, tag: go[1].tag, afterFda: !!afterFda };
+  $("erase-word").value = "";
+  renderErase();
+  screen("erase");
+  $("erase-word").focus();
+}
+
+function renderErase() {
+  const st = view && view.state;
+  if (!erasing || !st || !st.ipod) return;
+  const E = S.erase;
+  const named = (view.name || st.ipod.volume_name || "").trim();
+  devicePic(modelPic(st), "erase-pic");
+  $("erase-name").dir = named ? "auto" : "";
+  setText("erase-name", named || S.deviceName);
+  setText("erase-meta", metaOf(st.ipod));
+  setText("erase-head", E.head);
+  setText("erase-text", E.text(named || null));
+  const model = view.ipod_model === "photo" ? "photo" : "video";
+  $("erase-steps").replaceChildren(
+    ...[...E.steps, E.stays(model)].map((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      return li;
+    })
+  );
+  setText("erase-label", E.label);
+  setText("erase-note", E.note);
+  setText("erase-cancel", E.cancel);
+  setText("erase-go", E.button);
+  $("erase-go").disabled = !eraseTyped();
+  markOverflow();
+}
+
+function eraseGo() {
+  const e = erasing;
+  if (!e || !eraseTyped()) return;
+  const word = $("erase-word").value;
+  erasing = null;
+  $("erase-word").value = "";
+  start({ tag: e.tag, erase: { disk: e.disk, bytes: e.bytes, word }, afterFda: e.afterFda });
+}
+
+// The conversion's screen again, after a failure or Full Disk Access: the
+// iPod read again first, so the card shows the one connected now. After
+// Full Disk Access the run may fall back to the helper (prepare.rs).
+async function eraseAgain(afterFda) {
+  lastFailure = null;
+  screen("main");
+  await refresh(true);
+  if (view && view.state.kind === "mac_formatted") showErase(afterFda);
+}
+
+function eraseCancel() {
+  erasing = null;
+  $("erase-word").value = "";
+  screen("main");
+  if (view) render(view);
+}
+
 function render(v) {
   view = v;
   const st = v.state;
@@ -308,8 +391,9 @@ function render(v) {
       break;
     case "mac_formatted":
       deviceCard(st.ipod);
-      // the README's section on converting, on a Mac (plan §7.3)
-      message(per(S.macHead), per(S.macText), platform === "mac" ? S.macLink : "");
+      // on a Mac the button leads to the conversion's screen; Windows says
+      // to restore it in iTunes
+      message(per(S.macHead), per(S.macText));
       canCheck = true;
       break;
     case "no_music_volume":
@@ -346,7 +430,7 @@ function render(v) {
   show("games-note", !!change);
   setText("games-note", change);
 
-  const go = st.kind === "one" ? goFor(v.offer) : null;
+  const go = st.kind === "one" ? goFor(v.offer) : st.kind === "mac_formatted" ? eraseOffer() : null;
   const goBtn = $("go");
   show("go", !!go);
   if (go) {
@@ -354,7 +438,7 @@ function render(v) {
     goBtn.classList.toggle("sec", go[2]);
     goBtn.disabled = busy || bringing || !!covering || ejecting;
   }
-  setText("hint", go ? per(S.goNote) : canCheck ? per(S.passwordNote) : "");
+  setText("hint", go ? (st.kind === "mac_formatted" ? S.eraseHint : per(S.goNote)) : canCheck ? per(S.passwordNote) : "");
   // the download's size, only when the button would download that release:
   // a development build, or no button, is offered nothing to download
   const rel = latest && latest.release;
@@ -365,6 +449,12 @@ function render(v) {
   btn.disabled = busy || !canCheck || bringing || !!covering || ejecting;
   btn.textContent = busy ? S.checking : S.checkButton;
   $("from-folder").disabled = busy || bringing || !!covering || ejecting || st.kind !== "one";
+  // the conversion's screen is for the iPod it showed, as it was
+  if (erasing && !(st.kind === "mac_formatted" && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes)) {
+    erasing = null;
+    if (!$("screen-erase").hidden) screen("main");
+  }
+  if (erasing) renderErase();
   // a different iPod (or none): old results no longer apply
   const key = st.ipod ? st.ipod.disk : st.kind;
   if (key !== lastKey) {
@@ -897,8 +987,11 @@ function startScreen() {
   setText("run-note", "");
   setStep("files", "now", run.fromFolder ? S.run.files.nowFolder : S.run.files.now(v), "");
   setStep("ipod", "todo", S.run.ipod.now, "");
+  setStep("erase", "todo", S.run.erase.now, "");
+  stepEl("erase").hidden = !run.erase;
   setStep("prepare", "todo", S.run.prepare.now, "");
-  stepEl("prepare").hidden = true;
+  // a conversion is a first install: its bootloader comes after it
+  stepEl("prepare").hidden = !run.erase;
   setStep("copy", "todo", S.run.copy(v), "");
   setStep("check", "todo", S.run.check, "");
   setStep("eject", "todo", per(S.run.eject), "");
@@ -920,6 +1013,8 @@ async function start(args) {
     checkOnly: !!args.checkOnly,
     afterFda: !!args.afterFda,
     fromFolder: !!args.folder,
+    // the conversion's: the iPod ERASE was typed for, and the word
+    erase: args.erase || null,
     version: null,
   };
   startScreen();
@@ -930,6 +1025,7 @@ async function start(args) {
       games: run.games,
       checkOnly: run.checkOnly,
       afterFda: run.afterFda,
+      erase: run.erase,
     });
   } catch (e) {
     failScreen({ step: "files", code: "generic", detail: String(e), can_continue: false, report: String(e) });
@@ -952,6 +1048,16 @@ function onEvent(e) {
       } else if (e.step === "ipod") {
         if (e.state === "now") setStep("ipod", "now", S.run.ipod.now, per(S.run.ipod.nowNote));
         else setStep("ipod", "done", S.run.ipod.done, S.run.ipod.doneNote(run.model || "video"));
+      } else if (e.step === "erase") {
+        if (e.state === "now") {
+          setStep("ipod", "done", null, S.run.erase.checked(run.model || "video"));
+          setStep("erase", "now", S.run.erase.now, S.run.erase.nowNote);
+          // an erase can't stop half way
+          $("stop").disabled = true;
+        } else {
+          setStep("erase", "done", S.run.erase.done, "");
+          $("stop").disabled = false;
+        }
       } else if (e.step === "prepare") {
         if (e.state === "now") {
           setStep("ipod", "done", null, S.run.ipod.doneNoteFirst(run.model || "video"));
@@ -972,7 +1078,7 @@ function onEvent(e) {
       const frac = e.total ? e.done / e.total : 0;
       setBar(e.step, frac);
       const li = stepEl(e.step).querySelector(".m");
-      if (e.step === "files") li.textContent = e.total ? S.run.mbOf(mb(e.done), mb(e.total)) : "";
+      if (e.step === "files" || e.step === "erase") li.textContent = e.total ? S.run.mbOf(mb(e.done), mb(e.total)) : "";
       else li.textContent = S.run.filesOf(e.files_done, e.files_total);
       break;
     }
@@ -1022,8 +1128,11 @@ function doneScreen(e) {
   if (e.first_install) {
     show("done-next", false);
     const ol = $("done-steps");
+    // a converted iPod: step 2's sync brings its music back
+    const steps = per(S.done.firstSteps).slice();
+    if (e.converted && platform === "mac") steps[1] = S.done.convertedStep;
     ol.replaceChildren(
-      ...per(S.done.firstSteps).map((t) => {
+      ...steps.map((t) => {
         const li = document.createElement("li");
         li.textContent = t;
         return li;
@@ -1046,12 +1155,39 @@ function doneScreen(e) {
 
 // The error screen; Continue starts the same run again (only the check, when
 // that is what failed)
+// The conversion's own failures: their texts say what the iPod is
+const ERASE_OWN = ["erase_failed", "erase_half", "format_failed", "erase_not_seen", "convert_refused"];
+// The texts (by their code) that say nothing was changed, copied, or that
+// the iPod is as it was: after an erase they would be untrue
+const SAYS_UNCHANGED = [
+  "no_room", "damaged", "unknown_bootloader", "no_build", "archive", "mac_formatted", "not_supported", "old_firmware",
+  "not_allowed", "no_bootloader_file", "no_room_bootloader", "prepare_refused", "backup", "unmount", "rolled_back",
+  "fda_refused", "prepare_failed", "check_unknown", "check_failed",
+];
+
+// A failure's text once the iPod is erased: its own, with "Nothing was
+// changed." (its last sentence) turned into the erased one; a text that says
+// so otherwise gives way to the iPod's state; any other keeps its words and
+// gains the erased sentence. The conversion's own and Stop's say theirs.
+function erasedText(e, text) {
+  if (ERASE_OWN.includes(e.code) || e.code === "restore_failed") return text;
+  if (!text) return S.errors.afterErase;
+  const nc = S.errors.nothingChanged;
+  // sentences join with a space, but not after a CJK full stop
+  const join = (a, b) => `${a}${/[。．]$/.test(a) ? "" : " "}${b}`;
+  if (nc && text.endsWith(nc)) return join(text.slice(0, text.length - nc.length).trimEnd(), S.errors.erasedNote);
+  if (SAYS_UNCHANGED.includes(e.code)) return S.errors.afterErase;
+  return join(text, S.errors.erasedNote);
+}
+
 function failScreen(e) {
   const r = endRun() || {};
   lastFailure = { e, run: r };
   const t = S.errors[e.code] || S.errors.generic;
-  setText("err-head", val(t.head, e));
-  setText("err-text", val(t.text, e));
+  // Stop, or a password dialog cancelled, after the erase (flow.rs)
+  const head = e.code === "stopped" ? S.stopped.head : e.code === "cancelled" ? S.errors.cancelledHead : val(t.head, e);
+  setText("err-head", head);
+  setText("err-text", e.erased ? erasedText(e, ["stopped", "cancelled"].includes(e.code) ? "" : val(t.text, e)) : val(t.text, e));
   setText("err-details-label", S.details);
   setText("err-detail", e.detail || "");
   show("err-details", !!e.detail);
@@ -1059,7 +1195,8 @@ function failScreen(e) {
   copy.textContent = S.copyReport;
   copy.disabled = !e.report;
   setText("err-back", S.back);
-  show("err-continue", !!e.can_continue);
+  // erased: Continue installs on the iPod as it is now
+  show("err-continue", !!e.can_continue || (!!e.erased && !ERASE_OWN.includes(e.code)));
   setText("err-continue", S.continueButton);
   screen("error");
 }
@@ -1498,9 +1635,21 @@ relabel();
 $("check").addEventListener("click", () => check(false));
 $("from-folder").addEventListener("click", fromFolder);
 $("go").addEventListener("click", () => {
+  if (view && view.state.kind === "mac_formatted") return showErase(false);
   const go = view && view.state.kind === "one" ? goFor(view.offer) : null;
   if (go && !busy) start(go[1]);
 });
+$("erase-word").addEventListener("input", () => {
+  $("erase-go").disabled = !eraseTyped();
+});
+$("erase-word").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && eraseTyped()) eraseGo();
+});
+$("screen-erase").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") eraseCancel();
+});
+$("erase-go").addEventListener("click", eraseGo);
+$("erase-cancel").addEventListener("click", eraseCancel);
 $("stop").addEventListener("click", async () => {
   $("stop").disabled = true;
   setText("run-note", S.run.stopping);
@@ -1517,6 +1666,9 @@ $("err-continue").addEventListener("click", () => {
   const f = lastFailure;
   if (!f || !f.run) return backToMain();
   const r = f.run;
+  // a conversion that didn't begin writing starts again from its screen:
+  // the iPod's card as it is now, and ERASE typed again
+  if (r.erase && !(f.e && f.e.erased)) return eraseAgain(r.afterFda);
   const pastFiles = f.e && ["copy", "check"].includes(f.e.step);
   start({
     tag: r.tag,
@@ -1524,13 +1676,17 @@ $("err-continue").addEventListener("click", () => {
     games: r.games ?? null,
     finishing: r.finishing || pastFiles,
     checkOnly: !!(f.e && f.e.check_only),
+    // never an erase: a conversion that began writing left a FAT32 iPod, a
+    // first install from here
   });
 });
 $("fda-back").addEventListener("click", backToMain);
 $("fda-again").addEventListener("click", () => {
   const r = fdaRun;
   fdaRun = null;
-  if (r) {
+  if (r && r.erase) {
+    eraseAgain(true);
+  } else if (r) {
     start({ tag: r.tag, folder: r.folder, games: r.games ?? null, finishing: r.finishing, afterFda: true });
   } else {
     screen("main");
@@ -1548,7 +1704,6 @@ $("games-switch").addEventListener("click", toggleGames);
 $("lang-select").addEventListener("change", (e) => chooseLanguage(e.target.value));
 $("folders-go").addEventListener("click", bringFolders);
 $("folders-open").addEventListener("click", () => invoke("open_privacy_settings", { pane: "automation" }).catch(() => {}));
-$("message-link").addEventListener("click", () => invoke("open_help", { topic: "mac_format" }).catch(() => {}));
 $("about-close").addEventListener("click", () => show("about", false));
 $("lastfm-switch").addEventListener("click", lfToggle);
 $("lastfm-login").addEventListener("click", () => lf && lfSet({ atLogin: !lf.at_login }));

@@ -199,5 +199,14 @@ I18N.args({
  ],
  "errors.old_firmware.text": [
   "@"
+ ],
+ "erase.text": [
+  "name"
+ ],
+ "erase.stays": [
+  "model"
+ ],
+ "run.erase.checked": [
+  "model"
  ]
 });

@@ -21,13 +21,26 @@ I18N.add("en-GB", {
   "windows": "This iPod isn’t formatted for Windows"
  },
  "macText": {
-  "mac": "RockWheel needs the Windows format (FAT32). To change the format, the iPod has to be erased: sync it first, and the README explains the rest.",
+  "mac": "RockWheel needs the Windows format (FAT32). Changing to it erases everything on the iPod; when RockWheel is installed, a sync with Finder brings your music back.",
   "windows": "RockWheel needs the Windows format (FAT32). Restore the iPod in iTunes on this PC: that formats it as FAT32, and erases it. Sync it first, then install RockWheel."
  },
- "macLink": "How to change the format",
+ "eraseHint": "Nothing is erased until you type ERASE on the next screen.",
+ "erase": {
+  "head": "Erase this iPod for RockWheel?",
+  "text": "{name, select, none {Changing the iPod to the Windows format (FAT32) erases everything on it: its music, photos, podcasts and any files you keep on it.} other {Changing “{name}” to the Windows format (FAT32) erases everything on it: its music, photos, podcasts and any files you keep on it.}}",
+  "steps": [
+   "Sync it with Finder first: plays and ratings since the last sync reach your Mac only that way.",
+   "When RockWheel is installed, sync it again: your music comes back from your Mac. Photos and files kept only on the iPod don’t."
+  ],
+  "stays": "{model, select, photo {Apple’s software stays on the iPod photo, beside RockWheel.} other {Apple’s software stays on the iPod Video, beside RockWheel.}}",
+  "label": "Type ERASE to confirm",
+  "note": "macOS asks for your password before anything is erased. Keep the iPod connected until RockWheel says it’s done.",
+  "cancel": "Cancel",
+  "button": "Erase and Install"
+ },
  "noVolumeHead": "The iPod’s music volume isn’t there",
  "noVolumeText": {
-  "mac": "The Mac sees the iPod but hasn’t mounted its music volume. Wait a moment, or unplug it and connect it again.",
+  "mac": "The Mac sees the iPod but hasn’t mounted its music volume. Wait a moment, or unplug it and connect it again. If it still doesn’t appear, for example after an erase that didn’t finish, restore the iPod in Finder: select it and click Restore iPod.",
   "windows": "Windows sees the iPod but has given it no drive letter. It may be formatted for Mac: Check iPod tells."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("en-GB", {
   "install": "Install RockWheel {to}",
   "update": "Update to {to}",
   "reinstall": "Reinstall {version}",
-  "finish": "Finish the Update to {to}"
+  "finish": "Finish the Update to {to}",
+  "erase": "Erase and Install RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS asks for your password to read the iPod’s disk. Nothing is written by Check iPod.",
@@ -135,6 +149,12 @@ I18N.add("en-GB", {
    "doneNote": "{model, select, photo {iPod photo, ready for the update} other {iPod Video, ready for the update}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, ready for RockWheel} other {iPod Video, ready for RockWheel}}"
   },
+  "erase": {
+   "now": "Erasing the iPod and formatting it for Windows",
+   "nowNote": "Don’t unplug the iPod",
+   "done": "Erased and formatted for Windows",
+   "checked": "{model, select, photo {iPod photo, formatted for Mac} other {iPod Video, formatted for Mac}}"
+  },
   "prepare": {
    "now": "Preparing the iPod to start RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("en-GB", {
     "Unplug it. The library comes in while the progress bar runs."
    ]
   },
+  "convertedStep": "Connect it again. It appears in Finder as an iPod: sync it there, and your music comes back from your Mac. Don’t choose Restore in Finder: that erases the iPod and removes RockWheel.",
   "firstNote": "{model, select, photo {To start the stock firmware instead, turn the Hold switch on while it starts.} other {To start the stock firmware instead, for video, turn the Hold switch on while it starts.}}",
   "rewritten": "{n, plural, one {# file was written twice: the first copy didn’t read back the same.} other {# files were written twice: the first copy didn’t read back the same.}}",
   "gamesMissing": "These files have no extra games, so the games were left as they are.",
@@ -233,9 +254,29 @@ I18N.add("en-GB", {
     "windows": "This iPod isn’t formatted for Windows"
    },
    "text": {
-    "mac": "RockWheel needs the Windows format (FAT32). Changing it erases the iPod: the README explains how. Nothing was changed.",
+    "mac": "RockWheel needs the Windows format (FAT32). Go back and choose Erase and Install RockWheel… to change it. Nothing was changed.",
     "windows": "RockWheel needs the Windows format (FAT32). Restore the iPod in iTunes on this PC: that formats it as FAT32, and erases it. Nothing was changed."
    }
+  },
+  "erase_failed": {
+   "head": "The iPod couldn’t be erased",
+   "text": "Its new format didn’t take, so RockWheel put the old one back: the iPod is as it was, formatted for Mac, with your music. Reconnect it and try again."
+  },
+  "erase_half": {
+   "head": "The iPod was left half erased",
+   "text": "Its disk now has neither format whole. Restore it in Finder: select the iPod and click Restore iPod, which gives it Apple’s software and the Mac format again. Then run RockWheel again. If Finder doesn’t see the iPod, put it in disk mode first: hold Menu and Select until it restarts, then Select and Play."
+  },
+  "format_failed": {
+   "head": "The iPod couldn’t be formatted",
+   "text": "It is erased, and its new music volume couldn’t be written. Restore it in Finder: select the iPod and click Restore iPod. Then run RockWheel again."
+  },
+  "erase_not_seen": {
+   "head": "The Mac hasn’t seen the iPod’s new format",
+   "text": "The iPod is erased and formatted for Windows, and Apple’s software still starts on it. Unplug it, connect it again and run RockWheel: it installs from there. When RockWheel is installed, sync the iPod with Finder to bring your music back."
+  },
+  "convert_refused": {
+   "head": "RockWheel can’t change this iPod’s format",
+   "text": "Its disk isn’t laid out as RockWheel expects, so nothing was erased. Copy the report for an issue."
   },
   "other_model": {
    "head": "This iPod has firmware for another player",
@@ -335,7 +376,11 @@ I18N.add("en-GB", {
   "generic": {
    "head": "Something went wrong",
    "text": "Copy the report for an issue."
-  }
+  },
+  "afterErase": "The iPod is erased and has the Windows format now; Apple’s software still starts on it. Press Continue to install RockWheel. When it is installed, sync the iPod with Finder to bring your music back.",
+  "erasedNote": "The iPod is already erased and has the Windows format: when RockWheel is installed, sync it with Finder to bring your music back.",
+  "nothingChanged": "Nothing was changed.",
+  "cancelledHead": "The password dialog was cancelled"
  },
  "stopped": {
   "head": "Stopped",
@@ -551,8 +596,10 @@ I18N.add("en-GB", {
   "prompt_check": "RockWheel wants to read your iPod’s disk, to see which firmware it starts.",
   "prompt_install": "RockWheel wants to check your iPod’s disk and prepare it to start RockWheel.",
   "prompt_prepare": "RockWheel wants to prepare your iPod’s disk to start RockWheel.",
+  "prompt_convert": "RockWheel wants to erase your iPod’s disk, format it for Windows and prepare it to start RockWheel.",
   "prompt_admin_read": "RockWheel wants to read your iPod’s disk directly.",
   "prompt_admin_prepare": "RockWheel wants to prepare your iPod’s disk to start RockWheel.",
+  "prompt_admin_convert": "RockWheel wants to erase your iPod’s disk and format it for Windows.",
   "picker_title": "Choose a RockWheel release folder, or a build folder with rockbox.zip",
   "plist_apple_events": "RockWheel reads your playlist folders from Music, to show them on your iPod.",
   "plist_removable_volumes": "RockWheel reads which version of its firmware is on your iPod.",

@@ -21,13 +21,26 @@ I18N.add("ar", {
   "windows": "جهاز iPod هذا غير مهيأ لنظام Windows"
  },
  "macText": {
-  "mac": "يحتاج RockWheel إلى تهيئة Windows (FAT32). لتغيير التهيئة يجب مسح iPod: زامنه أولاً، والملف README يشرح الباقي.",
+  "mac": "يحتاج RockWheel إلى تنسيق Windows ‏(FAT32). يمحو التغيير كل ما على iPod؛ وبعد تثبيت RockWheel تعيد مزامنةٌ مع Finder موسيقاك.",
   "windows": "يحتاج RockWheel إلى تهيئة Windows (FAT32). استعد iPod في iTunes على هذا الكمبيوتر: سيُهيأ بنظام FAT32 وسيُمسح. زامنه أولاً، ثم ثبّت RockWheel."
  },
- "macLink": "كيف تغيّر التهيئة",
+ "eraseHint": "لا يُمحى شيء حتى تكتب ERASE في الشاشة التالية.",
+ "erase": {
+  "head": "هل تريد محو هذا الـiPod من أجل RockWheel؟",
+  "text": "{name, select, none {تغيير iPod إلى تنسيق Windows ‏(FAT32) يمحو كل ما عليه: الموسيقى والصور والبودكاست وأي ملفات تحتفظ بها عليه.} other {تغيير «{name}» إلى تنسيق Windows ‏(FAT32) يمحو كل ما عليه: الموسيقى والصور والبودكاست وأي ملفات تحتفظ بها عليه.}}",
+  "steps": [
+   "زامنه مع Finder أولًا: بهذه الطريقة فقط تصل مرات التشغيل والتقييمات منذ آخر مزامنة إلى جهاز Mac.",
+   "بعد تثبيت RockWheel، زامنه مرة أخرى: تعود موسيقاك من جهاز Mac. أما الصور والملفات الموجودة على iPod وحده فلا تعود."
+  ],
+  "stays": "{model, select, photo {يبقى برنامج Apple على iPod photo بجانب RockWheel.} other {يبقى برنامج Apple على iPod Video بجانب RockWheel.}}",
+  "label": "اكتب ERASE للتأكيد",
+  "note": "يطلب macOS كلمة السر قبل محو أي شيء. أبقِ iPod متصلًا حتى يخبرك RockWheel بأنه انتهى.",
+  "cancel": "إلغاء",
+  "button": "محو وتثبيت"
+ },
  "noVolumeHead": "وحدة الموسيقى في iPod غير موجودة",
  "noVolumeText": {
-  "mac": "يرى Mac جهاز iPod لكنه لم يركّب وحدة الموسيقى فيه. انتظر لحظة، أو افصله ثم وصّله مجددًا.",
+  "mac": "يرى Mac جهاز iPod لكنه لم يركّب وحدة الموسيقى فيه. انتظر لحظة، أو افصله ثم وصّله مجددًا. إن لم يظهر بعد ذلك، مثلًا بعد محو لم يكتمل، فاستعد iPod في Finder: حدده وانقر «استعادة iPod».",
   "windows": "يرى Windows جهاز iPod لكنه لم يمنحه حرف محرك. قد يكون مهيأ لنظام Mac: «فحص iPod» يخبرك."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("ar", {
   "install": "تثبيت RockWheel {to}",
   "update": "التحديث إلى {to}",
   "reinstall": "إعادة تثبيت {version}",
-  "finish": "إكمال التحديث إلى {to}"
+  "finish": "إكمال التحديث إلى {to}",
+  "erase": "محو وتثبيت RockWheel…"
  },
  "passwordNote": {
   "mac": "يطلب macOS كلمة السر لقراءة قرص iPod. «فحص iPod» لا يكتب شيئًا.",
@@ -135,6 +149,12 @@ I18N.add("ar", {
    "doneNote": "{model, select, photo {iPod photo، جاهز للتحديث} other {iPod Video، جاهز للتحديث}}",
    "doneNoteFirst": "{model, select, photo {iPod photo، جاهز لـ RockWheel} other {iPod Video، جاهز لـ RockWheel}}"
   },
+  "erase": {
+   "now": "جارٍ محو iPod وتهيئته لـWindows",
+   "nowNote": "لا تفصل iPod",
+   "done": "مُحي وهُيئ لـWindows",
+   "checked": "{model, select, photo {iPod photo، مهيأ لـMac} other {iPod Video، مهيأ لـMac}}"
+  },
   "prepare": {
    "now": "تجهيز iPod لتشغيل RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("ar", {
     "افصله. تُحمَّل المكتبة أثناء ظهور شريط التقدم."
    ]
   },
+  "convertedStep": "وصّله مجددًا. سيظهر في Finder كجهاز iPod: زامنه هناك فتعود موسيقاك من جهاز Mac. لا تختر «استعادة» في Finder: فهي تمسح iPod وتزيل RockWheel.",
   "firstNote": "{model, select, photo {لتشغيل البرنامج الثابت الأصلي بدلًا منه، فعّل مفتاح القفل Hold أثناء بدء التشغيل.} other {لتشغيل البرنامج الثابت الأصلي بدلًا منه، لمشاهدة الفيديو مثلًا، فعّل مفتاح القفل Hold أثناء بدء التشغيل.}}",
   "rewritten": "{n, plural, zero {لم يُكتب أي ملف مرتين.} one {كُتب ملف واحد مرتين: لم تُقرأ النسخة الأولى كما هي.} two {كُتب ملفان مرتين: لم تُقرأ النسخة الأولى كما هي.} few {كُتبت # ملفات مرتين: لم تُقرأ النسخة الأولى كما هي.} many {كُتب # ملفًا مرتين: لم تُقرأ النسخة الأولى كما هي.} other {كُتب # ملف مرتين: لم تُقرأ النسخة الأولى كما هي.}}",
   "gamesMissing": "لا تحتوي هذه الملفات على الألعاب الإضافية، لذا بقيت الألعاب كما هي.",
@@ -233,9 +254,29 @@ I18N.add("ar", {
     "windows": "جهاز iPod هذا غير مهيأ لنظام Windows"
    },
    "text": {
-    "mac": "يحتاج RockWheel إلى تهيئة Windows (FAT32). تغييرها يمسح iPod: الملف README يشرح الطريقة. لم يتغير شيء.",
+    "mac": "يحتاج RockWheel إلى تنسيق Windows ‏(FAT32). ارجع واختر «محو وتثبيت RockWheel…» لتغييره. لم يتغير شيء.",
     "windows": "يحتاج RockWheel إلى تهيئة Windows (FAT32). استعد iPod في iTunes على هذا الكمبيوتر: سيُهيأ بنظام FAT32 وسيُمسح. لم يتغير شيء."
    }
+  },
+  "erase_failed": {
+   "head": "تعذّر محو iPod",
+   "text": "لم يُكتب التنسيق الجديد، فأعاد RockWheel التنسيق القديم: iPod كما كان، مهيأ لـMac ومعه موسيقاك. أعد توصيله وحاول مرة أخرى."
+  },
+  "erase_half": {
+   "head": "مُحي iPod جزئيًا",
+   "text": "لم يعد على قرصه أي تنسيق كامل. استعده في Finder: حدد iPod وانقر «استعادة iPod»، فيعود إليه برنامج Apple وتنسيق Mac. ثم شغّل RockWheel مجددًا. إن لم يرَ Finder الـiPod فضعه أولًا في وضع القرص: اضغط مطولًا على Menu وSelect حتى يعيد التشغيل، ثم على Select وPlay."
+  },
+  "format_failed": {
+   "head": "تعذّرت تهيئة iPod",
+   "text": "لقد مُحي، وتعذّرت كتابة وحدة التخزين الجديدة للموسيقى. استعده في Finder: حدد iPod وانقر «استعادة iPod». ثم شغّل RockWheel مجددًا."
+  },
+  "erase_not_seen": {
+   "head": "لم يرَ Mac التنسيق الجديد لـiPod",
+   "text": "مُحي iPod وهُيئ لـWindows، وما زال برنامج Apple يعمل عليه. افصله ثم صِله مجددًا وشغّل RockWheel: يكمل التثبيت من هناك. بعد تثبيت RockWheel، زامن iPod مع Finder لاستعادة موسيقاك."
+  },
+  "convert_refused": {
+   "head": "لا يستطيع RockWheel تغيير تنسيق هذا الـiPod",
+   "text": "قرصه غير مقسّم كما يتوقع RockWheel، لذلك لم يُمحَ شيء. انسخ التقرير من أجل issue."
   },
   "other_model": {
    "head": "على جهاز iPod هذا برنامج ثابت لمشغّل آخر",
@@ -335,7 +376,11 @@ I18N.add("ar", {
   "generic": {
    "head": "حدث خطأ ما",
    "text": "انسخ التقرير لإرفاقه بمشكلة (issue)."
-  }
+  },
+  "afterErase": "مُحي iPod وأصبح الآن بتنسيق Windows؛ وما زال برنامج Apple يعمل عليه. انقر «متابعة» لتثبيت RockWheel. بعد تثبيته، زامن iPod مع Finder لاستعادة موسيقاك.",
+  "erasedNote": "مُحي iPod بالفعل وصار بتنسيق Windows: بعد تثبيت RockWheel زامنه مع Finder لاستعادة موسيقاك.",
+  "nothingChanged": "لم يتغير شيء.",
+  "cancelledHead": "أُلغي مربع كلمة السر"
  },
  "stopped": {
   "head": "توقف",
@@ -551,8 +596,10 @@ I18N.add("ar", {
   "prompt_check": "يريد RockWheel قراءة قرص جهاز iPod لمعرفة البرنامج الثابت الذي يشغّله.",
   "prompt_install": "يريد RockWheel فحص قرص جهاز iPod وتجهيزه لتشغيل RockWheel.",
   "prompt_prepare": "يريد RockWheel تجهيز قرص جهاز iPod لتشغيل RockWheel.",
+  "prompt_convert": "يريد RockWheel محو قرص الـiPod وتهيئته لـWindows وتجهيزه لتشغيل RockWheel.",
   "prompt_admin_read": "يريد RockWheel قراءة قرص جهاز iPod مباشرة.",
   "prompt_admin_prepare": "يريد RockWheel تجهيز قرص جهاز iPod لتشغيل RockWheel.",
+  "prompt_admin_convert": "يريد RockWheel محو قرص الـiPod وتهيئته لـWindows.",
   "picker_title": "اختر مجلد إصدار RockWheel، أو مجلد بناء فيه rockbox.zip",
   "plist_apple_events": "يقرأ RockWheel مجلدات قوائم التشغيل من تطبيق الموسيقى ليعرضها على جهاز iPod.",
   "plist_removable_volumes": "يقرأ RockWheel إصدار برنامجه الثابت الموجود على جهاز iPod.",

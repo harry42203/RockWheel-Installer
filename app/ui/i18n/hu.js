@@ -21,13 +21,26 @@ I18N.add("hu", {
   "windows": "Ez az iPod nincs Windowshoz formázva"
  },
  "macText": {
-  "mac": "A RockWheelnek Windows-formátum (FAT32) kell. A formátum megváltoztatásához az iPodot törölni kell: előbb szinkronizálja, a többit a README elmagyarázza.",
+  "mac": "A RockWheelnek Windows formátum (FAT32) kell. A váltás mindent töröl az iPodról; ha a RockWheel telepítve van, egy szinkronizálás a Finderrel visszahozza a zenéit.",
   "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Előbb szinkronizálja, majd telepítse a RockWheelt."
  },
- "macLink": "A formátum megváltoztatása",
+ "eraseHint": "Semmi sem törlődik, amíg a következő képernyőn be nem írja: ERASE.",
+ "erase": {
+  "head": "Törli ezt az iPodot a RockWheelhez?",
+  "text": "{name, select, none {Az iPod Windows formátumra (FAT32) váltása mindent töröl róla: zenét, fotókat, podcastokat és minden fájlt, amit rajta tart.} other {A(z) „{name}” Windows formátumra (FAT32) váltása mindent töröl róla: zenét, fotókat, podcastokat és minden fájlt, amit rajta tart.}}",
+  "steps": [
+   "Először szinkronizálja a Finderrel: csak így kerülnek a Macre a legutóbbi szinkronizálás óta lejátszások és értékelések.",
+   "Ha a RockWheel telepítve van, szinkronizálja újra: a zenéje visszajön a Macről. Azok a fotók és fájlok, amelyek csak az iPodon vannak, nem."
+  ],
+  "stays": "{model, select, photo {Az Apple szoftvere a(z) iPod photo eszközön marad, a RockWheel mellett.} other {Az Apple szoftvere a(z) iPod Video eszközön marad, a RockWheel mellett.}}",
+  "label": "A megerősítéshez írja be: ERASE",
+  "note": "A macOS a jelszavát kéri, mielőtt bármi törlődne. Hagyja az iPodot csatlakoztatva, amíg a RockWheel nem jelzi, hogy kész.",
+  "cancel": "Mégsem",
+  "button": "Törlés és telepítés"
+ },
  "noVolumeHead": "Az iPod zenei kötete hiányzik",
  "noVolumeText": {
-  "mac": "A Mac látja az iPodot, de nem csatolta a zenei kötetét. Várjon egy kicsit, vagy húzza ki és csatlakoztassa újra.",
+  "mac": "A Mac látja az iPodot, de nem csatolta a zenei kötetét. Várjon egy kicsit, vagy húzza ki és csatlakoztassa újra. Ha ezután sem jelenik meg, például egy félbemaradt törlés után, állítsa vissza az iPodot a Finderben: jelölje ki, és kattintson az iPod visszaállítása gombra.",
   "windows": "A Windows látja az iPodot, de nem adott neki meghajtóbetűjelet. Lehet, hogy Machez van formázva: az „iPod ellenőrzése” megmutatja."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("hu", {
   "install": "RockWheel {to} telepítése",
   "update": "Frissítés erre: {to}",
   "reinstall": "{version} újratelepítése",
-  "finish": "A(z) {to} frissítés befejezése"
+  "finish": "A(z) {to} frissítés befejezése",
+  "erase": "Törlés és a RockWheel telepítése…"
  },
  "passwordNote": {
   "mac": "A macOS kéri a jelszavát az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír.",
@@ -135,6 +149,12 @@ I18N.add("hu", {
    "doneNote": "{model, select, photo {iPod photo, készen áll a frissítésre} other {iPod Video, készen áll a frissítésre}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, készen áll a RockWheelre} other {iPod Video, készen áll a RockWheelre}}"
   },
+  "erase": {
+   "now": "Az iPod törlése és formázása Windowshoz",
+   "nowNote": "Ne válassza le az iPodot",
+   "done": "Törölve és formázva Windowshoz",
+   "checked": "{model, select, photo {iPod photo, Machez formázva} other {iPod Video, Machez formázva}}"
+  },
   "prepare": {
    "now": "Az iPod előkészítése a RockWheel indítására",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("hu", {
     "Húzza ki. A könyvtár betöltődik, amíg a folyamatjelző halad."
    ]
   },
+  "convertedStep": "Csatlakoztassa újra. A Finderben iPodként jelenik meg: szinkronizálja ott, és a zenéje visszajön a Macről. Ne válassza a Finderben a Visszaállítás lehetőséget: az törli az iPodot, és eltávolítja a RockWheelt.",
   "firstNote": "{model, select, photo {Ha inkább az eredeti firmware-t szeretné indítani, kapcsolja be a Hold kapcsolót indításkor.} other {Ha inkább az eredeti firmware-t szeretné indítani, például videóhoz, kapcsolja be a Hold kapcsolót indításkor.}}",
   "rewritten": "{n, plural, one {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.} other {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.}}",
   "gamesMissing": "Ezekben a fájlokban nincsenek extra játékok, ezért a játékok változatlanok maradtak.",
@@ -233,9 +254,29 @@ I18N.add("hu", {
     "windows": "Ez az iPod nincs Windowshoz formázva"
    },
    "text": {
-    "mac": "A RockWheelnek Windows-formátum (FAT32) kell. A váltás törli az iPodot: a README elmagyarázza, hogyan. Semmi sem változott.",
+    "mac": "A RockWheelnek Windows formátum (FAT32) kell. Lépjen vissza, és válassza a Törlés és a RockWheel telepítése… lehetőséget a váltáshoz. Semmi sem változott.",
     "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Semmi sem változott."
    }
+  },
+  "erase_failed": {
+   "head": "Az iPodot nem sikerült törölni",
+   "text": "Az új formátum nem íródott be, ezért a RockWheel visszaállította a régit: az iPod olyan, mint volt, Machez formázva, a zenéjével. Csatlakoztassa újra, és próbálja újra."
+  },
+  "erase_half": {
+   "head": "Az iPod félig törölve maradt",
+   "text": "A lemezén most egyik formátum sem ép. Állítsa vissza a Finderben: jelölje ki az iPodot, és kattintson az iPod visszaállítása gombra, így újra megkapja az Apple szoftverét és a Mac formátumot. Ezután indítsa el újra a RockWheelt. Ha a Finder nem látja az iPodot, előbb tegye lemez módba: tartsa nyomva a Menu és a Select gombot, amíg újraindul, majd a Select és a Play gombot."
+  },
+  "format_failed": {
+   "head": "Az iPodot nem sikerült formázni",
+   "text": "Törölve van, és az új zenei kötetét nem sikerült megírni. Állítsa vissza a Finderben: jelölje ki az iPodot, és kattintson az iPod visszaállítása gombra. Ezután indítsa el újra a RockWheelt."
+  },
+  "erase_not_seen": {
+   "head": "A Mac nem látta az iPod új formátumát",
+   "text": "Az iPod törölve van és Windowshoz formázva, az Apple szoftvere pedig továbbra is elindul rajta. Válassza le, csatlakoztassa újra, és indítsa el a RockWheelt: a telepítés onnan folytatódik. Ha a RockWheel telepítve van, szinkronizálja az iPodot a Finderrel, hogy visszakapja a zenéit."
+  },
+  "convert_refused": {
+   "head": "A RockWheel nem tudja megváltoztatni ennek az iPodnak a formátumát",
+   "text": "A lemeze nem úgy van felosztva, ahogy a RockWheel várja, ezért semmi sem törlődött. Másolja ki a jelentést egy issue-hoz."
   },
   "other_model": {
    "head": "Ezen az iPodon más lejátszó firmware-je van",
@@ -335,7 +376,11 @@ I18N.add("hu", {
   "generic": {
    "head": "Hiba történt",
    "text": "Másolja ki a jelentést a hibabejelentéshez."
-  }
+  },
+  "afterErase": "Az iPod törölve van, és most Windows formátumú; az Apple szoftvere továbbra is elindul rajta. Kattintson a Folytatás gombra a RockWheel telepítéséhez. Ha telepítve van, szinkronizálja az iPodot a Finderrel, hogy visszakapja a zenéit.",
+  "erasedNote": "Az iPod már törölve van, és Windows formátumú: ha a RockWheel telepítve van, szinkronizálja a Finderrel, hogy visszakapja a zenéit.",
+  "nothingChanged": "Semmi sem változott.",
+  "cancelledHead": "A jelszókérő ablakot megszakították"
  },
  "stopped": {
   "head": "Leállítva",
@@ -551,8 +596,10 @@ I18N.add("hu", {
   "prompt_check": "A RockWheel olvasni szeretné az iPodja lemezét, hogy lássa, melyik firmware-t indítja.",
   "prompt_install": "A RockWheel ellenőrizni szeretné az iPodja lemezét, és előkészíteni a RockWheel indítására.",
   "prompt_prepare": "A RockWheel elő szeretné készíteni az iPodja lemezét a RockWheel indítására.",
+  "prompt_convert": "A RockWheel törölni szeretné az iPod lemezét, Windowshoz formázni, és felkészíteni a RockWheel indítására.",
   "prompt_admin_read": "A RockWheel közvetlenül olvasni szeretné az iPodja lemezét.",
   "prompt_admin_prepare": "A RockWheel elő szeretné készíteni az iPodja lemezét a RockWheel indítására.",
+  "prompt_admin_convert": "A RockWheel törölni szeretné az iPod lemezét, és Windowshoz formázni.",
   "picker_title": "Válasszon RockWheel-kiadásmappát, vagy rockbox.zip fájlt tartalmazó buildmappát",
   "plist_apple_events": "A RockWheel a Zenéből olvassa a lejátszásilista-mappáit, hogy megjelenítse őket az iPodján.",
   "plist_removable_volumes": "A RockWheel kiolvassa, melyik firmware-verziója van az iPodján.",

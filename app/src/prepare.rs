@@ -32,6 +32,17 @@
 //! On a Mac, a backup whose write didn't finish (a cut cable) is found here
 //! on the next run and settled by rw_core::bootwrite::recovery's decision,
 //! before anything else.
+//!
+//! A Mac-formatted iPod, on a Mac, after the person typed ERASE (`convert`):
+//! the same session asks for both rights from the start; the disk check,
+//! then rw_core::convert's plan and its check that the bootloader would
+//! follow, all before anything is written; then the conversion on the
+//! read-write descriptor (the identity check, the table, the format, each
+//! read back), the volumes unmounted meanwhile and the disk mounted again
+//! after, the FAT32 volume waited for, the disk checked again, and the
+//! bootloader as for any first install. Where authopen can't write even
+//! after Full Disk Access, the helper's `convert`, tied to the plan's
+//! identity, then its `add-bootloader`.
 
 #[cfg(target_os = "macos")]
 use crate::flow::one_ipod;
@@ -46,6 +57,7 @@ use rw_core::model::Model;
 use rw_core::source::Files;
 use rw_core::state::IpodDisk;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 #[cfg(target_os = "macos")]
 use std::time::{Duration, Instant};
 
@@ -223,27 +235,36 @@ fn describe(o: &crate::elevate::Outcome) -> String {
     }
 }
 
-/// Checks the disk, settles an earlier cut write, and writes the bootloader
-/// for a first install. True when the bootloader was written now.
+/// Checks the disk, settles an earlier cut write, converts a Mac-formatted
+/// iPod when `convert` (the person typed ERASE; a Mac only), and writes the
+/// bootloader for a first install. True when the bootloader was written now.
+/// Stop pressed before a conversion's erase ends the run before it, and
+/// after it, before the bootloader's write ([`not_stopped`]).
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn check_and_prepare(
     cx: &mut Ctx,
     ipod: &IpodDisk,
     want_write: bool,
     after_fda: bool,
+    convert: bool,
     files: &Files,
     data: &Path,
     cache: &Path,
+    stop: &AtomicBool,
     hwnd: isize,
 ) -> Result<bool, Stop> {
     #[cfg(target_os = "macos")]
     {
         let _ = hwnd;
-        mac::run(cx, ipod, want_write, after_fda, files, data, cache)
+        mac::run(cx, ipod, want_write, after_fda, convert, files, data, cache, stop)
     }
     #[cfg(not(target_os = "macos"))]
     {
-        let _ = want_write;
+        let _ = (want_write, stop);
+        // Windows converts nothing: the window offers it on a Mac only
+        if convert {
+            return Err(fail("ipod", "mac_formatted", "a conversion asked for on Windows"));
+        }
         use crate::CheckResult;
         let summary = match crate::check_disk(cache, hwnd, ipod, after_fda) {
             CheckResult::Done { summary, .. } => summary,
@@ -284,6 +305,16 @@ pub(crate) fn check_and_prepare(
     }
 }
 
+/// Stop was pressed: the run ends here, before the next write, with nothing
+/// of it done (an erase already done says so: flow.rs)
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+pub(crate) fn not_stopped(stop: &AtomicBool, step: &'static str) -> Result<(), Stop> {
+    if stop.load(Ordering::SeqCst) {
+        return Err(Stop::Stopped { step, unfinished: false });
+    }
+    Ok(())
+}
+
 fn readiness_stop(r: Option<Readiness>, why: Option<String>) -> Stop {
     match r {
         Some(Readiness::NotSupported) => fail("ipod", "not_supported", "neither an iPod Video nor an iPod photo"),
@@ -299,11 +330,14 @@ mod mac {
     use super::*;
     use rw_core::authopen::{inspect_with, CheckError, OpenError, Opened, Session};
     use rw_core::bootwrite::{Recovery, WriteError};
+    use rw_core::convert::{self, ConvertError, ConvertPlan};
+    use rw_core::fwpart::Scheme;
     use rw_core::mac_volume::{mount_disk, unmount_disk};
 
     const PROMPT_CHECK: &str = "RockWheel wants to read your iPod’s disk, to see which firmware it starts.";
     const PROMPT_INSTALL: &str = "RockWheel wants to check your iPod’s disk and prepare it to start RockWheel.";
     const PROMPT_PREPARE: &str = "RockWheel wants to prepare your iPod’s disk to start RockWheel.";
+    const PROMPT_CONVERT: &str = "RockWheel wants to erase your iPod’s disk, format it for Windows and prepare it to start RockWheel.";
 
     /// macOS's refusal asks for Full Disk Access once; after it, it's an error
     fn open_stop(step: &'static str, after_fda: bool) -> impl Fn(OpenError) -> Stop {
@@ -403,39 +437,254 @@ mod mac {
         Ok(changed)
     }
 
+    /// Why a conversion is refused before anything is written
+    fn convert_stop(e: ConvertError) -> Stop {
+        match e {
+            ConvertError::OldFirmware { has, needs } => Stop::OldFirmware { has, needs },
+            ConvertError::NotSupported => fail("ipod", "not_supported", e.to_string()),
+            ConvertError::Bootloader(b) => plan_stop(b),
+            ConvertError::Unusual(_) => fail("ipod", "prepare_refused", e.to_string()),
+            ConvertError::Read(_) => fail_continue("ipod", "check_failed", e.to_string(), false),
+            ConvertError::Layout(_) | ConvertError::NotMacFormatted => fail("ipod", "convert_refused", e.to_string()),
+        }
+    }
+
+    /// What a conversion's write left, and whether the iPod is erased.
+    /// Another disk, nothing written, offers Continue: for a conversion the
+    /// window's Continue reads the iPod again and shows its card, where
+    /// ERASE is typed again (app.js), never the run sent again.
+    pub(super) fn write_stop(e: &convert::WriteError) -> (Stop, bool) {
+        use convert::WriteError as W;
+        let detail = e.to_string();
+        let st = match e {
+            W::NotTheSameDisk(_) => fail_continue("erase", "ipod_changed", detail, false),
+            W::TableRestored(_) => fail("erase", "erase_failed", detail),
+            W::TableHalf(_) => fail("erase", "erase_half", detail),
+            W::Format(_) => fail("erase", "format_failed", detail),
+        };
+        (st, e.erased())
+    }
+
+    fn convert_failed(cx: &mut Ctx, e: convert::WriteError) -> Stop {
+        let (st, erased) = write_stop(&e);
+        cx.erased = erased;
+        st
+    }
+
+    /// The helper's conversion, by its outcome: Ok when it converted, else
+    /// the stop and whether the iPod is erased. Couldn't open the disk (busy:
+    /// a volume mounted again; or refused) and the refusals before writing
+    /// leave the iPod as it was.
+    pub(super) fn helper_stop(outcome: &str, detail: String) -> Result<(), (Stop, bool)> {
+        use convert::WriteError as W;
+        let none = |st: Stop| Err((st, false));
+        match outcome {
+            "converted" => Ok(()),
+            "busy" => none(fail_continue("erase", "unmount", detail, false)),
+            "not_opened" => none(fail_continue("erase", "check_failed", detail, false)),
+            "refused_layout" => none(fail("erase", "convert_refused", detail)),
+            "refused_bootloader" => none(fail("erase", "prepare_refused", detail)),
+            "not_the_same_disk" => Err(write_stop(&W::NotTheSameDisk(detail))),
+            "table_restored" => Err(write_stop(&W::TableRestored(detail))),
+            "table_half" => Err(write_stop(&W::TableHalf(detail))),
+            "format_failed" => Err(write_stop(&W::Format(detail))),
+            // an answer this app doesn't know: told as erased, to be safe
+            other => Err((fail("erase", "erase_half", format!("the helper's answer: {other} {detail}")), true)),
+        }
+    }
+
+    /// The Mac's FAT32 volume after the conversion, on the same disk: the
+    /// Mac rereads the table when the descriptor closes; mounted again
+    /// every few seconds meanwhile, for half a minute
+    fn wait_for_fat(disk: &str) -> Result<IpodDisk, Stop> {
+        let start = Instant::now();
+        let mut mounted = Instant::now() - Duration::from_secs(10);
+        loop {
+            if let Ok(i) = one_ipod() {
+                if i.disk == disk {
+                    return Ok(i);
+                }
+            }
+            if start.elapsed() > Duration::from_secs(30) {
+                return Err(fail("erase", "erase_not_seen", "the Mac hasn't mounted the new FAT32 volume"));
+            }
+            if mounted.elapsed() >= Duration::from_secs(3) {
+                let _ = mount_disk(disk);
+                mounted = Instant::now();
+            }
+            std::thread::sleep(Duration::from_millis(500));
+        }
+    }
+
+    /// The helper's `convert`, elevated, on the unmounted disk
+    fn convert_by_helper(cx: &mut Ctx, ipod: &IpodDisk, plan: &ConvertPlan, cache: &Path) -> Result<(), Stop> {
+        let helper = crate::elevate::helper_path().map_err(|e| fail("erase", "prepare_failed", e))?;
+        let run = crate::elevate::RunDir::create(cache).map_err(|e| fail("erase", "prepare_failed", e.to_string()))?;
+        let identity = plan.identity();
+        let outcome = crate::elevate::run_elevated(&helper, run.path(), &["convert", &ipod.disk, &identity], 0);
+        if matches!(outcome, crate::elevate::Outcome::Cancelled) {
+            return Err(Stop::Cancelled);
+        }
+        let report: Option<Report> = std::fs::read_to_string(run.path().join(RESULT_FILE)).ok().and_then(|j| serde_json::from_str(&j).ok());
+        let Some(report) = report else {
+            // no report: the root command's own exits, osascript failing and
+            // the helper's refusals of its arguments (2) or its folder (3)
+            // come before the helper opens the disk; anything else may have
+            // stopped anywhere, so the disk is told as erased
+            let before = match &outcome {
+                crate::elevate::Outcome::Failed(_) => true,
+                crate::elevate::Outcome::Exited(c) => crate::elevate::exit_words(*c).is_some() || matches!(*c, 2 | 3),
+                crate::elevate::Outcome::Cancelled => true,
+            };
+            if before {
+                return Err(fail_continue("erase", "prepare_failed", format!("nothing was written: {}", describe(&outcome)), false));
+            }
+            cx.erased = true;
+            return Err(fail("erase", "erase_half", format!("the helper ended without a report ({})", describe(&outcome))));
+        };
+        cx.details.push(("Helper".into(), format!("{:?} {:?}", report.convert, report.refused)));
+        // the disk isn't one discovery calls an iPod now: another, or gone
+        if let Some(r) = report.refused {
+            return Err(fail_continue("erase", "ipod_changed", r, false));
+        }
+        let c = report.convert.unwrap_or_default();
+        match helper_stop(&c.outcome, c.detail.unwrap_or_default()) {
+            Ok(()) => {
+                cx.erased = true;
+                Ok(())
+            }
+            Err((st, erased)) => {
+                cx.erased = erased;
+                Err(st)
+            }
+        }
+    }
+
+    /// The conversion of a Mac-formatted iPod, once the person typed ERASE:
+    /// its plan and the bootloader's check through the read-only
+    /// descriptor, then the write (authopen's read-write descriptor, or the
+    /// helper), then the FAT32 volume waited for. Nothing is written when
+    /// the plan or the check refuses.
+    #[allow(clippy::too_many_arguments)]
+    fn convert_disk(
+        cx: &mut Ctx,
+        s: &mut Session,
+        mut rd: Opened,
+        ipod: &IpodDisk,
+        files: &Files,
+        cache: &Path,
+        after_fda: bool,
+        stop: &AtomicBool,
+    ) -> Result<(), Stop> {
+        let (sector, bytes) = (rd.sector, rd.bytes);
+        let plan = convert::plan(&mut rd, sector, bytes).map_err(convert_stop)?;
+        cx.details.push((
+            "Convert".into(),
+            format!(
+                "{} sectors of {sector}; map {:?}; firmware {}+{}, FAT32 {}+{}: {} ({} clusters)",
+                bytes.map_or(0, |b| b / sector as u64),
+                plan.map,
+                plan.fw_start,
+                plan.fw_sectors,
+                plan.data_start,
+                plan.data_sectors,
+                plan.fat.newfs_args(),
+                plan.fat.clusters
+            ),
+        ));
+        let boot = boot_file(files)?;
+        convert::follows(&mut rd, &plan, Some(&boot)).map_err(convert_stop)?;
+        drop(rd);
+        // Stop pressed meanwhile (during the password, the check): nothing
+        // is erased
+        not_stopped(stop, "ipod")?;
+        cx.step("ipod", "done", None);
+        cx.step("erase", "now", None);
+        writable(s, &ipod.disk, after_fda)?;
+        let clock = convert::Clock::now();
+        let r = with_writer(s, &ipod.disk, |w| {
+            let bytes = w.bytes;
+            convert::write(w, &plan, bytes, &clock, &mut |done, total| cx.progress("erase", done, total, (0, 0)))
+        })?;
+        match r {
+            Ok(Ok(())) => cx.erased = true,
+            Ok(Err(e)) => return Err(convert_failed(cx, e)),
+            Err(OpenError::Denied { detail }) if !after_fda => return Err(Stop::NeedsFda(detail)),
+            Err(OpenError::Denied { .. }) => {
+                // Full Disk Access was given and authopen still can't write:
+                // the root helper, with the same conversion, on this plan
+                unmount(&ipod.disk)?;
+                let r = convert_by_helper(cx, ipod, &plan, cache);
+                if r.is_err() {
+                    let _ = mount_disk(&ipod.disk);
+                }
+                r?;
+            }
+            Err(e) => return Err(open_stop("erase", after_fda)(e)),
+        }
+        wait_for_fat(&ipod.disk)?;
+        cx.step("erase", "done", None);
+        Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn run(
         cx: &mut Ctx,
         ipod: &IpodDisk,
         want_write: bool,
         after_fda: bool,
+        convert: bool,
         files: &Files,
         data: &Path,
         cache: &Path,
+        stop: &AtomicBool,
     ) -> Result<bool, Stop> {
-        let prompt = if want_write {
+        let prompt = if convert {
+            crate::texts::text("prompt_convert", PROMPT_CONVERT)
+        } else if want_write {
             crate::texts::text("prompt_install", PROMPT_INSTALL)
         } else {
             crate::texts::text("prompt_check", PROMPT_CHECK)
         };
-        let mut s = Session::begin(&ipod.disk, want_write, &prompt).map_err(open_stop("ipod", after_fda))?;
+        let mut s = Session::begin(&ipod.disk, want_write || convert, &prompt).map_err(open_stop("ipod", after_fda))?;
         let (mut info, mut rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;
         if recover(cx, &mut s, &mut rd, &ipod.disk, data, after_fda)? {
             (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;
         }
-        cx.details.push(("Disk check".into(), format!("via {:?}: {:?} {:?}", rd.via, info.model, info.bootloader)));
+        cx.details.push(("Disk check".into(), format!("via {:?}: {:?} {:?} {:?}", rd.via, info.scheme, info.model, info.bootloader)));
         // the files must be for the disk's model before anything is written
         if let Some(m) = info.model {
             if m != files.model {
                 return Err(Stop::WrongModel(m));
             }
         }
-        match rw_core::diskinfo::readiness(&info) {
+        let mut readiness = rw_core::diskinfo::readiness(&info);
+        if readiness == Readiness::MacFormatted && convert {
+            convert_disk(cx, &mut s, rd, ipod, files, cache, after_fda, stop)?;
+            // the disk as it is now: a winpod, the same iPod
+            let disk_bytes = ipod.disk_bytes;
+            (info, rd) = inspect_with(&mut s, disk_bytes).map_err(check_stop(after_fda))?;
+            cx.details.push(("Disk check".into(), format!("after the conversion: {:?} {:?} {:?}", info.scheme, info.model, info.bootloader)));
+            if info.scheme != Scheme::Dos || info.model != Some(files.model) {
+                return Err(fail("ipod", "check_unknown", "the converted disk reads otherwise"));
+            }
+            readiness = rw_core::diskinfo::readiness(&info);
+            if readiness == Readiness::Ready {
+                return Ok(false);
+            }
+        }
+        match readiness {
             Readiness::Ready => {
                 cx.step("ipod", "done", None);
                 return Ok(false);
             }
             Readiness::NeedsBootloader => {}
             other => return Err(readiness_stop(Some(other), None)),
+        }
+        // Stop pressed after the conversion: nothing more is written (the
+        // run says the iPod is erased: flow.rs)
+        if cx.erased {
+            not_stopped(stop, "prepare")?;
         }
         cx.step("ipod", "done", None);
         cx.step("prepare", "now", None);
@@ -515,5 +764,47 @@ mod mac {
         wait_for_volume(&ipod.disk)?;
         cx.step("prepare", "done", None);
         Ok(true)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        fn of(s: &Stop) -> (&str, bool) {
+            match s {
+                Stop::Failed { code, can_continue, .. } => (code.as_str(), *can_continue),
+                _ => panic!("not a failure"),
+            }
+        }
+
+        /// Another disk at the write: nothing erased, and Continue (which
+        /// for a conversion goes back to the iPod's card: app.js)
+        #[test]
+        fn another_disk_is_not_erased() {
+            let (st, erased) = write_stop(&convert::WriteError::NotTheSameDisk("its partition map changed".into()));
+            assert_eq!((of(&st), erased), (("ipod_changed", true), false));
+            let (st, erased) = helper_stop("not_the_same_disk", "x".into()).unwrap_err();
+            assert_eq!((of(&st), erased), (("ipod_changed", true), false));
+        }
+
+        /// The helper's outcomes: a disk it couldn't open is told as busy or
+        /// unreadable, nothing written; only its writes' failures are erased
+        #[test]
+        fn the_helper_s_answers() {
+            assert!(helper_stop("converted", String::new()).is_ok());
+            for (outcome, code, cont, erased) in [
+                ("busy", "unmount", true, false),
+                ("not_opened", "check_failed", true, false),
+                ("refused_layout", "convert_refused", false, false),
+                ("refused_bootloader", "prepare_refused", false, false),
+                ("table_restored", "erase_failed", false, false),
+                ("table_half", "erase_half", false, true),
+                ("format_failed", "format_failed", false, true),
+                ("something new", "erase_half", false, true),
+            ] {
+                let (st, e) = helper_stop(outcome, "d".into()).unwrap_err();
+                assert_eq!((of(&st), e), ((code, cont), erased), "{outcome}");
+            }
+        }
     }
 }

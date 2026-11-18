@@ -21,13 +21,26 @@ I18N.add("vi", {
   "windows": "iPod này chưa được định dạng cho Windows"
  },
  "macText": {
-  "mac": "RockWheel cần định dạng Windows (FAT32). Để đổi định dạng, phải xóa iPod: hãy đồng bộ trước; phần còn lại có trong README.",
+  "mac": "RockWheel cần định dạng Windows (FAT32). Việc đổi sẽ xóa mọi thứ trên iPod; khi RockWheel đã được cài, đồng bộ với Finder sẽ mang nhạc của bạn trở lại.",
   "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Hãy đồng bộ trước, sau đó cài đặt RockWheel."
  },
- "macLink": "Cách đổi định dạng",
+ "eraseHint": "Không có gì bị xóa cho đến khi bạn gõ ERASE ở màn hình tiếp theo.",
+ "erase": {
+  "head": "Xóa iPod này để dùng RockWheel?",
+  "text": "{name, select, none {Đổi iPod sang định dạng Windows (FAT32) sẽ xóa mọi thứ trên đó: nhạc, ảnh, podcast và mọi tệp bạn lưu trên đó.} other {Đổi “{name}” sang định dạng Windows (FAT32) sẽ xóa mọi thứ trên đó: nhạc, ảnh, podcast và mọi tệp bạn lưu trên đó.}}",
+  "steps": [
+   "Hãy đồng bộ với Finder trước: chỉ như vậy số lần phát và xếp hạng từ lần đồng bộ trước mới đến được máy Mac.",
+   "Khi RockWheel đã được cài, hãy đồng bộ lại: nhạc sẽ trở lại từ máy Mac. Ảnh và tệp chỉ có trên iPod thì không."
+  ],
+  "stays": "{model, select, photo {Phần mềm của Apple vẫn ở trên iPod photo, bên cạnh RockWheel.} other {Phần mềm của Apple vẫn ở trên iPod Video, bên cạnh RockWheel.}}",
+  "label": "Gõ ERASE để xác nhận",
+  "note": "macOS hỏi mật khẩu trước khi xóa bất cứ thứ gì. Hãy giữ iPod được kết nối cho đến khi RockWheel báo đã xong.",
+  "cancel": "Hủy",
+  "button": "Xóa và cài"
+ },
  "noVolumeHead": "Không thấy ổ nhạc của iPod",
  "noVolumeText": {
-  "mac": "Mac thấy iPod nhưng chưa gắn ổ nhạc của nó. Hãy chờ một chút, hoặc rút ra rồi kết nối lại.",
+  "mac": "Mac thấy iPod nhưng chưa gắn ổ nhạc của nó. Hãy chờ một chút, hoặc rút ra rồi kết nối lại. Nếu vẫn không thấy, chẳng hạn sau một lần xóa chưa xong, hãy khôi phục iPod trong Finder: chọn iPod rồi bấm Khôi phục iPod.",
   "windows": "Windows thấy iPod nhưng chưa gán ký tự ổ đĩa. Có thể iPod được định dạng cho Mac: “Kiểm tra iPod” sẽ cho biết."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("vi", {
   "install": "Cài đặt RockWheel {to}",
   "update": "Cập nhật lên {to}",
   "reinstall": "Cài lại {version}",
-  "finish": "Hoàn tất cập nhật lên {to}"
+  "finish": "Hoàn tất cập nhật lên {to}",
+  "erase": "Xóa và cài RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS sẽ hỏi mật khẩu của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả.",
@@ -135,6 +149,12 @@ I18N.add("vi", {
    "doneNote": "{model, select, photo {iPod photo, sẵn sàng để cập nhật} other {iPod Video, sẵn sàng để cập nhật}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, sẵn sàng cho RockWheel} other {iPod Video, sẵn sàng cho RockWheel}}"
   },
+  "erase": {
+   "now": "Đang xóa iPod và định dạng cho Windows",
+   "nowNote": "Đừng rút iPod",
+   "done": "Đã xóa và định dạng cho Windows",
+   "checked": "{model, select, photo {iPod photo, định dạng cho Mac} other {iPod Video, định dạng cho Mac}}"
+  },
   "prepare": {
    "now": "Đang chuẩn bị iPod để khởi động RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("vi", {
     "Rút iPod ra. Thư viện được nạp trong khi thanh tiến trình chạy."
    ]
   },
+  "convertedStep": "Kết nối lại. iPod xuất hiện trong Finder như một iPod: hãy đồng bộ ở đó, và nhạc của bạn sẽ trở lại từ máy Mac. Đừng chọn Khôi phục trong Finder: việc đó xóa iPod và gỡ RockWheel.",
   "firstNote": "{model, select, photo {Để khởi động firmware gốc thay vào đó, hãy bật công tắc Hold khi máy đang khởi động.} other {Để khởi động firmware gốc thay vào đó, chẳng hạn để xem video, hãy bật công tắc Hold khi máy đang khởi động.}}",
   "rewritten": "{n, plural, other {# tệp đã được ghi hai lần: bản sao đầu tiên đọc lại không giống.}}",
   "gamesMissing": "Các tệp này không có trò chơi bổ sung, nên các trò chơi được giữ nguyên.",
@@ -233,9 +254,29 @@ I18N.add("vi", {
     "windows": "iPod này chưa được định dạng cho Windows"
    },
    "text": {
-    "mac": "RockWheel cần định dạng Windows (FAT32). Đổi định dạng sẽ xóa iPod: README hướng dẫn cách làm. Không có gì thay đổi.",
+    "mac": "RockWheel cần định dạng Windows (FAT32). Hãy quay lại và chọn Xóa và cài RockWheel… để đổi. Không có gì thay đổi.",
     "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Không có gì thay đổi."
    }
+  },
+  "erase_failed": {
+   "head": "Không thể xóa iPod",
+   "text": "Định dạng mới không được ghi, nên RockWheel đã đặt lại định dạng cũ: iPod vẫn như trước, định dạng cho Mac, với nhạc của bạn. Hãy kết nối lại và thử lần nữa."
+  },
+  "erase_half": {
+   "head": "iPod mới bị xóa một nửa",
+   "text": "Ổ đĩa của nó giờ không còn định dạng nào nguyên vẹn. Hãy khôi phục trong Finder: chọn iPod và bấm Khôi phục iPod, nó sẽ có lại phần mềm của Apple và định dạng Mac. Sau đó chạy lại RockWheel. Nếu Finder không thấy iPod, trước hết hãy đưa nó vào chế độ ổ đĩa: giữ Menu và Select đến khi nó khởi động lại, rồi giữ Select và Play."
+  },
+  "format_failed": {
+   "head": "Không thể định dạng iPod",
+   "text": "iPod đã bị xóa, và ổ nhạc mới của nó không ghi được. Hãy khôi phục trong Finder: chọn iPod và bấm Khôi phục iPod. Sau đó chạy lại RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Máy Mac chưa thấy định dạng mới của iPod",
+   "text": "iPod đã được xóa và định dạng cho Windows, và phần mềm của Apple vẫn khởi động trên đó. Hãy rút ra, cắm lại và chạy RockWheel: việc cài đặt sẽ tiếp tục từ đó. Khi RockWheel đã được cài, hãy đồng bộ iPod với Finder để lấy lại nhạc."
+  },
+  "convert_refused": {
+   "head": "RockWheel không thể đổi định dạng của iPod này",
+   "text": "Ổ đĩa của nó không được chia như RockWheel mong đợi, nên không có gì bị xóa. Hãy sao chép báo cáo để gửi issue."
   },
   "other_model": {
    "head": "iPod này có firmware của máy nghe nhạc khác",
@@ -335,7 +376,11 @@ I18N.add("vi", {
   "generic": {
    "head": "Đã xảy ra lỗi",
    "text": "Hãy sao chép báo cáo để gửi báo lỗi."
-  }
+  },
+  "afterErase": "iPod đã bị xóa và giờ có định dạng Windows; phần mềm của Apple vẫn khởi động trên đó. Bấm Tiếp tục để cài RockWheel. Khi đã cài xong, hãy đồng bộ iPod với Finder để lấy lại nhạc.",
+  "erasedNote": "iPod đã bị xóa và có định dạng Windows: khi RockWheel đã được cài, hãy đồng bộ với Finder để lấy lại nhạc.",
+  "nothingChanged": "Không có gì thay đổi.",
+  "cancelledHead": "Hộp thoại mật khẩu đã bị hủy"
  },
  "stopped": {
   "head": "Đã dừng",
@@ -551,8 +596,10 @@ I18N.add("vi", {
   "prompt_check": "RockWheel muốn đọc ổ đĩa của iPod để xem nó khởi động firmware nào.",
   "prompt_install": "RockWheel muốn kiểm tra ổ đĩa của iPod và chuẩn bị để nó khởi động RockWheel.",
   "prompt_prepare": "RockWheel muốn chuẩn bị ổ đĩa của iPod để khởi động RockWheel.",
+  "prompt_convert": "RockWheel muốn xóa ổ đĩa của iPod, định dạng cho Windows và chuẩn bị để khởi động RockWheel.",
   "prompt_admin_read": "RockWheel muốn đọc trực tiếp ổ đĩa của iPod.",
   "prompt_admin_prepare": "RockWheel muốn chuẩn bị ổ đĩa của iPod để khởi động RockWheel.",
+  "prompt_admin_convert": "RockWheel muốn xóa ổ đĩa của iPod và định dạng cho Windows.",
   "picker_title": "Chọn thư mục phiên bản RockWheel, hoặc thư mục bản dựng có rockbox.zip",
   "plist_apple_events": "RockWheel đọc thư mục danh sách phát của bạn từ Nhạc để hiển thị chúng trên iPod.",
   "plist_removable_volumes": "RockWheel đọc phiên bản firmware của nó đang có trên iPod của bạn.",

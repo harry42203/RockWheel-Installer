@@ -21,13 +21,26 @@ I18N.add("ca", {
   "windows": "Aquest iPod no té format per a Windows"
  },
  "macText": {
-  "mac": "RockWheel necessita el format de Windows (FAT32). Per canviar el format cal esborrar l’iPod: sincronitzeu-lo primer; el README explica la resta.",
+  "mac": "El RockWheel necessita el format de Windows (FAT32). El canvi esborra tot el que hi ha a l’iPod; quan el RockWheel estigui instal·lat, una sincronització amb el Finder us retornarà la música.",
   "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. Sincronitzeu-lo primer i després instal·leu RockWheel."
  },
- "macLink": "Com canviar el format",
+ "eraseHint": "No s’esborra res fins que no escriviu ERASE a la pantalla següent.",
+ "erase": {
+  "head": "Voleu esborrar aquest iPod per al RockWheel?",
+  "text": "{name, select, none {Passar l’iPod al format de Windows (FAT32) n’esborra tot el contingut: la música, les fotos, els pòdcasts i qualsevol fitxer que hi guardeu.} other {Passar «{name}» al format de Windows (FAT32) n’esborra tot el contingut: la música, les fotos, els pòdcasts i qualsevol fitxer que hi guardeu.}}",
+  "steps": [
+   "Primer sincronitzeu-lo amb el Finder: només així arriben al Mac les reproduccions i valoracions des de l’última sincronització.",
+   "Quan el RockWheel estigui instal·lat, torneu-lo a sincronitzar: la música torna des del Mac. Les fotos i els fitxers que només són a l’iPod, no."
+  ],
+  "stays": "{model, select, photo {El programari d’Apple es queda a l’iPod photo, al costat del RockWheel.} other {El programari d’Apple es queda a l’iPod Video, al costat del RockWheel.}}",
+  "label": "Escriviu ERASE per confirmar",
+  "note": "El macOS us demana la contrasenya abans d’esborrar res. Manteniu l’iPod connectat fins que el RockWheel digui que ha acabat.",
+  "cancel": "Cancel·la",
+  "button": "Esborra i instal·la"
+ },
  "noVolumeHead": "No hi ha el volum de música de l’iPod",
  "noVolumeText": {
-  "mac": "El Mac veu l’iPod, però no n’ha muntat el volum de música. Espereu un moment, o desconnecteu-lo i torneu-lo a connectar.",
+  "mac": "El Mac veu l’iPod, però no n’ha muntat el volum de música. Espereu un moment, o desconnecteu-lo i torneu-lo a connectar. Si encara no apareix, per exemple després d’un esborrat que no ha acabat, restaureu l’iPod al Finder: seleccioneu-lo i feu clic a Restaura l’iPod.",
   "windows": "El Windows veu l’iPod, però no li ha donat cap lletra d’unitat. Potser té format per a Mac: «Comprova l’iPod» ho dirà."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("ca", {
   "install": "Instal·la RockWheel {to}",
   "update": "Actualitza a {to}",
   "reinstall": "Reinstal·la {version}",
-  "finish": "Acaba l’actualització a {to}"
+  "finish": "Acaba l’actualització a {to}",
+  "erase": "Esborra i instal·la el RockWheel…"
  },
  "passwordNote": {
   "mac": "El macOS demana la contrasenya per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res.",
@@ -135,6 +149,12 @@ I18N.add("ca", {
    "doneNote": "{model, select, photo {iPod photo, a punt per a l’actualització} other {iPod Video, a punt per a l’actualització}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, a punt per a RockWheel} other {iPod Video, a punt per a RockWheel}}"
   },
+  "erase": {
+   "now": "S’està esborrant l’iPod i formatant-lo per a Windows",
+   "nowNote": "No desconnecteu l’iPod",
+   "done": "Esborrat i formatat per a Windows",
+   "checked": "{model, select, photo {iPod photo, formatat per a Mac} other {iPod Video, formatat per a Mac}}"
+  },
   "prepare": {
    "now": "S’està preparant l’iPod per arrencar RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("ca", {
     "Desconnecteu-lo. La biblioteca es carrega mentre avança la barra de progrés."
    ]
   },
+  "convertedStep": "Torneu-lo a connectar. Apareix al Finder com un iPod: sincronitzeu-lo allà i la música torna des del Mac. No trieu Restaura al Finder: esborra l’iPod i treu RockWheel.",
   "firstNote": "{model, select, photo {Per arrencar el microprogramari original, activeu l’interruptor Hold mentre arrenca.} other {Per arrencar el microprogramari original, per exemple per al vídeo, activeu l’interruptor Hold mentre arrenca.}}",
   "rewritten": "{n, plural, one {S’ha escrit # fitxer dues vegades: la primera còpia no es llegia igual.} many {S’han escrit # de fitxers dues vegades: la primera còpia no es llegia igual.} other {S’han escrit # fitxers dues vegades: la primera còpia no es llegia igual.}}",
   "gamesMissing": "Aquests fitxers no porten els jocs addicionals, així que els jocs s’han deixat com estaven.",
@@ -233,9 +254,29 @@ I18N.add("ca", {
     "windows": "Aquest iPod no té format per a Windows"
    },
    "text": {
-    "mac": "RockWheel necessita el format de Windows (FAT32). Canviar-lo esborra l’iPod: el README explica com. No s’ha canviat res.",
+    "mac": "El RockWheel necessita el format de Windows (FAT32). Torneu enrere i trieu Esborra i instal·la el RockWheel… per canviar-lo. No s’ha canviat res.",
     "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. No s’ha canviat res."
    }
+  },
+  "erase_failed": {
+   "head": "No s’ha pogut esborrar l’iPod",
+   "text": "El nou format no s’ha aplicat, així que el RockWheel ha tornat a posar l’anterior: l’iPod és com era, formatat per a Mac i amb la vostra música. Torneu-lo a connectar i torneu-ho a provar."
+  },
+  "erase_half": {
+   "head": "L’iPod ha quedat mig esborrat",
+   "text": "El disc ja no té cap dels dos formats sencer. Restaureu-lo al Finder: seleccioneu l’iPod i feu clic a Restaura l’iPod, que li torna el programari d’Apple i el format de Mac. Després torneu a obrir el RockWheel. Si el Finder no veu l’iPod, poseu-lo abans en mode disc: manteniu Menu i Select fins que es reiniciï i després Select i Play."
+  },
+  "format_failed": {
+   "head": "No s’ha pogut formatar l’iPod",
+   "text": "Està esborrat i no s’ha pogut escriure el nou volum de música. Restaureu-lo al Finder: seleccioneu l’iPod i feu clic a Restaura l’iPod. Després torneu a obrir el RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "El Mac no ha vist el nou format de l’iPod",
+   "text": "L’iPod està esborrat i formatat per a Windows, i el programari d’Apple encara hi arrenca. Desconnecteu-lo, torneu-lo a connectar i obriu el RockWheel: la instal·lació continua des d’aquí. Quan el RockWheel estigui instal·lat, sincronitzeu l’iPod amb el Finder per recuperar la música."
+  },
+  "convert_refused": {
+   "head": "El RockWheel no pot canviar el format d’aquest iPod",
+   "text": "El disc no està organitzat com espera el RockWheel, així que no s’ha esborrat res. Copieu l’informe per a una incidència."
   },
   "other_model": {
    "head": "Aquest iPod té microprogramari per a un altre reproductor",
@@ -335,7 +376,11 @@ I18N.add("ca", {
   "generic": {
    "head": "Alguna cosa ha anat malament",
    "text": "Copieu l’informe per obrir una incidència."
-  }
+  },
+  "afterErase": "L’iPod està esborrat i ara té el format de Windows; el programari d’Apple encara hi arrenca. Premeu Continua per instal·lar el RockWheel. Quan estigui instal·lat, sincronitzeu l’iPod amb el Finder per recuperar la música.",
+  "erasedNote": "L’iPod ja està esborrat i té el format de Windows: quan el RockWheel estigui instal·lat, sincronitzeu-lo amb el Finder per recuperar la música.",
+  "nothingChanged": "No s’ha canviat res.",
+  "cancelledHead": "S’ha cancel·lat el diàleg de la contrasenya"
  },
  "stopped": {
   "head": "Aturat",
@@ -551,8 +596,10 @@ I18N.add("ca", {
   "prompt_check": "RockWheel vol llegir el disc de l’iPod per veure quin microprogramari arrenca.",
   "prompt_install": "RockWheel vol comprovar el disc de l’iPod i preparar-lo per arrencar RockWheel.",
   "prompt_prepare": "RockWheel vol preparar el disc de l’iPod per arrencar RockWheel.",
+  "prompt_convert": "El RockWheel vol esborrar el disc de l’iPod, formatar-lo per a Windows i preparar-lo per iniciar el RockWheel.",
   "prompt_admin_read": "RockWheel vol llegir directament el disc de l’iPod.",
   "prompt_admin_prepare": "RockWheel vol preparar el disc de l’iPod per arrencar RockWheel.",
+  "prompt_admin_convert": "El RockWheel vol esborrar el disc de l’iPod i formatar-lo per a Windows.",
   "picker_title": "Trieu la carpeta d’una versió de RockWheel, o una carpeta de compilació amb rockbox.zip",
   "plist_apple_events": "RockWheel llegeix les carpetes de llistes de Música per mostrar-les a l’iPod.",
   "plist_removable_volumes": "RockWheel llegeix quina versió del seu microprogramari hi ha a l’iPod.",

@@ -4,10 +4,11 @@
 //!   as its working directory, waiting on the process handle. Check iPod's
 //!   `inspect` and a first install's `add-bootloader`. The helper lives in
 //!   Program Files (a per-machine install), where only administrators write.
-//! - Mac: only `add-bootloader`, when authopen can't write even after Full
-//!   Disk Access (Check iPod and the write go through authopen in the app's
-//!   own process). `osascript` with `do shell script … with administrator
-//!   privileges`, the system's password dialog, with a prompt for the action.
+//! - Mac: only `convert` and `add-bootloader`, when authopen can't write
+//!   even after Full Disk Access (Check iPod, the conversion and the
+//!   bootloader's write go through authopen in the app's own process).
+//!   `osascript` with `do shell script … with administrator privileges`, the
+//!   system's password dialog, with a prompt for the action.
 //!   Root never runs the helper where the app sits, which its user may
 //!   change: the command copies it (`cp -X`, without extended attributes)
 //!   into a fresh folder only root can write (mktemp -d), checks the copy
@@ -112,6 +113,7 @@ fn applescript_string(s: &str) -> String {
 fn prompt(args: &[&str]) -> String {
     match args.first() {
         Some(&"add-bootloader") => crate::texts::text("prompt_admin_prepare", "RockWheel wants to prepare your iPod’s disk to start RockWheel."),
+        Some(&"convert") => crate::texts::text("prompt_admin_convert", "RockWheel wants to erase your iPod’s disk and format it for Windows."),
         _ => crate::texts::text("prompt_admin_read", "RockWheel wants to read your iPod’s disk directly."),
     }
 }

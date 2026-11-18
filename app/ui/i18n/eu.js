@@ -21,13 +21,26 @@ I18N.add("eu", {
   "windows": "iPod hau ez dago Windows-erako formateatuta"
  },
  "macText": {
-  "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Formatua aldatzeko iPoda ezabatu egin behar da: sinkronizatu lehenik; gainerakoa README-k azaltzen du.",
+  "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Aldaketak iPod-eko guztia ezabatzen du; RockWheel instalatuta dagoenean, Finder-ekin sinkronizatzeak musika itzuliko dizu.",
   "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Sinkronizatu lehenik, eta gero instalatu RockWheel."
  },
- "macLink": "Nola aldatu formatua",
+ "eraseHint": "Ez da ezer ezabatzen hurrengo pantailan ERASE idatzi arte.",
+ "erase": {
+  "head": "iPod hau ezabatu nahi duzu RockWheel-entzat?",
+  "text": "{name, select, none {iPod-a Windows formatura (FAT32) aldatzeak bertan dagoen guztia ezabatzen du: musika, argazkiak, podcastak eta bertan gordetzen duzun edozein fitxategi.} other {«{name}» Windows formatura (FAT32) aldatzeak bertan dagoen guztia ezabatzen du: musika, argazkiak, podcastak eta bertan gordetzen duzun edozein fitxategi.}}",
+  "steps": [
+   "Sinkronizatu lehenik Finder-ekin: horrela bakarrik iristen dira azken sinkronizaziotik izandako erreprodukzioak eta balorazioak zure Mac-era.",
+   "RockWheel instalatuta dagoenean, sinkronizatu berriro: musika Mac-etik itzuliko da. iPod-ean bakarrik dauden argazkiak eta fitxategiak ez."
+  ],
+  "stays": "{model, select, photo {Apple-ren softwarea iPod photo-ean geratzen da, RockWheel-en ondoan.} other {Apple-ren softwarea iPod Video-ean geratzen da, RockWheel-en ondoan.}}",
+  "label": "Idatzi ERASE berresteko",
+  "note": "macOS-ek pasahitza eskatzen dizu ezer ezabatu aurretik. Utzi iPod-a konektatuta RockWheel-ek amaitu duela esan arte.",
+  "cancel": "Utzi",
+  "button": "Ezabatu eta instalatu"
+ },
  "noVolumeHead": "iPodaren musika-bolumena ez dago",
  "noVolumeText": {
-  "mac": "Mac-ak iPoda ikusten du, baina ez du haren musika-bolumena muntatu. Itxaron une bat, edo deskonektatu eta konektatu berriro.",
+  "mac": "Mac-ak iPoda ikusten du, baina ez du haren musika-bolumena muntatu. Itxaron une bat, edo deskonektatu eta konektatu berriro. Oraindik agertzen ez bada, adibidez amaitu ez den ezabatze baten ondoren, leheneratu iPod-a Finder-en: hautatu eta egin klik Leheneratu iPod-a aukeran.",
   "windows": "Windows-ek iPoda ikusten du, baina ez dio unitate-letrarik eman. Agian Mac-erako formateatuta dago: «Egiaztatu iPoda» aukerak esango dizu."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("eu", {
   "install": "Instalatu RockWheel {to}",
   "update": "Eguneratu {to} bertsiora",
   "reinstall": "Berriro instalatu {version}",
-  "finish": "Amaitu {to} bertsiorako eguneratzea"
+  "finish": "Amaitu {to} bertsiorako eguneratzea",
+  "erase": "Ezabatu eta instalatu RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS-ek pasahitza eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten.",
@@ -135,6 +149,12 @@ I18N.add("eu", {
    "doneNote": "{model, select, photo {iPod photo, eguneratzeko prest} other {iPod Video, eguneratzeko prest}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel-erako prest} other {iPod Video, RockWheel-erako prest}}"
   },
+  "erase": {
+   "now": "iPod-a ezabatzen eta Windows-erako formateatzen",
+   "nowNote": "Ez deskonektatu iPod-a",
+   "done": "Ezabatuta eta Windows-erako formateatuta",
+   "checked": "{model, select, photo {iPod photo, Mac-erako formateatuta} other {iPod Video, Mac-erako formateatuta}}"
+  },
   "prepare": {
    "now": "iPoda prestatzen RockWheel abiarazteko",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("eu", {
     "Deskonektatu. Liburutegia aurrerapen-barrak dirauen bitartean kargatzen da."
    ]
   },
+  "convertedStep": "Konektatu berriro. Finder-en iPod gisa agertzen da: sinkronizatu han, eta zure musika Mac-etik itzuliko da. Ez aukeratu Leheneratu Finder-en: iPoda ezabatzen du eta RockWheel kentzen du.",
   "firstNote": "{model, select, photo {Jatorrizko firmwarea abiarazteko, aktibatu Hold etengailua abiarazten ari den bitartean.} other {Jatorrizko firmwarea abiarazteko, adibidez bideorako, aktibatu Hold etengailua abiarazten ari den bitartean.}}",
   "rewritten": "{n, plural, one {Fitxategi # bi aldiz idatzi da: lehen kopia ez zen berdin irakurtzen.} other {# fitxategi bi aldiz idatzi dira: lehen kopia ez zen berdin irakurtzen.}}",
   "gamesMissing": "Fitxategi hauek ez dakarte joko gehigarririk; beraz, jokoak zeuden bezala utzi dira.",
@@ -233,9 +254,29 @@ I18N.add("eu", {
     "windows": "iPod hau ez dago Windows-erako formateatuta"
    },
    "text": {
-    "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Aldatzeak iPoda ezabatzen du: README-k azaltzen du nola. Ez da ezer aldatu.",
+    "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Itzuli atzera eta aukeratu Ezabatu eta instalatu RockWheel… aldatzeko. Ez da ezer aldatu.",
     "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Ez da ezer aldatu."
    }
+  },
+  "erase_failed": {
+   "head": "Ezin izan da iPod-a ezabatu",
+   "text": "Formatu berria ez da idatzi, beraz RockWheel-ek zaharra itzuli du: iPod-a lehen bezala dago, Mac-erako formateatuta eta zure musikarekin. Konektatu berriro eta saiatu berriro."
+  },
+  "erase_half": {
+   "head": "iPod-a erdi ezabatuta geratu da",
+   "text": "Bere diskoak ez du orain formatu bat ere oso. Leheneratu Finder-en: hautatu iPod-a eta egin klik Leheneratu iPod-a aukeran; horrela Apple-ren softwarea eta Mac formatua berreskuratuko ditu. Gero exekutatu berriro RockWheel. Finder-ek iPod-a ikusten ez badu, jarri lehenik disko moduan: eutsi Menu eta Select berrabiarazi arte, gero Select eta Play."
+  },
+  "format_failed": {
+   "head": "Ezin izan da iPod-a formateatu",
+   "text": "Ezabatuta dago, eta musikaren bolumen berria ezin izan da idatzi. Leheneratu Finder-en: hautatu iPod-a eta egin klik Leheneratu iPod-a aukeran. Gero exekutatu berriro RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "Mac-ak ez du iPod-aren formatu berria ikusi",
+   "text": "iPod-a ezabatuta eta Windows-erako formateatuta dago, eta Apple-ren softwarea oraindik abiarazten da bertan. Deskonektatu, konektatu berriro eta exekutatu RockWheel: instalazioak hortik jarraituko du. RockWheel instalatuta dagoenean, sinkronizatu iPod-a Finder-ekin musika berreskuratzeko."
+  },
+  "convert_refused": {
+   "head": "RockWheel-ek ezin du iPod honen formatua aldatu",
+   "text": "Bere diskoa ez dago RockWheel-ek espero bezala banatuta, beraz ez da ezer ezabatu. Kopiatu txostena issue baterako."
   },
   "other_model": {
    "head": "iPod honek beste erreproduzitzaile baterako firmwarea du",
@@ -335,7 +376,11 @@ I18N.add("eu", {
   "generic": {
    "head": "Zerbait gaizki joan da",
    "text": "Kopiatu txostena arazo bat jakinarazteko."
-  }
+  },
+  "afterErase": "iPod-a ezabatuta dago eta orain Windows formatua du; Apple-ren softwarea oraindik abiarazten da bertan. Sakatu Jarraitu RockWheel instalatzeko. Instalatuta dagoenean, sinkronizatu iPod-a Finder-ekin musika berreskuratzeko.",
+  "erasedNote": "iPod-a ezabatuta dago jada eta Windows formatua du: RockWheel instalatuta dagoenean, sinkronizatu Finder-ekin musika berreskuratzeko.",
+  "nothingChanged": "Ez da ezer aldatu.",
+  "cancelledHead": "Pasahitzaren leihoa bertan behera utzi da"
  },
  "stopped": {
   "head": "Geldituta",
@@ -551,8 +596,10 @@ I18N.add("eu", {
   "prompt_check": "RockWheel-ek zure iPodaren diskoa irakurri nahi du, zein firmware abiarazten duen ikusteko.",
   "prompt_install": "RockWheel-ek zure iPodaren diskoa egiaztatu eta RockWheel abiarazteko prestatu nahi du.",
   "prompt_prepare": "RockWheel-ek zure iPodaren diskoa RockWheel abiarazteko prestatu nahi du.",
+  "prompt_convert": "RockWheel-ek zure iPod-aren diskoa ezabatu, Windows-erako formateatu eta RockWheel abiarazteko prestatu nahi du.",
   "prompt_admin_read": "RockWheel-ek zure iPodaren diskoa zuzenean irakurri nahi du.",
   "prompt_admin_prepare": "RockWheel-ek zure iPodaren diskoa RockWheel abiarazteko prestatu nahi du.",
+  "prompt_admin_convert": "RockWheel-ek zure iPod-aren diskoa ezabatu eta Windows-erako formateatu nahi du.",
   "picker_title": "Aukeratu RockWheel bertsio baten karpeta, edo rockbox.zip duen konpilazio-karpeta bat",
   "plist_apple_events": "RockWheel-ek zure zerrenden karpetak Music aplikaziotik irakurtzen ditu, zure iPodean erakusteko.",
   "plist_removable_volumes": "RockWheel-ek irakurtzen du bere firmwarearen zein bertsio dagoen zure iPodean.",

@@ -21,13 +21,26 @@ I18N.add("eo", {
   "windows": "Ĉi tiu iPod ne estas formatita por Windows"
  },
  "macText": {
-  "mac": "RockWheel bezonas la formaton de Windows (FAT32). Por ŝanĝi la formaton, oni devas viŝi la iPod-on: unue sinkronigu ĝin; la README klarigas la ceteron.",
+  "mac": "RockWheel bezonas la formaton de Windows (FAT32). La ŝanĝo forviŝas ĉion en la iPod; kiam RockWheel estos instalita, sinkronigo kun Finder redonos vian muzikon.",
   "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Unue sinkronigu ĝin, poste instalu RockWheel."
  },
- "macLink": "Kiel ŝanĝi la formaton",
+ "eraseHint": "Nenio estas forviŝita, ĝis vi tajpos ERASE en la sekva ekrano.",
+ "erase": {
+  "head": "Ĉu forviŝi ĉi tiun iPod por RockWheel?",
+  "text": "{name, select, none {Ŝanĝi la iPod al la formato de Windows (FAT32) forviŝas ĉion en ĝi: muzikon, fotojn, podkastojn kaj ĉiujn dosierojn, kiujn vi tenas en ĝi.} other {Ŝanĝi „{name}“ al la formato de Windows (FAT32) forviŝas ĉion en ĝi: muzikon, fotojn, podkastojn kaj ĉiujn dosierojn, kiujn vi tenas en ĝi.}}",
+  "steps": [
+   "Unue sinkronigu ĝin kun Finder: nur tiel ludoj kaj taksoj ekde la lasta sinkronigo atingas vian Mac.",
+   "Kiam RockWheel estos instalita, sinkronigu ĝin denove: via muziko revenas el la Mac. Fotoj kaj dosieroj, kiuj estas nur en la iPod, ne revenas."
+  ],
+  "stays": "{model, select, photo {La programaro de Apple restas en la iPod photo, apud RockWheel.} other {La programaro de Apple restas en la iPod Video, apud RockWheel.}}",
+  "label": "Tajpu ERASE por konfirmi",
+  "note": "macOS petas vian pasvorton antaŭ ol io ajn estas forviŝita. Tenu la iPod konektita, ĝis RockWheel diros, ke ĝi finis.",
+  "cancel": "Nuligi",
+  "button": "Forviŝi kaj instali"
+ },
  "noVolumeHead": "La muzika volumo de la iPod mankas",
  "noVolumeText": {
-  "mac": "La Mac vidas la iPod-on, sed ne surmetis ĝian muzikan volumon. Atendu momenton, aŭ malkonektu ĝin kaj rekonektu.",
+  "mac": "La Mac vidas la iPod-on, sed ne surmetis ĝian muzikan volumon. Atendu momenton, aŭ malkonektu ĝin kaj rekonektu. Se ĝi ankoraŭ ne aperas, ekzemple post nefinita forviŝo, restarigu la iPod en Finder: elektu ĝin kaj alklaku Restarigi iPod.",
   "windows": "Windows vidas la iPod-on, sed donis al ĝi neniun diskliteron. Eble ĝi estas formatita por Mac: «Kontroli iPod-on» diros."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("eo", {
   "install": "Instali RockWheel {to}",
   "update": "Ĝisdatigi al {to}",
   "reinstall": "Reinstali {version}",
-  "finish": "Fini la ĝisdatigon al {to}"
+  "finish": "Fini la ĝisdatigon al {to}",
+  "erase": "Forviŝi kaj instali RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS petas vian pasvorton por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion.",
@@ -135,6 +149,12 @@ I18N.add("eo", {
    "doneNote": "{model, select, photo {iPod photo, preta por la ĝisdatigo} other {iPod Video, preta por la ĝisdatigo}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, preta por RockWheel} other {iPod Video, preta por RockWheel}}"
   },
+  "erase": {
+   "now": "Forviŝado de la iPod kaj formatado por Windows",
+   "nowNote": "Ne malkonektu la iPod",
+   "done": "Forviŝita kaj formatita por Windows",
+   "checked": "{model, select, photo {iPod photo, formatita por Mac} other {iPod Video, formatita por Mac}}"
+  },
   "prepare": {
    "now": "Preparante la iPod-on por startigi RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("eo", {
     "Malkonektu ĝin. La biblioteko ŝargiĝas, dum la progresbreto moviĝas."
    ]
   },
+  "convertedStep": "Rekonektu ĝin. Ĝi aperas en Finder kiel iPod: sinkronigu ĝin tie, kaj via muziko revenas el via Mac. Ne elektu Restarigi en Finder: tio viŝas la iPod-on kaj forigas RockWheel.",
   "firstNote": "{model, select, photo {Por anstataŭe startigi la originalan mikroprogramon, ŝaltu la ŝaltilon Hold dum ĝi startas.} other {Por anstataŭe startigi la originalan mikroprogramon, ekzemple por video, ŝaltu la ŝaltilon Hold dum ĝi startas.}}",
   "rewritten": "{n, plural, one {# dosiero estis skribita dufoje: la unua kopio ne relegiĝis same.} other {# dosieroj estis skribitaj dufoje: la unua kopio ne relegiĝis same.}}",
   "gamesMissing": "Ĉi tiuj dosieroj ne havas la kromajn ludojn, do la ludoj restis kiel ili estis.",
@@ -233,9 +254,29 @@ I18N.add("eo", {
     "windows": "Ĉi tiu iPod ne estas formatita por Windows"
    },
    "text": {
-    "mac": "RockWheel bezonas la formaton de Windows (FAT32). Ŝanĝi ĝin viŝas la iPod-on: la README klarigas kiel. Nenio ŝanĝiĝis.",
+    "mac": "RockWheel bezonas la formaton de Windows (FAT32). Reiru kaj elektu Forviŝi kaj instali RockWheel… por ŝanĝi ĝin. Nenio estis ŝanĝita.",
     "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Nenio ŝanĝiĝis."
    }
+  },
+  "erase_failed": {
+   "head": "La iPod ne povis esti forviŝita",
+   "text": "La nova formato ne estis skribita, do RockWheel remetis la malnovan: la iPod estas kiel antaŭe, formatita por Mac, kun via muziko. Rekonektu ĝin kaj reprovu."
+  },
+  "erase_half": {
+   "head": "La iPod restis duone forviŝita",
+   "text": "Ĝia disko nun havas neniun el la formatoj tutan. Restarigu ĝin en Finder: elektu la iPod kaj alklaku Restarigi iPod, kio redonas al ĝi la programaron de Apple kaj la formaton de Mac. Poste rulu RockWheel denove. Se Finder ne vidas la iPod, unue metu ĝin en diskan reĝimon: tenu Menu kaj Select ĝis ĝi rekomenciĝos, poste Select kaj Play."
+  },
+  "format_failed": {
+   "head": "La iPod ne povis esti formatita",
+   "text": "Ĝi estas forviŝita, kaj ĝia nova muzika volumo ne povis esti skribita. Restarigu ĝin en Finder: elektu la iPod kaj alklaku Restarigi iPod. Poste rulu RockWheel denove."
+  },
+  "erase_not_seen": {
+   "head": "La Mac ne vidis la novan formaton de la iPod",
+   "text": "La iPod estas forviŝita kaj formatita por Windows, kaj la programaro de Apple ankoraŭ startas en ĝi. Malkonektu ĝin, rekonektu ĝin kaj rulu RockWheel: la instalado daŭras de tie. Kiam RockWheel estos instalita, sinkronigu la iPod kun Finder por rehavi vian muzikon."
+  },
+  "convert_refused": {
+   "head": "RockWheel ne povas ŝanĝi la formaton de ĉi tiu iPod",
+   "text": "Ĝia disko ne estas dividita kiel RockWheel atendas, do nenio estis forviŝita. Kopiu la raporton por issue."
   },
   "other_model": {
    "head": "Ĉi tiu iPod havas mikroprogramon por alia ludilo",
@@ -335,7 +376,11 @@ I18N.add("eo", {
   "generic": {
    "head": "Io misfunkciis",
    "text": "Kopiu la raporton por cimraporto."
-  }
+  },
+  "afterErase": "La iPod estas forviŝita kaj nun havas la formaton de Windows; la programaro de Apple ankoraŭ startas en ĝi. Premu Daŭrigi por instali RockWheel. Kiam ĝi estos instalita, sinkronigu la iPod kun Finder por rehavi vian muzikon.",
+  "erasedNote": "La iPod jam estas forviŝita kaj havas la formaton de Windows: kiam RockWheel estos instalita, sinkronigu ĝin kun Finder por rehavi vian muzikon.",
+  "nothingChanged": "Nenio ŝanĝiĝis.",
+  "cancelledHead": "La pasvorta dialogo estis nuligita"
  },
  "stopped": {
   "head": "Haltigita",
@@ -551,8 +596,10 @@ I18N.add("eo", {
   "prompt_check": "RockWheel volas legi la diskon de via iPod, por vidi, kiun mikroprogramon ĝi startigas.",
   "prompt_install": "RockWheel volas kontroli la diskon de via iPod kaj prepari ĝin por startigi RockWheel.",
   "prompt_prepare": "RockWheel volas prepari la diskon de via iPod por startigi RockWheel.",
+  "prompt_convert": "RockWheel volas forviŝi la diskon de via iPod, formati ĝin por Windows kaj pretigi ĝin por starti RockWheel.",
   "prompt_admin_read": "RockWheel volas rekte legi la diskon de via iPod.",
   "prompt_admin_prepare": "RockWheel volas prepari la diskon de via iPod por startigi RockWheel.",
+  "prompt_admin_convert": "RockWheel volas forviŝi la diskon de via iPod kaj formati ĝin por Windows.",
   "picker_title": "Elektu dosierujon de eldono de RockWheel, aŭ konstruan dosierujon kun rockbox.zip",
   "plist_apple_events": "RockWheel legas viajn dosierujojn de ludlistoj el Music, por montri ilin sur via iPod.",
   "plist_removable_volumes": "RockWheel legas, kiu versio de ĝia mikroprogramo estas sur via iPod.",

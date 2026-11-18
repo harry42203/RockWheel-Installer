@@ -6,6 +6,8 @@
 //!   rw-helper inspect PhysicalDrive2          (Windows; or just 2)
 //!   rw-helper add-bootloader PhysicalDrive2   (Windows; a Mac where authopen
 //!                                              can't write)
+//!   rw-helper convert disk4 <identity>        (a Mac where authopen can't
+//!                                              write)
 //!
 //! It takes an action and a disk number (and, for add-bootloader, the music
 //! volume's serial number), nothing else, and writes its report as
@@ -24,6 +26,11 @@
 //!   write on a Mac. Before that it settles a backup of the app's whose write
 //!   didn't finish, when the app put one in the launch folder (`pending/`),
 //!   as a Mac's next run does. It runs no ipodpatcher.
+//! - `convert` (Mac) converts a Mac-formatted iPod to FAT32 with
+//!   rw_core::convert on its own descriptor, as the app's own conversion
+//!   does: only the disk whose plan has the identity the app gave (what the
+//!   app read before the person typed ERASE), the bootloader's write checked
+//!   to follow, the table read back and put back, the format read back.
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
@@ -64,11 +71,13 @@ fn main() -> ExitCode {
     let report = match action {
         Action::Inspect => inspect(disk),
         Action::AddBootloader { serial } => add_bootloader(disk, serial),
+        Action::Convert { identity } => convert(disk, identity),
     };
     let ok = report.refused.is_none()
         && report.patcher.error.is_none()
         && report.direct.error.is_none()
-        && report.write.as_ref().is_none_or(|w| w.outcome == "written" || w.outcome == "kept");
+        && report.write.as_ref().is_none_or(|w| w.outcome == "written" || w.outcome == "kept")
+        && report.convert.as_ref().is_none_or(|c| c.outcome == "converted");
     if let Err(e) = write_report(&report) {
         eprintln!("rw-helper: couldn't write {RESULT_FILE}: {e}");
         return ExitCode::from(4);
@@ -268,6 +277,85 @@ fn add_bootloader(disk: Disk, serial: u32) -> Report {
     report
 }
 
+/// A Mac-formatted iPod to FAT32, by rw_core::convert on the raw device
+/// opened here:
+/// 1. the disk is one discovery calls an external iPod;
+/// 2. its plan (a map rw_core::convert takes, a Video or a photo) has the
+///    identity the app gave: the same map and HFS+ volume the app read;
+/// 3. the bootloader built in for its model would follow on the converted
+///    disk (Apple's latest firmware, room, OSOS's checksum);
+/// 4. the write: the identity again, the table (read back; put back if it
+///    doesn't take), the format (read back).
+///
+/// The app unmounts the disk's volumes first; it asks for this only after
+/// the person typed ERASE.
+fn convert(disk: Disk, identity: [u8; 32]) -> Report {
+    use rw_core::convert::{self, WriteError};
+    use rw_core::inspect::ConvertOutcome;
+    let mut report = new_report(Action::Convert { identity }, &disk);
+    if !check_disk(&mut report, &disk) {
+        return report;
+    }
+    let said = |report: &mut Report, outcome: &str, detail: String| {
+        report.convert = Some(ConvertOutcome { outcome: outcome.into(), detail: Some(detail) });
+    };
+    let mut dev = match device::RawDisk::open_rw(&disk) {
+        Ok(d) => d,
+        Err(e) => {
+            said(&mut report, not_opened(&e), format!("couldn't open {} for writing: {e}", disk.raw_device_path()));
+            return report;
+        }
+    };
+    let (sector, bytes) = (dev.sector_size(), dev.bytes());
+    let plan = match convert::plan(&mut dev, sector, bytes) {
+        Ok(p) => p,
+        Err(e) => {
+            said(&mut report, "refused_layout", format!("the disk isn't one to convert: {e}"));
+            return report;
+        }
+    };
+    let hex: String = identity.iter().map(|b| format!("{b:02x}")).collect();
+    if plan.identity() != hex {
+        report.convert = Some(ConvertOutcome { outcome: "not_the_same_disk".into(), detail: Some("the disk reads otherwise than the app read it".into()) });
+        return report;
+    }
+    let boot = match rw_core::bootloaders::embedded(plan.model).map(bootwrite::known_file) {
+        Some(Ok(b)) => Some(b),
+        Some(Err(e)) => {
+            said(&mut report, "refused_bootloader", format!("the built-in bootloader: {e}"));
+            return report;
+        }
+        None => None,
+    };
+    if let Err(e) = convert::follows(&mut dev, &plan, boot.as_ref()) {
+        said(&mut report, "refused_bootloader", format!("the bootloader couldn't follow: {e}"));
+        return report;
+    }
+    let r = convert::write(&mut dev, &plan, bytes, &convert::Clock::now(), &mut |_, _| {});
+    let (outcome, detail) = match r {
+        Ok(()) => ("converted", None),
+        Err(e @ WriteError::NotTheSameDisk(_)) => ("not_the_same_disk", Some(e.to_string())),
+        Err(e @ WriteError::TableRestored(_)) => ("table_restored", Some(e.to_string())),
+        Err(e @ WriteError::TableHalf(_)) => ("table_half", Some(e.to_string())),
+        Err(e @ WriteError::Format(_)) => ("format_failed", Some(e.to_string())),
+    };
+    report.convert = Some(ConvertOutcome { outcome: outcome.into(), detail });
+    drop(dev);
+    report.direct = read_direct(&disk);
+    report
+}
+
+/// The outcome of a disk the conversion couldn't open for writing, nothing
+/// written: "busy" when a volume of it was mounted again meanwhile (EBUSY),
+/// else "not_opened"
+fn not_opened(e: &std::io::Error) -> &'static str {
+    if e.kind() == std::io::ErrorKind::ResourceBusy {
+        "busy"
+    } else {
+        "not_opened"
+    }
+}
+
 /// `ipodpatcher <disk> <args>`, as install.sh and install.ps1 run it
 fn run_patcher(disk: &Disk, args: &[&str], timeout: Option<Duration>) -> PatcherRun {
     let mut run = PatcherRun::default();
@@ -365,4 +453,22 @@ fn read_direct(disk: &Disk) -> DirectRead {
         Err(e) => direct.error = Some(e.to_string()),
     }
     direct
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+
+    /// A disk the conversion couldn't open is never told as a disk laid out
+    /// otherwise: EBUSY (a volume mounted again during the password dialog)
+    /// is "busy", any other error "not_opened"; the app makes them its
+    /// unmount and check_failed failures (prepare.rs)
+    #[test]
+    fn a_disk_it_couldn_t_open() {
+        use std::io::Error;
+        assert_eq!(not_opened(&Error::from_raw_os_error(16)), "busy"); // EBUSY
+        assert_eq!(not_opened(&Error::from_raw_os_error(13)), "not_opened"); // EACCES
+        assert_eq!(not_opened(&Error::from_raw_os_error(2)), "not_opened"); // ENOENT
+        assert_eq!(not_opened(&Error::from_raw_os_error(1)), "not_opened"); // EPERM
+    }
 }

@@ -21,13 +21,26 @@ I18N.add("tr", {
   "windows": "Bu iPod Windows için biçimlendirilmemiş"
  },
  "macText": {
-  "mac": "RockWheel Windows biçimine (FAT32) gereksinim duyar. Biçimi değiştirmek için iPod'un silinmesi gerekir: önce eşzamanlayın; gerisini README açıklıyor.",
+  "mac": "RockWheel'in Windows biçimine (FAT32) ihtiyacı var. Bu değişiklik iPod'daki her şeyi siler; RockWheel yüklendiğinde Finder ile bir eşzamanlama müziğinizi geri getirir.",
   "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Önce eşzamanlayın, sonra RockWheel'i yükleyin."
  },
- "macLink": "Biçim nasıl değiştirilir",
+ "eraseHint": "Sonraki ekranda ERASE yazana kadar hiçbir şey silinmez.",
+ "erase": {
+  "head": "Bu iPod RockWheel için silinsin mi?",
+  "text": "{name, select, none {iPod'u Windows biçimine (FAT32) geçirmek üzerindeki her şeyi siler: müzik, fotoğraflar, podcast'ler ve üzerinde tuttuğunuz tüm dosyalar.} other {“{name}” aygıtını Windows biçimine (FAT32) geçirmek üzerindeki her şeyi siler: müzik, fotoğraflar, podcast'ler ve üzerinde tuttuğunuz tüm dosyalar.}}",
+  "steps": [
+   "Önce Finder ile eşzamanlayın: son eşzamanlamadan beri çalınanlar ve puanlar ancak böyle Mac'inize ulaşır.",
+   "RockWheel yüklendiğinde yeniden eşzamanlayın: müziğiniz Mac'inizden geri gelir. Yalnızca iPod'da olan fotoğraflar ve dosyalar gelmez."
+  ],
+  "stays": "{model, select, photo {Apple'ın yazılımı iPod photo üzerinde, RockWheel'in yanında kalır.} other {Apple'ın yazılımı iPod Video üzerinde, RockWheel'in yanında kalır.}}",
+  "label": "Onaylamak için ERASE yazın",
+  "note": "macOS, herhangi bir şey silinmeden önce parolanızı sorar. RockWheel bittiğini söyleyene kadar iPod'u bağlı tutun.",
+  "cancel": "Vazgeç",
+  "button": "Sil ve Yükle"
+ },
  "noVolumeHead": "iPod'un müzik birimi yok",
  "noVolumeText": {
-  "mac": "Mac iPod'u görüyor ama müzik birimini bağlamadı. Biraz bekleyin ya da çıkarıp yeniden bağlayın.",
+  "mac": "Mac iPod'u görüyor ama müzik birimini bağlamadı. Biraz bekleyin ya da çıkarıp yeniden bağlayın. Yine de görünmezse, örneğin yarım kalan bir silmeden sonra, iPod'u Finder'da geri yükleyin: seçip iPod'u Geri Yükle'yi tıklayın.",
   "windows": "Windows iPod'u görüyor ama ona sürücü harfi vermedi. Mac için biçimlendirilmiş olabilir: “iPod'u Denetle” gösterir."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("tr", {
   "install": "RockWheel {to} Yükle",
   "update": "{to} Sürümüne Güncelle",
   "reinstall": "{version} Sürümünü Yeniden Yükle",
-  "finish": "{to} Güncellemesini Bitir"
+  "finish": "{to} Güncellemesini Bitir",
+  "erase": "Sil ve RockWheel'i Yükle…"
  },
  "passwordNote": {
   "mac": "macOS, iPod'un diskini okumak için parolanızı ister. “iPod'u Denetle” hiçbir şey yazmaz.",
@@ -135,6 +149,12 @@ I18N.add("tr", {
    "doneNote": "{model, select, photo {iPod photo, güncellemeye hazır} other {iPod Video, güncellemeye hazır}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel'e hazır} other {iPod Video, RockWheel'e hazır}}"
   },
+  "erase": {
+   "now": "iPod siliniyor ve Windows için biçimlendiriliyor",
+   "nowNote": "iPod'u çıkarmayın",
+   "done": "Silindi ve Windows için biçimlendirildi",
+   "checked": "{model, select, photo {iPod photo, Mac için biçimlendirilmiş} other {iPod Video, Mac için biçimlendirilmiş}}"
+  },
   "prepare": {
    "now": "iPod RockWheel'i başlatmaya hazırlanıyor",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("tr", {
     "Kablosunu çıkarın. İlerleme çubuğu ilerlerken arşiv yüklenir."
    ]
   },
+  "convertedStep": "Yeniden bağlayın. Finder'da iPod olarak görünür: orada eşzamanlayın, müziğiniz Mac'inizden geri gelir. Finder'da Geri Yükle'yi seçmeyin: iPod'u siler ve RockWheel'i kaldırır.",
   "firstNote": "{model, select, photo {Bunun yerine orijinal yazılımı başlatmak için açılırken Hold anahtarını açın.} other {Bunun yerine orijinal yazılımı başlatmak için, örneğin video için, açılırken Hold anahtarını açın.}}",
   "rewritten": "{n, plural, one {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.} other {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.}}",
   "gamesMissing": "Bu dosyalarda ek oyunlar yok, bu yüzden oyunlar olduğu gibi bırakıldı.",
@@ -233,9 +254,29 @@ I18N.add("tr", {
     "windows": "Bu iPod Windows için biçimlendirilmemiş"
    },
    "text": {
-    "mac": "RockWheel Windows biçimine (FAT32) gereksinim duyar. Değiştirmek iPod'u siler: README nasıl yapılacağını açıklıyor. Hiçbir şey değişmedi.",
+    "mac": "RockWheel'in Windows biçimine (FAT32) ihtiyacı var. Geri dönüp değiştirmek için Sil ve RockWheel'i Yükle…'yi seçin. Hiçbir şey değişmedi.",
     "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Hiçbir şey değişmedi."
    }
+  },
+  "erase_failed": {
+   "head": "iPod silinemedi",
+   "text": "Yeni biçim yazılamadı, bu yüzden RockWheel eskisini geri koydu: iPod eskisi gibi, Mac için biçimlendirilmiş ve müziğiniz üzerinde. Yeniden bağlayıp tekrar deneyin."
+  },
+  "erase_half": {
+   "head": "iPod yarım silindi",
+   "text": "Diskinde artık iki biçimden hiçbiri tam değil. Finder'da geri yükleyin: iPod'u seçip iPod'u Geri Yükle'yi tıklayın; böylece Apple'ın yazılımını ve Mac biçimini yeniden alır. Sonra RockWheel'i yeniden çalıştırın. Finder iPod'u görmüyorsa önce disk kipine alın: yeniden başlayana kadar Menu ve Select'e, sonra Select ve Play'e basılı tutun."
+  },
+  "format_failed": {
+   "head": "iPod biçimlendirilemedi",
+   "text": "Silindi ve yeni müzik birimi yazılamadı. Finder'da geri yükleyin: iPod'u seçip iPod'u Geri Yükle'yi tıklayın. Sonra RockWheel'i yeniden çalıştırın."
+  },
+  "erase_not_seen": {
+   "head": "Mac, iPod'un yeni biçimini görmedi",
+   "text": "iPod silindi ve Windows için biçimlendirildi; Apple'ın yazılımı üzerinde hâlâ başlıyor. Çıkarıp yeniden bağlayın ve RockWheel'i çalıştırın: yükleme oradan sürer. RockWheel yüklendiğinde müziğinizi geri almak için iPod'u Finder ile eşzamanlayın."
+  },
+  "convert_refused": {
+   "head": "RockWheel bu iPod'un biçimini değiştiremiyor",
+   "text": "Diski RockWheel'in beklediği gibi bölümlenmemiş, bu yüzden hiçbir şey silinmedi. Bir issue için raporu kopyalayın."
   },
   "other_model": {
    "head": "Bu iPod'da başka bir çalar için yazılım var",
@@ -335,7 +376,11 @@ I18N.add("tr", {
   "generic": {
    "head": "Bir şeyler ters gitti",
    "text": "Sorunu bildirmek için raporu kopyalayın."
-  }
+  },
+  "afterErase": "iPod silindi ve artık Windows biçiminde; Apple'ın yazılımı üzerinde hâlâ başlıyor. RockWheel'i yüklemek için Devam'ı tıklayın. Yüklendiğinde müziğinizi geri almak için iPod'u Finder ile eşzamanlayın.",
+  "erasedNote": "iPod zaten silindi ve Windows biçiminde: RockWheel yüklendiğinde müziğinizi geri almak için Finder ile eşzamanlayın.",
+  "nothingChanged": "Hiçbir şey değişmedi.",
+  "cancelledHead": "Parola penceresi iptal edildi"
  },
  "stopped": {
   "head": "Durduruldu",
@@ -551,8 +596,10 @@ I18N.add("tr", {
   "prompt_check": "RockWheel, hangi yazılımı başlattığını görmek için iPod'unuzun diskini okumak istiyor.",
   "prompt_install": "RockWheel, iPod'unuzun diskini denetlemek ve RockWheel'i başlatmaya hazırlamak istiyor.",
   "prompt_prepare": "RockWheel, iPod'unuzun diskini RockWheel'i başlatmaya hazırlamak istiyor.",
+  "prompt_convert": "RockWheel, iPod'unuzun diskini silmek, Windows için biçimlendirmek ve RockWheel'i başlatmaya hazırlamak istiyor.",
   "prompt_admin_read": "RockWheel, iPod'unuzun diskini doğrudan okumak istiyor.",
   "prompt_admin_prepare": "RockWheel, iPod'unuzun diskini RockWheel'i başlatmaya hazırlamak istiyor.",
+  "prompt_admin_convert": "RockWheel, iPod'unuzun diskini silmek ve Windows için biçimlendirmek istiyor.",
   "picker_title": "Bir RockWheel sürüm klasörü ya da rockbox.zip içeren bir derleme klasörü seçin",
   "plist_apple_events": "RockWheel, iPod'unuzda göstermek için çalma listesi klasörlerinizi Müzik'ten okur.",
   "plist_removable_volumes": "RockWheel, iPod'unuzda yazılımının hangi sürümünün olduğunu okur.",

@@ -21,13 +21,26 @@ I18N.add("is", {
   "windows": "Þessi iPod er ekki sniðinn fyrir Windows"
  },
  "macText": {
-  "mac": "RockWheel þarf Windows-snið (FAT32). Til að skipta um snið þarf að eyða öllu af iPodnum: samstilltu hann fyrst; README útskýrir afganginn.",
+  "mac": "RockWheel þarf Windows-snið (FAT32). Skiptin eyða öllu á iPodinum; þegar RockWheel er uppsett færir samstilling við Finder þér tónlistina aftur.",
   "windows": "RockWheel þarf Windows-snið (FAT32). Endurheimtu iPodinn í iTunes á þessari tölvu: þá fær hann FAT32 og öllu er eytt af honum. Samstilltu hann fyrst og settu svo upp RockWheel."
  },
- "macLink": "Hvernig skipt er um snið",
+ "eraseHint": "Engu er eytt fyrr en þú skrifar ERASE á næsta skjá.",
+ "erase": {
+  "head": "Eyða þessum iPod fyrir RockWheel?",
+  "text": "{name, select, none {Að skipta iPodinum yfir í Windows-snið (FAT32) eyðir öllu á honum: tónlist, myndum, hlaðvörpum og öllum skrám sem þú geymir á honum.} other {Að skipta „{name}“ yfir í Windows-snið (FAT32) eyðir öllu á honum: tónlist, myndum, hlaðvörpum og öllum skrám sem þú geymir á honum.}}",
+  "steps": [
+   "Samstilltu hann fyrst við Finder: aðeins þannig komast spilanir og einkunnir frá síðustu samstillingu á Mac-tölvuna.",
+   "Þegar RockWheel er uppsett skaltu samstilla hann aftur: tónlistin kemur aftur af Mac-tölvunni. Myndir og skrár sem eru bara á iPodinum koma ekki aftur."
+  ],
+  "stays": "{model, select, photo {Hugbúnaður Apple verður áfram á iPod photo, við hlið RockWheel.} other {Hugbúnaður Apple verður áfram á iPod Video, við hlið RockWheel.}}",
+  "label": "Skrifaðu ERASE til að staðfesta",
+  "note": "macOS biður um lykilorðið þitt áður en nokkru er eytt. Hafðu iPodinn tengdan þar til RockWheel segir að það sé búið.",
+  "cancel": "Hætta við",
+  "button": "Eyða og setja upp"
+ },
  "noVolumeHead": "Tónlistardrif iPodsins vantar",
  "noVolumeText": {
-  "mac": "Mac-tölvan sér iPodinn en hefur ekki tengt tónlistardrifið hans. Bíddu aðeins, eða aftengdu hann og tengdu aftur.",
+  "mac": "Mac-tölvan sér iPodinn en hefur ekki tengt tónlistardrifið hans. Bíddu aðeins, eða aftengdu hann og tengdu aftur. Ef hann birtist samt ekki, til dæmis eftir eyðingu sem kláraðist ekki, skaltu endurheimta iPodinn í Finder: veldu hann og smelltu á Endurheimta iPod.",
   "windows": "Windows sér iPodinn en hefur ekki gefið honum drifbókstaf. Kannski er hann sniðinn fyrir Mac: „Athuga iPod“ segir til um það."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("is", {
   "install": "Setja upp RockWheel {to}",
   "update": "Uppfæra í {to}",
   "reinstall": "Setja {version} upp aftur",
-  "finish": "Ljúka uppfærslu í {to}"
+  "finish": "Ljúka uppfærslu í {to}",
+  "erase": "Eyða og setja upp RockWheel…"
  },
  "passwordNote": {
   "mac": "macOS biður um aðgangsorðið þitt til að lesa disk iPodsins. „Athuga iPod“ skrifar ekkert.",
@@ -135,6 +149,12 @@ I18N.add("is", {
    "doneNote": "{model, select, photo {iPod photo, tilbúinn fyrir uppfærsluna} other {iPod Video, tilbúinn fyrir uppfærsluna}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, tilbúinn fyrir RockWheel} other {iPod Video, tilbúinn fyrir RockWheel}}"
   },
+  "erase": {
+   "now": "Verið er að eyða iPodinum og forsníða hann fyrir Windows",
+   "nowNote": "Ekki aftengja iPodinn",
+   "done": "Eytt og forsniðið fyrir Windows",
+   "checked": "{model, select, photo {iPod photo, forsniðinn fyrir Mac} other {iPod Video, forsniðinn fyrir Mac}}"
+  },
   "prepare": {
    "now": "Undirbý iPodinn til að ræsa RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("is", {
     "Taktu hann úr sambandi. Safnið hleðst inn á meðan framvindustikan gengur."
    ]
   },
+  "convertedStep": "Tengdu hann aftur. Hann birtist í Finder sem iPod: samstilltu hann þar og tónlistin kemur aftur af Mac-tölvunni. Ekki velja Endurheimta í Finder: það eyðir öllu af iPodnum og fjarlægir RockWheel.",
   "firstNote": "{model, select, photo {Til að ræsa upprunalega fastbúnaðinn í staðinn, kveiktu á Hold-rofanum á meðan hann ræsist.} other {Til að ræsa upprunalega fastbúnaðinn í staðinn, til dæmis fyrir myndskeið, kveiktu á Hold-rofanum á meðan hann ræsist.}}",
   "rewritten": "{n, plural, one {# skrá var skrifuð tvisvar: fyrsta afritið las ekki eins til baka.} other {# skrár voru skrifaðar tvisvar: fyrsta afritið las ekki eins til baka.}}",
   "gamesMissing": "Þessar skrár eru ekki með aukaleikjunum, svo leikjunum var haldið eins og þeir voru.",
@@ -233,9 +254,29 @@ I18N.add("is", {
     "windows": "Þessi iPod er ekki sniðinn fyrir Windows"
    },
    "text": {
-    "mac": "RockWheel þarf Windows-snið (FAT32). Að skipta um það eyðir öllu af iPodnum: README útskýrir hvernig. Engu var breytt.",
+    "mac": "RockWheel þarf Windows-snið (FAT32). Farðu til baka og veldu Eyða og setja upp RockWheel… til að breyta því. Engu var breytt.",
     "windows": "RockWheel þarf Windows-snið (FAT32). Endurheimtu iPodinn í iTunes á þessari tölvu: þá fær hann FAT32 og öllu er eytt af honum. Engu var breytt."
    }
+  },
+  "erase_failed": {
+   "head": "Ekki tókst að eyða iPodinum",
+   "text": "Nýja sniðið festist ekki, svo RockWheel setti það gamla aftur: iPodinn er eins og hann var, forsniðinn fyrir Mac, með tónlistinni þinni. Tengdu hann aftur og reyndu aftur."
+  },
+  "erase_half": {
+   "head": "iPodinum var eytt til hálfs",
+   "text": "Diskurinn hans er nú með hvorugt sniðið heilt. Endurheimtu hann í Finder: veldu iPodinn og smelltu á Endurheimta iPod, þá fær hann hugbúnað Apple og Mac-snið aftur. Keyrðu svo RockWheel aftur. Ef Finder sér ekki iPodinn skaltu fyrst setja hann í diskham: haltu Menu og Select inni þar til hann endurræsist, svo Select og Play."
+  },
+  "format_failed": {
+   "head": "Ekki tókst að forsníða iPodinn",
+   "text": "Honum hefur verið eytt og ekki tókst að skrifa nýja tónlistarsvæðið hans. Endurheimtu hann í Finder: veldu iPodinn og smelltu á Endurheimta iPod. Keyrðu svo RockWheel aftur."
+  },
+  "erase_not_seen": {
+   "head": "Mac-tölvan hefur ekki séð nýja snið iPodsins",
+   "text": "iPodinum hefur verið eytt og hann forsniðinn fyrir Windows, og hugbúnaður Apple ræsist enn á honum. Aftengdu hann, tengdu hann aftur og keyrðu RockWheel: uppsetningin heldur áfram þaðan. Þegar RockWheel er uppsett skaltu samstilla iPodinn við Finder til að fá tónlistina aftur."
+  },
+  "convert_refused": {
+   "head": "RockWheel getur ekki breytt sniði þessa iPods",
+   "text": "Diskurinn hans er ekki skipulagður eins og RockWheel býst við, svo engu var eytt. Afritaðu skýrsluna fyrir issue."
   },
   "other_model": {
    "head": "Þessi iPod er með fastbúnað fyrir annan spilara",
@@ -335,7 +376,11 @@ I18N.add("is", {
   "generic": {
    "head": "Eitthvað fór úrskeiðis",
    "text": "Afritaðu skýrsluna til að tilkynna vandann."
-  }
+  },
+  "afterErase": "iPodinum hefur verið eytt og hann er nú með Windows-snið; hugbúnaður Apple ræsist enn á honum. Smelltu á Halda áfram til að setja upp RockWheel. Þegar það er uppsett skaltu samstilla iPodinn við Finder til að fá tónlistina aftur.",
+  "erasedNote": "Það er þegar búið að eyða iPodinum og hann er með Windows-snið: þegar RockWheel er uppsett skaltu samstilla hann við Finder til að fá tónlistina aftur.",
+  "nothingChanged": "Engu var breytt.",
+  "cancelledHead": "Hætt var við lykilorðsgluggann"
  },
  "stopped": {
   "head": "Stöðvað",
@@ -551,8 +596,10 @@ I18N.add("is", {
   "prompt_check": "RockWheel vill lesa disk iPodsins þíns til að sjá hvaða fastbúnað hann ræsir.",
   "prompt_install": "RockWheel vill athuga disk iPodsins þíns og undirbúa hann til að ræsa RockWheel.",
   "prompt_prepare": "RockWheel vill undirbúa disk iPodsins þíns til að ræsa RockWheel.",
+  "prompt_convert": "RockWheel vill eyða diski iPodsins, forsníða hann fyrir Windows og undirbúa hann til að ræsa RockWheel.",
   "prompt_admin_read": "RockWheel vill lesa disk iPodsins þíns beint.",
   "prompt_admin_prepare": "RockWheel vill undirbúa disk iPodsins þíns til að ræsa RockWheel.",
+  "prompt_admin_convert": "RockWheel vill eyða diski iPodsins og forsníða hann fyrir Windows.",
   "picker_title": "Veldu útgáfumöppu RockWheel, eða smíðamöppu með rockbox.zip",
   "plist_apple_events": "RockWheel les spilunarlistamöppurnar þínar úr Music til að sýna þær á iPodnum þínum.",
   "plist_removable_volumes": "RockWheel les hvaða útgáfa fastbúnaðar þess er á iPodnum þínum.",

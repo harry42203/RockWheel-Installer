@@ -21,13 +21,26 @@ I18N.add("pt-PT", {
   "windows": "Este iPod não está formatado para Windows"
  },
  "macText": {
-  "mac": "O RockWheel precisa do formato Windows (FAT32). Para mudar o formato, o iPod tem de ser apagado: sincronize-o primeiro; o README explica o resto.",
+  "mac": "O RockWheel precisa do formato do Windows (FAT32). A mudança apaga tudo no iPod; quando o RockWheel estiver instalado, uma sincronização com o Finder devolve a sua música.",
   "windows": "O RockWheel precisa do formato Windows (FAT32). Restaure o iPod no iTunes neste PC: fica em FAT32, mas é apagado. Sincronize-o primeiro e depois instale o RockWheel."
  },
- "macLink": "Como mudar o formato",
+ "eraseHint": "Nada é apagado até escrever ERASE no ecrã seguinte.",
+ "erase": {
+  "head": "Apagar este iPod para o RockWheel?",
+  "text": "{name, select, none {Passar o iPod para o formato do Windows (FAT32) apaga tudo o que contém: música, fotografias, podcasts e quaisquer ficheiros que lá guarde.} other {Passar “{name}” para o formato do Windows (FAT32) apaga tudo o que contém: música, fotografias, podcasts e quaisquer ficheiros que lá guarde.}}",
+  "steps": [
+   "Sincronize-o primeiro com o Finder: só assim as reproduções e classificações desde a última sincronização chegam ao seu Mac.",
+   "Quando o RockWheel estiver instalado, sincronize-o novamente: a sua música volta do Mac. As fotografias e os ficheiros que só estão no iPod não voltam."
+  ],
+  "stays": "{model, select, photo {O software da Apple fica no iPod photo, ao lado do RockWheel.} other {O software da Apple fica no iPod Video, ao lado do RockWheel.}}",
+  "label": "Escreva ERASE para confirmar",
+  "note": "O macOS pede a sua palavra-passe antes de apagar o que quer que seja. Mantenha o iPod ligado até o RockWheel dizer que terminou.",
+  "cancel": "Cancelar",
+  "button": "Apagar e instalar"
+ },
  "noVolumeHead": "O volume de música do iPod não está presente",
  "noVolumeText": {
-  "mac": "O Mac vê o iPod, mas não montou o volume de música. Aguarde um momento, ou desligue-o e volte a ligá-lo.",
+  "mac": "O Mac vê o iPod, mas não montou o volume de música. Aguarde um momento, ou desligue-o e volte a ligá-lo. Se mesmo assim não aparecer, por exemplo depois de um apagamento que não terminou, restaure o iPod no Finder: selecione-o e clique em Restaurar iPod.",
   "windows": "O Windows vê o iPod, mas não lhe atribuiu letra de unidade. Pode estar formatado para Mac: «Verificar iPod» dirá."
  },
  "cantReadText": {
@@ -69,7 +82,8 @@ I18N.add("pt-PT", {
   "install": "Instalar RockWheel {to}",
   "update": "Atualizar para {to}",
   "reinstall": "Reinstalar {version}",
-  "finish": "Terminar a atualização para {to}"
+  "finish": "Terminar a atualização para {to}",
+  "erase": "Apagar e instalar o RockWheel…"
  },
  "passwordNote": {
   "mac": "O macOS pede a sua palavra-passe para ler o disco do iPod. «Verificar iPod» não escreve nada.",
@@ -135,6 +149,12 @@ I18N.add("pt-PT", {
    "doneNote": "{model, select, photo {iPod photo, pronto para a atualização} other {iPod Video, pronto para a atualização}}",
    "doneNoteFirst": "{model, select, photo {iPod photo, pronto para o RockWheel} other {iPod Video, pronto para o RockWheel}}"
   },
+  "erase": {
+   "now": "A apagar o iPod e a formatá-lo para Windows",
+   "nowNote": "Não desligue o iPod",
+   "done": "Apagado e formatado para Windows",
+   "checked": "{model, select, photo {iPod photo, formatado para Mac} other {iPod Video, formatado para Mac}}"
+  },
   "prepare": {
    "now": "A preparar o iPod para arrancar o RockWheel",
    "nowNote": {
@@ -174,6 +194,7 @@ I18N.add("pt-PT", {
     "Desligue-o. A biblioteca é carregada enquanto a barra de progresso avança."
    ]
   },
+  "convertedStep": "Volte a ligá-lo. Aparece no Finder como iPod: sincronize-o aí, e a sua música volta do Mac. Não escolha Restaurar no Finder: isso apaga o iPod e remove o RockWheel.",
   "firstNote": "{model, select, photo {Para arrancar antes o firmware original, ative o interruptor Hold durante o arranque.} other {Para arrancar antes o firmware original, por exemplo para vídeo, ative o interruptor Hold durante o arranque.}}",
   "rewritten": "{n, plural, one {# ficheiro foi escrito duas vezes: a primeira cópia não foi lida igual.} many {# de ficheiros foram escritos duas vezes: a primeira cópia não foi lida igual.} other {# ficheiros foram escritos duas vezes: a primeira cópia não foi lida igual.}}",
   "gamesMissing": "Estes ficheiros não têm os jogos adicionais, por isso os jogos ficaram como estavam.",
@@ -233,9 +254,29 @@ I18N.add("pt-PT", {
     "windows": "Este iPod não está formatado para Windows"
    },
    "text": {
-    "mac": "O RockWheel precisa do formato Windows (FAT32). Mudá-lo apaga o iPod: o README explica como. Nada foi alterado.",
+    "mac": "O RockWheel precisa do formato do Windows (FAT32). Volte atrás e escolha Apagar e instalar o RockWheel… para o mudar. Nada foi alterado.",
     "windows": "O RockWheel precisa do formato Windows (FAT32). Restaure o iPod no iTunes neste PC: fica em FAT32, mas é apagado. Nada foi alterado."
    }
+  },
+  "erase_failed": {
+   "head": "Não foi possível apagar o iPod",
+   "text": "O novo formato não ficou gravado, por isso o RockWheel repôs o antigo: o iPod está como estava, formatado para Mac, com a sua música. Volte a ligá-lo e tente novamente."
+  },
+  "erase_half": {
+   "head": "O iPod ficou meio apagado",
+   "text": "O disco já não tem nenhum dos formatos completo. Restaure-o no Finder: selecione o iPod e clique em Restaurar iPod, o que lhe devolve o software da Apple e o formato Mac. Depois abra novamente o RockWheel. Se o Finder não vir o iPod, coloque-o primeiro no modo de disco: mantenha Menu e Select até reiniciar, depois Select e Play."
+  },
+  "format_failed": {
+   "head": "Não foi possível formatar o iPod",
+   "text": "Está apagado e não foi possível gravar o novo volume de música. Restaure-o no Finder: selecione o iPod e clique em Restaurar iPod. Depois abra novamente o RockWheel."
+  },
+  "erase_not_seen": {
+   "head": "O Mac não viu o novo formato do iPod",
+   "text": "O iPod está apagado e formatado para Windows, e o software da Apple continua a arrancar nele. Desligue-o, volte a ligá-lo e abra o RockWheel: a instalação continua a partir daí. Quando o RockWheel estiver instalado, sincronize o iPod com o Finder para recuperar a sua música."
+  },
+  "convert_refused": {
+   "head": "O RockWheel não consegue mudar o formato deste iPod",
+   "text": "O disco não está organizado como o RockWheel espera, por isso nada foi apagado. Copie o relatório para um issue."
   },
   "other_model": {
    "head": "Este iPod tem firmware para outro leitor",
@@ -335,7 +376,11 @@ I18N.add("pt-PT", {
   "generic": {
    "head": "Algo correu mal",
    "text": "Copie o relatório para reportar o problema."
-  }
+  },
+  "afterErase": "O iPod está apagado e tem agora o formato do Windows; o software da Apple continua a arrancar nele. Prima Continuar para instalar o RockWheel. Quando estiver instalado, sincronize o iPod com o Finder para recuperar a sua música.",
+  "erasedNote": "O iPod já está apagado e tem o formato do Windows: quando o RockWheel estiver instalado, sincronize-o com o Finder para recuperar a sua música.",
+  "nothingChanged": "Nada foi alterado.",
+  "cancelledHead": "A janela da palavra-passe foi cancelada"
  },
  "stopped": {
   "head": "Parado",
@@ -551,8 +596,10 @@ I18N.add("pt-PT", {
   "prompt_check": "O RockWheel quer ler o disco do seu iPod para ver que firmware arranca.",
   "prompt_install": "O RockWheel quer verificar o disco do seu iPod e prepará-lo para arrancar o RockWheel.",
   "prompt_prepare": "O RockWheel quer preparar o disco do seu iPod para arrancar o RockWheel.",
+  "prompt_convert": "O RockWheel quer apagar o disco do seu iPod, formatá-lo para Windows e prepará-lo para arrancar o RockWheel.",
   "prompt_admin_read": "O RockWheel quer ler diretamente o disco do seu iPod.",
   "prompt_admin_prepare": "O RockWheel quer preparar o disco do seu iPod para arrancar o RockWheel.",
+  "prompt_admin_convert": "O RockWheel quer apagar o disco do seu iPod e formatá-lo para Windows.",
   "picker_title": "Escolha a pasta de uma versão do RockWheel, ou uma pasta de compilação com o rockbox.zip",
   "plist_apple_events": "O RockWheel lê as suas pastas de listas da Música, para as mostrar no seu iPod.",
   "plist_removable_volumes": "O RockWheel lê que versão do seu firmware está no seu iPod.",
