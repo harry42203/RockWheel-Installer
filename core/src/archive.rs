@@ -179,18 +179,31 @@ impl Archive {
     }
 
     /// A firmware archive: as [`Archive::open`], and it must hold
-    /// `.rockbox/rockbox.ipod` and, if it says, be for the iPod Video
-    pub fn open_firmware(path: &Path) -> Result<Archive, ArchiveError> {
+    /// `.rockbox/rockbox.ipod` for `model`. Its rockbox-info.txt names the
+    /// target; one that names none (releases before 1.0 had it, always) is
+    /// taken for the Video only, the one model those had.
+    pub fn open_firmware(path: &Path, model: crate::model::Model) -> Result<Archive, ArchiveError> {
         let mut a = Archive::open(path)?;
         if a.entry(FIRMWARE_FILE).is_none() {
             return Err(ArchiveError::NoFirmware);
         }
-        if let Some(target) = a.info()?.and_then(|i| i.target) {
-            if target != crate::state::TARGET {
-                return Err(ArchiveError::WrongTarget(target));
-            }
+        match a.info()?.and_then(|i| i.target) {
+            Some(target) if target != model.target() => return Err(ArchiveError::WrongTarget(target)),
+            None if model != crate::model::Model::Video => return Err(ArchiveError::WrongTarget(String::new())),
+            _ => {}
         }
         Ok(a)
+    }
+
+    /// The model a firmware archive is for, by its rockbox-info.txt (none:
+    /// the Video's, as [`Archive::open_firmware`] takes it); `None` for
+    /// another player's
+    pub fn firmware_model(path: &Path) -> Result<Option<crate::model::Model>, ArchiveError> {
+        let mut a = Archive::open(path)?;
+        Ok(match a.info()?.and_then(|i| i.target) {
+            Some(t) => crate::model::Model::from_target(&t),
+            None => Some(crate::model::Model::Video),
+        })
     }
 
     pub fn path(&self) -> &Path {
@@ -453,7 +466,7 @@ mod tests {
         let dir = scratch("fw");
         let p = dir.join("rockbox.zip");
         std::fs::write(&p, firmware("1.4.1", 3)).unwrap();
-        let mut a = Archive::open_firmware(&p).unwrap();
+        let mut a = Archive::open_firmware(&p, crate::model::Model::Video).unwrap();
         assert_eq!(a.files().len(), 7);
         assert!(a.dirs().contains(&".rockbox/codecs".to_string()));
         assert_eq!(a.info().unwrap().unwrap().version.as_deref(), Some("1.4.1"));
@@ -487,7 +500,7 @@ mod tests {
         }
         let p = dir.join("nofw.zip");
         std::fs::write(&p, make(&[Item { name: ".rockbox/a", data: b"x" }])).unwrap();
-        assert_eq!(Archive::open_firmware(&p).unwrap_err(), ArchiveError::NoFirmware);
+        assert_eq!(Archive::open_firmware(&p, crate::model::Model::Video).unwrap_err(), ArchiveError::NoFirmware);
         let p = dir.join("nano.zip");
         std::fs::write(
             &p,
@@ -497,7 +510,7 @@ mod tests {
             ]),
         )
         .unwrap();
-        assert_eq!(Archive::open_firmware(&p).unwrap_err(), ArchiveError::WrongTarget("ipodnano2g".into()));
+        assert_eq!(Archive::open_firmware(&p, crate::model::Model::Video).unwrap_err(), ArchiveError::WrongTarget("ipodnano2g".into()));
         let p = dir.join("junk.zip");
         std::fs::write(&p, b"not a zip at all").unwrap();
         assert!(matches!(Archive::open(&p), Err(ArchiveError::Damaged(_))));

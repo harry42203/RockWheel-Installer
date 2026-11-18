@@ -5,7 +5,6 @@ I18N.add("lv", {
  "checkButton": "Pārbaudīt iPod",
  "checking": "Pārbauda…",
  "fromFolder": "Instalēt no mapes…",
- "optionsLink": "Opcijas…",
  "footChecks": "Atverot meklē jaunas versijas",
  "about": "Par",
  "download": "Lejupielāde {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("lv", {
   "development_build": "Izstrādes versija: tai pašai par sevi netiek piedāvāta neviena versija.",
   "unknown_version": "RockWheel, bet tā versiju nevar nolasīt.",
   "no_release": "",
-  "not_supported": "Šis iPod netiek atbalstīts: RockWheel darbojas tikai iPod Video (5. un 5,5. paaudze).",
+  "not_supported": "Šis iPod netiek atbalstīts: RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo.",
+  "no_build": "Jaunākajā versijā {version} nav RockWheel šim iPod.",
   "finish": "Atjaunināšana uz {to} netika pabeigta. Līdz tam iPod palaiž savu iepriekšējo versiju."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("lv", {
   "refused": "Atteikts"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Cits iPod (modelis {number})",
  "formatWin": "Windows (FAT32), “winpod”",
  "formatMac": "Mac (HFS+), “macpod”",
@@ -131,8 +132,8 @@ I18N.add("lv", {
     "windows": "Windows prasa atļauju"
    },
    "done": "iPod pārbaudīts",
-   "doneNote": "iPod Video, gatavs atjaunināšanai",
-   "doneNoteFirst": "iPod Video, gatavs RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, gatavs atjaunināšanai} other {iPod Video, gatavs atjaunināšanai}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, gatavs RockWheel} other {iPod Video, gatavs RockWheel}}"
   },
   "prepare": {
    "now": "Sagatavo iPod RockWheel palaišanai",
@@ -160,14 +161,6 @@ I18N.add("lv", {
    "mac": "iPod ir izgrūsts.",
    "windows": "iPod ir droši noņemts."
   },
-  "busy": {
-   "mac": "{by, select, none {iPod neizdevās izgrūst. Izgrūdiet to programmā Finder, pirms atvienojat.} other {iPod neizdevās izgrūst: to izmanto {by}. Izgrūdiet to programmā Finder, pirms atvienojat.}}",
-   "windows": "{by, select, none {iPod neizdevās droši noņemt. Noņemiet to failu pārlūkā, pirms atvienojat.} other {iPod neizdevās droši noņemt: to izmanto {by}. Noņemiet to failu pārlūkā, pirms atvienojat.}}"
-  },
-  "notEjected": {
-   "mac": "Izgrūdiet iPod programmā Finder, pirms atvienojat.",
-   "windows": "Droši noņemiet iPod failu pārlūkā, pirms atvienojat."
-  },
   "next": "Atvienojiet iPod. Tas pats restartēsies ar {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("lv", {
     "Atvienojiet to. Bibliotēka ielādējas, kamēr virzās progresa josla."
    ]
   },
-  "firstNote": "Lai tā vietā palaistu oriģinālo programmaparatūru, piemēram, video skatīšanai, palaišanas laikā ieslēdziet slēdzi Hold.",
+  "firstNote": "{model, select, photo {Lai tā vietā palaistu oriģinālo programmaparatūru, palaišanas laikā ieslēdziet slēdzi Hold.} other {Lai tā vietā palaistu oriģinālo programmaparatūru, piemēram, video skatīšanai, palaišanas laikā ieslēdziet slēdzi Hold.}}",
   "rewritten": "{n, plural, zero {# faili tika ierakstīti divreiz: pirmā kopija netika nolasīta tāpat.} one {# fails tika ierakstīts divreiz: pirmā kopija netika nolasīta tāpat.} other {# faili tika ierakstīti divreiz: pirmā kopija netika nolasīta tāpat.}}",
   "gamesMissing": "Šajos failos nav papildu spēļu, tāpēc spēles palika, kā bija.",
   "button": "Gatavs"
@@ -207,12 +200,16 @@ I18N.add("lv", {
    "text": "Versijas sāknēšanas ielādētājs nav neviens no tiem, ko šī lietotne zina. Nekas netika nokopēts."
   },
   "missing": {
-   "head": "rockbox.zip nav šajā mapē",
+   "head": "Šajā mapē nav RockWheel šim iPod",
    "text": "Izvēlieties RockWheel versijas mapi vai būvējuma mapi, kurā ir rockbox.zip."
+  },
+  "no_build": {
+   "head": "Šajā versijā nav RockWheel šim iPod",
+   "text": "Instalējiet no mapes, kurā ir RockWheel šim iPod, vai gaidiet versiju, kurā tas ir. Nekas netika mainīts."
   },
   "archive": {
    "head": "Failus nevar nolasīt",
-   "text": "rockbox.zip ir bojāts vai nav RockWheel ierīcei iPod Video. Nekas netika nokopēts."
+   "text": "Programmaparatūras arhīvs ir bojāts vai nav RockWheel šim iPod. Nekas netika nokopēts."
   },
   "files": {
    "head": "Failus nevar nolasīt",
@@ -242,11 +239,18 @@ I18N.add("lv", {
   },
   "other_model": {
    "head": "Šajā iPod ir programmaparatūra citam atskaņotājam",
-   "text": "RockWheel darbojas tikai iPod Video (5. un 5,5. paaudze)."
+   "text": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo."
   },
-  "not_video": {
-   "head": "Šis nav iPod Video",
-   "text": "RockWheel darbojas tikai iPod Video (5. un 5,5. paaudze). Nekas netika mainīts."
+  "not_supported": {
+   "head": "Šis iPod netiek atbalstīts",
+   "text": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo. Nekas netika mainīts."
+  },
+  "old_firmware": {
+   "head": "Šim iPod vispirms vajadzīga Apple jaunākā programmatūra",
+   "text": {
+    "mac": "Tajā ir Apple programmatūra {has}, bet RockWheel vajag {needs}. Atlasiet iPod programmā Finder un noklikšķiniet uz Atjaunināt, nevis Atjaunot: atjaunināšana saglabā jūsu mūziku. Pēc tam vēlreiz palaidiet RockWheel. Nekas netika mainīts.",
+    "windows": "Tajā ir Apple programmatūra {has}, bet RockWheel vajag {needs}. Atlasiet iPod programmā iTunes un noklikšķiniet uz Atjaunināt, nevis Atjaunot: atjaunināšana saglabā jūsu mūziku. Pēc tam vēlreiz palaidiet RockWheel. Nekas netika mainīts."
+   }
   },
   "unreadable": {
    "head": "iPod nevar nolasīt",
@@ -258,7 +262,7 @@ I18N.add("lv", {
   },
   "no_bootloader_file": {
    "head": "Ar šiem failiem nevar sagatavot jaunu iPod",
-   "text": "Pirmajai instalēšanai vajadzīgs versijas fails bootloader-ipodvideo.ipod. Izvēlieties versijas mapi vai instalējiet jaunāko versiju. Nekas netika mainīts."
+   "text": "Pirmajai instalēšanai vajadzīgs versijas sāknēšanas ielādētājs šim iPod. Izvēlieties versijas mapi vai instalējiet jaunāko versiju. Nekas netika mainīts."
   },
   "no_room_bootloader": {
    "head": "iPod programmaparatūrā nav vietas RockWheel startam",
@@ -282,10 +286,7 @@ I18N.add("lv", {
   },
   "restore_failed": {
    "head": "iPod palika pussagatavots",
-   "text": {
-    "mac": "RockWheel saglabāja šajā datorā to, ko mainīja. Pievienojiet iPod vēlreiz un nospiediet Turpināt: vispirms tas pabeidz vai atsauc izmaiņu. Ja iPod pa to laiku nestartējas, tā diska režīms joprojām darbojas: restartēšanas laikā turiet nospiestu vidējo pogu un Play.",
-    "windows": "Pievienojiet iPod vēlreiz un nospiediet Turpināt: RockWheel to sagatavo no jauna no sākuma. Ja iPod pa to laiku nestartējas, tā diska režīms joprojām darbojas: restartēšanas laikā turiet nospiestu vidējo pogu un Play."
-   }
+   "text": "RockWheel saglabāja šajā datorā to, ko mainīja. Pievienojiet iPod vēlreiz un nospiediet Turpināt: vispirms tas pabeidz vai atsauc izmaiņu. Ja iPod pa to laiku nestartējas, tā diska režīms joprojām darbojas: restartēšanas laikā turiet nospiestu vidējo pogu un Play."
   },
   "backup_copy": {
    "head": "RockWheel nevarēja saglabāt savu rezerves kopiju",
@@ -362,13 +363,13 @@ I18N.add("lv", {
  },
  "options": {
   "head": "Opcijas",
-  "done": "Gatavs",
   "games": {
    "title": "Papildu spēles",
    "text": "Astoņas Rockbox spēles sadaļā Papildiespējas › Spēles, atjauninātas ar katru atjauninājumu.",
    "pendingOn": "Papildu spēles tiek pievienotas, kad instalējat vai atjauninājat.",
    "pendingOff": "Papildu spēles tiek noņemtas, kad instalējat vai atjauninājat.",
-   "noIpod": "Lai izvēlētos, pievienojiet iPod."
+   "noIpod": "Lai izvēlētos, pievienojiet iPod.",
+   "noGames": "Jaunākajā versijā nav papildu spēļu šim iPod."
   },
   "folders": {
    "title": "Atskaņošanas sarakstu mapes",
@@ -576,5 +577,31 @@ I18N.add("lv", {
   "menu_minimize": "Minimizēt",
   "menu_zoom": "Tālummaiņa",
   "menu_help": "Palīdzība"
+ },
+ "eject": {
+  "button": "Izgrūst iPod",
+  "label": "Izgrūst iPod",
+  "ejecting": {
+   "mac": "Izgrūž…",
+   "windows": "Droši noņem…"
+  },
+  "head": {
+   "mac": "iPod ir izgrūsts",
+   "windows": "iPod ir droši noņemts"
+  },
+  "text": "Tagad varat to atvienot. RockWheel palaišanas laikā atjaunina savu bibliotēku, kamēr virzās progresa josla.",
+  "textPlain": "Tagad varat to atvienot.",
+  "busy": {
+   "mac": "{pid, select, none {iPod izmanto {by}, tāpēc tas netika izgrūsts. Aizveriet to vai brīdi pagaidiet un mēģiniet vēlreiz.} other {iPod izmanto {by} (PID {pid}), tāpēc tas netika izgrūsts. Aizveriet to vai brīdi pagaidiet un mēģiniet vēlreiz.}}",
+   "windows": "{pid, select, none {iPod izmanto {by}, tāpēc tas netika droši noņemts. Aizveriet to vai brīdi pagaidiet un mēģiniet vēlreiz.} other {iPod izmanto {by} (PID {pid}), tāpēc tas netika droši noņemts. Aizveriet to vai brīdi pagaidiet un mēģiniet vēlreiz.}}"
+  },
+  "busyUnknown": {
+   "mac": "Kaut kas izmanto iPod, tāpēc tas netika izgrūsts. Aizveriet visus tā logus, brīdi pagaidiet un mēģiniet vēlreiz.",
+   "windows": "Kaut kas izmanto iPod, tāpēc tas netika droši noņemts. Aizveriet visus tā logus, brīdi pagaidiet un mēģiniet vēlreiz."
+  },
+  "failed": {
+   "mac": "iPod neizdevās izgrūst: {error}",
+   "windows": "iPod neizdevās droši noņemt: {error}"
+  }
  }
 });

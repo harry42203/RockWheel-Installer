@@ -6,23 +6,31 @@ the cache, the checksums, the bootloader table, the install, the check and the
 eject.
 
     python3 -I scripts/make-test-release.py <rockbox.zip> <out folder>
-        [--tag v1.4.2] [--base http://127.0.0.1:8765]
-        [--bootloader <bootloader-ipodvideo.ipod>] [--games <rockbox-games.zip>]
+        [--also <rockbox.zip>] [--tag v1.4.2] [--base http://127.0.0.1:8765]
+        [--bootloader <file>] [--also-bootloader <file>]
+        [--games <rockbox-games.zip>] [--also-games <rockbox-games.zip>]
 
 then serve it, and start the test build:
 
     python3 -m http.server 8765 --bind 127.0.0.1 --directory <out folder>
 
 <out folder>/releases/latest is the API's answer for the latest release, and
-<out folder>/releases/download/<tag>/ holds rockbox.zip, the bootloader,
-SHA256SUMS and, with --games, rockbox-games.zip with SHA256SUMS-games.
+<out folder>/releases/download/<tag>/ holds the firmware, the bootloaders and
+SHA256SUMS and, with games, the games with SHA256SUMS-games, under the names
+a release has for each iPod:
 
-- rockbox.zip must be RockWheel for the iPod Video: its
-  .rockbox/rockbox-info.txt says "Target: ipodvideo". Its own Version line is
-  what the app and the iPod show afterwards, whatever the tag.
-- The bootloader defaults to vendor/bootloader/bootloader-ipodvideo.ipod, and
-  must be one of core/src/bootloaders.rs's table, as the app requires. An
-  update never writes it; a first install would.
+    iPod Video (Target: ipodvideo)   rockbox.zip            bootloader-ipodvideo.ipod  rockbox-games.zip
+    iPod photo (Target: ipodcolor)   rockbox-ipodcolor.zip  bootloader-ipodcolor.ipod  rockbox-games-ipodcolor.zip
+
+- Each firmware zip's .rockbox/rockbox-info.txt "Target:" line says which iPod
+  it is for. The first zip is one model's; --also gives the other's, for a
+  release with both. Its own Version line is what the app and the iPod show
+  afterwards, whatever the tag.
+- A model's bootloader defaults to vendor/bootloader/<its name>
+  (--bootloader for the first zip's model, --also-bootloader for the
+  other's), and must be one core/src/bootloaders.rs's table writes on that
+  model, as the app requires. An update never writes it; a first install
+  would. --games and --also-games go with the first zip's and --also's model.
 - The tag must look like a release (vN.N.N), or the app offers nothing. A test
   build also offers it to a development build (an ipod-native one).
 - --base is only written into the answer's download addresses, which the app
@@ -43,7 +51,12 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-BOOT_NAME = "bootloader-ipodvideo.ipod"
+
+# target: (firmware zip, bootloader, games zip, bootloaders.rs's model)
+MODELS = {
+    "ipodvideo": ("rockbox.zip", "bootloader-ipodvideo.ipod", "rockbox-games.zip", "Video"),
+    "ipodcolor": ("rockbox-ipodcolor.zip", "bootloader-ipodcolor.ipod", "rockbox-games-ipodcolor.zip", "Photo"),
+}
 
 
 def sha256(path):
@@ -54,9 +67,18 @@ def sha256(path):
     return h.hexdigest()
 
 
-def known_bootloaders():
+def known_bootloaders(model):
+    """The table's files to write on a model (role Writes), by SHA-256"""
     text = open(os.path.join(REPO, "core", "src", "bootloaders.rs"), encoding="utf-8").read()
-    return set(re.findall(r'file_sha256:\s*"([0-9a-f]{64})"', text))
+    table = text.split("pub const KNOWN", 1)[1].split("];", 1)[0]
+    found = set()
+    for entry in table.split("Known {")[1:]:
+        m = re.search(r"model:\s*Model::(\w+)", entry)
+        f = re.search(r'file_sha256:\s*"([0-9a-f]{64})"', entry)
+        r = re.search(r"role:\s*Role::(\w+)", entry)
+        if m and f and r and m.group(1) == model and r.group(1) == "Writes":
+            found.add(f.group(1))
+    return found
 
 
 def rockbox_info(zip_path):
@@ -72,24 +94,44 @@ def rockbox_info(zip_path):
     return info
 
 
+def model_files(zip_path, bootloader, games):
+    """(target, info, [(source, name in the release)], [games]) for one zip"""
+    info = rockbox_info(zip_path)
+    target = info.get("target")
+    if target not in MODELS:
+        sys.exit(f"{zip_path}: Target is {target!r}, neither ipodvideo nor ipodcolor")
+    fw_name, boot_name, games_name, model = MODELS[target]
+    boot = bootloader or os.path.join(REPO, "vendor", "bootloader", boot_name)
+    if not os.path.isfile(boot):
+        sys.exit(f"{boot}: no bootloader for {target}")
+    boot_sha = sha256(boot)
+    if boot_sha not in known_bootloaders(model):
+        sys.exit(f"{boot}: SHA-256 {boot_sha} isn't one core/src/bootloaders.rs writes on the {model}: the app would refuse it")
+    return target, info, [(zip_path, fw_name), (boot, boot_name)], ([(games, games_name)] if games else [])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("zip")
     ap.add_argument("out")
+    ap.add_argument("--also")
     ap.add_argument("--tag", default="v1.4.2")
     ap.add_argument("--base", default="http://127.0.0.1:8765")
-    ap.add_argument("--bootloader", default=os.path.join(REPO, "vendor", "bootloader", BOOT_NAME))
+    ap.add_argument("--bootloader")
+    ap.add_argument("--also-bootloader")
     ap.add_argument("--games")
+    ap.add_argument("--also-games")
     a = ap.parse_args()
 
     if not re.fullmatch(r"v?\d{1,6}\.\d{1,6}(\.\d{1,6})?", a.tag):
         sys.exit(f"--tag {a.tag}: a release tag looks like v1.4.2")
-    info = rockbox_info(a.zip)
-    if info.get("target") != "ipodvideo":
-        sys.exit(f"{a.zip}: Target is {info.get('target')!r}, not ipodvideo")
-    boot_sha = sha256(a.bootloader)
-    if boot_sha not in known_bootloaders():
-        sys.exit(f"{a.bootloader}: SHA-256 {boot_sha} isn't in core/src/bootloaders.rs: the app would refuse it")
+    builds = [model_files(a.zip, a.bootloader, a.games)]
+    if a.also:
+        builds.append(model_files(a.also, a.also_bootloader, a.also_games))
+        if builds[0][0] == builds[1][0]:
+            sys.exit(f"{a.zip} and {a.also} are both for {builds[0][0]}")
+    elif a.also_bootloader or a.also_games:
+        sys.exit("--also-bootloader and --also-games go with --also")
 
     out = os.path.abspath(a.out)
     if os.path.exists(out):
@@ -99,27 +141,29 @@ def main():
     files = os.path.join(out, "releases", "download", a.tag)
     os.makedirs(files)
 
-    shutil.copyfile(a.zip, os.path.join(files, "rockbox.zip"))
-    shutil.copyfile(a.bootloader, os.path.join(files, BOOT_NAME))
-    names = ["rockbox.zip", BOOT_NAME]
-    with open(os.path.join(files, "SHA256SUMS"), "w") as f:
-        for n in names:
-            f.write(f"{sha256(os.path.join(files, n))}  {n}\n")
-    assets = names + ["SHA256SUMS"]
-    if a.games:
-        shutil.copyfile(a.games, os.path.join(files, "rockbox-games.zip"))
-        with open(os.path.join(files, "SHA256SUMS-games"), "w") as f:
-            f.write(f"{sha256(os.path.join(files, 'rockbox-games.zip'))}  rockbox-games.zip\n")
-        assets += ["rockbox-games.zip", "SHA256SUMS-games"]
+    def put(pairs, sums_name):
+        for src, name in pairs:
+            shutil.copyfile(src, os.path.join(files, name))
+        with open(os.path.join(files, sums_name), "w") as f:
+            for _, name in pairs:
+                f.write(f"{sha256(os.path.join(files, name))}  {name}\n")
+        return [name for _, name in pairs] + [sums_name]
+
+    assets = put([p for b in builds for p in b[2]], "SHA256SUMS")
+    games = [p for b in builds for p in b[3]]
+    if games:
+        assets += put(games, "SHA256SUMS-games")
 
     base = a.base.rstrip("/")
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+    versions = ", ".join(f"{b[0]} {b[1].get('version', '?')}" for b in builds)
+    sources = ", ".join(os.path.basename(z) for z in [a.zip] + ([a.also] if a.also else []))
     answer = {
         "tag_name": a.tag,
-        "name": f"Test release {a.tag} ({info.get('version', '?')})",
+        "name": f"Test release {a.tag} ({versions})",
         "published_at": now.isoformat().replace("+00:00", "Z"),
         "html_url": None,
-        "body": f"Made by make-test-release.py from {os.path.basename(a.zip)} for a test build of the app.",
+        "body": f"Made by make-test-release.py from {sources} for a test build of the app.",
         "draft": False,
         "prerelease": False,
         "assets": [
@@ -136,10 +180,10 @@ def main():
         f.write("\n")
 
     print(f"{out}: release {a.tag}")
-    print(f"  rockbox.zip: Version {info.get('version', '?')}, SHA-256 {sha256(os.path.join(files, 'rockbox.zip'))}")
-    print(f"  {BOOT_NAME}: SHA-256 {boot_sha}")
-    if a.games:
-        print(f"  rockbox-games.zip: SHA-256 {sha256(os.path.join(files, 'rockbox-games.zip'))}")
+    for target, info, main_files, extra in builds:
+        print(f"  {target}: Version {info.get('version', '?')}")
+        for _, name in main_files + extra:
+            print(f"    {name}: SHA-256 {sha256(os.path.join(files, name))}")
     print(f"serve it with: python3 -m http.server 8765 --bind 127.0.0.1 --directory {out}")
 
 

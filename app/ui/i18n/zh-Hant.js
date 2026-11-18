@@ -5,7 +5,6 @@ I18N.add("zh-Hant", {
  "checkButton": "檢查 iPod",
  "checking": "正在檢查⋯",
  "fromFolder": "從檔案夾安裝⋯",
- "optionsLink": "選項⋯",
  "footChecks": "開啟時檢查是否有新版本",
  "about": "關於",
  "download": "下載 {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("zh-Hant", {
   "development_build": "開發版本：不會單獨為它提供版本。",
   "unknown_version": "RockWheel，但無法讀取其版本。",
   "no_release": "",
-  "not_supported": "不支援這部 iPod：RockWheel 只能在 iPod Video（第 5 代和第 5.5 代）上執行。",
+  "not_supported": "不支援這部 iPod：RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行。",
+  "no_build": "最新版本 {version} 沒有適用於這部 iPod 的 RockWheel。",
   "finish": "更新到 {to} 尚未完成。完成之前，iPod 會啟動先前的版本。"
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("zh-Hant", {
   "refused": "已拒絕"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "另一款 iPod（機型 {number}）",
  "formatWin": "Windows（FAT32），「winpod」",
  "formatMac": "Mac（HFS+），「macpod」",
@@ -131,8 +132,8 @@ I18N.add("zh-Hant", {
     "windows": "Windows 正在要求許可"
    },
    "done": "iPod 已檢查",
-   "doneNote": "iPod Video，已準備好更新",
-   "doneNoteFirst": "iPod Video，已準備好安裝 RockWheel"
+   "doneNote": "{model, select, photo {iPod photo，已準備好更新} other {iPod Video，已準備好更新}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo，已準備好安裝 RockWheel} other {iPod Video，已準備好安裝 RockWheel}}"
   },
   "prepare": {
    "now": "正在準備 iPod 以啟動 RockWheel",
@@ -160,14 +161,6 @@ I18N.add("zh-Hant", {
    "mac": "iPod 已退出。",
    "windows": "iPod 已安全移除。"
   },
-  "busy": {
-   "mac": "{by, select, none {無法退出 iPod。拔除之前，請在 Finder 中退出它。} other {無法退出 iPod：{by} 正在使用它。拔除之前，請在 Finder 中退出它。}}",
-   "windows": "{by, select, none {無法安全移除 iPod。拔除之前，請在檔案總管中移除它。} other {無法安全移除 iPod：{by} 正在使用它。拔除之前，請在檔案總管中移除它。}}"
-  },
-  "notEjected": {
-   "mac": "拔除之前，請在 Finder 中退出 iPod。",
-   "windows": "拔除之前，請在檔案總管中安全移除 iPod。"
-  },
   "next": "拔除 iPod。它會自動重新啟動到 {version}。",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("zh-Hant", {
     "拔除它。進度列執行時會載入資料庫。"
    ]
   },
-  "firstNote": "若要改為啟動原廠韌體（例如為了影片），請在啟動時打開 Hold 開關。",
+  "firstNote": "{model, select, photo {若要改為啟動原廠韌體，請在啟動時打開 Hold 開關。} other {若要改為啟動原廠韌體（例如為了影片），請在啟動時打開 Hold 開關。}}",
   "rewritten": "{n, plural, other {有 # 個檔案寫入了兩次：第一次的拷貝讀回時不一致。}}",
   "gamesMissing": "這些檔案不含額外遊戲，因此遊戲維持原樣。",
   "button": "完成"
@@ -207,12 +200,16 @@ I18N.add("zh-Hant", {
    "text": "這個版本的開機載入程式不是本 App 認得的。未拷貝任何內容。"
   },
   "missing": {
-   "head": "那個檔案夾中沒有 rockbox.zip",
+   "head": "那個檔案夾中沒有適用於這部 iPod 的 RockWheel",
    "text": "請選擇 RockWheel 的版本檔案夾，或含有 rockbox.zip 的建置檔案夾。"
+  },
+  "no_build": {
+   "head": "此版本沒有適用於這部 iPod 的 RockWheel",
+   "text": "請從含有適用於這部 iPod 的 RockWheel 的檔案夾安裝，或等待包含它的版本。未更改任何內容。"
   },
   "archive": {
    "head": "無法讀取這些檔案",
-   "text": "rockbox.zip 已損毀，或不是適用於 iPod Video 的 RockWheel。未拷貝任何內容。"
+   "text": "韌體壓縮檔已損毀，或不是適用於這部 iPod 的 RockWheel。未拷貝任何內容。"
   },
   "files": {
    "head": "無法讀取這些檔案",
@@ -242,11 +239,18 @@ I18N.add("zh-Hant", {
   },
   "other_model": {
    "head": "這部 iPod 裝有其他播放器的韌體",
-   "text": "RockWheel 只能在 iPod Video（第 5 代和第 5.5 代）上執行。"
+   "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行。"
   },
-  "not_video": {
-   "head": "這不是 iPod Video",
-   "text": "RockWheel 只能在 iPod Video（第 5 代和第 5.5 代）上執行。未更改任何內容。"
+  "not_supported": {
+   "head": "不支援這部 iPod",
+   "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行。 未更改任何內容。"
+  },
+  "old_firmware": {
+   "head": "這部 iPod 需要先安裝 Apple 最新的軟體",
+   "text": {
+    "mac": "它的 Apple 軟體是 {has}，而 RockWheel 需要 {needs}。請在 Finder 中選擇 iPod 並按一下「更新」，不要按「回復」：更新會保留你的音樂。然後再次執行 RockWheel。未更改任何內容。",
+    "windows": "它的 Apple 軟體是 {has}，而 RockWheel 需要 {needs}。請在 iTunes 中選擇 iPod 並按一下「更新」，不要按「回復」：更新會保留你的音樂。然後再次執行 RockWheel。未更改任何內容。"
+   }
   },
   "unreadable": {
    "head": "無法讀取 iPod",
@@ -258,7 +262,7 @@ I18N.add("zh-Hant", {
   },
   "no_bootloader_file": {
    "head": "這些檔案無法準備新的 iPod",
-   "text": "首次安裝需要版本中的 bootloader-ipodvideo.ipod。請選擇版本檔案夾，或安裝最新版本。未更改任何內容。"
+   "text": "首次安裝需要版本中適用於這部 iPod 的開機載入程式。請選擇版本檔案夾，或安裝最新版本。未更改任何內容。"
   },
   "no_room_bootloader": {
    "head": "iPod 的韌體沒有空間放置 RockWheel 的啟動部分",
@@ -282,10 +286,7 @@ I18N.add("zh-Hant", {
   },
   "restore_failed": {
    "head": "iPod 只準備了一半",
-   "text": {
-    "mac": "RockWheel 已在這台電腦上保留它更改的內容。請重新連接 iPod 並按「繼續」：它會先完成或還原這次更改。如果在此期間 iPod 無法啟動，它的磁碟模式仍可使用：在它重新啟動時按住中央按鈕和 Play。",
-    "windows": "請重新連接 iPod 並按「繼續」：RockWheel 會從頭重新準備它。如果在此期間 iPod 無法啟動，它的磁碟模式仍可使用：在它重新啟動時按住中央按鈕和 Play。"
-   }
+   "text": "RockWheel 已在這台電腦上保留它更改的內容。請重新連接 iPod 並按「繼續」：它會先完成或還原這次更改。如果在此期間 iPod 無法啟動，它的磁碟模式仍可使用：在它重新啟動時按住中央按鈕和 Play。"
   },
   "backup_copy": {
    "head": "RockWheel 無法保留它的備份",
@@ -362,13 +363,13 @@ I18N.add("zh-Hant", {
  },
  "options": {
   "head": "選項",
-  "done": "完成",
   "games": {
    "title": "額外遊戲",
    "text": "來自 Rockbox 的八款遊戲，位於「額外功能」›「遊戲」，每次更新都會保持最新。",
    "pendingOn": "安裝或更新時會加入額外遊戲。",
    "pendingOff": "安裝或更新時會移除額外遊戲。",
-   "noIpod": "請連接 iPod 以進行選擇。"
+   "noIpod": "請連接 iPod 以進行選擇。",
+   "noGames": "最新版本沒有適用於這部 iPod 的額外遊戲。"
   },
   "folders": {
    "title": "播放列表檔案夾",
@@ -576,5 +577,31 @@ I18N.add("zh-Hant", {
   "menu_minimize": "縮到最小",
   "menu_zoom": "縮放",
   "menu_help": "輔助說明"
+ },
+ "eject": {
+  "button": "退出 iPod",
+  "label": "退出 iPod",
+  "ejecting": {
+   "mac": "正在退出…",
+   "windows": "正在安全移除…"
+  },
+  "head": {
+   "mac": "iPod 已退出",
+   "windows": "iPod 已安全移除"
+  },
+  "text": "現在可以拔除它了。RockWheel 會在啟動時、進度列執行期間更新資料庫。",
+  "textPlain": "現在可以拔除它了。",
+  "busy": {
+   "mac": "{pid, select, none {{by} 正在使用 iPod，因此未能退出。請結束它，或稍候片刻，然後再試一次。} other {{by} (PID {pid}) 正在使用 iPod，因此未能退出。請結束它，或稍候片刻，然後再試一次。}}",
+   "windows": "{pid, select, none {{by} 正在使用 iPod，因此未能安全移除。請結束它，或稍候片刻，然後再試一次。} other {{by} (PID {pid}) 正在使用 iPod，因此未能安全移除。請結束它，或稍候片刻，然後再試一次。}}"
+  },
+  "busyUnknown": {
+   "mac": "有程式正在使用 iPod，因此未能退出。請關閉 iPod 上開啟的所有視窗，稍候片刻，然後再試一次。",
+   "windows": "有程式正在使用 iPod，因此未能安全移除。請關閉 iPod 上開啟的所有視窗，稍候片刻，然後再試一次。"
+  },
+  "failed": {
+   "mac": "無法退出 iPod：{error}",
+   "windows": "無法安全移除 iPod：{error}"
+  }
  }
 });

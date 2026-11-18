@@ -44,6 +44,8 @@
       <div class="name"><span class="dot" id="dot" hidden></span><span id="device-name"></span></div>
       <div class="meta" id="device-meta"></div>
     </div>
+    <!-- Eject, as Finder shows it beside a disk -->
+    <button class="eject" type="button" id="eject" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2L12.5 8.5H1.5z M1.5 10.5h11v1.8h-11z" fill="currentColor"/></svg></button>
   </div>
 
   <div class="message" id="message" hidden>
@@ -75,7 +77,6 @@
   <button class="btn" type="button" id="go" hidden></button>
   <div class="row">
     <button class="link" type="button" id="check"></button>
-    <button class="link" type="button" id="options-open"></button>
   </div>
   <div class="foot"><span id="foot-left"></span><span><span id="foot-right"></span> · <button class="link small" type="button" id="about-open"></button></span></div>
   </div>
@@ -106,7 +107,10 @@
   <p class="sub" id="done-sub"></p>
   <div class="next"><p id="done-next"></p><ol id="done-steps" hidden></ol><p class="sub" id="done-extra" hidden></p></div>
   </div>
-  <div class="bottom"><button class="btn" type="button" id="done-ok"></button></div>
+  <div class="two bottom">
+    <button class="btn sec" type="button" id="done-eject" hidden></button>
+    <button class="btn" type="button" id="done-ok"></button>
+  </div>
 </main>
 
 <!-- 4. An error, with Copy Report (plan §7.6) -->
@@ -142,11 +146,12 @@
   </div>
 </main>
 
-<!-- 6. Options (mockups.html, screen 2): a sheet over the main screen on a
-     Mac, a dialog in the middle of the window on Windows -->
-<div class="scrim" id="options" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="options-title">
-    <h3 id="options-title"></h3>
+<!-- 6. Options: always a column beside the screens (part 2, mockup A),
+     after them in the tab order; a landmark of its own. During an install or
+     update what touches the iPod or starts a run is disabled; what lives on
+     the computer only (the language, Last.fm's account and switches) isn't. -->
+<aside class="side" id="options" aria-labelledby="options-title">
+  <h2 id="options-title"></h2>
     <div class="opt">
       <div class="txt">
         <div class="t" id="games-title"></div>
@@ -164,6 +169,7 @@
         <div class="opt-act">
           <button class="ghost" type="button" id="folders-go" aria-describedby="folders-status"></button>
           <button class="link small" type="button" id="folders-open" hidden></button>
+          <button class="link small" type="button" id="folders-eject" hidden></button>
         </div>
         <div class="status" id="folders-status" role="status" aria-live="polite"></div>
       </div>
@@ -182,6 +188,7 @@
         <div class="hint" id="extcovers-hint"></div>
         <div class="opt-act">
           <button class="ghost" type="button" id="extcovers-go" aria-describedby="extcovers-status"></button>
+          <button class="link small" type="button" id="extcovers-eject" hidden></button>
         </div>
         <div class="bar2" id="extcovers-bar" hidden><i id="extcovers-bar-fill"></i></div>
         <div class="status" id="extcovers-status" role="status" aria-live="polite"></div>
@@ -226,9 +233,7 @@
     <div class="adv">
       <button class="ghost" type="button" id="from-folder"></button>
     </div>
-    <div class="actions"><button class="small-btn" type="button" id="options-done"></button></div>
-  </div>
-</div>
+</aside>
 
 <!-- Plays logged far ahead of the computer's clock: each with its logged
      time, and the choice to set them aside -->

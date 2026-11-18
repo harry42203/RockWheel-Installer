@@ -4,6 +4,7 @@
 /vendor/ipodpatcher/ipodpatcher
 /vendor/ipodpatcher/ipodpatcher.exe
 /vendor/bootloader/bootloader-ipodvideo.ipod
+/vendor/bootloader/bootloader-ipodcolor.ipod
 /app/gen/
 .DS_Store
 # The Last.fm API key and shared secret for local builds, passed with

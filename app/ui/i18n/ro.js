@@ -5,7 +5,6 @@ I18N.add("ro", {
  "checkButton": "Verifică iPodul",
  "checking": "Se verifică…",
  "fromFolder": "Instalează dintr-un dosar…",
- "optionsLink": "Opțiuni…",
  "footChecks": "Caută versiuni noi la deschidere",
  "about": "Despre",
  "download": "Descărcare de {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("ro", {
   "development_build": "O versiune de dezvoltare: nu i se oferă de la sine nicio versiune.",
   "unknown_version": "RockWheel, dar versiunea sa nu poate fi citită.",
   "no_release": "",
-  "not_supported": "Acest iPod nu este acceptat: RockWheel funcționează doar pe iPod Video (generația a 5-a și a 5,5-a).",
+  "not_supported": "Acest iPod nu este acceptat: RockWheel funcționează pe iPod Video (generația a 5-a și a 5,5-a) și pe iPod photo.",
+  "no_build": "Cea mai nouă versiune, {version}, nu are RockWheel pentru acest iPod.",
   "finish": "Actualizarea la {to} nu s-a terminat. Până atunci, iPodul pornește versiunea anterioară."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("ro", {
   "refused": "Refuzat"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Alt iPod (model {number})",
  "formatWin": "Windows (FAT32), „winpod”",
  "formatMac": "Mac (HFS+), „macpod”",
@@ -131,8 +132,8 @@ I18N.add("ro", {
     "windows": "Windows îți cere permisiunea"
    },
    "done": "iPod verificat",
-   "doneNote": "iPod Video, gata pentru actualizare",
-   "doneNoteFirst": "iPod Video, gata pentru RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, gata pentru actualizare} other {iPod Video, gata pentru actualizare}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, gata pentru RockWheel} other {iPod Video, gata pentru RockWheel}}"
   },
   "prepare": {
    "now": "Se pregătește iPodul să pornească RockWheel",
@@ -160,14 +161,6 @@ I18N.add("ro", {
    "mac": "iPodul a fost scos.",
    "windows": "iPodul a fost eliminat în siguranță."
   },
-  "busy": {
-   "mac": "{by, select, none {iPodul nu a putut fi scos. Scoate-l în Finder înainte de a-l deconecta.} other {iPodul nu a putut fi scos: îl folosește {by}. Scoate-l în Finder înainte de a-l deconecta.}}",
-   "windows": "{by, select, none {iPodul nu a putut fi eliminat în siguranță. Elimină-l din Explorer înainte de a-l deconecta.} other {iPodul nu a putut fi eliminat în siguranță: îl folosește {by}. Elimină-l din Explorer înainte de a-l deconecta.}}"
-  },
-  "notEjected": {
-   "mac": "Scoate iPodul în Finder înainte de a-l deconecta.",
-   "windows": "Elimină iPodul în siguranță din Explorer înainte de a-l deconecta."
-  },
   "next": "Deconectează iPodul. Repornește singur cu {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("ro", {
     "Deconectează-l. Biblioteca se încarcă în timp ce avansează bara de progres."
    ]
   },
-  "firstNote": "Pentru a porni în schimb firmware-ul original, de exemplu pentru video, activează comutatorul Hold în timpul pornirii.",
+  "firstNote": "{model, select, photo {Pentru a porni în schimb firmware-ul original, activează comutatorul Hold în timpul pornirii.} other {Pentru a porni în schimb firmware-ul original, de exemplu pentru video, activează comutatorul Hold în timpul pornirii.}}",
   "rewritten": "{n, plural, one {# fișier a fost scris de două ori: prima copie nu s-a recitit la fel.} few {# fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.} other {# de fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.}}",
   "gamesMissing": "Aceste fișiere nu au jocurile suplimentare, așa că jocurile au rămas cum erau.",
   "button": "Gata"
@@ -207,12 +200,16 @@ I18N.add("ro", {
    "text": "Încărcătorul de pornire al versiunii nu este unul pe care aplicația îl cunoaște. Nu s-a copiat nimic."
   },
   "missing": {
-   "head": "rockbox.zip nu este în acel dosar",
+   "head": "Acel dosar nu are RockWheel pentru acest iPod",
    "text": "Alege dosarul unei versiuni RockWheel sau un dosar de compilare care conține rockbox.zip."
+  },
+  "no_build": {
+   "head": "Această versiune nu are RockWheel pentru acest iPod",
+   "text": "Instalează dintr-un dosar cu RockWheel pentru acest iPod sau așteaptă o versiune care îl are. Nu s-a schimbat nimic."
   },
   "archive": {
    "head": "Fișierele nu pot fi citite",
-   "text": "rockbox.zip este deteriorat sau nu este RockWheel pentru iPod Video. Nu s-a copiat nimic."
+   "text": "Arhiva firmware-ului este deteriorată sau nu este RockWheel pentru acest iPod. Nu s-a copiat nimic."
   },
   "files": {
    "head": "Fișierele nu pot fi citite",
@@ -242,11 +239,18 @@ I18N.add("ro", {
   },
   "other_model": {
    "head": "Acest iPod are firmware pentru alt player",
-   "text": "RockWheel funcționează doar pe iPod Video (generația a 5-a și a 5,5-a)."
+   "text": "RockWheel funcționează pe iPod Video (generația a 5-a și a 5,5-a) și pe iPod photo."
   },
-  "not_video": {
-   "head": "Acesta nu este un iPod Video",
-   "text": "RockWheel funcționează doar pe iPod Video (generația a 5-a și a 5,5-a). Nu s-a schimbat nimic."
+  "not_supported": {
+   "head": "Acest iPod nu este acceptat",
+   "text": "RockWheel funcționează pe iPod Video (generația a 5-a și a 5,5-a) și pe iPod photo. Nu s-a schimbat nimic."
+  },
+  "old_firmware": {
+   "head": "Acest iPod are nevoie mai întâi de cel mai nou software Apple",
+   "text": {
+    "mac": "Are software-ul Apple {has}, iar RockWheel are nevoie de {needs}. Selectează iPodul în Finder și fă clic pe Actualizează, nu pe Restaurează: actualizarea îți păstrează muzica. Apoi pornește din nou RockWheel. Nu s-a schimbat nimic.",
+    "windows": "Are software-ul Apple {has}, iar RockWheel are nevoie de {needs}. Selectează iPodul în iTunes și fă clic pe Actualizează, nu pe Restaurează: actualizarea îți păstrează muzica. Apoi pornește din nou RockWheel. Nu s-a schimbat nimic."
+   }
   },
   "unreadable": {
    "head": "iPodul nu poate fi citit",
@@ -258,7 +262,7 @@ I18N.add("ro", {
   },
   "no_bootloader_file": {
    "head": "Aceste fișiere nu pot pregăti un iPod nou",
-   "text": "O primă instalare are nevoie de fișierul bootloader-ipodvideo.ipod al versiunii. Alege dosarul unei versiuni sau instalează cea mai nouă versiune. Nu s-a schimbat nimic."
+   "text": "O primă instalare are nevoie de bootloaderul versiunii pentru acest iPod. Alege dosarul unei versiuni sau instalează cea mai nouă versiune. Nu s-a schimbat nimic."
   },
   "no_room_bootloader": {
    "head": "Firmware-ul iPodului nu are loc pentru pornirea RockWheel",
@@ -282,10 +286,7 @@ I18N.add("ro", {
   },
   "restore_failed": {
    "head": "iPodul a rămas pe jumătate pregătit",
-   "text": {
-    "mac": "RockWheel a păstrat pe acest computer ce a schimbat. Conectează iPodul din nou și apasă Continuă: mai întâi termină sau anulează schimbarea. Dacă între timp iPodul nu pornește, modul său disc funcționează în continuare: ține apăsate butonul din mijloc și Play în timp ce repornește.",
-    "windows": "Conectează iPodul din nou și apasă Continuă: RockWheel îl pregătește din nou de la început. Dacă între timp iPodul nu pornește, modul său disc funcționează în continuare: ține apăsate butonul din mijloc și Play în timp ce repornește."
-   }
+   "text": "RockWheel a păstrat pe acest computer ce a schimbat. Conectează iPodul din nou și apasă Continuă: mai întâi termină sau anulează schimbarea. Dacă între timp iPodul nu pornește, modul său disc funcționează în continuare: ține apăsate butonul din mijloc și Play în timp ce repornește."
   },
   "backup_copy": {
    "head": "RockWheel nu a putut păstra copia sa de rezervă",
@@ -362,13 +363,13 @@ I18N.add("ro", {
  },
  "options": {
   "head": "Opțiuni",
-  "done": "Gata",
   "games": {
    "title": "Jocuri suplimentare",
    "text": "Opt jocuri din Rockbox în Extra › Jocuri, actualizate cu fiecare actualizare.",
    "pendingOn": "Jocurile suplimentare se adaugă când instalezi sau actualizezi.",
    "pendingOff": "Jocurile suplimentare se elimină când instalezi sau actualizezi.",
-   "noIpod": "Conectează iPodul pentru a alege."
+   "noIpod": "Conectează iPodul pentru a alege.",
+   "noGames": "Cea mai nouă versiune nu are jocuri suplimentare pentru acest iPod."
   },
   "folders": {
    "title": "Dosare de liste de redare",
@@ -576,5 +577,31 @@ I18N.add("ro", {
   "menu_minimize": "Minimizează",
   "menu_zoom": "Zoom",
   "menu_help": "Ajutor"
+ },
+ "eject": {
+  "button": "Scoate iPodul",
+  "label": "Scoate iPodul",
+  "ejecting": {
+   "mac": "Se scoate…",
+   "windows": "Se elimină în siguranță…"
+  },
+  "head": {
+   "mac": "iPodul a fost scos",
+   "windows": "iPodul a fost eliminat în siguranță"
+  },
+  "text": "Acum îl poți deconecta. RockWheel își actualizează biblioteca la pornire, în timp ce avansează bara de progres.",
+  "textPlain": "Acum îl poți deconecta.",
+  "busy": {
+   "mac": "{pid, select, none {{by} folosește iPodul, așa că nu a fost scos. Închide aplicația sau așteaptă puțin și încearcă din nou.} other {{by} (PID {pid}) folosește iPodul, așa că nu a fost scos. Închide aplicația sau așteaptă puțin și încearcă din nou.}}",
+   "windows": "{pid, select, none {{by} folosește iPodul, așa că nu a fost eliminat în siguranță. Închide aplicația sau așteaptă puțin și încearcă din nou.} other {{by} (PID {pid}) folosește iPodul, așa că nu a fost eliminat în siguranță. Închide aplicația sau așteaptă puțin și încearcă din nou.}}"
+  },
+  "busyUnknown": {
+   "mac": "Ceva folosește iPodul, așa că nu a fost scos. Închide orice fereastră deschisă pe iPod, așteaptă puțin și încearcă din nou.",
+   "windows": "Ceva folosește iPodul, așa că nu a fost eliminat în siguranță. Închide orice fereastră deschisă pe iPod, așteaptă puțin și încearcă din nou."
+  },
+  "failed": {
+   "mac": "iPodul nu a putut fi scos: {error}",
+   "windows": "iPodul nu a putut fi eliminat în siguranță: {error}"
+  }
  }
 });

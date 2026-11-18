@@ -5,7 +5,6 @@ I18N.add("hu", {
  "checkButton": "iPod ellenőrzése",
  "checking": "Ellenőrzés…",
  "fromFolder": "Telepítés mappából…",
- "optionsLink": "Beállítások…",
  "footChecks": "Megnyitáskor új verziókat keres",
  "about": "Névjegy",
  "download": "{mb} MB letöltés",
@@ -62,7 +61,8 @@ I18N.add("hu", {
   "development_build": "Fejlesztői verzió: magától nem kap ajánlatot egyetlen kiadásra sem.",
   "unknown_version": "RockWheel, de a verziója nem olvasható.",
   "no_release": "",
-  "not_supported": "Ez az iPod nem támogatott: a RockWheel csak az iPod Video készüléken fut (5. és 5,5. generáció).",
+  "not_supported": "Ez az iPod nem támogatott: a RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut.",
+  "no_build": "A legújabb kiadásban ({version}) nincs RockWheel ehhez az iPodhoz.",
   "finish": "A frissítés a(z) {to} verzióra nem fejeződött be. Addig az iPod az előző verzióját indítja."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("hu", {
   "refused": "Elutasítva"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Másik iPod ({number} modell)",
  "formatWin": "Windows (FAT32), „winpod”",
  "formatMac": "Mac (HFS+), „macpod”",
@@ -131,8 +132,8 @@ I18N.add("hu", {
     "windows": "A Windows engedélyt kér"
    },
    "done": "iPod ellenőrizve",
-   "doneNote": "iPod Video, készen áll a frissítésre",
-   "doneNoteFirst": "iPod Video, készen áll a RockWheelre"
+   "doneNote": "{model, select, photo {iPod photo, készen áll a frissítésre} other {iPod Video, készen áll a frissítésre}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, készen áll a RockWheelre} other {iPod Video, készen áll a RockWheelre}}"
   },
   "prepare": {
    "now": "Az iPod előkészítése a RockWheel indítására",
@@ -160,14 +161,6 @@ I18N.add("hu", {
    "mac": "Az iPod kiadva.",
    "windows": "Az iPod biztonságosan eltávolítva."
   },
-  "busy": {
-   "mac": "{by, select, none {Az iPodot nem sikerült kiadni. Adja ki a Finderben, mielőtt kihúzza.} other {Az iPodot nem sikerült kiadni: a(z) {by} használja. Adja ki a Finderben, mielőtt kihúzza.}}",
-   "windows": "{by, select, none {Az iPodot nem sikerült biztonságosan eltávolítani. Távolítsa el a Fájlkezelőben, mielőtt kihúzza.} other {Az iPodot nem sikerült biztonságosan eltávolítani: a(z) {by} használja. Távolítsa el a Fájlkezelőben, mielőtt kihúzza.}}"
-  },
-  "notEjected": {
-   "mac": "Adja ki az iPodot a Finderben, mielőtt kihúzza.",
-   "windows": "Távolítsa el biztonságosan az iPodot a Fájlkezelőben, mielőtt kihúzza."
-  },
   "next": "Húzza ki az iPodot. Magától újraindul a(z) {version} verzióval.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("hu", {
     "Húzza ki. A könyvtár betöltődik, amíg a folyamatjelző halad."
    ]
   },
-  "firstNote": "Ha inkább az eredeti firmware-t szeretné indítani, például videóhoz, kapcsolja be a Hold kapcsolót indításkor.",
+  "firstNote": "{model, select, photo {Ha inkább az eredeti firmware-t szeretné indítani, kapcsolja be a Hold kapcsolót indításkor.} other {Ha inkább az eredeti firmware-t szeretné indítani, például videóhoz, kapcsolja be a Hold kapcsolót indításkor.}}",
   "rewritten": "{n, plural, one {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.} other {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.}}",
   "gamesMissing": "Ezekben a fájlokban nincsenek extra játékok, ezért a játékok változatlanok maradtak.",
   "button": "Kész"
@@ -207,12 +200,16 @@ I18N.add("hu", {
    "text": "A kiadás rendszerbetöltője nem tartozik azok közé, amelyeket az app ismer. Semmi sem lett átmásolva."
   },
   "missing": {
-   "head": "A rockbox.zip nincs abban a mappában",
+   "head": "Abban a mappában nincs RockWheel ehhez az iPodhoz",
    "text": "Válasszon egy RockWheel-kiadásmappát, vagy egy rockbox.zip fájlt tartalmazó buildmappát."
+  },
+  "no_build": {
+   "head": "Ebben a kiadásban nincs RockWheel ehhez az iPodhoz",
+   "text": "Telepítsen olyan mappából, amelyben van RockWheel ehhez az iPodhoz, vagy várjon egy olyan kiadásra, amelyben van. Semmi sem változott."
   },
   "archive": {
    "head": "A fájlok nem olvashatók",
-   "text": "A rockbox.zip sérült, vagy nem az iPod Videóhoz készült RockWheel. Semmi sem lett átmásolva."
+   "text": "A firmware archívuma sérült, vagy nem ehhez az iPodhoz készült RockWheel. Semmi sem lett átmásolva."
   },
   "files": {
    "head": "A fájlok nem olvashatók",
@@ -242,11 +239,18 @@ I18N.add("hu", {
   },
   "other_model": {
    "head": "Ezen az iPodon más lejátszó firmware-je van",
-   "text": "A RockWheel csak az iPod Video készüléken fut (5. és 5,5. generáció)."
+   "text": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut."
   },
-  "not_video": {
-   "head": "Ez nem iPod Video",
-   "text": "A RockWheel csak az iPod Video készüléken fut (5. és 5,5. generáció). Semmi sem változott."
+  "not_supported": {
+   "head": "Ez az iPod nem támogatott",
+   "text": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut. Semmi sem változott."
+  },
+  "old_firmware": {
+   "head": "Ennek az iPodnak előbb az Apple legújabb szoftverére van szüksége",
+   "text": {
+    "mac": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot a Finderben, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott.",
+    "windows": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot az iTunesban, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott."
+   }
   },
   "unreadable": {
    "head": "Az iPod nem olvasható",
@@ -258,7 +262,7 @@ I18N.add("hu", {
   },
   "no_bootloader_file": {
    "head": "Ezekkel a fájlokkal nem lehet új iPodot előkészíteni",
-   "text": "Az első telepítéshez a kiadás bootloader-ipodvideo.ipod fájlja kell. Válasszon kiadásmappát, vagy telepítse a legújabb kiadást. Semmi sem változott."
+   "text": "Az első telepítéshez a kiadás ehhez az iPodhoz való bootloadere kell. Válasszon kiadásmappát, vagy telepítse a legújabb kiadást. Semmi sem változott."
   },
   "no_room_bootloader": {
    "head": "Az iPod firmware-jében nincs hely a RockWheel indításához",
@@ -282,10 +286,7 @@ I18N.add("hu", {
   },
   "restore_failed": {
    "head": "Az iPod félig előkészítve maradt",
-   "text": {
-    "mac": "A RockWheel megőrizte ezen a számítógépen, amit módosított. Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot: előbb befejezi vagy visszavonja a módosítást. Ha közben az iPod nem indul el, a lemezmódja továbbra is működik: tartsa lenyomva a középső gombot és a Play gombot újraindítás közben.",
-    "windows": "Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot: a RockWheel elölről újra előkészíti. Ha közben az iPod nem indul el, a lemezmódja továbbra is működik: tartsa lenyomva a középső gombot és a Play gombot újraindítás közben."
-   }
+   "text": "A RockWheel megőrizte ezen a számítógépen, amit módosított. Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot: előbb befejezi vagy visszavonja a módosítást. Ha közben az iPod nem indul el, a lemezmódja továbbra is működik: tartsa lenyomva a középső gombot és a Play gombot újraindítás közben."
   },
   "backup_copy": {
    "head": "A RockWheel nem tudta megőrizni a biztonsági másolatát",
@@ -362,13 +363,13 @@ I18N.add("hu", {
  },
  "options": {
   "head": "Beállítások",
-  "done": "Kész",
   "games": {
    "title": "Extra játékok",
    "text": "Nyolc játék a Rockboxból az Extrák › Játékok menüben, minden frissítéssel naprakészen.",
    "pendingOn": "Az extra játékok telepítéskor vagy frissítéskor kerülnek fel.",
    "pendingOff": "Az extra játékok telepítéskor vagy frissítéskor kerülnek le.",
-   "noIpod": "A választáshoz csatlakoztassa az iPodot."
+   "noIpod": "A választáshoz csatlakoztassa az iPodot.",
+   "noGames": "A legújabb kiadásban nincsenek extra játékok ehhez az iPodhoz."
   },
   "folders": {
    "title": "Lejátszásilista-mappák",
@@ -576,5 +577,31 @@ I18N.add("hu", {
   "menu_minimize": "Kis méret",
   "menu_zoom": "Nagyítás",
   "menu_help": "Súgó"
+ },
+ "eject": {
+  "button": "iPod kiadása",
+  "label": "Az iPod kiadása",
+  "ejecting": {
+   "mac": "Kiadás…",
+   "windows": "Biztonságos eltávolítás…"
+  },
+  "head": {
+   "mac": "Az iPod kiadva",
+   "windows": "Az iPod biztonságosan eltávolítva"
+  },
+  "text": "Most már kihúzhatja. A RockWheel induláskor frissíti a könyvtárát, amíg a folyamatjelző halad.",
+  "textPlain": "Most már kihúzhatja.",
+  "busy": {
+   "mac": "{pid, select, none {A(z) {by} használja az iPodot, ezért nem lett kiadva. Lépjen ki belőle, vagy várjon egy kicsit, és próbálja újra.} other {A(z) {by} (PID {pid}) használja az iPodot, ezért nem lett kiadva. Lépjen ki belőle, vagy várjon egy kicsit, és próbálja újra.}}",
+   "windows": "{pid, select, none {A(z) {by} használja az iPodot, ezért nem lett biztonságosan eltávolítva. Lépjen ki belőle, vagy várjon egy kicsit, és próbálja újra.} other {A(z) {by} (PID {pid}) használja az iPodot, ezért nem lett biztonságosan eltávolítva. Lépjen ki belőle, vagy várjon egy kicsit, és próbálja újra.}}"
+  },
+  "busyUnknown": {
+   "mac": "Valami használja az iPodot, ezért nem lett kiadva. Zárja be az iPodon megnyitott ablakokat, várjon egy kicsit, és próbálja újra.",
+   "windows": "Valami használja az iPodot, ezért nem lett biztonságosan eltávolítva. Zárja be az iPodon megnyitott ablakokat, várjon egy kicsit, és próbálja újra."
+  },
+  "failed": {
+   "mac": "Az iPodot nem sikerült kiadni: {error}",
+   "windows": "Az iPodot nem sikerült biztonságosan eltávolítani: {error}"
+  }
  }
 });

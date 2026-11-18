@@ -1,12 +1,15 @@
 # RockWheel, the app
 
 The RockWheel app (this repository, RockWheel-Installer) is a window that installs and updates [RockWheel](https://github.com/ssarkisy/RockWheel)
-on an iPod Video, for macOS and Windows. It finds the iPod, shows the installed
+on an iPod Video or, since 1.5, an iPod photo, for macOS and Windows. It finds the iPod, shows the installed
 and the latest version, checks the iPod's disk, and updates RockWheel on an
 iPod that already starts it: the release by its exact tag (or a folder), the
 room check, the copy, a check of the copy read back from the iPod, and the
 eject. A first install also writes the bootloader, by ipodpatcher's own steps.
-Its Options sheet adds or takes off the extra games, as the scripts'
+The iPod's card has an Eject button (⏏), as do the done screens: it lets the
+Last.fm helper finish a send and holds the next one off, then ejects the whole
+disk, and says which process holds it when one does.
+Its Options column, always beside the main screen, adds or takes off the extra games, as the scripts'
 `--games` and `--no-games` do, brings playlist folders over from Music or
 iTunes, as their `--folders` does, and makes the covers of songs added
 without syncing for the iPod to take at its next Updating Library. A
@@ -27,7 +30,8 @@ This README is for developers.
 | `core/src/source.rs`, `archive.rs`, `bootloaders.rs` | The files: a release by exact tag with SHA256SUMS and SHA256SUMS-games checked and a cache by tag, or a folder (install.sh's `--from`); rockbox.zip's entries, checked before anything is written; the bootloaders the app knows, by hash. |
 | `core/src/install.rs`, `volume.rs` | The copy and its check: the room formula, another Rockbox moved aside, the `.install-incomplete` mark, temporary name and rename per file, rockbox.ipod last, the CRC32 check read past the computer's cache, one rewrite on a mismatch. Tests run on folders, on FAT32 image files (the `fatfs` crate, in-process) and through injected faults (`testvol.rs`). |
 | `core/src/authopen.rs`, `diskinfo.rs`, `mac_volume.rs`, `eject.rs` | Mac: the disk opened through `/usr/libexec/authopen` and read in the app's process; the volume's remount before the check. Both systems: what the disk says (model, bootloader by hash), and the eject. |
-| `core/src/bootwrite.rs`, `core/oracle/` | The bootloader's write: exactly ipodpatcher's `add_bootloader` for the Video, without its image moving, with a backup on the computer first, an identity check right before, a read-back and a restore. The oracle test compiles ipodpatcher.c (vendored, unchanged) against a file-backed I/O layer and requires the same resulting image, byte for byte. It needs `cc`. |
+| `core/src/model.rs` | The two iPods: the Video (`ipodvideo`, model 0xb0) and the photo (`ipodcolor`, 0x60): their `.ipod` headers, the release's file names for each, and which one a volume says it is (its firmware's target, SysInfoExtended, SysInfo). |
+| `core/src/bootwrite.rs`, `core/oracle/` | The bootloader's write: exactly ipodpatcher's `add_bootloader` for the Video and the photo, its image moving included (the photo's AUPD follows its firmware directly, so every write there moves it), with a backup on the computer first (the moved bytes too), an identity check right before, a read-back and a restore. The oracle test compiles ipodpatcher.c (vendored, unchanged) against a file-backed I/O layer and requires the same resulting image, byte for byte. It needs `cc`. Two ignored tests do the same on dumps of a real photo's firmware partition (`RW_PHOTO_DUMPS`, `RW_PHOTO_V40`; read only), one of them against what ipodpatcher did on that iPod. |
 | `core/src/folders.rs`, `core/src/folders/read-folders.ps1` | Playlist folders: install.sh's AppleScript (osascript) on a Mac; on Windows install.ps1's iTunes COM code, as `read-folders.ps1` beside the app in Program Files, run by PowerShell 5.1 with `-File` and printing hex digits; the answer parsed and checked, and `.rockbox/playlist_folders.txt` written whole under a temporary name and renamed. The tests run osascript on scripts that only return fixtures, never on Music; with PowerShell 7 at hand (`RW_PWSH`), the script runs against a stub of iTunes. |
 | `core/src/sysinfo.rs`, `itunesdb.rs` | The device card: the iPod's family from `SysInfoExtended`, read as a stream of plist events with its nesting capped, and its name, the master playlist's title in `iTunesDB`, by a bounded walk of its records. Both are read as the user, without following a link; anything malformed gives the defaults. |
 | `core/src/covers/` | Covers for the songs outside Finder, made on the computer for the iPod's next Updating Library: each song's own picture where the firmware's parsers find it (`tags.rs`, checked against the firmware's `warble -m`), else its folder's image by the firmware's search (`folder.rs`); decoded (JPEG baseline and progressive, PNG, BMP) and made into every part the iPod makes, at its screen's sizes, with the firmware's rounding and colour (`pictures.rs`); written as `.rockbox/covers_inbox.dat` under a temporary name, given the time the reading began less 2 s, and renamed (`inbox.rs`). Music files are only read. Room short, the pictures the iPod can't read itself go first; no room, no file. It is rw-core's default `covers` feature: the privileged helper and the Last.fm helper are built without it and without its decoders. |
@@ -61,12 +65,14 @@ Node isn't needed: the window is static files.
 The ipodpatcher binaries and the bootloader come from a RockWheel release,
 once per new release of them:
 
-    cargo xtask record-patcher "<release folder with ipodpatcher, ipodpatcher.exe and bootloader-ipodvideo.ipod>"
+    cargo xtask record-patcher "<release folder with ipodpatcher, ipodpatcher.exe, bootloader-ipodvideo.ipod and bootloader-ipodcolor.ipod>"
 
 This copies them into `vendor/ipodpatcher/` and `vendor/bootloader/` and
-writes their SHA-256 into each folder's `SHA256SUMS`. A bundle build refuses
-files that don't match it. rw-core builds the bootloader in; it is also
-checked against `core/src/bootloaders.rs`'s table wherever it is used.
+writes their SHA-256 into each folder's `SHA256SUMS`. A release folder
+without the photo's bootloader (before 1.5) leaves the vendored one as it is.
+A bundle build refuses files that don't match the record, and needs both
+bootloaders. rw-core builds them in; each is also checked against
+`core/src/bootloaders.rs`'s table for its model wherever it is used.
 
 Tests, lints, licences and a debug build:
 
@@ -130,14 +136,19 @@ A build with the `test-release-source` feature asks a folder served over http
 instead of GitHub. A release build never has it: the code is compiled in only
 with the feature, and the normal builds above don't turn it on.
 
-    python3 -I scripts/make-test-release.py <rockbox.zip> <folder> [--tag v1.4.2] [--games <rockbox-games.zip>]
+    python3 -I scripts/make-test-release.py <rockbox.zip> <folder> [--also <rockbox.zip>] [--tag v1.4.2] [--games <rockbox-games.zip>] [--also-games <rockbox-games.zip>]
     python3 -m http.server 8765 --bind 127.0.0.1 --directory <folder>
 
 The script lays the folder out as GitHub serves a release:
 `releases/latest` holds the API's answer, and
-`releases/download/<tag>/` holds rockbox.zip, the bootloader (by default
-vendor/bootloader's) and SHA256SUMS. It refuses a zip that isn't for the iPod
-Video, and a bootloader that isn't in `core/src/bootloaders.rs`.
+`releases/download/<tag>/` holds each model's firmware, its bootloader (by
+default vendor/bootloader's) and SHA256SUMS, under a release's names: the
+Video's as `rockbox.zip` and `bootloader-ipodvideo.ipod`, the photo's as
+`rockbox-ipodcolor.zip` and `bootloader-ipodcolor.ipod`; the games as
+`rockbox-games.zip` and `rockbox-games-ipodcolor.zip`. Each zip's Target
+says its model; `--also` adds the other model's. It refuses a zip for
+another player, and a bootloader that `core/src/bootloaders.rs` doesn't
+write on that model.
 
 The test app, with its own name and identifier so that it sits beside the
 real one and keeps its own data, settings and permissions:

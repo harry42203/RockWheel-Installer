@@ -1,8 +1,10 @@
-//! Ejecting the iPod at the end (plan §7.5).
+//! Ejecting the iPod: at the end of an install or update (plan §7.5), and
+//! by the window's Eject (the iPod card's ⏏, the done screens').
 //!
-//! - Mac: `diskutil eject diskN`, the whole disk. When something holds it,
-//!   diskutil names the process ("dissented by PID n (path)"): the window says
-//!   which app to close.
+//! - Mac: `diskutil eject diskN`, the whole disk: DiskArbitration's unmount
+//!   of every volume, then the eject. When something holds it, diskutil
+//!   names the process ("dissented by PID n (path)"): the window says which,
+//!   with its process number.
 //! - Windows: `CM_Request_Device_EjectW` on the iPod's USB device, as Safely
 //!   Remove Hardware does; a refusal names the holder in its veto.
 //!
@@ -14,8 +16,9 @@ use serde::Serialize;
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum EjectOutcome {
     Ejected,
-    /// Something holds the disk: its name when the system said
-    Busy { by: Option<String> },
+    /// Something holds the disk: its name, and on a Mac its process
+    /// number, when the system said
+    Busy { by: Option<String>, pid: Option<u32> },
     Failed { detail: String },
 }
 
@@ -29,14 +32,17 @@ pub fn app_name(path: &str) -> String {
     path.trim_end_matches('/').rsplit('/').next().unwrap_or(path).to_string()
 }
 
-/// diskutil's "… PID 389 (/path/to/app) …"
-pub fn dissenter(text: &str) -> Option<String> {
+/// diskutil's "… PID 389 (/path/to/app) …": the app's name, and the
+/// process number. The path runs to the line's last ")": it may hold
+/// parentheses of its own ("Foo (Beta).app").
+pub fn dissenter(text: &str) -> Option<(String, Option<u32>)> {
     let at = text.find("PID ")?;
-    let rest = &text[at..];
-    let open = rest.find('(')?;
-    let close = rest[open..].find(')')? + open;
-    let path = rest[open + 1..close].trim();
-    (!path.is_empty()).then(|| app_name(path))
+    let line = text[at..].lines().next()?;
+    let open = line.find('(')?;
+    let close = line.rfind(')').filter(|&c| c > open)?;
+    let path = line[open + 1..close].trim();
+    let pid = line[4..open].trim().parse().ok();
+    (!path.is_empty()).then(|| (app_name(path), pid))
 }
 
 #[cfg(target_os = "macos")]
@@ -54,8 +60,8 @@ pub fn eject(disk: &str) -> EjectOutcome {
     }
     let text = format!("{}\n{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
     match dissenter(&text) {
-        Some(by) => EjectOutcome::Busy { by: Some(by) },
-        None if text.contains("dissent") || text.contains("in use") => EjectOutcome::Busy { by: None },
+        Some((by, pid)) => EjectOutcome::Busy { by: Some(by), pid },
+        None if text.contains("dissent") || text.contains("in use") => EjectOutcome::Busy { by: None, pid: None },
         None => EjectOutcome::Failed { detail: text.trim().to_string() },
     }
 }
@@ -183,7 +189,7 @@ mod windows {
         if unsafe { CM_Get_Parent(&mut parent, disk, 0) } != CR_SUCCESS {
             return EjectOutcome::Failed { detail: "no USB device above the disk".into() };
         }
-        let mut last = EjectOutcome::Busy { by: None };
+        let mut last = EjectOutcome::Busy { by: None, pid: None };
         for _ in 0..TRIES {
             let mut veto = PNP_VETO_TYPE_UNKNOWN;
             let mut name = [0u16; MAX_PATH];
@@ -194,7 +200,7 @@ mod windows {
             }
             let end = name.iter().position(|&c| c == 0).unwrap_or(name.len());
             let by = String::from_utf16_lossy(&name[..end]);
-            last = EjectOutcome::Busy { by: (!by.is_empty()).then_some(by) };
+            last = EjectOutcome::Busy { by: (!by.is_empty()).then_some(by), pid: None };
             std::thread::sleep(std::time::Duration::from_millis(500));
         }
         last
@@ -211,12 +217,20 @@ mod tests {
         let finder = "Unmount of disk4 failed: at least one volume could not be unmounted\n\
                       Unmount was refused due to a dissenter with PID 389 \
                       (/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder)";
-        assert_eq!(dissenter(finder).as_deref(), Some("Finder"));
+        assert_eq!(dissenter(finder), Some(("Finder".into(), Some(389))));
         let music = "Disk disk4 failed to eject: dissented by PID 1234 (/System/Applications/Music.app/Contents/MacOS/Music)";
-        assert_eq!(dissenter(music).as_deref(), Some("Music"));
+        assert_eq!(dissenter(music), Some(("Music".into(), Some(1234))));
         let tool = "dissented by PID 77 (/usr/libexec/mds_stores)";
-        assert_eq!(dissenter(tool).as_deref(), Some("mds_stores"));
+        assert_eq!(dissenter(tool), Some(("mds_stores".into(), Some(77))));
+        let login = "Unmount was refused due to a dissenter with PID 401 (/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow)";
+        assert_eq!(dissenter(login), Some(("loginwindow".into(), Some(401))));
         assert_eq!(dissenter("Disk disk4 failed to eject"), None);
         assert_eq!(dissenter("PID 5 ()"), None);
+        assert_eq!(dissenter("PID x (/bin/thing)"), Some(("thing".into(), None)));
+        // a path with parentheses of its own
+        let beta = "Unmount was refused due to a dissenter with PID 12 (/Applications/Foo (Beta).app/Contents/MacOS/Foo)";
+        assert_eq!(dissenter(beta), Some(("Foo (Beta)".into(), Some(12))));
+        let two = "dissented by PID 13 (/Applications/Bar (2).app/Contents/MacOS/Bar)\nDisk disk4 failed (busy)";
+        assert_eq!(dissenter(two), Some(("Bar (2)".into(), Some(13))));
     }
 }

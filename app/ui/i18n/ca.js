@@ -5,7 +5,6 @@ I18N.add("ca", {
  "checkButton": "Comprova l’iPod",
  "checking": "S’està comprovant…",
  "fromFolder": "Instal·la des d’una carpeta…",
- "optionsLink": "Opcions…",
  "footChecks": "Busca versions noves en obrir-se",
  "about": "Quant a",
  "download": "Baixada de {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("ca", {
   "development_build": "Una versió de desenvolupament: no se li ofereix cap versió per si sola.",
   "unknown_version": "RockWheel, però no se’n pot llegir la versió.",
   "no_release": "",
-  "not_supported": "Aquest iPod no és compatible: RockWheel només funciona a l’iPod Video (5a i 5,5a generació).",
+  "not_supported": "Aquest iPod no és compatible: RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo.",
+  "no_build": "La darrera versió, {version}, no té RockWheel per a aquest iPod.",
   "finish": "L’actualització a {to} no s’ha acabat. Fins que s’acabi, l’iPod arrenca la versió anterior."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("ca", {
   "refused": "Rebutjat"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Un altre iPod (model {number})",
  "formatWin": "Windows (FAT32), «winpod»",
  "formatMac": "Mac (HFS+), «macpod»",
@@ -131,8 +132,8 @@ I18N.add("ca", {
     "windows": "El Windows demana permís"
    },
    "done": "iPod comprovat",
-   "doneNote": "iPod Video, a punt per a l’actualització",
-   "doneNoteFirst": "iPod Video, a punt per a RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, a punt per a l’actualització} other {iPod Video, a punt per a l’actualització}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, a punt per a RockWheel} other {iPod Video, a punt per a RockWheel}}"
   },
   "prepare": {
    "now": "S’està preparant l’iPod per arrencar RockWheel",
@@ -160,14 +161,6 @@ I18N.add("ca", {
    "mac": "L’iPod s’ha expulsat.",
    "windows": "L’iPod s’ha tret amb seguretat."
   },
-  "busy": {
-   "mac": "{by, select, none {No s’ha pogut expulsar l’iPod. Expulseu-lo al Finder abans de desconnectar-lo.} other {No s’ha pogut expulsar l’iPod: l’està fent servir {by}. Expulseu-lo al Finder abans de desconnectar-lo.}}",
-   "windows": "{by, select, none {No s’ha pogut treure l’iPod amb seguretat. Traieu-lo des de l’Explorador de fitxers abans de desconnectar-lo.} other {No s’ha pogut treure l’iPod amb seguretat: l’està fent servir {by}. Traieu-lo des de l’Explorador de fitxers abans de desconnectar-lo.}}"
-  },
-  "notEjected": {
-   "mac": "Expulseu l’iPod al Finder abans de desconnectar-lo.",
-   "windows": "Traieu l’iPod amb seguretat a l’Explorador de fitxers abans de desconnectar-lo."
-  },
   "next": "Desconnecteu l’iPod. Es reiniciarà sol amb {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("ca", {
     "Desconnecteu-lo. La biblioteca es carrega mentre avança la barra de progrés."
    ]
   },
-  "firstNote": "Per arrencar el microprogramari original, per exemple per al vídeo, activeu l’interruptor Hold mentre arrenca.",
+  "firstNote": "{model, select, photo {Per arrencar el microprogramari original, activeu l’interruptor Hold mentre arrenca.} other {Per arrencar el microprogramari original, per exemple per al vídeo, activeu l’interruptor Hold mentre arrenca.}}",
   "rewritten": "{n, plural, one {S’ha escrit # fitxer dues vegades: la primera còpia no es llegia igual.} many {S’han escrit # de fitxers dues vegades: la primera còpia no es llegia igual.} other {S’han escrit # fitxers dues vegades: la primera còpia no es llegia igual.}}",
   "gamesMissing": "Aquests fitxers no porten els jocs addicionals, així que els jocs s’han deixat com estaven.",
   "button": "Fet"
@@ -207,12 +200,16 @@ I18N.add("ca", {
    "text": "El carregador d’arrencada d’aquesta versió no és cap dels que coneix l’app. No s’ha copiat res."
   },
   "missing": {
-   "head": "rockbox.zip no és en aquesta carpeta",
+   "head": "Aquesta carpeta no té RockWheel per a aquest iPod",
    "text": "Trieu la carpeta d’una versió de RockWheel, o una carpeta de compilació amb rockbox.zip."
+  },
+  "no_build": {
+   "head": "Aquesta versió no té RockWheel per a aquest iPod",
+   "text": "Instal·leu des d’una carpeta amb RockWheel per a aquest iPod, o espereu una versió que en tingui. No s’ha canviat res."
   },
   "archive": {
    "head": "No es poden llegir els fitxers",
-   "text": "rockbox.zip està malmès o no és RockWheel per a l’iPod Video. No s’ha copiat res."
+   "text": "L’arxiu del microprogramari està malmès o no és RockWheel per a aquest iPod. No s’ha copiat res."
   },
   "files": {
    "head": "No es poden llegir els fitxers",
@@ -242,11 +239,18 @@ I18N.add("ca", {
   },
   "other_model": {
    "head": "Aquest iPod té microprogramari per a un altre reproductor",
-   "text": "RockWheel només funciona a l’iPod Video (5a i 5,5a generació)."
+   "text": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo."
   },
-  "not_video": {
-   "head": "Això no és un iPod Video",
-   "text": "RockWheel només funciona a l’iPod Video (5a i 5,5a generació). No s’ha canviat res."
+  "not_supported": {
+   "head": "Aquest iPod no és compatible",
+   "text": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo. No s’ha canviat res."
+  },
+  "old_firmware": {
+   "head": "Primer aquest iPod necessita el programari més recent d’Apple",
+   "text": {
+    "mac": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod al Finder i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res.",
+    "windows": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod a l’iTunes i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res."
+   }
   },
   "unreadable": {
    "head": "No es pot llegir l’iPod",
@@ -258,7 +262,7 @@ I18N.add("ca", {
   },
   "no_bootloader_file": {
    "head": "Aquests fitxers no poden preparar un iPod nou",
-   "text": "Una primera instal·lació necessita el bootloader-ipodvideo.ipod de la versió. Trieu la carpeta d’una versió, o instal·leu la versió més recent. No s’ha canviat res."
+   "text": "Una primera instal·lació necessita el bootloader de la versió per a aquest iPod. Trieu la carpeta d’una versió, o instal·leu la versió més recent. No s’ha canviat res."
   },
   "no_room_bootloader": {
    "head": "El microprogramari de l’iPod no té espai per a l’arrencada de RockWheel",
@@ -282,10 +286,7 @@ I18N.add("ca", {
   },
   "restore_failed": {
    "head": "L’iPod ha quedat mig preparat",
-   "text": {
-    "mac": "RockWheel ha guardat en aquest ordinador el que ha canviat. Torneu a connectar l’iPod i premeu Continua: primer acaba o desfà el canvi. Si mentrestant l’iPod no arrenca, el mode disc encara funciona: mantingueu premuts el botó central i Play mentre es reinicia.",
-    "windows": "Torneu a connectar l’iPod i premeu Continua: RockWheel el torna a preparar des del principi. Si mentrestant l’iPod no arrenca, el mode disc encara funciona: mantingueu premuts el botó central i Play mentre es reinicia."
-   }
+   "text": "RockWheel ha guardat en aquest ordinador el que ha canviat. Torneu a connectar l’iPod i premeu Continua: primer acaba o desfà el canvi. Si mentrestant l’iPod no arrenca, el mode disc encara funciona: mantingueu premuts el botó central i Play mentre es reinicia."
   },
   "backup_copy": {
    "head": "RockWheel no ha pogut guardar la còpia de seguretat",
@@ -362,13 +363,13 @@ I18N.add("ca", {
  },
  "options": {
   "head": "Opcions",
-  "done": "Fet",
   "games": {
    "title": "Jocs addicionals",
    "text": "Vuit jocs de Rockbox a Extres › Jocs, al dia amb cada actualització.",
    "pendingOn": "Els jocs addicionals s’afegeixen en instal·lar o actualitzar.",
    "pendingOff": "Els jocs addicionals es treuen en instal·lar o actualitzar.",
-   "noIpod": "Connecteu l’iPod per triar."
+   "noIpod": "Connecteu l’iPod per triar.",
+   "noGames": "La darrera versió no té jocs addicionals per a aquest iPod."
   },
   "folders": {
    "title": "Carpetes de llistes",
@@ -576,5 +577,31 @@ I18N.add("ca", {
   "menu_minimize": "Minimitza",
   "menu_zoom": "Zoom",
   "menu_help": "Ajuda"
+ },
+ "eject": {
+  "button": "Expulsa l’iPod",
+  "label": "Expulsa l’iPod",
+  "ejecting": {
+   "mac": "S’està expulsant…",
+   "windows": "S’està traient amb seguretat…"
+  },
+  "head": {
+   "mac": "L’iPod s’ha expulsat",
+   "windows": "L’iPod s’ha tret amb seguretat"
+  },
+  "text": "Ja el podeu desconnectar. RockWheel actualitza la biblioteca quan arrenca, mentre avança la barra de progrés.",
+  "textPlain": "Ja el podeu desconnectar.",
+  "busy": {
+   "mac": "{pid, select, none {{by} està fent servir l’iPod, així que no s’ha expulsat. Tanqueu-lo, o espereu un moment, i torneu-ho a provar.} other {{by} (PID {pid}) està fent servir l’iPod, així que no s’ha expulsat. Tanqueu-lo, o espereu un moment, i torneu-ho a provar.}}",
+   "windows": "{pid, select, none {{by} està fent servir l’iPod, així que no s’ha tret amb seguretat. Tanqueu-lo, o espereu un moment, i torneu-ho a provar.} other {{by} (PID {pid}) està fent servir l’iPod, així que no s’ha tret amb seguretat. Tanqueu-lo, o espereu un moment, i torneu-ho a provar.}}"
+  },
+  "busyUnknown": {
+   "mac": "Alguna cosa està fent servir l’iPod, així que no s’ha expulsat. Tanqueu qualsevol finestra oberta a l’iPod, espereu un moment i torneu-ho a provar.",
+   "windows": "Alguna cosa està fent servir l’iPod, així que no s’ha tret amb seguretat. Tanqueu qualsevol finestra oberta a l’iPod, espereu un moment i torneu-ho a provar."
+  },
+  "failed": {
+   "mac": "No s’ha pogut expulsar l’iPod: {error}",
+   "windows": "No s’ha pogut treure l’iPod amb seguretat: {error}"
+  }
  }
 });

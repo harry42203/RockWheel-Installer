@@ -5,7 +5,6 @@ I18N.add("nl", {
  "checkButton": "Controleer iPod",
  "checking": "Controleren…",
  "fromFolder": "Installeer vanuit een map…",
- "optionsLink": "Opties…",
  "footChecks": "Zoekt bij het openen naar nieuwe versies",
  "about": "Info",
  "download": "Download van {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("nl", {
   "development_build": "Een ontwikkelversie: daarvoor wordt uit zichzelf geen versie aangeboden.",
   "unknown_version": "RockWheel, maar de versie is niet te lezen.",
   "no_release": "",
-  "not_supported": "Deze iPod wordt niet ondersteund: RockWheel werkt alleen op de iPod Video (5e en 5,5e generatie).",
+  "not_supported": "Deze iPod wordt niet ondersteund: RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo.",
+  "no_build": "De nieuwste versie, {version}, heeft geen RockWheel voor deze iPod.",
   "finish": "De update naar {to} is niet voltooid. Tot die tijd start de iPod zijn vorige versie."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("nl", {
   "refused": "Geweigerd"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Een andere iPod (model {number})",
  "formatWin": "Windows (FAT32), 'winpod'",
  "formatMac": "Mac (HFS+), 'macpod'",
@@ -131,8 +132,8 @@ I18N.add("nl", {
     "windows": "Windows vraagt om toestemming"
    },
    "done": "iPod gecontroleerd",
-   "doneNote": "iPod Video, klaar voor de update",
-   "doneNoteFirst": "iPod Video, klaar voor RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, klaar voor de update} other {iPod Video, klaar voor de update}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, klaar voor RockWheel} other {iPod Video, klaar voor RockWheel}}"
   },
   "prepare": {
    "now": "De iPod voorbereiden om RockWheel te starten",
@@ -160,14 +161,6 @@ I18N.add("nl", {
    "mac": "De iPod is verwijderd.",
    "windows": "De iPod is veilig verwijderd."
   },
-  "busy": {
-   "mac": "{by, select, none {De iPod kon niet verwijderd worden. Verwijder hem in de Finder voordat je hem loskoppelt.} other {De iPod kon niet verwijderd worden: {by} gebruikt hem. Verwijder hem in de Finder voordat je hem loskoppelt.}}",
-   "windows": "{by, select, none {De iPod kon niet veilig verwijderd worden. Verwijder hem in Verkenner voordat je hem loskoppelt.} other {De iPod kon niet veilig verwijderd worden: {by} gebruikt hem. Verwijder hem in Verkenner voordat je hem loskoppelt.}}"
-  },
-  "notEjected": {
-   "mac": "Verwijder de iPod in de Finder voordat je hem loskoppelt.",
-   "windows": "Verwijder de iPod veilig in Verkenner voordat je hem loskoppelt."
-  },
   "next": "Koppel de iPod los. Hij start vanzelf opnieuw op met {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("nl", {
     "Koppel hem los. De bibliotheek wordt geladen terwijl de voortgangsbalk loopt."
    ]
   },
-  "firstNote": "Wil je in plaats daarvan de originele firmware starten, bijvoorbeeld voor video, zet dan de Hold-schakelaar aan tijdens het opstarten.",
+  "firstNote": "{model, select, photo {Wil je in plaats daarvan de originele firmware starten, zet dan de Hold-schakelaar aan tijdens het opstarten.} other {Wil je in plaats daarvan de originele firmware starten, bijvoorbeeld voor video, zet dan de Hold-schakelaar aan tijdens het opstarten.}}",
   "rewritten": "{n, plural, one {# bestand is twee keer geschreven: de eerste kopie las niet hetzelfde terug.} other {# bestanden zijn twee keer geschreven: de eerste kopie las niet hetzelfde terug.}}",
   "gamesMissing": "Deze bestanden hebben geen extra spellen, dus de spellen zijn gelaten zoals ze waren.",
   "button": "Gereed"
@@ -207,12 +200,16 @@ I18N.add("nl", {
    "text": "De bootloader van de versie is er geen die deze app kent. Er is niets gekopieerd."
   },
   "missing": {
-   "head": "rockbox.zip staat niet in die map",
+   "head": "Die map heeft geen RockWheel voor deze iPod",
    "text": "Kies een versiemap van RockWheel, of een buildmap met rockbox.zip erin."
+  },
+  "no_build": {
+   "head": "Deze versie heeft geen RockWheel voor deze iPod",
+   "text": "Installeer vanuit een map met RockWheel voor deze iPod, of wacht op een versie die het heeft. Er is niets gewijzigd."
   },
   "archive": {
    "head": "De bestanden zijn niet te lezen",
-   "text": "rockbox.zip is beschadigd of is geen RockWheel voor de iPod Video. Er is niets gekopieerd."
+   "text": "Het firmwarearchief is beschadigd of is geen RockWheel voor deze iPod. Er is niets gekopieerd."
   },
   "files": {
    "head": "De bestanden zijn niet te lezen",
@@ -242,11 +239,18 @@ I18N.add("nl", {
   },
   "other_model": {
    "head": "Deze iPod heeft firmware voor een andere speler",
-   "text": "RockWheel werkt alleen op de iPod Video (5e en 5,5e generatie)."
+   "text": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo."
   },
-  "not_video": {
-   "head": "Dit is geen iPod Video",
-   "text": "RockWheel werkt alleen op de iPod Video (5e en 5,5e generatie). Er is niets gewijzigd."
+  "not_supported": {
+   "head": "Deze iPod wordt niet ondersteund",
+   "text": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo. Er is niets gewijzigd."
+  },
+  "old_firmware": {
+   "head": "Deze iPod heeft eerst de nieuwste software van Apple nodig",
+   "text": {
+    "mac": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in de Finder en klik op Werk bij, niet op Herstel: bijwerken houdt je muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd.",
+    "windows": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in iTunes en klik op Werk bij, niet op Herstel: bijwerken houdt je muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd."
+   }
   },
   "unreadable": {
    "head": "De iPod is niet te lezen",
@@ -258,7 +262,7 @@ I18N.add("nl", {
   },
   "no_bootloader_file": {
    "head": "Met deze bestanden kan geen nieuwe iPod voorbereid worden",
-   "text": "Een eerste installatie heeft de bootloader-ipodvideo.ipod van de versie nodig. Kies een versiemap, of installeer de nieuwste versie. Er is niets gewijzigd."
+   "text": "Een eerste installatie heeft de bootloader van de versie voor deze iPod nodig. Kies een versiemap, of installeer de nieuwste versie. Er is niets gewijzigd."
   },
   "no_room_bootloader": {
    "head": "De firmware van de iPod heeft geen ruimte voor de start van RockWheel",
@@ -282,10 +286,7 @@ I18N.add("nl", {
   },
   "restore_failed": {
    "head": "De iPod is half voorbereid achtergebleven",
-   "text": {
-    "mac": "RockWheel heeft op deze computer bewaard wat het wijzigde. Sluit de iPod opnieuw aan en druk op Ga door: eerst voltooit of herstelt het de wijziging. Als de iPod intussen niet opstart, werkt zijn schijfmodus nog: houd de middelste knop en Play ingedrukt terwijl hij opnieuw opstart.",
-    "windows": "Sluit de iPod opnieuw aan en druk op Ga door: RockWheel bereidt hem opnieuw vanaf het begin voor. Als de iPod intussen niet opstart, werkt zijn schijfmodus nog: houd de middelste knop en Play ingedrukt terwijl hij opnieuw opstart."
-   }
+   "text": "RockWheel heeft op deze computer bewaard wat het wijzigde. Sluit de iPod opnieuw aan en druk op Ga door: eerst voltooit of herstelt het de wijziging. Als de iPod intussen niet opstart, werkt zijn schijfmodus nog: houd de middelste knop en Play ingedrukt terwijl hij opnieuw opstart."
   },
   "backup_copy": {
    "head": "RockWheel kon zijn reservekopie niet bewaren",
@@ -362,13 +363,13 @@ I18N.add("nl", {
  },
  "options": {
   "head": "Opties",
-  "done": "Gereed",
   "games": {
    "title": "Extra spellen",
    "text": "Acht spellen van Rockbox in Extra's › Spelletjes, bijgewerkt bij elke update.",
    "pendingOn": "De extra spellen worden toegevoegd als je installeert of bijwerkt.",
    "pendingOff": "De extra spellen worden verwijderd als je installeert of bijwerkt.",
-   "noIpod": "Sluit de iPod aan om te kiezen."
+   "noIpod": "Sluit de iPod aan om te kiezen.",
+   "noGames": "De nieuwste versie heeft geen extra spellen voor deze iPod."
   },
   "folders": {
    "title": "Afspeellijstmappen",
@@ -576,5 +577,31 @@ I18N.add("nl", {
   "menu_minimize": "Minimaliseer",
   "menu_zoom": "Zoom",
   "menu_help": "Help"
+ },
+ "eject": {
+  "button": "iPod verwijderen",
+  "label": "De iPod verwijderen",
+  "ejecting": {
+   "mac": "Verwijderen…",
+   "windows": "Veilig verwijderen…"
+  },
+  "head": {
+   "mac": "De iPod is verwijderd",
+   "windows": "De iPod is veilig verwijderd"
+  },
+  "text": "Je kunt hem nu loskoppelen. RockWheel werkt zijn bibliotheek bij als hij opstart, terwijl de voortgangsbalk loopt.",
+  "textPlain": "Je kunt hem nu loskoppelen.",
+  "busy": {
+   "mac": "{pid, select, none {{by} gebruikt de iPod, dus hij is niet verwijderd. Stop het, of wacht even, en probeer het opnieuw.} other {{by} (PID {pid}) gebruikt de iPod, dus hij is niet verwijderd. Stop het, of wacht even, en probeer het opnieuw.}}",
+   "windows": "{pid, select, none {{by} gebruikt de iPod, dus hij is niet veilig verwijderd. Stop het, of wacht even, en probeer het opnieuw.} other {{by} (PID {pid}) gebruikt de iPod, dus hij is niet veilig verwijderd. Stop het, of wacht even, en probeer het opnieuw.}}"
+  },
+  "busyUnknown": {
+   "mac": "Iets gebruikt de iPod, dus hij is niet verwijderd. Sluit alle vensters op de iPod, wacht even en probeer het opnieuw.",
+   "windows": "Iets gebruikt de iPod, dus hij is niet veilig verwijderd. Sluit alle vensters op de iPod, wacht even en probeer het opnieuw."
+  },
+  "failed": {
+   "mac": "De iPod kon niet worden verwijderd: {error}",
+   "windows": "De iPod kon niet veilig worden verwijderd: {error}"
+  }
  }
 });

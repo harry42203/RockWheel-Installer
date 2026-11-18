@@ -251,6 +251,9 @@ fn move_app(
 pub fn start_agent() -> Result<(), String> {
     let dir = data()?;
     let exe = agent_exe().ok_or("the Last.fm helper isn't in this build")?;
+    // an install or update going on (Last.fm turned on meanwhile): its hold
+    // takes the folder's lock first, and the helper sends after the run
+    files::ensure_holds();
     // this build's helper: path, version and the program itself, so an
     // older build at the same path (an update in place, a copy replaced by
     // the Move and still running from the Trash) counts as another

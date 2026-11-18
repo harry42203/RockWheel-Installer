@@ -5,7 +5,6 @@ I18N.add("vi", {
  "checkButton": "Kiểm tra iPod",
  "checking": "Đang kiểm tra…",
  "fromFolder": "Cài đặt từ thư mục…",
- "optionsLink": "Tùy chọn…",
  "footChecks": "Kiểm tra phiên bản mới khi mở",
  "about": "Giới thiệu",
  "download": "Tải về {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("vi", {
   "development_build": "Một bản phát triển: tự nó sẽ không được đề xuất phiên bản nào.",
   "unknown_version": "RockWheel, nhưng không đọc được phiên bản.",
   "no_release": "",
-  "not_supported": "iPod này không được hỗ trợ: RockWheel chỉ chạy trên iPod Video (thế hệ 5 và 5.5).",
+  "not_supported": "iPod này không được hỗ trợ: RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo.",
+  "no_build": "Phiên bản mới nhất, {version}, không có RockWheel cho iPod này.",
   "finish": "Cập nhật lên {to} chưa xong. Cho đến khi xong, iPod khởi động phiên bản trước."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("vi", {
   "refused": "Bị từ chối"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "iPod khác (kiểu máy {number})",
  "formatWin": "Windows (FAT32), “winpod”",
  "formatMac": "Mac (HFS+), “macpod”",
@@ -131,8 +132,8 @@ I18N.add("vi", {
     "windows": "Windows đang hỏi quyền"
    },
    "done": "Đã kiểm tra iPod",
-   "doneNote": "iPod Video, sẵn sàng để cập nhật",
-   "doneNoteFirst": "iPod Video, sẵn sàng cho RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, sẵn sàng để cập nhật} other {iPod Video, sẵn sàng để cập nhật}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, sẵn sàng cho RockWheel} other {iPod Video, sẵn sàng cho RockWheel}}"
   },
   "prepare": {
    "now": "Đang chuẩn bị iPod để khởi động RockWheel",
@@ -160,14 +161,6 @@ I18N.add("vi", {
    "mac": "iPod đã được đẩy ra.",
    "windows": "iPod đã được tháo an toàn."
   },
-  "busy": {
-   "mac": "{by, select, none {Không đẩy iPod ra được. Hãy đẩy ra trong Finder trước khi rút.} other {Không đẩy iPod ra được: {by} đang dùng nó. Hãy đẩy ra trong Finder trước khi rút.}}",
-   "windows": "{by, select, none {Không tháo iPod an toàn được. Hãy tháo trong Trình khám phá Tệp trước khi rút.} other {Không tháo iPod an toàn được: {by} đang dùng nó. Hãy tháo trong Trình khám phá Tệp trước khi rút.}}"
-  },
-  "notEjected": {
-   "mac": "Hãy đẩy iPod ra trong Finder trước khi rút.",
-   "windows": "Hãy tháo iPod an toàn trong Trình khám phá Tệp trước khi rút."
-  },
   "next": "Rút iPod ra. iPod sẽ tự khởi động lại vào {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("vi", {
     "Rút iPod ra. Thư viện được nạp trong khi thanh tiến trình chạy."
    ]
   },
-  "firstNote": "Để khởi động firmware gốc thay vào đó, chẳng hạn để xem video, hãy bật công tắc Hold khi máy đang khởi động.",
+  "firstNote": "{model, select, photo {Để khởi động firmware gốc thay vào đó, hãy bật công tắc Hold khi máy đang khởi động.} other {Để khởi động firmware gốc thay vào đó, chẳng hạn để xem video, hãy bật công tắc Hold khi máy đang khởi động.}}",
   "rewritten": "{n, plural, other {# tệp đã được ghi hai lần: bản sao đầu tiên đọc lại không giống.}}",
   "gamesMissing": "Các tệp này không có trò chơi bổ sung, nên các trò chơi được giữ nguyên.",
   "button": "Xong"
@@ -207,12 +200,16 @@ I18N.add("vi", {
    "text": "Trình khởi động của phiên bản này không phải loại mà ứng dụng biết. Không sao chép gì cả."
   },
   "missing": {
-   "head": "Không có rockbox.zip trong thư mục đó",
+   "head": "Thư mục đó không có RockWheel cho iPod này",
    "text": "Hãy chọn thư mục phiên bản RockWheel, hoặc thư mục bản dựng có chứa rockbox.zip."
+  },
+  "no_build": {
+   "head": "Phiên bản này không có RockWheel cho iPod này",
+   "text": "Hãy cài đặt từ một thư mục có RockWheel cho iPod này, hoặc chờ phiên bản có nó. Không có gì thay đổi."
   },
   "archive": {
    "head": "Không đọc được các tệp",
-   "text": "rockbox.zip bị hỏng hoặc không phải RockWheel cho iPod Video. Không sao chép gì cả."
+   "text": "Tệp nén firmware bị hỏng hoặc không phải RockWheel cho iPod này. Không sao chép gì cả."
   },
   "files": {
    "head": "Không đọc được các tệp",
@@ -242,11 +239,18 @@ I18N.add("vi", {
   },
   "other_model": {
    "head": "iPod này có firmware của máy nghe nhạc khác",
-   "text": "RockWheel chỉ chạy trên iPod Video (thế hệ 5 và 5.5)."
+   "text": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo."
   },
-  "not_video": {
-   "head": "Đây không phải iPod Video",
-   "text": "RockWheel chỉ chạy trên iPod Video (thế hệ 5 và 5.5). Không có gì thay đổi."
+  "not_supported": {
+   "head": "iPod này không được hỗ trợ",
+   "text": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo. Không có gì thay đổi."
+  },
+  "old_firmware": {
+   "head": "iPod này cần phần mềm mới nhất của Apple trước",
+   "text": {
+    "mac": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong Finder rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi.",
+    "windows": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong iTunes rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi."
+   }
   },
   "unreadable": {
    "head": "Không đọc được iPod",
@@ -258,7 +262,7 @@ I18N.add("vi", {
   },
   "no_bootloader_file": {
    "head": "Các tệp này không thể chuẩn bị iPod mới",
-   "text": "Lần cài đặt đầu tiên cần tệp bootloader-ipodvideo.ipod của phiên bản. Hãy chọn thư mục phiên bản, hoặc cài đặt phiên bản mới nhất. Không có gì thay đổi."
+   "text": "Lần cài đặt đầu tiên cần bộ nạp khởi động của phiên bản cho iPod này. Hãy chọn thư mục phiên bản, hoặc cài đặt phiên bản mới nhất. Không có gì thay đổi."
   },
   "no_room_bootloader": {
    "head": "Firmware của iPod không còn chỗ cho phần khởi động của RockWheel",
@@ -282,10 +286,7 @@ I18N.add("vi", {
   },
   "restore_failed": {
    "head": "iPod mới được chuẩn bị một nửa",
-   "text": {
-    "mac": "RockWheel đã giữ trên máy tính này những gì nó thay đổi. Hãy kết nối lại iPod rồi bấm Tiếp tục: trước tiên nó sẽ hoàn tất hoặc hoàn tác thay đổi. Nếu trong lúc đó iPod không khởi động, chế độ ổ đĩa của nó vẫn hoạt động: hãy giữ nút giữa và Play trong khi máy khởi động lại.",
-    "windows": "Hãy kết nối lại iPod rồi bấm Tiếp tục: RockWheel sẽ chuẩn bị lại từ đầu. Nếu trong lúc đó iPod không khởi động, chế độ ổ đĩa của nó vẫn hoạt động: hãy giữ nút giữa và Play trong khi máy khởi động lại."
-   }
+   "text": "RockWheel đã giữ trên máy tính này những gì nó thay đổi. Hãy kết nối lại iPod rồi bấm Tiếp tục: trước tiên nó sẽ hoàn tất hoặc hoàn tác thay đổi. Nếu trong lúc đó iPod không khởi động, chế độ ổ đĩa của nó vẫn hoạt động: hãy giữ nút giữa và Play trong khi máy khởi động lại."
   },
   "backup_copy": {
    "head": "RockWheel không giữ được bản sao lưu của nó",
@@ -362,13 +363,13 @@ I18N.add("vi", {
  },
  "options": {
   "head": "Tùy chọn",
-  "done": "Xong",
   "games": {
    "title": "Trò chơi bổ sung",
    "text": "Tám trò chơi từ Rockbox trong Tiện ích › Trò chơi, luôn được cập nhật cùng mỗi bản cập nhật.",
    "pendingOn": "Trò chơi bổ sung sẽ được thêm khi bạn cài đặt hoặc cập nhật.",
    "pendingOff": "Trò chơi bổ sung sẽ được gỡ khi bạn cài đặt hoặc cập nhật.",
-   "noIpod": "Hãy kết nối iPod để chọn."
+   "noIpod": "Hãy kết nối iPod để chọn.",
+   "noGames": "Phiên bản mới nhất không có trò chơi bổ sung cho iPod này."
   },
   "folders": {
    "title": "Thư mục danh sách phát",
@@ -576,5 +577,31 @@ I18N.add("vi", {
   "menu_minimize": "Thu nhỏ",
   "menu_zoom": "Phóng to/Thu nhỏ",
   "menu_help": "Trợ giúp"
+ },
+ "eject": {
+  "button": "Đẩy iPod ra",
+  "label": "Đẩy iPod ra",
+  "ejecting": {
+   "mac": "Đang đẩy ra…",
+   "windows": "Đang tháo an toàn…"
+  },
+  "head": {
+   "mac": "iPod đã được đẩy ra",
+   "windows": "iPod đã được tháo an toàn"
+  },
+  "text": "Bạn có thể rút iPod ra ngay. RockWheel cập nhật thư viện khi khởi động, trong lúc thanh tiến trình chạy.",
+  "textPlain": "Bạn có thể rút iPod ra ngay.",
+  "busy": {
+   "mac": "{pid, select, none {{by} đang dùng iPod nên chưa đẩy ra được. Hãy thoát ứng dụng đó, hoặc đợi một chút, rồi thử lại.} other {{by} (PID {pid}) đang dùng iPod nên chưa đẩy ra được. Hãy thoát ứng dụng đó, hoặc đợi một chút, rồi thử lại.}}",
+   "windows": "{pid, select, none {{by} đang dùng iPod nên chưa tháo an toàn được. Hãy thoát ứng dụng đó, hoặc đợi một chút, rồi thử lại.} other {{by} (PID {pid}) đang dùng iPod nên chưa tháo an toàn được. Hãy thoát ứng dụng đó, hoặc đợi một chút, rồi thử lại.}}"
+  },
+  "busyUnknown": {
+   "mac": "Có thứ gì đó đang dùng iPod nên chưa đẩy ra được. Hãy đóng mọi cửa sổ đang mở trên iPod, đợi một chút rồi thử lại.",
+   "windows": "Có thứ gì đó đang dùng iPod nên chưa tháo an toàn được. Hãy đóng mọi cửa sổ đang mở trên iPod, đợi một chút rồi thử lại."
+  },
+  "failed": {
+   "mac": "Không đẩy iPod ra được: {error}",
+   "windows": "Không tháo iPod an toàn được: {error}"
+  }
  }
 });

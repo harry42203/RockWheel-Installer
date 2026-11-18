@@ -7,52 +7,83 @@
 # or with RW_SIGN_IDENTITY and RW_NOTARY_PROFILE set instead of the two
 # arguments. The profile is one you made once with
 #   xcrun notarytool store-credentials <profile>
+#
+#   scripts/sign-mac.sh --no-notarize "Developer ID Application: …" <built .app>…
+#
+# signs apps already built (RockWheel.app, RockWheel Test.app), in place, the
+# same way, and stops there: no build, no notarization, no disk image. For
+# test builds on this Mac: with one identity and the bundles' fixed
+# identifiers, macOS's privacy settings (removable volumes, Automation) know
+# each build as the same app.
 # Nothing here looks up identities or reads the keychain itself: codesign and
 # notarytool use what you give them.
 
 set -euo pipefail
-
-ID="${1:-${RW_SIGN_IDENTITY:-}}"
-PROFILE="${2:-${RW_NOTARY_PROFILE:-}}"
-if [ -z "$ID" ] || [ -z "$PROFILE" ]; then
-    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' >&2
-    exit 2
-fi
 
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.cargo/bin:$PATH"
 
 step() { printf '\n==> %s\n' "$*"; }
 
-step "Building the universal app (ad-hoc signed by the build)"
-cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
-APP="target/universal-apple-darwin/release/bundle/macos/RockWheel.app"
-
 # Inside out: the two helpers, the Last.fm helper's own app, then the bundle
 # with its main executable. Hardened runtime and a secure timestamp on each,
 # as notarization requires; the Apple events entitlement only on the app
 # itself.
-step "Signing with $ID"
-sign() { codesign --force --timestamp --options runtime -s "$ID" "$@"; }
-sign "$APP/Contents/MacOS/ipodpatcher"
-sign "$APP/Contents/MacOS/rw-helper"
-sign "$APP/Contents/Library/LoginItems/RockWheel Last.fm.app"
-sign --entitlements app/Entitlements.plist "$APP"
-codesign --verify --deep --strict --verbose=2 "$APP"
+sign_app() {
+    local app="$1"
+    step "Signing $app with $ID"
+    sign() { codesign --force --timestamp --options runtime -s "$ID" "$@"; }
+    sign "$app/Contents/MacOS/ipodpatcher"
+    sign "$app/Contents/MacOS/rw-helper"
+    sign "$app/Contents/Library/LoginItems/RockWheel Last.fm.app"
+    sign --entitlements app/Entitlements.plist "$app"
+    codesign --verify --deep --strict --verbose=2 "$app"
 
-# The app's root command runs the helper only if, without its signature, it
-# hashes to what the build recorded: check that signing kept it so
-step "Checking the signed helper against the build's record"
-CHECK=$(mktemp -d)
-cp "$APP/Contents/MacOS/rw-helper" "$CHECK/rw-helper"
-codesign --force -s - "$CHECK/rw-helper" >/dev/null 2>&1
-codesign --remove-signature "$CHECK/rw-helper"
-GOT=$(shasum -a 256 "$CHECK/rw-helper" | cut -c1-64)
-rm -rf "$CHECK"
-if [ "$GOT" != "$(tr -d '[:space:]' < app/binaries/rw-helper.sha256)" ]; then
-    echo "the signed rw-helper doesn't match app/binaries/rw-helper.sha256" >&2
-    exit 1
+    # The app's root command runs the helper only if, without its signature,
+    # it hashes to what the build recorded: check that signing kept it so
+    step "Checking the signed helper against the build's record"
+    local check
+    check=$(mktemp -d)
+    cp "$app/Contents/MacOS/rw-helper" "$check/rw-helper"
+    codesign --force -s - "$check/rw-helper" >/dev/null 2>&1
+    codesign --remove-signature "$check/rw-helper"
+    local got
+    got=$(shasum -a 256 "$check/rw-helper" | cut -c1-64)
+    rm -rf "$check"
+    if [ "$got" != "$(tr -d '[:space:]' < app/binaries/rw-helper.sha256)" ]; then
+        echo "the signed rw-helper doesn't match app/binaries/rw-helper.sha256" >&2
+        exit 1
+    fi
+    codesign -d -r- "$app" 2>&1 | sed -n 's/^designated => /  designated requirement: /p'
+}
+
+if [ "${1:-}" = "--no-notarize" ]; then
+    shift
+    ID="${1:-${RW_SIGN_IDENTITY:-}}"
+    [ $# -gt 0 ] && shift
+    if [ -z "$ID" ] || [ $# -eq 0 ]; then
+        awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" >&2
+        exit 2
+    fi
+    for APP in "$@"; do
+        sign_app "$APP"
+    done
+    printf '\nSigned, not notarized:\n'
+    printf '  %s\n' "$@"
+    exit 0
 fi
+
+ID="${1:-${RW_SIGN_IDENTITY:-}}"
+PROFILE="${2:-${RW_NOTARY_PROFILE:-}}"
+if [ -z "$ID" ] || [ -z "$PROFILE" ]; then
+    awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" >&2
+    exit 2
+fi
+
+step "Building the universal app (ad-hoc signed by the build)"
+cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
+APP="target/universal-apple-darwin/release/bundle/macos/RockWheel.app"
+sign_app "$APP"
 
 step "Notarizing the app"
 WORK=$(mktemp -d)

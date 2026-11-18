@@ -5,7 +5,6 @@ I18N.add("et", {
  "checkButton": "Kontrolli iPodi",
  "checking": "Kontrollin…",
  "fromFolder": "Paigalda kaustast…",
- "optionsLink": "Valikud…",
  "footChecks": "Avamisel otsib uusi versioone",
  "about": "Teave",
  "download": "Allalaadimine {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("et", {
   "development_build": "Arendusversioon: sellele ei pakuta iseenesest ühtegi väljalaset.",
   "unknown_version": "RockWheel, kuid selle versiooni ei saa lugeda.",
   "no_release": "",
-  "not_supported": "Seda iPodi ei toetata: RockWheel töötab ainult iPod Videol (5. ja 5,5. põlvkond).",
+  "not_supported": "Seda iPodi ei toetata: RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol.",
+  "no_build": "Uusimas väljalaskes {version} pole RockWheeli selle iPodi jaoks.",
   "finish": "Uuendus versioonile {to} jäi lõpetamata. Seni käivitab iPod oma eelmise versiooni."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("et", {
   "refused": "Keeldutud"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Teine iPod (mudel {number})",
  "formatWin": "Windows (FAT32), „winpod”",
  "formatMac": "Mac (HFS+), „macpod”",
@@ -131,8 +132,8 @@ I18N.add("et", {
     "windows": "Windows küsib luba"
    },
    "done": "iPod kontrollitud",
-   "doneNote": "iPod Video, valmis uuenduseks",
-   "doneNoteFirst": "iPod Video, valmis RockWheeli jaoks"
+   "doneNote": "{model, select, photo {iPod photo, valmis uuenduseks} other {iPod Video, valmis uuenduseks}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, valmis RockWheeli jaoks} other {iPod Video, valmis RockWheeli jaoks}}"
   },
   "prepare": {
    "now": "Valmistan iPodi RockWheeli käivitamiseks ette",
@@ -160,14 +161,6 @@ I18N.add("et", {
    "mac": "iPod on väljastatud.",
    "windows": "iPod on turvaliselt eemaldatud."
   },
-  "busy": {
-   "mac": "{by, select, none {iPodi ei saanud väljastada. Väljasta see Finderis, enne kui selle lahti ühendad.} other {iPodi ei saanud väljastada: seda kasutab {by}. Väljasta see Finderis, enne kui selle lahti ühendad.}}",
-   "windows": "{by, select, none {iPodi ei saanud turvaliselt eemaldada. Eemalda see Failihalduris, enne kui selle lahti ühendad.} other {iPodi ei saanud turvaliselt eemaldada: seda kasutab {by}. Eemalda see Failihalduris, enne kui selle lahti ühendad.}}"
-  },
-  "notEjected": {
-   "mac": "Väljasta iPod Finderis, enne kui selle lahti ühendad.",
-   "windows": "Eemalda iPod Failihalduris turvaliselt, enne kui selle lahti ühendad."
-  },
   "next": "Ühenda iPod lahti. See taaskäivitub ise versiooniga {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("et", {
     "Ühenda see lahti. Muusikakogu laaditakse edenemisriba ajal."
    ]
   },
-  "firstNote": "Originaalpüsivara käivitamiseks, näiteks video jaoks, lülita käivitamise ajal sisse Hold-lüliti.",
+  "firstNote": "{model, select, photo {Originaalpüsivara käivitamiseks lülita käivitamise ajal sisse Hold-lüliti.} other {Originaalpüsivara käivitamiseks, näiteks video jaoks, lülita käivitamise ajal sisse Hold-lüliti.}}",
   "rewritten": "{n, plural, one {# fail kirjutati kaks korda: esimene koopia ei lugenud samamoodi.} other {# faili kirjutati kaks korda: esimene koopia ei lugenud samamoodi.}}",
   "gamesMissing": "Nendes failides pole lisamänge, seega jäeti mängud nii, nagu need olid.",
   "button": "Valmis"
@@ -207,12 +200,16 @@ I18N.add("et", {
    "text": "Väljalaske alglaadur pole selline, mida see rakendus tunneb. Midagi ei kopeeritud."
   },
   "missing": {
-   "head": "rockbox.zip pole selles kaustas",
+   "head": "Selles kaustas pole RockWheeli selle iPodi jaoks",
    "text": "Vali RockWheeli väljalaske kaust või ehituskaust, milles on rockbox.zip."
+  },
+  "no_build": {
+   "head": "Selles väljalaskes pole RockWheeli selle iPodi jaoks",
+   "text": "Paigalda kaustast, kus on RockWheel selle iPodi jaoks, või oota väljalaset, kus see on. Midagi ei muudetud."
   },
   "archive": {
    "head": "Faile ei saa lugeda",
-   "text": "rockbox.zip on rikutud või pole RockWheel iPod Video jaoks. Midagi ei kopeeritud."
+   "text": "Püsivara arhiiv on rikutud või pole RockWheel selle iPodi jaoks. Midagi ei kopeeritud."
   },
   "files": {
    "head": "Faile ei saa lugeda",
@@ -242,11 +239,18 @@ I18N.add("et", {
   },
   "other_model": {
    "head": "Selles iPodis on teise mängija püsivara",
-   "text": "RockWheel töötab ainult iPod Videol (5. ja 5,5. põlvkond)."
+   "text": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol."
   },
-  "not_video": {
-   "head": "See pole iPod Video",
-   "text": "RockWheel töötab ainult iPod Videol (5. ja 5,5. põlvkond). Midagi ei muudetud."
+  "not_supported": {
+   "head": "Seda iPodi ei toetata",
+   "text": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol. Midagi ei muudetud."
+  },
+  "old_firmware": {
+   "head": "See iPod vajab enne Apple'i uusimat tarkvara",
+   "text": {
+    "mac": "Selles on Apple'i tarkvara {has}, RockWheel vajab {needs}. Vali iPod Finderis ja klõpsa Uuenda, mitte Taasta: uuendamine jätab muusika alles. Siis käivita RockWheel uuesti. Midagi ei muudetud.",
+    "windows": "Selles on Apple'i tarkvara {has}, RockWheel vajab {needs}. Vali iPod iTunesis ja klõpsa Uuenda, mitte Taasta: uuendamine jätab muusika alles. Siis käivita RockWheel uuesti. Midagi ei muudetud."
+   }
   },
   "unreadable": {
    "head": "iPodi ei saa lugeda",
@@ -258,7 +262,7 @@ I18N.add("et", {
   },
   "no_bootloader_file": {
    "head": "Need failid ei saa uut iPodi ette valmistada",
-   "text": "Esmapaigaldus vajab väljalaske faili bootloader-ipodvideo.ipod. Vali väljalaske kaust või paigalda uusim väljalase. Midagi ei muudetud."
+   "text": "Esmapaigaldus vajab väljalaske alglaadurit selle iPodi jaoks. Vali väljalaske kaust või paigalda uusim väljalase. Midagi ei muudetud."
   },
   "no_room_bootloader": {
    "head": "iPodi püsivaras pole ruumi RockWheeli käivitusele",
@@ -282,10 +286,7 @@ I18N.add("et", {
   },
   "restore_failed": {
    "head": "iPod jäi pooleldi ettevalmistatuks",
-   "text": {
-    "mac": "RockWheel säilitas selles arvutis selle, mida muutis. Ühenda iPod uuesti ja vajuta Jätka: esmalt lõpetab või tühistab see muudatuse. Kui iPod vahepeal ei käivitu, töötab selle kettarežiim endiselt: hoia taaskäivitumise ajal all keskmist nuppu ja Play-nuppu.",
-    "windows": "Ühenda iPod uuesti ja vajuta Jätka: RockWheel valmistab selle uuesti algusest peale ette. Kui iPod vahepeal ei käivitu, töötab selle kettarežiim endiselt: hoia taaskäivitumise ajal all keskmist nuppu ja Play-nuppu."
-   }
+   "text": "RockWheel säilitas selles arvutis selle, mida muutis. Ühenda iPod uuesti ja vajuta Jätka: esmalt lõpetab või tühistab see muudatuse. Kui iPod vahepeal ei käivitu, töötab selle kettarežiim endiselt: hoia taaskäivitumise ajal all keskmist nuppu ja Play-nuppu."
   },
   "backup_copy": {
    "head": "RockWheel ei saanud oma varukoopiat säilitada",
@@ -362,13 +363,13 @@ I18N.add("et", {
  },
  "options": {
   "head": "Valikud",
-  "done": "Valmis",
   "games": {
    "title": "Lisamängud",
    "text": "Kaheksa Rockboxi mängu jaotises Lisad › Mängud, iga uuendusega ajakohased.",
    "pendingOn": "Lisamängud lisatakse paigaldamisel või uuendamisel.",
    "pendingOff": "Lisamängud eemaldatakse paigaldamisel või uuendamisel.",
-   "noIpod": "Valimiseks ühenda iPod."
+   "noIpod": "Valimiseks ühenda iPod.",
+   "noGames": "Uusimas väljalaskes pole selle iPodi jaoks lisamänge."
   },
   "folders": {
    "title": "Esitusloendite kaustad",
@@ -576,5 +577,31 @@ I18N.add("et", {
   "menu_minimize": "Minimeeri",
   "menu_zoom": "Suumi",
   "menu_help": "Abi"
+ },
+ "eject": {
+  "button": "Väljasta iPod",
+  "label": "Väljasta iPod",
+  "ejecting": {
+   "mac": "Väljastan…",
+   "windows": "Eemaldan turvaliselt…"
+  },
+  "head": {
+   "mac": "iPod on väljastatud",
+   "windows": "iPod on turvaliselt eemaldatud"
+  },
+  "text": "Võid selle nüüd lahti ühendada. RockWheel uuendab käivitudes oma muusikakogu, kuni edenemisriba liigub.",
+  "textPlain": "Võid selle nüüd lahti ühendada.",
+  "busy": {
+   "mac": "{pid, select, none {iPodi kasutab {by}, seega seda ei väljastatud. Sulge see või oota hetk ja proovi uuesti.} other {iPodi kasutab {by} (PID {pid}), seega seda ei väljastatud. Sulge see või oota hetk ja proovi uuesti.}}",
+   "windows": "{pid, select, none {iPodi kasutab {by}, seega seda ei eemaldatud turvaliselt. Sulge see või oota hetk ja proovi uuesti.} other {iPodi kasutab {by} (PID {pid}), seega seda ei eemaldatud turvaliselt. Sulge see või oota hetk ja proovi uuesti.}}"
+  },
+  "busyUnknown": {
+   "mac": "Miski kasutab iPodi, seega seda ei väljastatud. Sulge kõik iPodis avatud aknad, oota hetk ja proovi uuesti.",
+   "windows": "Miski kasutab iPodi, seega seda ei eemaldatud turvaliselt. Sulge kõik iPodis avatud aknad, oota hetk ja proovi uuesti."
+  },
+  "failed": {
+   "mac": "iPodi ei saanud väljastada: {error}",
+   "windows": "iPodi ei saanud turvaliselt eemaldada: {error}"
+  }
  }
 });

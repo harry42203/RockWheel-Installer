@@ -144,8 +144,9 @@ pub fn send_one(ipod: &Ipod, data: &Path, discard_ahead: bool) -> Sent {
             );
             Sent::Done(summary(&r, &ipod.name, now(), discard_ahead))
         }
-        // taken in the instant since the check above
-        Err(e) if e.contains("another Last.fm run is in progress") => Sent::Busy,
+        // taken in the instant since the check above (an install's hold,
+        // say): busy, as the check would have said, not a failure
+        Err(e) if e.contains(rw_lastfm::fsutil::BUSY) => Sent::Busy,
         Err(e) => trouble(Trouble::Failed, e, ipod),
     }
 }

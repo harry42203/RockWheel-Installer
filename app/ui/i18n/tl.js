@@ -5,7 +5,6 @@ I18N.add("tl", {
  "checkButton": "Suriin ang iPod",
  "checking": "Sinusuri…",
  "fromFolder": "I-install mula sa Folder…",
- "optionsLink": "Mga Opsyon…",
  "footChecks": "Naghahanap ng bagong bersyon tuwing bubuksan",
  "about": "Tungkol",
  "download": "{mb} MB na ida-download",
@@ -62,7 +61,8 @@ I18N.add("tl", {
   "development_build": "Isang development build: walang release na kusang iniaalok para dito.",
   "unknown_version": "RockWheel, pero hindi mabasa ang bersyon nito.",
   "no_release": "",
-  "not_supported": "Hindi suportado ang iPod na ito: sa iPod Video lang (ika-5 at ika-5.5 na henerasyon) gumagana ang RockWheel.",
+  "not_supported": "Hindi suportado ang iPod na ito: gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo.",
+  "no_build": "Walang RockWheel para sa iPod na ito ang pinakabagong release, {version}.",
   "finish": "Hindi natapos ang update sa {to}. Hangga’t hindi ito natatapos, ang dating bersyon pa rin ang binubuksan ng iPod."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("tl", {
   "refused": "Tinanggihan"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Ibang iPod (modelo {number})",
  "formatWin": "Windows (FAT32), “winpod”",
  "formatMac": "Mac (HFS+), “macpod”",
@@ -131,8 +132,8 @@ I18N.add("tl", {
     "windows": "Humihingi ng pahintulot ang Windows"
    },
    "done": "Nasuri ang iPod",
-   "doneNote": "iPod Video, handa na sa update",
-   "doneNoteFirst": "iPod Video, handa na para sa RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, handa na sa update} other {iPod Video, handa na sa update}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, handa na para sa RockWheel} other {iPod Video, handa na para sa RockWheel}}"
   },
   "prepare": {
    "now": "Inihahanda ang iPod para buksan ang RockWheel",
@@ -160,14 +161,6 @@ I18N.add("tl", {
    "mac": "Na-eject na ang iPod.",
    "windows": "Ligtas nang natanggal ang iPod."
   },
-  "busy": {
-   "mac": "{by, select, none {Hindi ma-eject ang iPod. I-eject ito sa Finder bago mo tanggalin.} other {Hindi ma-eject ang iPod: ginagamit ito ng {by}. I-eject ito sa Finder bago mo tanggalin.}}",
-   "windows": "{by, select, none {Hindi ligtas na matanggal ang iPod. Tanggalin ito sa File Explorer bago mo hugutin.} other {Hindi ligtas na matanggal ang iPod: ginagamit ito ng {by}. Tanggalin ito sa File Explorer bago mo hugutin.}}"
-  },
-  "notEjected": {
-   "mac": "I-eject ang iPod sa Finder bago mo tanggalin.",
-   "windows": "Ligtas na tanggalin ang iPod sa File Explorer bago mo hugutin."
-  },
   "next": "Tanggalin ang iPod. Kusa itong magre-restart sa {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("tl", {
     "Tanggalin ito. Naglo-load ang aklatan habang tumatakbo ang progress bar."
    ]
   },
-  "firstNote": "Para buksan ang orihinal na firmware, halimbawa para sa video, i-on ang Hold switch habang nagbubukas ito.",
+  "firstNote": "{model, select, photo {Para buksan ang orihinal na firmware, i-on ang Hold switch habang nagbubukas ito.} other {Para buksan ang orihinal na firmware, halimbawa para sa video, i-on ang Hold switch habang nagbubukas ito.}}",
   "rewritten": "{n, plural, one {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.} other {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.}}",
   "gamesMissing": "Walang dagdag na laro ang mga file na ito, kaya hindi ginalaw ang mga laro.",
   "button": "Tapos"
@@ -207,12 +200,16 @@ I18N.add("tl", {
    "text": "Hindi kilala ng app na ito ang bootloader ng release. Walang kinopya."
   },
   "missing": {
-   "head": "Wala ang rockbox.zip sa folder na iyon",
+   "head": "Walang RockWheel para sa iPod na ito ang folder na iyon",
    "text": "Pumili ng release folder ng RockWheel, o ng build folder na may rockbox.zip."
+  },
+  "no_build": {
+   "head": "Walang RockWheel para sa iPod na ito ang release na ito",
+   "text": "Mag-install mula sa folder na may RockWheel para sa iPod na ito, o maghintay ng release na mayroon nito. Walang binago."
   },
   "archive": {
    "head": "Hindi mabasa ang mga file",
-   "text": "Sira ang rockbox.zip o hindi ito RockWheel para sa iPod Video. Walang kinopya."
+   "text": "Sira ang archive ng firmware o hindi ito RockWheel para sa iPod na ito. Walang kinopya."
   },
   "files": {
    "head": "Hindi mabasa ang mga file",
@@ -242,11 +239,18 @@ I18N.add("tl", {
   },
   "other_model": {
    "head": "May firmware para sa ibang player ang iPod na ito",
-   "text": "Sa iPod Video lang (ika-5 at ika-5.5 na henerasyon) gumagana ang RockWheel."
+   "text": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo."
   },
-  "not_video": {
-   "head": "Hindi ito iPod Video",
-   "text": "Sa iPod Video lang (ika-5 at ika-5.5 na henerasyon) gumagana ang RockWheel. Walang binago."
+  "not_supported": {
+   "head": "Hindi suportado ang iPod na ito",
+   "text": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo. Walang binago."
+  },
+  "old_firmware": {
+   "head": "Kailangan muna ng iPod na ito ang pinakabagong software ng Apple",
+   "text": {
+    "mac": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa Finder at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago.",
+    "windows": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa iTunes at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago."
+   }
   },
   "unreadable": {
    "head": "Hindi mabasa ang iPod",
@@ -258,7 +262,7 @@ I18N.add("tl", {
   },
   "no_bootloader_file": {
    "head": "Hindi kayang ihanda ng mga file na ito ang bagong iPod",
-   "text": "Kailangan ng unang install ang bootloader-ipodvideo.ipod ng release. Pumili ng release folder, o i-install ang pinakabagong release. Walang binago."
+   "text": "Kailangan ng unang install ang bootloader ng release para sa iPod na ito. Pumili ng release folder, o i-install ang pinakabagong release. Walang binago."
   },
   "no_room_bootloader": {
    "head": "Walang puwang sa firmware ng iPod para sa pagbukas ng RockWheel",
@@ -282,10 +286,7 @@ I18N.add("tl", {
   },
   "restore_failed": {
    "head": "Kalahati lang ang naihanda sa iPod",
-   "text": {
-    "mac": "Itinabi ng RockWheel sa computer na ito ang binago nito. Ikonekta ulit ang iPod at pindutin ang Magpatuloy: tatapusin o babawiin muna nito ang pagbabago. Kung hindi magbukas ang iPod habang hinihintay ito, gumagana pa rin ang disk mode nito: pindutin nang matagal ang gitnang button at Play habang nagre-restart ito.",
-    "windows": "Ikonekta ulit ang iPod at pindutin ang Magpatuloy: ihahanda ulit ito ng RockWheel mula sa simula. Kung hindi magbukas ang iPod habang hinihintay ito, gumagana pa rin ang disk mode nito: pindutin nang matagal ang gitnang button at Play habang nagre-restart ito."
-   }
+   "text": "Itinabi ng RockWheel sa computer na ito ang binago nito. Ikonekta ulit ang iPod at pindutin ang Magpatuloy: tatapusin o babawiin muna nito ang pagbabago. Kung hindi magbukas ang iPod habang hinihintay ito, gumagana pa rin ang disk mode nito: pindutin nang matagal ang gitnang button at Play habang nagre-restart ito."
   },
   "backup_copy": {
    "head": "Hindi maitabi ng RockWheel ang backup nito",
@@ -362,13 +363,13 @@ I18N.add("tl", {
  },
  "options": {
   "head": "Mga Opsyon",
-  "done": "Tapos",
   "games": {
    "title": "Mga dagdag na laro",
    "text": "Walong laro mula sa Rockbox sa Mga Dagdag › Laro, na naa-update sa bawat update.",
    "pendingOn": "Idaragdag ang mga dagdag na laro kapag nag-install o nag-update ka.",
    "pendingOff": "Tatanggalin ang mga dagdag na laro kapag nag-install o nag-update ka.",
-   "noIpod": "Ikonekta ang iPod para pumili."
+   "noIpod": "Ikonekta ang iPod para pumili.",
+   "noGames": "Walang dagdag na laro para sa iPod na ito ang pinakabagong release."
   },
   "folders": {
    "title": "Mga folder ng playlist",
@@ -576,5 +577,31 @@ I18N.add("tl", {
   "menu_minimize": "I-minimize",
   "menu_zoom": "Zoom",
   "menu_help": "Tulong"
+ },
+ "eject": {
+  "button": "I-eject ang iPod",
+  "label": "I-eject ang iPod",
+  "ejecting": {
+   "mac": "Ini-eject…",
+   "windows": "Ligtas na tinatanggal…"
+  },
+  "head": {
+   "mac": "Na-eject na ang iPod",
+   "windows": "Ligtas nang natanggal ang iPod"
+  },
+  "text": "Puwede mo na itong tanggalin. Ina-update ng RockWheel ang aklatan nito habang nagbubukas, habang tumatakbo ang progress bar.",
+  "textPlain": "Puwede mo na itong tanggalin.",
+  "busy": {
+   "mac": "{pid, select, none {Ginagamit ng {by} ang iPod, kaya hindi ito na-eject. Isara ito, o maghintay sandali, at subukan muli.} other {Ginagamit ng {by} (PID {pid}) ang iPod, kaya hindi ito na-eject. Isara ito, o maghintay sandali, at subukan muli.}}",
+   "windows": "{pid, select, none {Ginagamit ng {by} ang iPod, kaya hindi ito ligtas na natanggal. Isara ito, o maghintay sandali, at subukan muli.} other {Ginagamit ng {by} (PID {pid}) ang iPod, kaya hindi ito ligtas na natanggal. Isara ito, o maghintay sandali, at subukan muli.}}"
+  },
+  "busyUnknown": {
+   "mac": "May gumagamit sa iPod, kaya hindi ito na-eject. Isara ang anumang window dito, maghintay sandali, at subukan muli.",
+   "windows": "May gumagamit sa iPod, kaya hindi ito ligtas na natanggal. Isara ang anumang window dito, maghintay sandali, at subukan muli."
+  },
+  "failed": {
+   "mac": "Hindi ma-eject ang iPod: {error}",
+   "windows": "Hindi ligtas na matanggal ang iPod: {error}"
+  }
  }
 });

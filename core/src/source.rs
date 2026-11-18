@@ -8,9 +8,16 @@
 //! - **A folder** (install.sh's `--from`): a release folder, a build folder
 //!   with rockbox.zip in it, or a rockbox.zip itself. Checksums are checked
 //!   when the folder has them.
+//!
+//! Each iPod model has its own files ([`Model`]): the Video's rockbox.zip and
+//! bootloader-ipodvideo.ipod, the photo's rockbox-ipodcolor.zip and
+//! bootloader-ipodcolor.ipod, side by side in one release and one SHA256SUMS;
+//! the extra games in SHA256SUMS-games. A build folder's rockbox.zip is
+//! either model's: its rockbox-info.txt says which.
 
 use crate::archive::{sha256_file, Archive, ArchiveError};
 use crate::bootloaders;
+use crate::model::Model;
 use crate::release::Origin;
 use crate::version::VersionKind;
 use serde::{Deserialize, Serialize};
@@ -21,8 +28,8 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-pub const FIRMWARE_ZIP: &str = "rockbox.zip";
-pub const GAMES_ZIP: &str = "rockbox-games.zip";
+/// The name a build folder's `make zip` gives either model's archive
+pub const BUILD_ZIP: &str = "rockbox.zip";
 pub const SUMS: &str = "SHA256SUMS";
 pub const SUMS_GAMES: &str = "SHA256SUMS-games";
 const VERIFIED: &str = "verified.json";
@@ -34,6 +41,8 @@ const LIMIT_SMALL: u64 = 1 << 20;
 /// The files of one run, checked
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Files {
+    /// The iPod they are for
+    pub model: Model,
     pub firmware: PathBuf,
     pub firmware_sha256: String,
     pub games: Option<PathBuf>,
@@ -144,37 +153,39 @@ fn check_sum(sums: &BTreeMap<String, String>, dir: &Path, name: &str) -> Result<
     }
 }
 
-/// Whether a bootloader file's SHA-256 is one the app knows
-type Known<'a> = &'a dyn Fn(&str) -> bool;
+/// Whether a bootloader file's SHA-256 is one the app writes for the model
+type Known<'a> = &'a dyn Fn(Model, &str) -> bool;
 
-fn in_table(sha256: &str) -> bool {
-    bootloaders::by_file_hash(sha256).is_some()
+fn in_table(model: Model, sha256: &str) -> bool {
+    bootloaders::by_file_hash(model, sha256).is_some()
 }
 
-fn check_bootloader(path: &Path, known: Known) -> Result<(), SourceError> {
-    if known(&sha256_file(path)?) {
+fn check_bootloader(path: &Path, model: Model, known: Known) -> Result<(), SourceError> {
+    if known(model, &sha256_file(path)?) {
         Ok(())
     } else {
         Err(SourceError::UnknownBootloader)
     }
 }
 
-fn firmware_version(path: &Path) -> Result<Option<VersionKind>, SourceError> {
-    let mut a = Archive::open_firmware(path)?;
+fn firmware_version(path: &Path, model: Model) -> Result<Option<VersionKind>, SourceError> {
+    let mut a = Archive::open_firmware(path, model)?;
     Ok(a.info()?.and_then(|i| i.version).map(|v| VersionKind::classify(&v)))
 }
 
-/// A folder (or a rockbox.zip) as install.sh's `--from` takes it
-pub fn from_folder(path: &Path) -> Result<Files, SourceError> {
-    from_folder_with(path, &in_table)
+/// A folder (or a firmware zip) as install.sh's `--from` takes it, for the
+/// iPod `model`
+pub fn from_folder(path: &Path, model: Model) -> Result<Files, SourceError> {
+    from_folder_with(path, model, &in_table)
 }
 
-fn from_folder_with(path: &Path, known: Known) -> Result<Files, SourceError> {
+fn from_folder_with(path: &Path, model: Model, known: Known) -> Result<Files, SourceError> {
     let meta = fs::metadata(path)?;
     if meta.is_file() {
         let sha = sha256_file(path)?;
         return Ok(Files {
-            version: firmware_version(path)?,
+            model,
+            version: firmware_version(path, model)?,
             firmware: path.to_path_buf(),
             firmware_sha256: sha,
             games: None,
@@ -182,32 +193,35 @@ fn from_folder_with(path: &Path, known: Known) -> Result<Files, SourceError> {
             tag: None,
         });
     }
-    let firmware = path.join(FIRMWARE_ZIP);
+    // a release folder has the model's own name; a build folder rockbox.zip
+    let name = if path.join(model.firmware_zip()).is_file() { model.firmware_zip() } else { BUILD_ZIP };
+    let firmware = path.join(name);
     if !firmware.is_file() {
-        return Err(SourceError::Missing(FIRMWARE_ZIP.into()));
+        return Err(SourceError::Missing(model.firmware_zip().into()));
     }
-    let bootloader = Some(path.join(bootloaders::FILE_NAME)).filter(|p| p.is_file());
-    let games = Some(path.join(GAMES_ZIP)).filter(|p| p.is_file());
+    let boot_name = model.bootloader_file();
+    let bootloader = Some(path.join(boot_name)).filter(|p| p.is_file());
+    let games = Some(path.join(model.games_zip())).filter(|p| p.is_file());
     let firmware_sha256 = match read_sums(&path.join(SUMS))? {
         Some(sums) => {
-            let sha = check_sum(&sums, path, FIRMWARE_ZIP)?;
+            let sha = check_sum(&sums, path, name)?;
             if bootloader.is_some() {
-                check_sum(&sums, path, bootloaders::FILE_NAME)?;
+                check_sum(&sums, path, boot_name)?;
             }
             sha
         }
         None => sha256_file(&firmware)?,
     };
     if let Some(b) = &bootloader {
-        check_bootloader(b, known)?;
+        check_bootloader(b, model, known)?;
     }
     if games.is_some() {
         if let Some(sums) = read_sums(&path.join(SUMS_GAMES))? {
-            check_sum(&sums, path, GAMES_ZIP)?;
+            check_sum(&sums, path, model.games_zip())?;
         }
-        Archive::open(&path.join(GAMES_ZIP))?;
+        Archive::open(&path.join(model.games_zip()))?;
     }
-    Ok(Files { version: firmware_version(&firmware)?, firmware, firmware_sha256, games, bootloader, tag: None })
+    Ok(Files { model, version: firmware_version(&firmware, model)?, firmware, firmware_sha256, games, bootloader, tag: None })
 }
 
 fn read_sums(path: &Path) -> Result<Option<BTreeMap<String, String>>, SourceError> {
@@ -387,23 +401,35 @@ fn fetch_one(p: &Place, name: &str, limit: u64, each: &mut dyn FnMut(&Fetching))
     }
 }
 
-/// The files of the release `tag`, from the cache when they are there and
-/// still match, otherwise downloaded and checked
+/// The record of one model's checked files in a release's folder (the
+/// Video's keeps the name it has always had)
+fn verified_name(model: Model) -> String {
+    match model {
+        Model::Video => VERIFIED.to_string(),
+        m => format!("verified-{}.json", m.target()),
+    }
+}
+
+/// The files of the release `tag` for the iPod `model`, from the cache when
+/// they are there and still match, otherwise downloaded and checked
 pub fn fetch_release(
     net: &dyn Download,
     origin: &Origin,
     tag: &str,
+    model: Model,
     cache: &Path,
     stop: &AtomicBool,
     each: &mut dyn FnMut(&Fetching),
 ) -> Result<Files, SourceError> {
-    fetch_release_with(net, origin, tag, cache, stop, each, &in_table)
+    fetch_release_with(net, origin, tag, model, cache, stop, each, &in_table)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn fetch_release_with(
     net: &dyn Download,
     origin: &Origin,
     tag: &str,
+    model: Model,
     cache: &Path,
     stop: &AtomicBool,
     each: &mut dyn FnMut(&Fetching),
@@ -411,48 +437,52 @@ fn fetch_release_with(
 ) -> Result<Files, SourceError> {
     check_tag(tag)?;
     let dir = cache.join("releases").join(tag);
-    if let Some(files) = cached(&dir, tag) {
+    if let Some(files) = cached(&dir, tag, model) {
         return Ok(files);
     }
-    let _ = fs::remove_file(dir.join(VERIFIED));
+    let _ = fs::remove_file(dir.join(verified_name(model)));
     fs::create_dir_all(&dir)?;
 
+    let (fw_name, boot_name, games_name) = (model.firmware_zip(), model.bootloader_file(), model.games_zip());
     let place = Place { net, origin, tag, dir: &dir, stop };
     let need = |found: bool, name: &str| if found { Ok(()) } else { Err(SourceError::NotFound(name.to_string())) };
     need(fetch_one(&place, SUMS, LIMIT_SMALL, each)?, SUMS)?;
-    need(fetch_one(&place, FIRMWARE_ZIP, LIMIT_ZIP, each)?, FIRMWARE_ZIP)?;
-    need(fetch_one(&place, bootloaders::FILE_NAME, LIMIT_SMALL, each)?, bootloaders::FILE_NAME)?;
+    need(fetch_one(&place, fw_name, LIMIT_ZIP, each)?, fw_name)?;
+    need(fetch_one(&place, boot_name, LIMIT_SMALL, each)?, boot_name)?;
     let sums = read_sums(&dir.join(SUMS))?.unwrap_or_default();
     let mut verified = BTreeMap::new();
-    verified.insert(FIRMWARE_ZIP.to_string(), check_sum(&sums, &dir, FIRMWARE_ZIP)?);
-    verified.insert(bootloaders::FILE_NAME.to_string(), check_sum(&sums, &dir, bootloaders::FILE_NAME)?);
-    check_bootloader(&dir.join(bootloaders::FILE_NAME), known)?;
+    verified.insert(fw_name.to_string(), check_sum(&sums, &dir, fw_name)?);
+    verified.insert(boot_name.to_string(), check_sum(&sums, &dir, boot_name)?);
+    check_bootloader(&dir.join(boot_name), model, known)?;
     // The games have a checksum file of their own; a release without them
-    // (1.2 and older) just has none
+    // (1.2 and older), or without the model's, just has none
     let games_sums = fetch_one(&place, SUMS_GAMES, LIMIT_SMALL, each)?;
-    if games_sums && fetch_one(&place, GAMES_ZIP, LIMIT_ZIP, each)? {
+    if games_sums && fetch_one(&place, games_name, LIMIT_ZIP, each)? {
         let gs = read_sums(&dir.join(SUMS_GAMES))?.unwrap_or_default();
-        verified.insert(GAMES_ZIP.to_string(), check_sum(&gs, &dir, GAMES_ZIP)?);
-        Archive::open(&dir.join(GAMES_ZIP))?;
+        verified.insert(games_name.to_string(), check_sum(&gs, &dir, games_name)?);
+        Archive::open(&dir.join(games_name))?;
     } else {
-        let _ = fs::remove_file(dir.join(GAMES_ZIP));
+        let _ = fs::remove_file(dir.join(games_name));
     }
-    let version = firmware_version(&dir.join(FIRMWARE_ZIP))?;
+    let version = firmware_version(&dir.join(fw_name), model)?;
     let record = Verified { tag: tag.to_string(), files: verified };
     let json = serde_json::to_vec_pretty(&record).map_err(io::Error::other)?;
-    let tmp = dir.join(format!("{VERIFIED}.part"));
+    let name = verified_name(model);
+    let tmp = dir.join(format!("{name}.part"));
     fs::write(&tmp, json)?;
-    fs::rename(&tmp, dir.join(VERIFIED))?;
+    fs::rename(&tmp, dir.join(&name))?;
     prune(cache, tag);
-    Ok(files_of(&dir, &record, version))
+    Ok(files_of(&dir, &record, version, model))
 }
 
-fn files_of(dir: &Path, v: &Verified, version: Option<VersionKind>) -> Files {
+fn files_of(dir: &Path, v: &Verified, version: Option<VersionKind>, model: Model) -> Files {
+    let (fw, boot, games) = (model.firmware_zip(), model.bootloader_file(), model.games_zip());
     Files {
-        firmware: dir.join(FIRMWARE_ZIP),
-        firmware_sha256: v.files.get(FIRMWARE_ZIP).cloned().unwrap_or_default(),
-        games: v.files.contains_key(GAMES_ZIP).then(|| dir.join(GAMES_ZIP)),
-        bootloader: v.files.contains_key(bootloaders::FILE_NAME).then(|| dir.join(bootloaders::FILE_NAME)),
+        model,
+        firmware: dir.join(fw),
+        firmware_sha256: v.files.get(fw).cloned().unwrap_or_default(),
+        games: v.files.contains_key(games).then(|| dir.join(games)),
+        bootloader: v.files.contains_key(boot).then(|| dir.join(boot)),
         version,
         tag: Some(v.tag.clone()),
     }
@@ -460,10 +490,10 @@ fn files_of(dir: &Path, v: &Verified, version: Option<VersionKind>) -> Files {
 
 /// A kept release whose files still have the hashes recorded when they were
 /// checked; anything else is downloaded again
-fn cached(dir: &Path, tag: &str) -> Option<Files> {
-    let text = fs::read(dir.join(VERIFIED)).ok()?;
+fn cached(dir: &Path, tag: &str, model: Model) -> Option<Files> {
+    let text = fs::read(dir.join(verified_name(model))).ok()?;
     let v: Verified = serde_json::from_slice(&text).ok()?;
-    if v.tag != tag || !v.files.contains_key(FIRMWARE_ZIP) {
+    if v.tag != tag || !v.files.contains_key(model.firmware_zip()) {
         return None;
     }
     for (name, hash) in &v.files {
@@ -471,8 +501,8 @@ fn cached(dir: &Path, tag: &str) -> Option<Files> {
             return None;
         }
     }
-    let version = firmware_version(&dir.join(FIRMWARE_ZIP)).ok()?;
-    Some(files_of(dir, &v, version))
+    let version = firmware_version(&dir.join(model.firmware_zip()), model).ok()?;
+    Some(files_of(dir, &v, version, model))
 }
 
 /// Keeps the release just fetched and the one used before it
@@ -532,28 +562,36 @@ mod tests {
         }
     }
 
+    fn from_folder_v(p: &Path) -> Result<Files, SourceError> {
+        from_folder(p, Model::Video)
+    }
+
     fn sums(items: &[(&str, &[u8])]) -> Vec<u8> {
         items.iter().map(|(n, d)| format!("{}  {n}\n", crate::archive::sha256_bytes(d))).collect::<String>().into_bytes()
     }
 
     const TEST_BOOT: &[u8] = b"a bootloader the test table knows";
+    /// The Video's names, which these tests use
+    const FIRMWARE_ZIP: &str = "rockbox.zip";
+    const GAMES_ZIP: &str = "rockbox-games.zip";
+    const BOOT: &str = "bootloader-ipodvideo.ipod";
 
     /// The app's table, plus the test bootloader
-    fn known(sha: &str) -> bool {
-        in_table(sha) || sha == crate::archive::sha256_bytes(TEST_BOOT)
+    fn known(m: Model, sha: &str) -> bool {
+        in_table(m, sha) || sha == crate::archive::sha256_bytes(TEST_BOOT)
     }
 
     fn fetch(net: &FakeNet, cache: &Path, stop: &AtomicBool, each: &mut dyn FnMut(&Fetching)) -> Result<Files, SourceError> {
-        fetch_release_with(net, &Origin::GitHub("o/r"), "v1.4.1", cache, stop, each, &known)
+        fetch_release_with(net, &Origin::GitHub("o/r"), "v1.4.1", Model::Video, cache, stop, each, &known)
     }
 
     fn release(boot: &[u8], with_games: bool) -> FakeNet {
         let fw = testzip::firmware("1.4.1", 1);
         let games = testzip::games(1);
         let mut files = HashMap::new();
-        files.insert(SUMS.to_string(), sums(&[(FIRMWARE_ZIP, &fw), (bootloaders::FILE_NAME, boot), ("ipodpatcher", b"x")]));
+        files.insert(SUMS.to_string(), sums(&[(FIRMWARE_ZIP, &fw), (BOOT, boot), ("ipodpatcher", b"x")]));
         files.insert(FIRMWARE_ZIP.to_string(), fw);
-        files.insert(bootloaders::FILE_NAME.to_string(), boot.to_vec());
+        files.insert(BOOT.to_string(), boot.to_vec());
         if with_games {
             files.insert(SUMS_GAMES.to_string(), sums(&[(GAMES_ZIP, &games)]));
             files.insert(GAMES_ZIP.to_string(), games);
@@ -600,7 +638,7 @@ mod tests {
         assert!(matches!(err, SourceError::UnknownBootloader), "{err}");
         // and the real table alone doesn't know the test one
         let net = release(TEST_BOOT, true);
-        let err = fetch_release(&net, &Origin::GitHub("o/r"), "v1.4.1", &cache, &stop, &mut |_| {}).unwrap_err();
+        let err = fetch_release(&net, &Origin::GitHub("o/r"), "v1.4.1", Model::Video, &cache, &stop, &mut |_| {}).unwrap_err();
         assert!(matches!(err, SourceError::UnknownBootloader), "{err}");
         fs::remove_dir_all(&cache).unwrap();
     }
@@ -664,35 +702,35 @@ mod tests {
         let fw = testzip::firmware("35cd89d4ffM-261110", 2);
         fs::write(dir.join(FIRMWARE_ZIP), &fw).unwrap();
         // a build folder: just rockbox.zip
-        let f = from_folder(&dir).unwrap();
+        let f = from_folder_v(&dir).unwrap();
         assert_eq!(f.version, Some(VersionKind::Development { raw: "35cd89d4ffM-261110".into() }));
         assert_eq!(f.tag, None);
         assert_eq!(f.bootloader, None);
         // or the zip itself
-        assert_eq!(from_folder(&dir.join(FIRMWARE_ZIP)).unwrap().firmware_sha256, f.firmware_sha256);
+        assert_eq!(from_folder_v(&dir.join(FIRMWARE_ZIP)).unwrap().firmware_sha256, f.firmware_sha256);
         // a release folder's sums are checked
         fs::write(dir.join(SUMS), sums(&[(FIRMWARE_ZIP, b"something else")])).unwrap();
-        assert!(matches!(from_folder(&dir), Err(SourceError::Damaged(_))));
+        assert!(matches!(from_folder_v(&dir), Err(SourceError::Damaged(_))));
         fs::write(dir.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw)])).unwrap();
-        assert!(from_folder(&dir).is_ok());
+        assert!(from_folder_v(&dir).is_ok());
         // a bootloader that isn't in the table
-        fs::write(dir.join(bootloaders::FILE_NAME), b"boot").unwrap();
-        fs::write(dir.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (bootloaders::FILE_NAME, b"boot")])).unwrap();
-        assert!(matches!(from_folder(&dir), Err(SourceError::UnknownBootloader)));
-        fs::write(dir.join(bootloaders::FILE_NAME), TEST_BOOT).unwrap();
-        fs::write(dir.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (bootloaders::FILE_NAME, TEST_BOOT)])).unwrap();
-        assert!(from_folder_with(&dir, &known).unwrap().bootloader.is_some());
-        fs::remove_file(dir.join(bootloaders::FILE_NAME)).unwrap();
+        fs::write(dir.join(BOOT), b"boot").unwrap();
+        fs::write(dir.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (BOOT, b"boot")])).unwrap();
+        assert!(matches!(from_folder_v(&dir), Err(SourceError::UnknownBootloader)));
+        fs::write(dir.join(BOOT), TEST_BOOT).unwrap();
+        fs::write(dir.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (BOOT, TEST_BOOT)])).unwrap();
+        assert!(from_folder_with(&dir, Model::Video, &known).unwrap().bootloader.is_some());
+        fs::remove_file(dir.join(BOOT)).unwrap();
         // games with their sums
         let g = testzip::games(2);
         fs::write(dir.join(GAMES_ZIP), &g).unwrap();
         fs::write(dir.join(SUMS_GAMES), sums(&[(GAMES_ZIP, b"other")])).unwrap();
-        assert!(matches!(from_folder(&dir), Err(SourceError::Damaged(_))));
+        assert!(matches!(from_folder_v(&dir), Err(SourceError::Damaged(_))));
         fs::write(dir.join(SUMS_GAMES), sums(&[(GAMES_ZIP, &g)])).unwrap();
-        assert!(from_folder(&dir).unwrap().games.is_some());
+        assert!(from_folder_v(&dir).unwrap().games.is_some());
         // no rockbox.zip
         let empty = scratch("src-empty");
-        assert!(matches!(from_folder(&empty), Err(SourceError::Missing(_))));
+        assert!(matches!(from_folder_v(&empty), Err(SourceError::Missing(_))));
         fs::remove_dir_all(&dir).unwrap();
         fs::remove_dir_all(&empty).unwrap();
     }
@@ -712,8 +750,8 @@ mod tests {
         fs::create_dir_all(&files).unwrap();
         let fw = testzip::firmware("cf470a2529-261116", 3);
         fs::write(files.join(FIRMWARE_ZIP), &fw).unwrap();
-        fs::write(files.join(bootloaders::FILE_NAME), TEST_BOOT).unwrap();
-        fs::write(files.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (bootloaders::FILE_NAME, TEST_BOOT)])).unwrap();
+        fs::write(files.join(BOOT), TEST_BOOT).unwrap();
+        fs::write(files.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (BOOT, TEST_BOOT)])).unwrap();
         let answer = format!(
             r#"{{"tag_name": "{tag}", "name": "Test", "published_at": "2026-11-16T00:00:00Z", "assets": [{{"name": "rockbox.zip", "size": {}, "browser_download_url": "x"}}]}}"#,
             fw.len()
@@ -763,14 +801,14 @@ mod tests {
         assert_eq!(latest.release.version.as_deref(), Some("1.4.2"));
         assert_eq!(latest.release.download_bytes, Some(fw.len() as u64));
         let stop = AtomicBool::new(false);
-        let f = fetch_release_with(&Http, &origin, tag, &cache, &stop, &mut |_| {}, &known).unwrap();
+        let f = fetch_release_with(&Http, &origin, tag, Model::Video, &cache, &stop, &mut |_| {}, &known).unwrap();
         assert_eq!(f.version, Some(VersionKind::Development { raw: "cf470a2529-261116".into() }));
         assert_eq!(f.firmware_sha256, crate::archive::sha256_bytes(&fw));
         assert_eq!(fs::read(&f.firmware).unwrap(), fw);
         assert!(f.games.is_none());
         let paths = asked.lock().unwrap().clone();
         assert_eq!(paths[0], "/releases/latest");
-        for name in [SUMS, FIRMWARE_ZIP, bootloaders::FILE_NAME, SUMS_GAMES] {
+        for name in [SUMS, FIRMWARE_ZIP, BOOT, SUMS_GAMES] {
             assert!(paths.contains(&format!("/releases/download/{tag}/{name}")), "{paths:?}");
         }
         // a file damaged on the server is refused, as from GitHub
@@ -778,7 +816,7 @@ mod tests {
         bad[100] ^= 1;
         fs::write(files.join(FIRMWARE_ZIP), &bad).unwrap();
         let fresh = scratch("src-served-cache2");
-        let err = fetch_release_with(&Http, &origin, tag, &fresh, &stop, &mut |_| {}, &known).unwrap_err();
+        let err = fetch_release_with(&Http, &origin, tag, Model::Video, &fresh, &stop, &mut |_| {}, &known).unwrap_err();
         assert!(matches!(&err, SourceError::Damaged(n) if n == FIRMWARE_ZIP), "{err}");
         for d in [root, cache, fresh] {
             fs::remove_dir_all(d).unwrap();

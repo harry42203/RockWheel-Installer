@@ -5,7 +5,6 @@ I18N.add("fi", {
  "checkButton": "Tarkista iPod",
  "checking": "Tarkistetaan…",
  "fromFolder": "Asenna kansiosta…",
- "optionsLink": "Valinnat…",
  "footChecks": "Etsii uudet versiot, kun avaat sen",
  "about": "Tietoja",
  "download": "{mb} Mt:n lataus",
@@ -62,7 +61,8 @@ I18N.add("fi", {
   "development_build": "Kehitysversio: sille ei tarjota versiota itsestään.",
   "unknown_version": "RockWheel, mutta sen versiota ei voi lukea.",
   "no_release": "",
-  "not_supported": "Tätä iPodia ei tueta: RockWheel toimii vain iPod Videossa (5. ja 5.5. sukupolvi).",
+  "not_supported": "Tätä iPodia ei tueta: RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa.",
+  "no_build": "Uusimmassa versiossa {version} ei ole RockWheeliä tälle iPodille.",
   "finish": "Päivitys versioon {to} jäi kesken. Siihen asti iPod käynnistää edellisen versionsa."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("fi", {
   "refused": "Torjuttu"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Toinen iPod (malli {number})",
  "formatWin": "Windows (FAT32), ”winpod”",
  "formatMac": "Mac (HFS+), ”macpod”",
@@ -131,8 +132,8 @@ I18N.add("fi", {
     "windows": "Windows kysyy lupaa"
    },
    "done": "iPod tarkistettu",
-   "doneNote": "iPod Video, valmis päivitykseen",
-   "doneNoteFirst": "iPod Video, valmis RockWheeliin"
+   "doneNote": "{model, select, photo {iPod photo, valmis päivitykseen} other {iPod Video, valmis päivitykseen}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, valmis RockWheeliin} other {iPod Video, valmis RockWheeliin}}"
   },
   "prepare": {
    "now": "Valmistellaan iPodia käynnistämään RockWheel",
@@ -160,14 +161,6 @@ I18N.add("fi", {
    "mac": "iPod on poistettu.",
    "windows": "iPod on poistettu turvallisesti."
   },
-  "busy": {
-   "mac": "{by, select, none {iPodia ei voitu poistaa. Poista se Finderissa ennen irrottamista.} other {iPodia ei voitu poistaa: {by} käyttää sitä. Poista se Finderissa ennen irrottamista.}}",
-   "windows": "{by, select, none {iPodia ei voitu poistaa turvallisesti. Poista se Resurssienhallinnassa ennen irrottamista.} other {iPodia ei voitu poistaa turvallisesti: {by} käyttää sitä. Poista se Resurssienhallinnassa ennen irrottamista.}}"
-  },
-  "notEjected": {
-   "mac": "Poista iPod Finderissa ennen irrottamista.",
-   "windows": "Poista iPod turvallisesti Resurssienhallinnassa ennen irrottamista."
-  },
   "next": "Irrota iPod. Se käynnistyy itse uudelleen versioon {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("fi", {
     "Irrota se. Kirjasto luetaan, kun edistymispalkki näkyy."
    ]
   },
-  "firstNote": "Jos haluat käynnistää alkuperäisen laiteohjelmiston, esimerkiksi videota varten, laita Hold-kytkin päälle käynnistyksen aikana.",
+  "firstNote": "{model, select, photo {Jos haluat käynnistää alkuperäisen laiteohjelmiston, laita Hold-kytkin päälle käynnistyksen aikana.} other {Jos haluat käynnistää alkuperäisen laiteohjelmiston, esimerkiksi videota varten, laita Hold-kytkin päälle käynnistyksen aikana.}}",
   "rewritten": "{n, plural, one {# tiedosto kirjoitettiin kahdesti: ensimmäinen kopio ei lukeutunut samana.} other {# tiedostoa kirjoitettiin kahdesti: ensimmäinen kopio ei lukeutunut samana.}}",
   "gamesMissing": "Näissä tiedostoissa ei ole lisäpelejä, joten pelit jäivät ennalleen.",
   "button": "Valmis"
@@ -207,12 +200,16 @@ I18N.add("fi", {
    "text": "Tämä sovellus ei tunne version käynnistyslatainta. Mitään ei kopioitu."
   },
   "missing": {
-   "head": "Kansiossa ei ole rockbox.zip-tiedostoa",
+   "head": "Kansiossa ei ole RockWheeliä tälle iPodille",
    "text": "Valitse RockWheelin versiokansio tai käännöskansio, jossa on rockbox.zip."
+  },
+  "no_build": {
+   "head": "Tässä versiossa ei ole RockWheeliä tälle iPodille",
+   "text": "Asenna kansiosta, jossa on RockWheel tälle iPodille, tai odota versiota, jossa se on. Mitään ei muutettu."
   },
   "archive": {
    "head": "Tiedostoja ei voi lukea",
-   "text": "rockbox.zip on vioittunut tai ei ole RockWheel iPod Videolle. Mitään ei kopioitu."
+   "text": "Laiteohjelmiston arkisto on vioittunut tai ei ole RockWheel tälle iPodille. Mitään ei kopioitu."
   },
   "files": {
    "head": "Tiedostoja ei voi lukea",
@@ -242,11 +239,18 @@ I18N.add("fi", {
   },
   "other_model": {
    "head": "Tässä iPodissa on toisen soittimen laiteohjelmisto",
-   "text": "RockWheel toimii vain iPod Videossa (5. ja 5.5. sukupolvi)."
+   "text": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa."
   },
-  "not_video": {
-   "head": "Tämä ei ole iPod Video",
-   "text": "RockWheel toimii vain iPod Videossa (5. ja 5.5. sukupolvi). Mitään ei muutettu."
+  "not_supported": {
+   "head": "Tätä iPodia ei tueta",
+   "text": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa. Mitään ei muutettu."
+  },
+  "old_firmware": {
+   "head": "Tämä iPod tarvitsee ensin Applen uusimman ohjelmiston",
+   "text": {
+    "mac": "Siinä on Applen ohjelmisto {has}, ja RockWheel tarvitsee version {needs}. Valitse iPod Finderissa ja osoita Päivitä, ei Palauta: päivitys säilyttää musiikkisi. Käynnistä sitten RockWheel uudelleen. Mitään ei muutettu.",
+    "windows": "Siinä on Applen ohjelmisto {has}, ja RockWheel tarvitsee version {needs}. Valitse iPod iTunesissa ja osoita Päivitä, ei Palauta: päivitys säilyttää musiikkisi. Käynnistä sitten RockWheel uudelleen. Mitään ei muutettu."
+   }
   },
   "unreadable": {
    "head": "iPodia ei voi lukea",
@@ -258,7 +262,7 @@ I18N.add("fi", {
   },
   "no_bootloader_file": {
    "head": "Nämä tiedostot eivät voi valmistella uutta iPodia",
-   "text": "Ensiasennus tarvitsee version tiedoston bootloader-ipodvideo.ipod. Valitse versiokansio tai asenna uusin versio. Mitään ei muutettu."
+   "text": "Ensiasennus tarvitsee version käynnistyslataimen tälle iPodille. Valitse versiokansio tai asenna uusin versio. Mitään ei muutettu."
   },
   "no_room_bootloader": {
    "head": "iPodin laiteohjelmistossa ei ole tilaa RockWheelin käynnistykselle",
@@ -282,10 +286,7 @@ I18N.add("fi", {
   },
   "restore_failed": {
    "head": "iPod jäi puoliksi valmistelluksi",
-   "text": {
-    "mac": "RockWheel säilytti muuttamansa tällä tietokoneella. Liitä iPod uudelleen ja paina Jatka: ensin muutos viedään loppuun tai perutaan. Jos iPod ei sillä välin käynnisty, sen levytila toimii yhä: pidä keskipainiketta ja Play-painiketta painettuina sen käynnistyessä uudelleen.",
-    "windows": "Liitä iPod uudelleen ja paina Jatka: RockWheel valmistelee sen uudelleen alusta. Jos iPod ei sillä välin käynnisty, sen levytila toimii yhä: pidä keskipainiketta ja Play-painiketta painettuina sen käynnistyessä uudelleen."
-   }
+   "text": "RockWheel säilytti muuttamansa tällä tietokoneella. Liitä iPod uudelleen ja paina Jatka: ensin muutos viedään loppuun tai perutaan. Jos iPod ei sillä välin käynnisty, sen levytila toimii yhä: pidä keskipainiketta ja Play-painiketta painettuina sen käynnistyessä uudelleen."
   },
   "backup_copy": {
    "head": "RockWheel ei voinut säilyttää varmuuskopiotaan",
@@ -362,13 +363,13 @@ I18N.add("fi", {
  },
  "options": {
   "head": "Valinnat",
-  "done": "Valmis",
   "games": {
    "title": "Lisäpelit",
    "text": "Kahdeksan Rockboxin peliä kohdassa Lisätoiminnot › Pelit, ajan tasalla jokaisen päivityksen myötä.",
    "pendingOn": "Lisäpelit lisätään, kun asennat tai päivität.",
    "pendingOff": "Lisäpelit poistetaan, kun asennat tai päivität.",
-   "noIpod": "Liitä iPod valitaksesi."
+   "noIpod": "Liitä iPod valitaksesi.",
+   "noGames": "Uusimmassa versiossa ei ole lisäpelejä tälle iPodille."
   },
   "folders": {
    "title": "Soittolistakansiot",
@@ -576,5 +577,31 @@ I18N.add("fi", {
   "menu_minimize": "Pienennä",
   "menu_zoom": "Zoomaa",
   "menu_help": "Ohjeet"
+ },
+ "eject": {
+  "button": "Poista iPod",
+  "label": "Poista iPod",
+  "ejecting": {
+   "mac": "Poistetaan…",
+   "windows": "Poistetaan turvallisesti…"
+  },
+  "head": {
+   "mac": "iPod on poistettu",
+   "windows": "iPod on poistettu turvallisesti"
+  },
+  "text": "Voit nyt irrottaa sen. RockWheel päivittää kirjastonsa käynnistyessään, kun edistymispalkki näkyy.",
+  "textPlain": "Voit nyt irrottaa sen.",
+  "busy": {
+   "mac": "{pid, select, none {{by} käyttää iPodia, joten sitä ei poistettu. Lopeta se tai odota hetki ja yritä uudelleen.} other {{by} (PID {pid}) käyttää iPodia, joten sitä ei poistettu. Lopeta se tai odota hetki ja yritä uudelleen.}}",
+   "windows": "{pid, select, none {{by} käyttää iPodia, joten sitä ei poistettu turvallisesti. Lopeta se tai odota hetki ja yritä uudelleen.} other {{by} (PID {pid}) käyttää iPodia, joten sitä ei poistettu turvallisesti. Lopeta se tai odota hetki ja yritä uudelleen.}}"
+  },
+  "busyUnknown": {
+   "mac": "Jokin käyttää iPodia, joten sitä ei poistettu. Sulje kaikki iPodin ikkunat, odota hetki ja yritä uudelleen.",
+   "windows": "Jokin käyttää iPodia, joten sitä ei poistettu turvallisesti. Sulje kaikki iPodin ikkunat, odota hetki ja yritä uudelleen."
+  },
+  "failed": {
+   "mac": "iPodia ei voitu poistaa: {error}",
+   "windows": "iPodia ei voitu poistaa turvallisesti: {error}"
+  }
  }
 });

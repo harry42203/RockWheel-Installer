@@ -2,7 +2,7 @@
 //! release, checks the iPod's disk ("Check iPod"), and updates RockWheel:
 //! the files by exact tag or from a folder, the room check, the disk check,
 //! the bootloader for a first install, the copy, the check of the copy, and
-//! the eject (plan §3.3). The Options sheet chooses the extra games for the
+//! the eject (plan §3.3). The Options column chooses the extra games for the
 //! next run and brings playlist folders over from Music or iTunes (§6).
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -21,6 +21,7 @@ use rw_core::release::{self, Latest};
 use rw_core::install::GamesChoice;
 use rw_core::state::{decide, offer, read_games, read_installed, GamesFound, IpodDisk, IpodState, Offer};
 use rw_core::itunesdb::read_name;
+use rw_core::model::{model_of, Model};
 use rw_core::sysinfo::{read_family, Family};
 use rw_core::version::Version;
 use serde::Serialize;
@@ -35,8 +36,23 @@ use tauri::{AppHandle, Emitter, Manager, State};
 struct Last(Mutex<Option<Seen>>);
 
 /// The disks discovery gave, the state they made, and what the volume says
-/// of the extra games, of the iPod's family and of its name
-type Seen = (Vec<IpodDisk>, IpodState, Option<GamesFound>, Option<Family>, Option<String>);
+/// of the extra games, of the iPod's family, of its name and of the model
+/// RockWheel takes it for
+#[derive(Clone)]
+struct Seen {
+    disks: Vec<IpodDisk>,
+    state: IpodState,
+    games: Option<GamesFound>,
+    family: Option<Family>,
+    name: Option<String>,
+    model: Option<Model>,
+}
+
+/// The window's reads of the iPod's volume, one at a time (ipod_state)
+static VOLUME_READ: Mutex<()> = Mutex::new(());
+
+/// The Last.fm helper has been started (if due) since the window opened
+static HELPER_STARTED: AtomicBool = AtomicBool::new(false);
 
 /// The run in progress, if any: its Stop flag
 #[derive(Default)]
@@ -51,10 +67,21 @@ struct StateView {
     platform: &'static str,
     state: IpodState,
     offer: Option<Offer>,
-    /// The extra games on the one iPod's volume, for the Options sheet
+    /// The extra games on the one iPod's volume, for the Options column
     games: Option<GamesFound>,
     /// The iPod's family from its SysInfoExtended, for the device card
     model: Option<Family>,
+    /// The iPod RockWheel takes it for, from its volume (rw_core::model::
+    /// model_of): its firmware's target, SysInfoExtended or SysInfo. None:
+    /// the volume doesn't say, and a run takes the Video's files until the
+    /// disk check says otherwise.
+    ipod_model: Option<Model>,
+    /// The release's firmware archive for that model, whose size the window
+    /// shows, and whose absence means the release has no build for it
+    firmware_zip: &'static str,
+    /// The release's extra games for that model, whose absence turns the
+    /// Options column's switch off
+    games_zip: &'static str,
     /// The iPod's name from its iTunesDB, for the device card
     name: Option<String>,
     /// A run is going on: the window shows its screen, not the main one
@@ -104,6 +131,7 @@ pub(crate) fn find_ipods() -> Result<Vec<IpodDisk>, String> {
 
 #[tauri::command]
 async fn ipod_state(
+    app: AppHandle,
     last: State<'_, Last>,
     running: State<'_, Running>,
     latest: Option<String>,
@@ -116,51 +144,80 @@ async fn ipod_state(
     let kept = {
         let guard = last.0.lock().unwrap();
         match &*guard {
-            Some((disks, state, games, model, name)) if !reread && same_disks(disks, &found) => {
-                Some((state.clone(), *games, *model, name.clone()))
-            }
+            Some(seen) if !reread && same_disks(&seen.disks, &found) => Some(seen.clone()),
             _ => None,
         }
     };
-    let (state, games, model, name) = match kept {
-        Some((mut s, games, model, name)) => {
+    let seen = match kept {
+        Some(mut seen) => {
             // free space is cheap to ask again; the volume isn't read
-            if let (IpodState::One { ipod, .. }, Some(new)) = (&mut s, found.first()) {
+            if let (IpodState::One { ipod, .. }, Some(new)) = (&mut seen.state, found.first()) {
                 ipod.free_bytes = new.free_bytes;
             }
-            (s, games, model, name)
+            seen
         }
         None => {
             let disks = found.clone();
-            let (s, games, model, name) = tauri::async_runtime::spawn_blocking(move || {
-                let s = decide(disks, read_installed);
-                let games = match &s {
+            let reader = app.clone();
+            let seen = tauri::async_runtime::spawn_blocking(move || {
+                // One read of the volume at a time. The first one waits on
+                // macOS's question about removable volumes: a poll meanwhile
+                // would ask again, once per poll, before the first is answered.
+                let _one = VOLUME_READ.lock().unwrap_or_else(|p| p.into_inner());
+                // another poll may have read it while this one waited
+                if !reread {
+                    let done = reader.state::<Last>().0.lock().unwrap_or_else(|p| p.into_inner()).clone();
+                    if let Some(seen) = done.filter(|s| same_disks(&s.disks, &disks)) {
+                        return seen;
+                    }
+                }
+                let state = decide(disks.clone(), read_installed);
+                let games = match &state {
                     IpodState::One { ipod, .. } => ipod.mount_point.as_deref().map(read_games),
                     _ => None,
                 };
                 // any mounted volume: a Mac-formatted iPod's too
-                let mount = match &s {
+                let mount = match &state {
                     IpodState::One { ipod, .. } | IpodState::MacFormatted { ipod } | IpodState::NoMusicVolume { ipod } => {
                         ipod.mount_point.as_deref()
                     }
                     _ => None,
                 };
-                let model = mount.and_then(read_family);
+                let family = mount.and_then(read_family);
                 let name = mount.and_then(read_name);
-                (s, games, model, name)
+                let model = mount.and_then(model_of);
+                let seen = Seen { disks, state, games, family, name, model };
+                *reader.state::<Last>().0.lock().unwrap_or_else(|p| p.into_inner()) = Some(seen.clone());
+                seen
             })
             .await
             .map_err(|e| e.to_string())?;
-            *last.0.lock().unwrap() = Some((found, s.clone(), games, model, name.clone()));
-            (s, games, model, name)
+            seen
         }
     };
+    // The Last.fm helper, if it is due, only now: after the window's own
+    // first read of the iPod, so that macOS's questions about the volume
+    // come one after the other, the window's first
+    if !HELPER_STARTED.swap(true, Ordering::SeqCst) {
+        std::thread::spawn(lastfm::start_if_due);
+    }
     let latest = latest.as_deref().and_then(Version::parse);
-    let offer = match &state {
+    let offer = match &seen.state {
         IpodState::One { installed, .. } => Some(offer_for(installed, latest.as_ref())),
         _ => None,
     };
-    Ok(StateView { platform: platform_name(), state, offer, games, model, name, running: busy })
+    Ok(StateView {
+        platform: platform_name(),
+        state: seen.state,
+        offer,
+        games: seen.games,
+        model: seen.family,
+        ipod_model: seen.model,
+        firmware_zip: seen.model.unwrap_or(Model::Video).firmware_zip(),
+        games_zip: seen.model.unwrap_or(Model::Video).games_zip(),
+        name: seen.name,
+        running: busy,
+    })
 }
 
 /// The downloads and the latest release's answer. A test build keeps its
@@ -356,7 +413,7 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
 /// "install" events. `tag` is the release to install (the latest, or the
 /// mark's for Finish); `folder` takes the files from a folder instead.
 /// `check_only` is Continue after a failed read of the copy; `after_fda` is
-/// Try Again on the Full Disk Access screen. `games` is the Options sheet's
+/// Try Again on the Full Disk Access screen. `games` is the Options column's
 /// switch, "add" or "remove", when the person changed it.
 #[tauri::command]
 #[allow(clippy::too_many_arguments)]
@@ -399,10 +456,53 @@ fn start_install(
         let _done = Done(app.clone());
         // the Last.fm helper doesn't send while the iPod is being written:
         // a send that finds this held tries again a minute later
-        let _lastfm = rw_agent::files::data_dir().and_then(|d| rw_agent::files::hold_runs(&d));
+        let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
         flow::run(&app, src, games, &stop, check_only, after_fda, hwnd);
     });
     Ok(())
+}
+
+/// The window's Eject: the iPod's ⏏ on its card, and the done screens'. The
+/// disk must be the one discovery shows; nothing may be writing to it (an
+/// install, covers, playlist folders), and nothing starts while it ejects:
+/// the run's slot is taken meanwhile. What the app holds on the volume is
+/// only open while it reads, and the window doesn't poll while it ejects;
+/// the Last.fm helper's sends are held off (they open .scrobbler.log), a
+/// send under way let finish first. Then the whole disk is ejected
+/// (rw_core::eject: diskutil on a Mac, the safe-removal request on Windows).
+#[tauri::command]
+async fn eject_ipod(
+    app: AppHandle,
+    running: State<'_, Running>,
+    bringing: State<'_, BringingFolders>,
+    disk: String,
+) -> Result<rw_core::eject::EjectOutcome, String> {
+    {
+        let mut r = running.0.lock().unwrap();
+        if r.is_some() || bringing.0.load(Ordering::SeqCst) {
+            return Err("busy".into());
+        }
+        *r = Some(Arc::new(AtomicBool::new(false)));
+    }
+    let res = tauri::async_runtime::spawn_blocking(move || -> Result<rw_core::eject::EjectOutcome, String> {
+        if !find_ipods()?.iter().any(|d| d.disk == disk) {
+            return Err("not_connected".into());
+        }
+        if dev_volume().is_some() {
+            return Ok(rw_core::eject::EjectOutcome::Ejected);
+        }
+        let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
+        Ok(rw_core::eject::eject(&disk))
+    })
+    .await
+    .map_err(|e| e.to_string())
+    .and_then(|r| r);
+    *running.0.lock().unwrap() = None;
+    // the next poll reads the iPod (or its absence) afresh
+    if let Some(l) = app.try_state::<Last>() {
+        *l.0.lock().unwrap_or_else(|p| p.into_inner()) = None;
+    }
+    res
 }
 
 /// At the end of a run: no run is going on, and the volume is read again
@@ -623,10 +723,6 @@ fn main() {
         .manage(covers::CoversStop::default())
         .manage(BringingFolders::default())
         .manage(lastfm::SigningIn::default())
-        .setup(|_| {
-            std::thread::spawn(lastfm::start_if_due);
-            Ok(())
-        })
         .invoke_handler(tauri::generate_handler![
             ipod_state,
             latest_release,
@@ -637,6 +733,7 @@ fn main() {
             open_privacy_settings,
             open_help,
             bring_folders,
+            eject_ipod,
             covers::start_covers,
             covers::stop_covers,
             system_languages,

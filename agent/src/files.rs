@@ -344,25 +344,109 @@ pub fn set_sending(dir: &Path, on: bool) -> io::Result<()> {
     }
 }
 
-/// rw-lastfm's run lock on the data folder, held by the installer while it
-/// writes to an iPod: a send meanwhile is told the folder is busy. A send
-/// already under way is waited for up to 10 s; past that, `None`, and the
-/// install goes ahead (the send only touches the log).
-pub fn hold_runs(dir: &Path) -> Option<rw_lastfm::fsutil::RunLock> {
-    // nobody has used Last.fm here: no folder to make
-    if !dir.is_dir() {
-        return None;
-    }
-    // a send that holds it is let finish first, for a while: the install's
-    // eject would fail on the log's temporary file it has open
-    for _ in 0..20 {
-        match rw_lastfm::fsutil::RunLock::acquire(dir) {
-            Ok(l) => return Some(l),
-            Err(e) if e.kind() == io::ErrorKind::WouldBlock => std::thread::sleep(std::time::Duration::from_millis(500)),
-            Err(_) => return None,
+/// The installer's hold on rw-lastfm's run lock (`lock` in the data
+/// folder) while it writes to an iPod: a send meanwhile, the helper's own
+/// or Send Now, is told the folder is busy and the helper tries again a
+/// minute later, after the run. The lock is the operating system's (flock,
+/// an unshared handle), so a crash leaves nothing held. Released when
+/// dropped.
+///
+/// A send already under way is waited for up to 10 s. Past that, and when
+/// there is no Last.fm folder yet (nobody has used it here; none is made),
+/// the run goes ahead, and the hold keeps trying, every half second and in
+/// [`ensure_holds`], until it has the lock: so that a send that was under
+/// way, or a helper started during the run (Last.fm turned on meanwhile),
+/// doesn't begin another.
+pub struct RunHold {
+    shared: std::sync::Arc<Shared>,
+}
+
+struct Shared {
+    dir: PathBuf,
+    lock: std::sync::Mutex<Option<rw_lastfm::fsutil::RunLock>>,
+    /// Dropped: nothing more is taken
+    done: std::sync::atomic::AtomicBool,
+}
+
+impl Shared {
+    /// Takes the lock if it is free and the folder is there; true when held
+    fn try_take(&self) -> bool {
+        let mut l = self.lock.lock().unwrap_or_else(|p| p.into_inner());
+        if l.is_some() {
+            return true;
+        }
+        if self.done.load(std::sync::atomic::Ordering::SeqCst) || !self.dir.is_dir() {
+            return false;
+        }
+        match rw_lastfm::fsutil::RunLock::acquire(&self.dir) {
+            Ok(r) => {
+                *l = Some(r);
+                true
+            }
+            Err(_) => false,
         }
     }
-    None
+}
+
+impl RunHold {
+    pub fn held(&self) -> bool {
+        self.shared.lock.lock().unwrap_or_else(|p| p.into_inner()).is_some()
+    }
+}
+
+impl Drop for RunHold {
+    fn drop(&mut self) {
+        // under the mutex: the retrying thread can't take it after this
+        let mut l = self.shared.lock.lock().unwrap_or_else(|p| p.into_inner());
+        self.shared.done.store(true, std::sync::atomic::Ordering::SeqCst);
+        *l = None;
+    }
+}
+
+/// The holds of the runs going on, for [`ensure_holds`]
+static HOLDS: std::sync::Mutex<Vec<std::sync::Weak<Shared>>> = std::sync::Mutex::new(Vec::new());
+
+/// Each run's hold takes the lock now if it hasn't yet: the window calls it
+/// right before it starts the helper, so that a helper started during a run
+/// finds the folder busy
+pub fn ensure_holds() {
+    let mut holds = HOLDS.lock().unwrap_or_else(|p| p.into_inner());
+    holds.retain(|w| w.upgrade().is_some_and(|s| !s.done.load(std::sync::atomic::Ordering::SeqCst)));
+    for s in holds.iter().filter_map(|w| w.upgrade()) {
+        s.try_take();
+    }
+}
+
+pub fn hold_runs(dir: &Path) -> RunHold {
+    hold_runs_with(dir, 20, std::time::Duration::from_millis(500))
+}
+
+fn hold_runs_with(dir: &Path, tries: u32, every: std::time::Duration) -> RunHold {
+    let shared = std::sync::Arc::new(Shared {
+        dir: dir.to_path_buf(),
+        lock: std::sync::Mutex::new(None),
+        done: std::sync::atomic::AtomicBool::new(false),
+    });
+    // a send that holds it is let finish first, for a while: the install's
+    // eject would fail on the log's temporary file it has open
+    for i in 0..tries {
+        if shared.try_take() || !dir.is_dir() {
+            break;
+        }
+        if i + 1 < tries {
+            std::thread::sleep(every);
+        }
+    }
+    HOLDS.lock().unwrap_or_else(|p| p.into_inner()).push(std::sync::Arc::downgrade(&shared));
+    if !shared.try_take() {
+        let s = shared.clone();
+        std::thread::spawn(move || {
+            while !s.done.load(std::sync::atomic::Ordering::SeqCst) && !s.try_take() {
+                std::thread::sleep(every);
+            }
+        });
+    }
+    RunHold { shared }
 }
 
 /// Whether a helper is running for this user: its hold can't be taken
@@ -466,7 +550,9 @@ pub(crate) mod tests {
     #[test]
     fn an_install_makes_no_folder_and_waits_for_a_send() {
         let d = scratch("hold").join("lastfm");
-        assert!(hold_runs(&d).is_none() && !d.exists(), "no Last.fm folder: nothing made");
+        let none = hold_runs(&d);
+        assert!(!none.held() && !d.exists(), "no Last.fm folder: nothing made");
+        drop(none);
         fs::create_dir_all(&d).unwrap();
         let send = rw_lastfm::fsutil::RunLock::acquire(&d).unwrap();
         let t = std::thread::spawn(move || {
@@ -475,7 +561,50 @@ pub(crate) mod tests {
         });
         let held = hold_runs(&d);
         t.join().unwrap();
-        assert!(held.is_some(), "taken once the send let go");
+        assert!(held.held(), "taken once the send let go");
+        // a send meanwhile is told the folder is busy; after the run it isn't
+        assert!(rw_lastfm::fsutil::RunLock::acquire(&d).is_err());
+        drop(held);
+        assert!(rw_lastfm::fsutil::RunLock::acquire(&d).is_ok());
+    }
+
+    /// A send longer than the wait: the run goes ahead, and the hold takes
+    /// the lock as soon as that send lets go, so that no other one begins
+    /// during the run
+    #[test]
+    fn a_long_send_is_followed_by_the_hold() {
+        let ms = std::time::Duration::from_millis;
+        let d = scratch("hold-long").join("lastfm");
+        fs::create_dir_all(&d).unwrap();
+        let send = rw_lastfm::fsutil::RunLock::acquire(&d).unwrap();
+        let hold = hold_runs_with(&d, 2, ms(50));
+        assert!(!hold.held(), "the run doesn't wait past the tries");
+        drop(send);
+        let until = std::time::Instant::now() + ms(2000);
+        while !hold.held() && std::time::Instant::now() < until {
+            std::thread::sleep(ms(20));
+        }
+        assert!(hold.held(), "taken after the send");
+        assert!(rw_lastfm::fsutil::RunLock::acquire(&d).is_err(), "the next send is told it's busy");
+        drop(hold);
+        std::thread::sleep(ms(150));
+        assert!(rw_lastfm::fsutil::RunLock::acquire(&d).is_ok(), "released, and not taken again by the thread");
+    }
+
+    /// Last.fm turned on during a run: its folder appears, and the hold takes
+    /// the lock before the helper starts (ensure_holds), or on its own soon
+    #[test]
+    fn a_folder_made_during_a_run_is_held() {
+        let d = scratch("hold-new").join("lastfm");
+        let hold = hold_runs_with(&d, 1, std::time::Duration::from_secs(3600));
+        assert!(!hold.held() && !d.exists());
+        fs::create_dir_all(&d).unwrap();
+        ensure_holds();
+        assert!(hold.held(), "taken before the helper starts");
+        assert!(rw_lastfm::fsutil::RunLock::acquire(&d).is_err());
+        drop(hold);
+        ensure_holds();
+        assert!(rw_lastfm::fsutil::RunLock::acquire(&d).is_ok(), "a dropped hold takes nothing");
     }
 
     #[test]

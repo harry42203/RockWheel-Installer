@@ -1,9 +1,11 @@
-//! Disk images laid out as an iPod Video's, for the writer's tests and the
-//! oracle: a DOS partition table, the firmware partition with Apple's stop
-//! sign and directory, the images' bytes (pseudo-random), and a FAT32 boot
-//! sector with a volume serial at the music partition's start.
+//! Disk images laid out as an iPod Video's or an iPod photo's, for the
+//! writer's tests and the oracle: a DOS partition table, the firmware
+//! partition with Apple's stop sign and directory, the images' bytes
+//! (pseudo-random), and a FAT32 boot sector with a volume serial at the music
+//! partition's start.
 
 use crate::fwpart::synth::firmware_head;
+use crate::model::Model;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Image {
@@ -24,7 +26,12 @@ pub struct Layout {
     pub images: Vec<Image>,
 }
 
-pub const VIDEO_VERS: u32 = 0xb0 << 8 | 0x11;
+/// Apple's firmware 1.3 for the Video
+pub const VIDEO_VERS: u32 = 0xb0 << 8 | 0x12;
+/// The photo's Apple firmware 1.2.1 (1.0 is 0x6000)
+pub const PHOTO_VERS: u32 = 0x60 << 8 | 0x13;
+/// The photo's AUPD, as Apple's 1.0 has it
+pub const PHOTO_AUPD_LEN: u32 = 0x10dc9c;
 
 impl Layout {
     /// The owner's Video as stage 0 read it: 2048-byte sectors, the firmware
@@ -61,6 +68,29 @@ impl Layout {
                 Image { tag: b"ebih", dev_offset: 0x924000, len: 0x150000, entry_offset: 0, vers: 0x0001_0000 },
             ],
         }
+    }
+
+    /// The owner's photo as its dumps have it: 512-byte sectors, the
+    /// firmware partition at sector 63, the directory at 0x4200, OSOS at
+    /// 0x4400 and AUPD right after it at `aupd` (Apple's 1.0: OSOS 0x4cbff8
+    /// long, AUPD at 0x4d0600). The partition is 8 MB here, not his 39 MB:
+    /// the images end near 6 MB, and moved, still before 8 MB.
+    pub fn photo(osos_len: u32, entry: u32, aupd: u32) -> Layout {
+        Layout {
+            sector: 512,
+            fw_lba: 63,
+            fw_sectors: 16384,
+            dir_field: 0x4000,
+            images: vec![
+                Image { tag: b"soso", dev_offset: 0x4400, len: osos_len, entry_offset: entry, vers: PHOTO_VERS },
+                Image { tag: b"dpua", dev_offset: aupd, len: PHOTO_AUPD_LEN, entry_offset: 0, vers: PHOTO_VERS },
+            ],
+        }
+    }
+
+    /// Apple's 1.0 on the photo, no bootloader
+    pub fn photo_stock() -> Layout {
+        Layout::photo(0x4cbff8, 0, 0x4d0600)
     }
 
     pub fn fw_start(&self) -> usize {
@@ -106,17 +136,7 @@ pub fn build(l: &Layout, boot: Option<&[u8]>, seed: u64) -> Vec<u8> {
     let n = noise(fw_end - l.fw_start(), seed);
     data[l.fw_start()..fw_end].copy_from_slice(&n);
 
-    // MBR: partition 0 the firmware (type 0), partition 1 FAT32
-    let e0 = 0x1be;
-    data[e0 + 4] = 0;
-    data[e0 + 8..e0 + 12].copy_from_slice(&l.fw_lba.to_le_bytes());
-    data[e0 + 12..e0 + 16].copy_from_slice(&l.fw_sectors.to_le_bytes());
-    let e1 = 0x1be + 16;
-    data[e1 + 4] = 0x0b;
-    data[e1 + 8..e1 + 12].copy_from_slice(&l.fat_lba().to_le_bytes());
-    data[e1 + 12..e1 + 16].copy_from_slice(&125_000_000u32.to_le_bytes());
-    data[510] = 0x55;
-    data[511] = 0xaa;
+    frame(&mut data, ss, l.fw_lba, l.fw_sectors, seed);
 
     // the firmware partition's head and directory
     let fw = l.fw_start();
@@ -143,7 +163,7 @@ pub fn build(l: &Layout, boot: Option<&[u8]>, seed: u64) -> Vec<u8> {
     data[end..end + 4].copy_from_slice(b"\0\0\0\0");
 
     // An installed bootloader as ipodpatcher leaves it: its bytes, zeros to
-    // the end of its sector, and entry 0's checksum and loadAddr rewritten
+    // the end of its sector, and entry 0's loadAddr rewritten
     if let Some(b) = boot {
         let o = l.osos_data();
         let at = o + l.images[0].entry_offset as usize;
@@ -152,13 +172,33 @@ pub fn build(l: &Layout, boot: Option<&[u8]>, seed: u64) -> Vec<u8> {
         for x in &mut data[at + b.len()..end] {
             *x = 0;
         }
-        let len = l.images[0].len as usize;
-        let sum = data[o..o + len].iter().fold(0u32, |s, &x| s.wrapping_add(x as u32));
-        data[dir + 28..dir + 32].copy_from_slice(&sum.to_le_bytes());
         data[dir + 36..dir + 40].copy_from_slice(&0xffff_ffffu32.to_le_bytes());
     }
+    // OSOS's checksum, as Apple's firmware has it: the sum of its bytes
+    // (the bootloader's included)
+    let (o, len) = (l.osos_data(), l.images[0].len as usize);
+    let sum = data[o..o + len].iter().fold(0u32, |s, &x| s.wrapping_add(x as u32));
+    data[dir + 28..dir + 32].copy_from_slice(&sum.to_le_bytes());
 
-    // a FAT32 boot sector: jump, OEM name, the volume serial at 0x43
+    data
+}
+
+/// The MBR (partition 0 the firmware, type 0; partition 1 FAT32, right
+/// after it) and a FAT32 boot sector at partition 1's start: jump, OEM name,
+/// the volume serial at 0x43. `data` ends with that sector.
+fn frame(data: &mut [u8], ss: usize, fw_lba: u32, fw_sectors: u32, seed: u64) {
+    let fat_lba = fw_lba + fw_sectors;
+    let e0 = 0x1be;
+    data[e0 + 4] = 0;
+    data[e0 + 8..e0 + 12].copy_from_slice(&fw_lba.to_le_bytes());
+    data[e0 + 12..e0 + 16].copy_from_slice(&fw_sectors.to_le_bytes());
+    let e1 = 0x1be + 16;
+    data[e1 + 4] = 0x0b;
+    data[e1 + 8..e1 + 12].copy_from_slice(&fat_lba.to_le_bytes());
+    data[e1 + 12..e1 + 16].copy_from_slice(&125_000_000u32.to_le_bytes());
+    data[510] = 0x55;
+    data[511] = 0xaa;
+    let fat_at = fat_lba as usize * ss;
     let fat = &mut data[fat_at..fat_at + ss];
     for b in fat.iter_mut() {
         *b = 0;
@@ -169,15 +209,32 @@ pub fn build(l: &Layout, boot: Option<&[u8]>, seed: u64) -> Vec<u8> {
     fat[0x52..0x5a].copy_from_slice(b"FAT32   ");
     fat[510] = 0x55;
     fat[511] = 0xaa;
+}
+
+/// A disk around a firmware partition's bytes (a dump of a real one): the
+/// partition at `fw_lba`, as on the owner's iPods, then the FAT boot sector
+#[cfg_attr(not(unix), allow(dead_code))]
+pub fn around(fw: &[u8], ss: usize, fw_lba: u32, seed: u64) -> Vec<u8> {
+    assert!(fw.len().is_multiple_of(ss));
+    let fw_sectors = (fw.len() / ss) as u32;
+    let mut data = vec![0u8; (fw_lba + fw_sectors + 1) as usize * ss];
+    let at = fw_lba as usize * ss;
+    data[at..at + fw.len()].copy_from_slice(fw);
+    frame(&mut data, ss, fw_lba, fw_sectors, seed);
     data
 }
 
 /// A `.ipod` file for the Video: the checksum (5 + the sum of the bytes),
 /// big-endian, then "ipvd", then the bytes
 pub fn ipod_file(payload: &[u8]) -> Vec<u8> {
-    let sum = payload.iter().fold(5u32, |s, &b| s.wrapping_add(b as u32));
+    ipod_file_for(Model::Video, payload)
+}
+
+/// A `.ipod` file for `model` (the photo's: 3 + the sum, "ipco")
+pub fn ipod_file_for(model: Model, payload: &[u8]) -> Vec<u8> {
+    let sum = payload.iter().fold(model.ipod_num(), |s, &b| s.wrapping_add(b as u32));
     let mut v = sum.to_be_bytes().to_vec();
-    v.extend_from_slice(b"ipvd");
+    v.extend_from_slice(model.ipod_name());
     v.extend_from_slice(payload);
     v
 }

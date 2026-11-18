@@ -2,13 +2,23 @@
 //! "install" events (plan §3.3): the files, the iPod and its disk check, the
 //! bootloader for a first install (prepare.rs), the copy, the check of the
 //! copy, the eject.
+//!
+//! The files are the release's (or the folder's) for the model the iPod's
+//! volume says (rw_core::model::model_of), the Video's when it says nothing.
+//! The disk check reads the model from the firmware partition itself; when
+//! it is the other one, no bootloader has been written yet (on a Mac an
+//! earlier cut write may have been put back first, which is a restore): the
+//! run takes that model's files, checks the room for them again, and checks
+//! the disk again (a second password on a Mac; on Windows a second UAC for
+//! the helper's inspect, so a first install asks three times).
 
 use crate::{cache_dir, dev_volume, find_ipods};
 use rw_core::archive::Archive;
 use rw_core::eject::EjectOutcome;
 use rw_core::install::{self, EngineError, GamesAction, GamesChoice, Job, Progress};
+use rw_core::model::{model_of, Model};
 use rw_core::report::Report;
-use rw_core::source::{self, SourceError};
+use rw_core::source::{self, Files, SourceError};
 use rw_core::state::{read_games, read_installed, DiskFormat, Installed, IpodDisk};
 use rw_core::volume::{DirVolume, Volume};
 use serde::Serialize;
@@ -25,19 +35,22 @@ pub enum Src {
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 enum Event {
-    /// The version is known (from the files)
-    Begin { version: String, from_folder: bool },
+    /// The version is known (from the files), and the iPod they are for;
+    /// again when the disk check takes the other model's files
+    Begin { version: String, from_folder: bool, model: Model },
     Step { step: &'static str, state: &'static str, detail: Option<String> },
     Progress { step: &'static str, done: u64, total: u64, files_done: usize, files_total: usize },
     Done {
         version: String,
+        /// The iPod it is on
+        model: Model,
         ejected: EjectOutcome,
         moved_aside: Option<String>,
         rewritten: usize,
         first_install: bool,
         /// What the run did with the extra games
         games: GamesAction,
-        /// The person chose on the Options sheet, but these files have no
+        /// The person chose in the Options column, but these files have no
         /// games: they were left as they are, as the scripts leave them
         games_missing: bool,
     },
@@ -63,6 +76,11 @@ struct Failure {
     short_mb: Option<u64>,
     /// The app holding the iPod, when the system named it
     by: Option<String>,
+    /// Apple's firmware on the iPod, and the one RockWheel needs (old_firmware)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    has: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    needs: Option<String>,
     /// For "Copy report", already scrubbed
     report: String,
 }
@@ -72,6 +90,12 @@ pub(crate) enum Stop {
     Cancelled,
     NeedsFda(String),
     Stopped { step: &'static str, unfinished: bool },
+    /// The disk check found the other model than the files are for, before
+    /// anything was written: the run takes that model's files
+    WrongModel(Model),
+    /// A bootloader to write, and Apple's firmware older than its last for
+    /// this iPod: nothing was written
+    OldFirmware { has: String, needs: String },
 }
 
 pub(crate) fn fail(step: &'static str, code: &str, detail: impl Into<String>) -> Stop {
@@ -112,7 +136,7 @@ fn home() -> Option<PathBuf> {
     std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from)
 }
 
-/// `games` is the Options sheet's switch, when the person changed it; else
+/// `games` is the Options column's switch, when the person changed it; else
 /// the iPod's own choice is kept
 pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, hwnd: isize) {
     let from_folder = matches!(src, Src::Folder(_));
@@ -122,11 +146,41 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
         private: Vec::new(),
         last_emit: Instant::now() - Duration::from_secs(1),
     };
-    match flow(&mut cx, src, games, stop, check_only, after_fda, hwnd) {
+    // flow takes the other model's files once; a second time is a failure
+    let res = flow(&mut cx, src, games, stop, check_only, after_fda, hwnd).map_err(|e| match e {
+        Stop::WrongModel(m) => fail("ipod", "generic", format!("the disk is an iPod {m:?}'s, again another model than the files")),
+        e => e,
+    });
+    match res {
         Ok(done) => cx.emit(done),
         Err(Stop::Cancelled) => cx.emit(Event::Cancelled),
         Err(Stop::NeedsFda(detail)) => cx.emit(Event::NeedsFullDiskAccess { detail }),
         Err(Stop::Stopped { step, unfinished }) => cx.emit(Event::Stopped { step, unfinished }),
+        Err(Stop::WrongModel(_)) => unreachable!("made a failure above"),
+        Err(Stop::OldFirmware { has, needs }) => {
+            let detail = format!("Apple's firmware {has} on the iPod; RockWheel needs {needs}");
+            let report = Report {
+                installer: env!("CARGO_PKG_VERSION").into(),
+                system: rw_core::report::system(),
+                step: "ipod".into(),
+                code: "old_firmware".into(),
+                error: detail.clone(),
+                details: cx.details.clone(),
+            }
+            .render(home().as_deref(), &cx.private);
+            cx.emit(Event::Failed(Failure {
+                step: "ipod",
+                code: "old_firmware".into(),
+                detail,
+                can_continue: false,
+                check_only: false,
+                short_mb: None,
+                by: None,
+                has: Some(has),
+                needs: Some(needs),
+                report,
+            }));
+        }
         Err(Stop::Failed { step, code, detail, can_continue, check_only, short_mb, by }) => {
             let report = Report {
                 installer: env!("CARGO_PKG_VERSION").into(),
@@ -138,7 +192,7 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
             }
             .render(home().as_deref(), &cx.private);
             let detail = rw_core::report::scrub(&detail, home().as_deref(), &cx.private);
-            cx.emit(Event::Failed(Failure { step, code, detail, can_continue, check_only, short_mb, by, report }));
+            cx.emit(Event::Failed(Failure { step, code, detail, can_continue, check_only, short_mb, by, has: None, needs: None, report }));
         }
     }
 }
@@ -150,7 +204,26 @@ fn source_stop(e: SourceError) -> Stop {
         SourceError::Damaged(_) => fail("files", "damaged", e.to_string()),
         SourceError::UnknownBootloader => fail("files", "unknown_bootloader", e.to_string()),
         SourceError::Missing(_) => fail("files", "missing", e.to_string()),
+        // the release has no firmware for this model (the Video's only, 1.4)
+        SourceError::NotFound(ref n) if Model::ALL.iter().any(|m| m.firmware_zip() == n) => {
+            fail("files", "no_build", e.to_string())
+        }
         _ => fail("files", "files", e.to_string()),
+    }
+}
+
+/// The files of the run's source for `model`, with the download's progress
+fn files_for(cx: &mut Ctx, src: &Src, model: Model, cache: &std::path::Path, stop: &AtomicBool) -> Result<Files, Stop> {
+    match src {
+        Src::Release(tag) => {
+            let mut each = |p: &source::Fetching| {
+                if p.file == model.firmware_zip() {
+                    cx.progress("files", p.done, p.total.unwrap_or(0), (0, 0));
+                }
+            };
+            source::fetch_release(&source::Http, &crate::origin(), tag, model, cache, stop, &mut each).map_err(source_stop)
+        }
+        Src::Folder(p) => source::from_folder(p, model).map_err(source_stop),
     }
 }
 
@@ -248,27 +321,35 @@ fn engine_stop(step: &'static str, e: EngineError) -> Stop {
     }
 }
 
+/// The room on the volume for these files, before any password and before
+/// a bootloader is written
+fn room_for(mount: &std::path::Path, fw: &Archive, games: Option<&Archive>, choice: GamesChoice) -> Result<(), Stop> {
+    let dir = DirVolume::new(mount);
+    let plan = install::plan(&dir, fw, games, choice).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
+    let room = install::space(&dir, &plan, fw, games).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
+    if room.short_by() > 0 {
+        return Err(engine_stop("ipod", EngineError::NoRoom(room)));
+    }
+    Ok(())
+}
+
+/// The run's files, for the report
+fn installing(files: &Files) -> String {
+    format!("{}, {} {}", files.version_text(), files.model.firmware_zip(), files.firmware_sha256)
+}
+
 fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, hwnd: isize) -> Result<Event, Stop> {
     // 1. The files
     cx.step("files", "now", None);
     let cache = cache_dir(cx.app).map_err(|e| fail("files", "files", e))?;
     let data = cx.app.path().app_data_dir().map_err(|e| fail("files", "files", e.to_string()))?;
     let from_folder = matches!(src, Src::Folder(_));
-    let files = match src {
-        Src::Release(tag) => {
-            let mut each = |p: &source::Fetching| {
-                if p.file == source::FIRMWARE_ZIP {
-                    cx.progress("files", p.done, p.total.unwrap_or(0), (0, 0));
-                }
-            };
-            source::fetch_release(&source::Http, &crate::origin(), &tag, &cache, stop, &mut each)
-                .map_err(source_stop)?
-        }
-        Src::Folder(p) => source::from_folder(&p).map_err(source_stop)?,
-    };
+    // the model the volume says, without a password; the Video's otherwise
+    let said = one_ipod().ok().and_then(|i| i.mount_point).and_then(|m| model_of(&m));
+    let mut files = files_for(cx, &src, said.unwrap_or(Model::Video), &cache, stop)?;
     let version = files.version_text();
-    cx.details.push(("Installing".into(), format!("{version}, rockbox.zip {}", files.firmware_sha256)));
-    cx.emit(Event::Begin { version: version.clone(), from_folder });
+    cx.details.push(("Installing".into(), installing(&files)));
+    cx.emit(Event::Begin { version: version.clone(), from_folder, model: files.model });
     cx.step("files", "done", None);
 
     // 2. The iPod, and the room on it: before any password
@@ -294,26 +375,41 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
             ipod.free_bytes.unwrap_or(0) / 1_000_000
         ),
     ));
-    let mut fw = Archive::open_firmware(&files.firmware).map_err(|e| fail("files", "archive", e.to_string()))?;
+    let mut fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
-    // the sheet's choice, or the iPod's own: an update keeps what it has
+    // the Options column's choice, or the iPod's own: an update keeps what it has
     let choice = read_games(&mount).choice(asked);
     cx.details.push(("Games".into(), format!("{choice:?}{}", if asked.is_some() { ", chosen" } else { "" })));
-    let games_missing = asked.is_some() && games.is_none();
-    {
-        let dir = DirVolume::new(&mount);
-        let plan = install::plan(&dir, &fw, games.as_ref(), choice).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
-        let room = install::space(&dir, &plan, &fw, games.as_ref()).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
-        if room.short_by() > 0 {
-            return Err(engine_stop("ipod", EngineError::NoRoom(room)));
-        }
-    }
+    let mut games_missing = asked.is_some() && games.is_none();
+    room_for(&mount, &fw, games.as_ref(), choice)?;
 
-    // 3. The disk check: a Video, FAT32, with a bootloader, written now
-    // for a first install
+    // 3. The disk check: a Video or a photo, FAT32, with a bootloader,
+    // written now for a first install
     cx.step("ipod", "now", None);
     let first_install = if dev_volume().is_none() {
-        crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, &files, &data, &cache, hwnd)?
+        match crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, &files, &data, &cache, hwnd) {
+            // the volume said nothing, or something else than the disk:
+            // nothing was written; that model's files, and the check again
+            Err(Stop::WrongModel(model)) => {
+                cx.details.push(("Model".into(), format!("the disk says {model:?}, the volume {said:?}")));
+                cx.step("files", "now", None);
+                files = files_for(cx, &src, model, &cache, stop)?;
+                if files.version_text() != version {
+                    return Err(fail("files", "files", "the other model's files are another version"));
+                }
+                cx.details.push(("Installing".into(), installing(&files)));
+                cx.emit(Event::Begin { version: version.clone(), from_folder, model: files.model });
+                fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
+                games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
+                games_missing = asked.is_some() && games.is_none();
+                cx.step("files", "done", None);
+                // the room for these files, before their bootloader is written
+                room_for(&mount, &fw, games.as_ref(), choice)?;
+                cx.step("ipod", "now", None);
+                crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, &files, &data, &cache, hwnd)?
+            }
+            r => r?,
+        }
     } else {
         cx.step("ipod", "done", None);
         false
@@ -378,6 +474,7 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
     cx.step("eject", "done", None);
     Ok(Event::Done {
         version,
+        model: files.model,
         ejected,
         moved_aside: outcome.moved_aside,
         rewritten: outcome.rewritten.len(),

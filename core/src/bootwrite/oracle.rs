@@ -4,7 +4,8 @@
 //! the whole image. Nothing here touches a device: the images are files in
 //! the temporary directory.
 
-use super::testimg::{bootloader, build, ipod_file, Layout};
+use super::testimg::{around, bootloader, build, ipod_file, ipod_file_for, Layout};
+use crate::model::Model;
 use super::*;
 use crate::testvol::scratch;
 use std::process::Command;
@@ -138,21 +139,19 @@ fn sector_512_video() {
 }
 
 #[test]
-fn a_bootloader_that_does_not_fit() {
+fn a_bigger_bootloader_moves_rsrc_and_aupd() {
     // 60,000 bytes after 0x736000 run past RSRC at 0x748000: ipodpatcher
-    // moves the images after OSOS (diskmove) and rewrites their offsets; the
-    // writer refuses and changes nothing
+    // moves the images after OSOS (diskmove) and rewrites their offsets, and
+    // so does the writer
     let img = stock_owner(50);
     let file = ipod_file(&bootloader(60_000, 51));
-    let theirs = ipodpatcher("nofit", &img, 2048, &file, false);
-    assert_eq!(theirs.code, 0, "{}", theirs.stderr);
+    let theirs = ipodpatcher("bigger", &img, 2048, &file, false);
     assert!(theirs.stderr.contains("Moving images"), "{}", theirs.stderr);
+    let out = same("bigger", &img, 2048, &file, Policy::FirstInstallOnly);
     let l = Layout::owner(0x736000 - 1000, 0);
     let dir = l.fw_start() + 0x4200;
-    let rsrc_after = u32::from_le_bytes(theirs.image[dir + 40 + 12..dir + 40 + 16].try_into().unwrap());
-    assert!(rsrc_after > 0x748000, "{rsrc_after:#x}");
-    let e = writer("nofit", &img, 2048, &file, Policy::FirstInstallOnly).unwrap_err();
-    assert!(e.contains("past the next image"), "{e}");
+    let rsrc_after = u32::from_le_bytes(out[dir + 40 + 12..dir + 40 + 16].try_into().unwrap());
+    assert_eq!(rsrc_after, 0x748000 + 4 * 2048);
 }
 
 #[test]
@@ -186,4 +185,204 @@ fn only_the_padding_comes_from_ipodpatchers_buffer() {
     assert_eq!(diff.first(), Some(&start));
     assert_eq!(diff.last(), Some(&(end - 1)));
     assert!(diff.iter().all(|&i| poisoned.image[i] == 0xa5));
+}
+
+// The iPod photo: AUPD right after OSOS, moved by every bootloader write
+
+fn photo_file(len: usize, seed: u64) -> Vec<u8> {
+    ipod_file_for(Model::Photo, &bootloader(len, seed))
+}
+
+#[test]
+fn photo_first_install_moves_aupd() {
+    let img = build(&Layout::photo_stock(), None, 300);
+    let theirs = ipodpatcher("photo-move", &img, 512, &photo_file(56_488, 402), false);
+    assert!(theirs.stderr.contains("Moving images"), "{}", theirs.stderr);
+    same("photo-first", &img, 512, &photo_file(56_488, 402), Policy::Replaceable);
+    // a bootloader the size of upstream's v4.0, and one a sector longer
+    same("photo-v4-size", &img, 512, &photo_file(49_988, 303), Policy::Replaceable);
+    same("photo-longer", &img, 512, &photo_file(56_488 + 512, 304), Policy::Replaceable);
+}
+
+#[test]
+fn photo_1_2_1_and_its_v4_replaced() {
+    // Apple's 1.2.1: OSOS 0x523514 long, AUPD at 0x527c00
+    let stock = build(&Layout::photo(0x523514, 0, 0x527c00), None, 310);
+    same("photo-121", &stock, 512, &photo_file(56_488, 402), Policy::Replaceable);
+    // v4.0 there, as Rockbox Utility leaves it: replaced at its entryOffset
+    let l = Layout::photo(0x523600 + 49_988, 0x523600, 0x534000);
+    let v4 = build(&l, Some(&bootloader(49_988, 400)), 311);
+    same("photo-v4", &v4, 512, &photo_file(56_488, 402), Policy::Replaceable);
+    // RockWheel's again over the result: nothing moves, nothing changes
+    let ours = same("photo-v4", &v4, 512, &photo_file(56_488, 402), Policy::Replaceable);
+    let again = same("photo-again", &ours, 512, &photo_file(56_488, 402), Policy::AllowKnown);
+    assert!(again == ours);
+}
+
+/// With a move, ipodpatcher's buffer has held the moved bytes before the
+/// bootloader goes in; on the photo they end before entryOffset, so the
+/// padding still comes from the fresh buffer: with 0xa5 in it, only the
+/// padding differs, as on the Video
+#[test]
+fn photo_padding_comes_from_ipodpatchers_buffer() {
+    let l = Layout::photo_stock();
+    let img = build(&l, None, 320);
+    let file = photo_file(56_488, 402);
+    let poisoned = ipodpatcher("photo-poison", &img, 512, &file, true);
+    assert_eq!(poisoned.code, 0);
+    let ours = writer("photo-poison", &img, 512, &file, Policy::Replaceable).unwrap();
+    let diff: Vec<usize> = (0..ours.len()).filter(|&i| ours[i] != poisoned.image[i]).collect();
+    let start = l.osos_data() + 0x4cc000 + 56_488;
+    assert_eq!(diff.first(), Some(&start));
+    assert_eq!(diff.last(), Some(&(l.osos_data() + 0x4cc000 + 56_832 - 1)));
+    assert!(diff.iter().all(|&i| poisoned.image[i] == 0xa5));
+}
+
+/// The owner's photo, from the dumps of its firmware partition: read only,
+/// from RW_PHOTO_DUMPS (by default ~/ipod-data/port-photo/backup), checked
+/// against their recorded SHA-256 first, and put into a disk in memory as on
+/// his iPod (the partition at sector 63, 512-byte sectors). Nothing is
+/// written to the files; the oracle works on a copy in the temporary folder.
+fn dump(name: &str, sha256: &str) -> Vec<u8> {
+    let dir = std::env::var_os("RW_PHOTO_DUMPS")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| Path::new(&std::env::var_os("HOME").unwrap()).join("ipod-data/port-photo/backup"));
+    let bytes = fs::read(dir.join(name)).unwrap_or_else(|e| panic!("{name}: {e} (RW_PHOTO_DUMPS)"));
+    assert_eq!(crate::archive::sha256_bytes(&bytes), sha256, "{name} isn't the recorded dump");
+    bytes
+}
+
+const STOCK_1_0: (&str, &str) = (
+    "photo-firmware-partition-20261114-193920.bin",
+    "426d0b4c0c26265891745e6a52061a12e1badf28ed0b4144b63b3f64bb04c696",
+);
+const STOCK_1_2_1: (&str, &str) = (
+    "photo-firmware-partition-20261114-221142.bin",
+    "21f48bcec64d2af8d0197e456d84095f9645a8ac853d079c50aaee6952be59f5",
+);
+const WITH_V4: (&str, &str) = (
+    "photo-firmware-partition-20261115-115353.bin",
+    "681b34b71110029ba3d22eb7190043c56479dfba1a3eb87f26119d3d00c3f1c2",
+);
+/// STOCK_1_0 after ipodpatcher put upstream's v4.0 on the owner's photo
+/// (2026-11-14 19:57)
+const AFTER_V4: (&str, &str) = (
+    "after-bootloader.bin",
+    "4d07de10fa38b07a2786fc872556efe7a82ab0a1339f7c41785dce95ac4fdc51",
+);
+
+fn photo_disk(d: (&str, &str)) -> Vec<u8> {
+    around(&dump(d.0, d.1), 512, 63, 7)
+}
+
+/// Upstream's v4.0 for the photo, as Rockbox Utility downloads it:
+/// RW_PHOTO_V40, by default ~/ipod-data/port-photo/bootloader/
+fn v4_file() -> Vec<u8> {
+    let path = std::env::var_os("RW_PHOTO_V40").map(PathBuf::from).unwrap_or_else(|| {
+        Path::new(&std::env::var_os("HOME").unwrap()).join("ipod-data/port-photo/bootloader/bootloader-ipodcolor.ipod")
+    });
+    let b = fs::read(&path).unwrap_or_else(|e| panic!("{}: {e} (RW_PHOTO_V40)", path.display()));
+    assert_eq!(crate::archive::sha256_bytes(&b), "fcf86669a91aa4dfb5cbbad58467565d666606871fd45d98412c60416c59257b");
+    b
+}
+
+fn rw_bl2() -> Vec<u8> {
+    crate::bootloaders::embedded(Model::Photo).expect("vendor/bootloader/bootloader-ipodcolor.ipod").to_vec()
+}
+
+fn partition(img: &[u8]) -> &[u8] {
+    &img[63 * 512..img.len() - 512]
+}
+
+/// What ipodpatcher did on the owner's photo, the oracle and the writer do
+/// on the same bytes: his stock 1.0 with upstream's v4.0 is, byte for byte
+/// over the whole firmware partition, the partition he dumped after it
+#[test]
+#[ignore = "reads the owner's photo dumps (RW_PHOTO_DUMPS)"]
+fn real_photo_as_ipodpatcher_did_it() {
+    let img = photo_disk(STOCK_1_0);
+    let after = dump(AFTER_V4.0, AFTER_V4.1);
+    let theirs = ipodpatcher("real-v4", &img, 512, &v4_file(), false);
+    assert_eq!(theirs.code, 0, "{}", theirs.stderr);
+    assert!(partition(&theirs.image) == &after[..], "the oracle isn't what ipodpatcher did on the iPod");
+    let ours = writer("real-v4", &img, 512, &v4_file(), Policy::FirstInstallOnly).unwrap();
+    assert!(partition(&ours) == &after[..], "the writer isn't what ipodpatcher did on the iPod");
+}
+
+/// RockWheel's bootloader on the owner's firmware states: refused on Apple's
+/// 1.0 (where it hung), and on 1.2.1, with and without upstream's v4.0, the
+/// writer and the oracle agree everywhere
+#[test]
+#[ignore = "reads the owner's photo dumps (RW_PHOTO_DUMPS)"]
+fn real_photo_rockwheel_installs() {
+    let f = known_file(&rw_bl2()).unwrap();
+    let old = photo_disk(STOCK_1_0);
+    let i = crate::diskinfo::read(&mut MemDisk(old.clone()), 512, None).unwrap();
+    assert_eq!((i.osos_vers, i.apple_software.as_deref()), (0x6000, Some("1.0")));
+    assert_eq!(i.osos_checksum.map(|c| c.matches), Some(true));
+    assert_eq!(
+        crate::diskinfo::readiness(&i),
+        crate::diskinfo::Readiness::OldFirmware { has: "1.0".into(), needs: "1.2.1".into() }
+    );
+    assert_eq!(
+        plan(&mut MemDisk(old), 512, None, &f, Policy::Replaceable),
+        Err(BootError::OldFirmware { has: "1.0".into(), needs: "1.2.1".into() })
+    );
+    for d in [STOCK_1_2_1, WITH_V4] {
+        let img = photo_disk(d);
+        let i = crate::diskinfo::read(&mut MemDisk(img.clone()), 512, None).unwrap();
+        assert_eq!((i.osos_vers, i.apple_software.as_deref()), (0x6013, Some("1.2.1")), "{}", d.0);
+        assert_eq!(i.osos_checksum.map(|c| c.matches), Some(true), "{}", d.0);
+        assert_eq!(crate::diskinfo::readiness(&i), crate::diskinfo::Readiness::NeedsBootloader, "{}", d.0);
+        let out = same(d.0, &img, 512, &rw_bl2(), Policy::Replaceable);
+        // the result checks out against the real table, and as the window reads it
+        let mut disk = MemDisk(out);
+        let i = crate::diskinfo::read(&mut disk, 512, None).unwrap();
+        assert_eq!(crate::diskinfo::readiness(&i), crate::diskinfo::Readiness::Ready);
+        assert_eq!(i.osos_checksum.map(|c| c.matches), Some(true), "{}: the new checksum", d.0);
+        let p = plan(&mut MemDisk(img.clone()), 512, None, &f, Policy::Replaceable).unwrap();
+        assert!(p.delta > 0, "{}: AUPD moves", d.0);
+        check_plan(&mut MemDisk(img.clone()), &p, None).unwrap();
+        check_plan(&mut disk, &p, None).unwrap();
+        assert_eq!(recovery(&mut disk, &p, None), Recovery::Settle { status: "done".into() });
+    }
+    // v4.0 is named and replaced
+    let f = known_file(&rw_bl2()).unwrap();
+    let p = plan(&mut MemDisk(photo_disk(WITH_V4)), 512, None, &f, Policy::Replaceable).unwrap();
+    assert_eq!(p.existing, Existing::Known { name: "Rockbox bootloader v4.0".into() });
+}
+
+/// Apple's own firmware images, from the iTunes cache (read only):
+/// RW_VIDEO_IPSW, by default iPod_25.1.3.ipsw (the Video's 1.3), and
+/// RW_PHOTO_IPSW, iPod_5.1.2.1.ipsw (the photo's 1.2.1). Their Firmware-*
+/// file is the firmware partition as iTunes writes it, for 2048-byte and
+/// 512-byte sectors. On both, OSOS's stored checksum is the sum of its bytes
+/// (what a write now requires) and its vers is the one the app takes for
+/// Apple's last: a stock iPod with them needs a bootloader, nothing else.
+#[test]
+#[ignore = "reads Apple's firmware images in the iTunes cache (RW_VIDEO_IPSW, RW_PHOTO_IPSW)"]
+fn apples_last_firmware_images() {
+    use std::io::Read;
+    let cache = Path::new(&std::env::var_os("HOME").unwrap()).join("Library/iTunes/iPod Software Updates");
+    for (var, name, sector, vers, version) in [
+        ("RW_VIDEO_IPSW", "iPod_25.1.3.ipsw", 2048usize, 0xb012u32, "1.3"),
+        ("RW_PHOTO_IPSW", "iPod_5.1.2.1.ipsw", 512, 0x6013, "1.2.1"),
+    ] {
+        let path = std::env::var_os(var).map(PathBuf::from).unwrap_or_else(|| cache.join(name));
+        let mut z = zip::ZipArchive::new(fs::File::open(&path).unwrap_or_else(|e| panic!("{}: {e} ({var})", path.display()))).unwrap();
+        let fw_name = (0..z.len())
+            .filter_map(|k| z.by_index(k).ok().and_then(|f| f.name().ok().map(|n| n.to_string())))
+            .find(|n| n.starts_with("Firmware-"))
+            .expect("a Firmware- file");
+        let mut fw = Vec::new();
+        z.by_name(&fw_name).unwrap().read_to_end(&mut fw).unwrap();
+        fw.resize(fw.len().div_ceil(sector) * sector, 0);
+        let img = around(&fw, sector, 63, 9);
+        let i = crate::diskinfo::read(&mut MemDisk(img), sector as u32, None).unwrap();
+        assert_eq!(i.osos_vers, vers, "{name}");
+        assert_eq!(i.apple_software.as_deref(), Some(version), "{name}");
+        let c = i.osos_checksum.expect("OSOS read");
+        assert!(c.matches, "{name}: stored {:#x}, sum {:#x}", c.stored, c.sum);
+        assert_eq!(crate::diskinfo::readiness(&i), crate::diskinfo::Readiness::NeedsBootloader, "{name}");
+    }
 }

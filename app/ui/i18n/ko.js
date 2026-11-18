@@ -5,7 +5,6 @@ I18N.add("ko", {
  "checkButton": "iPod 확인",
  "checking": "확인 중…",
  "fromFolder": "폴더에서 설치…",
- "optionsLink": "옵션…",
  "footChecks": "열 때 새 버전을 확인합니다",
  "about": "정보",
  "download": "{mb}MB 다운로드",
@@ -62,7 +61,8 @@ I18N.add("ko", {
   "development_build": "개발 빌드입니다. 이 빌드에는 릴리스가 따로 제안되지 않습니다.",
   "unknown_version": "RockWheel이지만 버전을 읽을 수 없습니다.",
   "no_release": "",
-  "not_supported": "이 iPod은 지원되지 않습니다. RockWheel은 iPod Video(5세대, 5.5세대)에서만 실행됩니다.",
+  "not_supported": "이 iPod은 지원되지 않습니다. RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행됩니다.",
+  "no_build": "최신 릴리스 {version}에는 이 iPod용 RockWheel이 없습니다.",
   "finish": "{to}(으)로의 업데이트가 완료되지 않았습니다. 완료될 때까지 iPod은 이전 버전으로 시작합니다."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("ko", {
   "refused": "거부됨"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "다른 iPod(모델 {number})",
  "formatWin": "Windows(FAT32), ‘winpod’",
  "formatMac": "Mac(HFS+), ‘macpod’",
@@ -131,8 +132,8 @@ I18N.add("ko", {
     "windows": "Windows가 권한을 묻습니다"
    },
    "done": "iPod 확인 완료",
-   "doneNote": "iPod Video, 업데이트 준비 완료",
-   "doneNoteFirst": "iPod Video, RockWheel 준비 완료"
+   "doneNote": "{model, select, photo {iPod photo, 업데이트 준비 완료} other {iPod Video, 업데이트 준비 완료}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel 준비 완료} other {iPod Video, RockWheel 준비 완료}}"
   },
   "prepare": {
    "now": "RockWheel을 시작하도록 iPod 준비 중",
@@ -160,14 +161,6 @@ I18N.add("ko", {
    "mac": "iPod이 추출되었습니다.",
    "windows": "iPod을 안전하게 제거했습니다."
   },
-  "busy": {
-   "mac": "{by, select, none {iPod을 추출하지 못했습니다. 분리하기 전에 Finder에서 추출하세요.} other {iPod을 추출하지 못했습니다. {by}에서 사용 중입니다. 분리하기 전에 Finder에서 추출하세요.}}",
-   "windows": "{by, select, none {iPod을 안전하게 제거하지 못했습니다. 분리하기 전에 파일 탐색기에서 제거하세요.} other {iPod을 안전하게 제거하지 못했습니다. {by}에서 사용 중입니다. 분리하기 전에 파일 탐색기에서 제거하세요.}}"
-  },
-  "notEjected": {
-   "mac": "분리하기 전에 Finder에서 iPod을 추출하세요.",
-   "windows": "분리하기 전에 파일 탐색기에서 iPod을 안전하게 제거하세요."
-  },
   "next": "iPod을 분리하세요. 자동으로 {version}(으)로 다시 시작됩니다.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("ko", {
     "분리하세요. 진행 막대가 움직이는 동안 보관함을 불러옵니다."
    ]
   },
-  "firstNote": "대신 기본 펌웨어를 시작하려면(예: 동영상) 시작하는 동안 Hold 스위치를 켜세요.",
+  "firstNote": "{model, select, photo {대신 기본 펌웨어를 시작하려면 시작하는 동안 Hold 스위치를 켜세요.} other {대신 기본 펌웨어를 시작하려면(예: 동영상) 시작하는 동안 Hold 스위치를 켜세요.}}",
   "rewritten": "{n, plural, other {파일 #개를 두 번 썼습니다. 첫 번째 복사본을 다시 읽었을 때 같지 않았습니다.}}",
   "gamesMissing": "이 파일에는 추가 게임이 없어서 게임은 그대로 두었습니다.",
   "button": "완료"
@@ -207,12 +200,16 @@ I18N.add("ko", {
    "text": "이 릴리스의 부트로더는 이 앱이 아는 것이 아닙니다. 아무것도 복사하지 않았습니다."
   },
   "missing": {
-   "head": "그 폴더에 rockbox.zip이 없습니다",
+   "head": "그 폴더에는 이 iPod용 RockWheel이 없습니다",
    "text": "RockWheel 릴리스 폴더나 rockbox.zip이 들어 있는 빌드 폴더를 선택하세요."
+  },
+  "no_build": {
+   "head": "이 릴리스에는 이 iPod용 RockWheel이 없습니다",
+   "text": "이 iPod용 RockWheel이 있는 폴더에서 설치하거나, 이를 포함한 릴리스를 기다리세요. 아무것도 변경되지 않았습니다."
   },
   "archive": {
    "head": "파일을 읽을 수 없습니다",
-   "text": "rockbox.zip이 손상되었거나 iPod Video용 RockWheel이 아닙니다. 아무것도 복사하지 않았습니다."
+   "text": "펌웨어 압축 파일이 손상되었거나 이 iPod용 RockWheel이 아닙니다. 아무것도 복사하지 않았습니다."
   },
   "files": {
    "head": "파일을 읽을 수 없습니다",
@@ -242,11 +239,18 @@ I18N.add("ko", {
   },
   "other_model": {
    "head": "이 iPod에는 다른 플레이어용 펌웨어가 있습니다",
-   "text": "RockWheel은 iPod Video(5세대, 5.5세대)에서만 실행됩니다."
+   "text": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행됩니다."
   },
-  "not_video": {
-   "head": "iPod Video가 아닙니다",
-   "text": "RockWheel은 iPod Video(5세대, 5.5세대)에서만 실행됩니다. 아무것도 변경되지 않았습니다."
+  "not_supported": {
+   "head": "이 iPod은 지원되지 않습니다",
+   "text": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행됩니다. 아무것도 변경되지 않았습니다."
+  },
+  "old_firmware": {
+   "head": "이 iPod에는 먼저 Apple의 최신 소프트웨어가 필요합니다",
+   "text": {
+    "mac": "이 iPod의 Apple 소프트웨어는 {has}이며 RockWheel에는 {needs}이(가) 필요합니다. Finder에서 iPod을 선택하고 복원이 아닌 업데이트를 클릭하세요. 업데이트하면 음악이 그대로 유지됩니다. 그런 다음 RockWheel을 다시 실행하세요. 아무것도 변경되지 않았습니다.",
+    "windows": "이 iPod의 Apple 소프트웨어는 {has}이며 RockWheel에는 {needs}이(가) 필요합니다. iTunes에서 iPod을 선택하고 복원이 아닌 업데이트를 클릭하세요. 업데이트하면 음악이 그대로 유지됩니다. 그런 다음 RockWheel을 다시 실행하세요. 아무것도 변경되지 않았습니다."
+   }
   },
   "unreadable": {
    "head": "iPod을 읽을 수 없습니다",
@@ -258,7 +262,7 @@ I18N.add("ko", {
   },
   "no_bootloader_file": {
    "head": "이 파일로는 새 iPod을 준비할 수 없습니다",
-   "text": "처음 설치하려면 릴리스의 bootloader-ipodvideo.ipod이 필요합니다. 릴리스 폴더를 선택하거나 최신 릴리스를 설치하세요. 아무것도 변경되지 않았습니다."
+   "text": "처음 설치하려면 이 iPod용 릴리스의 부트로더가 필요합니다. 릴리스 폴더를 선택하거나 최신 릴리스를 설치하세요. 아무것도 변경되지 않았습니다."
   },
   "no_room_bootloader": {
    "head": "iPod 펌웨어에 RockWheel 시작 부분을 넣을 공간이 없습니다",
@@ -282,10 +286,7 @@ I18N.add("ko", {
   },
   "restore_failed": {
    "head": "iPod이 절반만 준비된 상태로 남았습니다",
-   "text": {
-    "mac": "RockWheel이 변경한 내용을 이 컴퓨터에 보관했습니다. iPod을 다시 연결하고 계속을 누르세요. 먼저 변경을 마치거나 되돌립니다. 그동안 iPod이 시작되지 않아도 디스크 모드는 작동합니다. 다시 시작되는 동안 가운데 버튼과 Play를 길게 누르세요.",
-    "windows": "iPod을 다시 연결하고 계속을 누르세요. RockWheel이 처음부터 다시 준비합니다. 그동안 iPod이 시작되지 않아도 디스크 모드는 작동합니다. 다시 시작되는 동안 가운데 버튼과 Play를 길게 누르세요."
-   }
+   "text": "RockWheel이 변경한 내용을 이 컴퓨터에 보관했습니다. iPod을 다시 연결하고 계속을 누르세요. 먼저 변경을 마치거나 되돌립니다. 그동안 iPod이 시작되지 않아도 디스크 모드는 작동합니다. 다시 시작되는 동안 가운데 버튼과 Play를 길게 누르세요."
   },
   "backup_copy": {
    "head": "RockWheel이 백업을 보관하지 못했습니다",
@@ -362,13 +363,13 @@ I18N.add("ko", {
  },
  "options": {
   "head": "옵션",
-  "done": "완료",
   "games": {
    "title": "추가 게임",
    "text": "기타 › 게임에 있는 Rockbox 게임 8개, 업데이트할 때마다 최신으로 유지됩니다.",
    "pendingOn": "설치하거나 업데이트할 때 추가 게임이 추가됩니다.",
    "pendingOff": "설치하거나 업데이트할 때 추가 게임이 제거됩니다.",
-   "noIpod": "선택하려면 iPod을 연결하세요."
+   "noIpod": "선택하려면 iPod을 연결하세요.",
+   "noGames": "최신 릴리스에는 이 iPod용 추가 게임이 없습니다."
   },
   "folders": {
    "title": "플레이리스트 폴더",
@@ -576,5 +577,31 @@ I18N.add("ko", {
   "menu_minimize": "최소화",
   "menu_zoom": "확대/축소",
   "menu_help": "도움말"
+ },
+ "eject": {
+  "button": "iPod 추출",
+  "label": "iPod 추출",
+  "ejecting": {
+   "mac": "추출 중…",
+   "windows": "안전하게 제거하는 중…"
+  },
+  "head": {
+   "mac": "iPod이 추출되었습니다",
+   "windows": "iPod을 안전하게 제거했습니다"
+  },
+  "text": "이제 분리해도 됩니다. RockWheel은 시작할 때 진행 막대가 움직이는 동안 보관함을 업데이트합니다.",
+  "textPlain": "이제 분리해도 됩니다.",
+  "busy": {
+   "mac": "{pid, select, none {{by}에서 iPod을 사용 중이라 추출하지 못했습니다. 종료하거나 잠시 기다린 후 다시 시도하세요.} other {{by} (PID {pid})에서 iPod을 사용 중이라 추출하지 못했습니다. 종료하거나 잠시 기다린 후 다시 시도하세요.}}",
+   "windows": "{pid, select, none {{by}에서 iPod을 사용 중이라 안전하게 제거하지 못했습니다. 종료하거나 잠시 기다린 후 다시 시도하세요.} other {{by} (PID {pid})에서 iPod을 사용 중이라 안전하게 제거하지 못했습니다. 종료하거나 잠시 기다린 후 다시 시도하세요.}}"
+  },
+  "busyUnknown": {
+   "mac": "무언가가 iPod을 사용 중이라 추출하지 못했습니다. iPod에서 열려 있는 윈도우를 모두 닫고 잠시 기다린 후 다시 시도하세요.",
+   "windows": "무언가가 iPod을 사용 중이라 안전하게 제거하지 못했습니다. iPod에서 열려 있는 윈도우를 모두 닫고 잠시 기다린 후 다시 시도하세요."
+  },
+  "failed": {
+   "mac": "iPod을 추출할 수 없습니다: {error}",
+   "windows": "iPod을 안전하게 제거할 수 없습니다: {error}"
+  }
  }
 });

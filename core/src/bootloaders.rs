@@ -1,11 +1,26 @@
-//! The bootloaders this installer knows, by hash (plan §3.4, §11 question 12).
-//! A bootloader file is written only when its SHA-256 is in this table, and a
+//! The bootloaders this installer knows, by hash (plan §3.4, §11 question 12),
+//! for each iPod RockWheel runs on. A bootloader file is written only when
+//! its SHA-256 is in this table as one to write for that model, and a
 //! bootloader found on an iPod is named only by the hash of its bytes.
 
-/// The release file name
-pub const FILE_NAME: &str = "bootloader-ipodvideo.ipod";
+use crate::model::Model;
+
+/// What a known bootloader is to this installer
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Role {
+    /// The one it writes: the release's and the built-in file. An iPod with
+    /// it gets the firmware's files only.
+    Writes,
+    /// Its own, an earlier build: kept; an update copies the files only
+    Kept,
+    /// Another Rockbox bootloader, replaced by the one it writes on a first
+    /// install of RockWheel or an update (the photo's v4.0: it can't read a
+    /// fragmented rockbox.ipod, see the port's bootloader2 report)
+    Replaced,
+}
 
 pub struct Known {
+    pub model: Model,
     pub name: &'static str,
     /// SHA-256 of the `.ipod` file, with its 8-byte header
     pub file_sha256: &'static str,
@@ -13,33 +28,113 @@ pub struct Known {
     /// as `[entryOffset, len)` of the OSOS image holds them
     pub payload_sha256: &'static str,
     pub payload_len: u32,
+    pub role: Role,
 }
 
-/// Rockbox's bootloader v4.0, the one RockWheel 1.0 to 1.4.x install and
-/// Rockbox Utility installs. Checked against RockWheel 1.4.1's file
-/// (install.sh's BOOTLOADER_SHA256) and the owner's iPod (51,988 bytes).
-pub const KNOWN: &[Known] = &[Known {
-    name: "Rockbox bootloader v4.0",
-    file_sha256: "19dfa0e930689f5afdeaae18f4c56b472cbed9c6c3a7039bb32b646d8040298f",
-    payload_sha256: "5f54e2e43005dd49e72903fbb7c8eb42980044cf9011746a6e69a202f32100ae",
-    payload_len: 51_988,
-}];
+pub const KNOWN: &[Known] = &[
+    // Rockbox's bootloader v4.0 for the Video, the one RockWheel 1.0 to 1.4.x
+    // install and Rockbox Utility installs. Checked against RockWheel 1.4.1's
+    // file (install.sh's BOOTLOADER_SHA256) and the owner's iPod (51,988 bytes).
+    Known {
+        model: Model::Video,
+        name: "Rockbox bootloader v4.0",
+        file_sha256: "19dfa0e930689f5afdeaae18f4c56b472cbed9c6c3a7039bb32b646d8040298f",
+        payload_sha256: "5f54e2e43005dd49e72903fbb7c8eb42980044cf9011746a6e69a202f32100ae",
+        payload_len: 51_988,
+        role: Role::Writes,
+    },
+    // RockWheel's bootloader for the photo, rw-bl2 (mounting and loading
+    // retried), as rebuilt over ipod-native 71d27cdff9 for the owner's
+    // device test: version string rw-bl2-71d27cdff9M. The release's file,
+    // rebuilt from the commit after that test, goes beside it.
+    Known {
+        model: Model::Photo,
+        name: "RockWheel bootloader rw-bl2",
+        file_sha256: "ff9f7be5a7c85832443ef188e8655de82249c84bf9c1f1202f9bdc8b01f4e1cc",
+        payload_sha256: "b52cf76e17e7c2b2ec3f334892f2ff8241e94a9ca88bc1846824d7a4df596c2c",
+        payload_len: 56_488,
+        role: Role::Writes,
+    },
+    // rw-bl2 as built on 2026-11-15 (rw-bl2-0c02f94422M), on the owner's
+    // photo since
+    Known {
+        model: Model::Photo,
+        name: "RockWheel bootloader rw-bl2 (2026-11-15)",
+        file_sha256: "ce75cc55b52768488bf5699f38360203bdf90ed2e20142a5d37d04f0c1da24da",
+        payload_sha256: "6fc8d85335ca7d152c407b7dd10285e2f4062fb3ef95d940479a9375d961adb3",
+        payload_len: 56_232,
+        role: Role::Kept,
+    },
+    // Upstream's v4.0 for the photo (download.rockbox.org, 2010), as Rockbox
+    // Utility installs it
+    Known {
+        model: Model::Photo,
+        name: "Rockbox bootloader v4.0",
+        file_sha256: "fcf86669a91aa4dfb5cbbad58467565d666606871fd45d98412c60416c59257b",
+        payload_sha256: "5c47d85d9d0346fcbb17ac2847ca5d97c1ef0cea055b6d1fd9778135be8aba6f",
+        payload_len: 49_988,
+        role: Role::Replaced,
+    },
+];
 
-/// The bootloader built into this build (vendor/bootloader/, see build.rs),
-/// if any; the caller checks it against the table like any other file
-pub fn embedded() -> Option<&'static [u8]> {
-    let b: &'static [u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodvideo.ipod"));
+/// The bootloader built into this build for `model` (vendor/bootloader/, see
+/// build.rs), if any; the caller checks it against the table like any other
+/// file
+pub fn embedded(model: Model) -> Option<&'static [u8]> {
+    let b: &'static [u8] = match model {
+        Model::Video => include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodvideo.ipod")),
+        Model::Photo => include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodcolor.ipod")),
+    };
     (!b.is_empty()).then_some(b)
 }
 
-/// The file this installer would write, by its SHA-256
-pub fn by_file_hash(sha256: &str) -> Option<&'static Known> {
-    KNOWN.iter().find(|k| k.file_sha256 == sha256)
+/// The table; in tests, also three made-up bootloaders for the photo
+fn all() -> impl Iterator<Item = &'static Known> {
+    KNOWN.iter().chain(TEST_ONLY)
+}
+
+#[cfg(not(test))]
+const TEST_ONLY: &[Known] = &[];
+
+/// One of each role, for the photo's tests: bootwrite's testimg
+/// `bootloader(len, seed)` with the seeds 400, 401 and 402, in `.ipod` files
+/// for the photo (`ipod_file_for`)
+#[cfg(test)]
+pub(crate) const TEST_ONLY: &[Known] = &[
+    Known {
+        model: Model::Photo,
+        name: "test: replaced",
+        file_sha256: "e995ad16b3d8ce6022c4b9030fde66638cdc614f49b3c9f4caf9adb3f1329af9",
+        payload_sha256: "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940",
+        payload_len: 49_988,
+        role: Role::Replaced,
+    },
+    Known {
+        model: Model::Photo,
+        name: "test: kept",
+        file_sha256: "d82192b14a67957137b0c308e281220ec6e509826650a76312acd178e5f973b4",
+        payload_sha256: "89d18e8a08d89cc4732c68b10a4e354c1408de1606389e995e82b3c3aaa53e0c",
+        payload_len: 56_232,
+        role: Role::Kept,
+    },
+    Known {
+        model: Model::Photo,
+        name: "test: writes",
+        file_sha256: "84c17c1dcf0c210e5abd5aacca288b9e64b47117a59f6bee23603c228b22b890",
+        payload_sha256: "97ce9452d8b7e2a9366c6c9224bc809b22966e018800ee70a72efb90fb648cc9",
+        payload_len: 56_488,
+        role: Role::Writes,
+    },
+];
+
+/// A file this installer would write for `model`, by its SHA-256
+pub fn by_file_hash(model: Model, sha256: &str) -> Option<&'static Known> {
+    all().find(|k| k.model == model && k.role == Role::Writes && k.file_sha256 == sha256)
 }
 
 /// A bootloader on an iPod, by the SHA-256 of its bytes
 pub fn by_payload_hash(sha256: &str) -> Option<&'static Known> {
-    KNOWN.iter().find(|k| k.payload_sha256 == sha256)
+    all().find(|k| k.payload_sha256 == sha256)
 }
 
 #[cfg(test)]
@@ -54,8 +149,40 @@ mod tests {
                 assert!(h.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()));
             }
         }
-        assert!(by_file_hash(KNOWN[0].file_sha256).is_some());
-        assert!(by_payload_hash(KNOWN[0].payload_sha256).is_some());
-        assert!(by_file_hash(KNOWN[0].payload_sha256).is_none());
+        for m in Model::ALL {
+            let writes: Vec<_> = KNOWN.iter().filter(|k| k.model == m && k.role == Role::Writes).collect();
+            assert!(!writes.is_empty(), "{m:?} has a bootloader to write");
+            assert!(by_file_hash(m, writes[0].file_sha256).is_some());
+            assert!(by_payload_hash(writes[0].payload_sha256).is_some());
+            assert!(by_file_hash(m, writes[0].payload_sha256).is_none());
+        }
+        // a model's file isn't the other's, and kept or replaced ones are never written
+        assert!(by_file_hash(Model::Photo, KNOWN[0].file_sha256).is_none());
+        for k in KNOWN.iter().filter(|k| k.role != Role::Writes) {
+            assert!(by_file_hash(k.model, k.file_sha256).is_none(), "{}", k.name);
+            assert!(by_payload_hash(k.payload_sha256).is_some(), "{} is recognised", k.name);
+        }
+    }
+
+    /// The test-only entries are the test images' bootloaders
+    #[test]
+    fn test_entries_are_the_test_images() {
+        use crate::bootwrite::testimg::{bootloader, ipod_file_for};
+        for (k, seed) in TEST_ONLY.iter().zip(400..) {
+            let p = bootloader(k.payload_len as usize, seed);
+            assert_eq!(crate::archive::sha256_bytes(&p), k.payload_sha256, "{}", k.name);
+            assert_eq!(crate::archive::sha256_bytes(&ipod_file_for(Model::Photo, &p)), k.file_sha256, "{}", k.name);
+        }
+    }
+
+    /// The built-in files, when this build has them, are the table's
+    #[test]
+    fn built_in_files_are_known() {
+        for m in Model::ALL {
+            if let Some(b) = embedded(m) {
+                let f = crate::bootwrite::known_file(b).unwrap_or_else(|e| panic!("{m:?}: {e}"));
+                assert_eq!(f.model, m);
+            }
+        }
     }
 }

@@ -119,8 +119,12 @@ impl RunLock {
     }
 }
 
+/// What a run refused for a held lock says; a send that finds it is busy,
+/// not failed (rw-lastfm-agent's send_one)
+pub const BUSY: &str = "another Last.fm run is in progress";
+
 fn busy() -> io::Error {
-    io::Error::new(io::ErrorKind::WouldBlock, "another Last.fm run is in progress")
+    io::Error::new(io::ErrorKind::WouldBlock, BUSY)
 }
 
 #[cfg(test)]

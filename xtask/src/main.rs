@@ -2,15 +2,17 @@
 //!
 //!   cargo xtask record-patcher <dir>
 //!       Copies ipodpatcher and ipodpatcher.exe from <dir> (a RockWheel release's
-//!       files) into vendor/ipodpatcher/, and bootloader-ipodvideo.ipod into
-//!       vendor/bootloader/ (rw-core builds it in), and records their SHA-256
-//!       in each folder's SHA256SUMS. The binaries are never committed; the
-//!       records are.
+//!       files) into vendor/ipodpatcher/, and the bootloaders
+//!       bootloader-ipodvideo.ipod and bootloader-ipodcolor.ipod, those <dir>
+//!       has, into vendor/bootloader/ (rw-core builds them in), and records
+//!       their SHA-256 in each folder's SHA256SUMS. A bootloader <dir> hasn't
+//!       (a release before 1.5 has no photo's) stays as vendored. The
+//!       binaries are never committed; the records are.
 //!
 //!   cargo xtask prepare [<target triple>]
 //!       Puts the bundle's sidecars in app/binaries/ under the names Tauri wants:
 //!       rw-helper built in release for the target, and ipodpatcher checked
-//!       against the record. The bootloader must be there and recorded too.
+//!       against the record. Both bootloaders must be there and recorded too.
 //!       On a Mac it also writes app/binaries/rw-helper.sha256: the helper's
 //!       SHA-256 with its code signature taken off (signing changes the file;
 //!       the code it signs doesn't), which the app checks before root runs
@@ -65,27 +67,39 @@ fn bootloader_dir() -> PathBuf {
     root().join("vendor/bootloader")
 }
 
+/// The bootloaders rw-core builds in, one per model
+const BOOTLOADERS: [&str; 2] = ["bootloader-ipodvideo.ipod", "bootloader-ipodcolor.ipod"];
+
 fn record_bootloader(from: &Path) {
-    let name = "bootloader-ipodvideo.ipod";
-    let dst = bootloader_dir().join(name);
     fs::create_dir_all(bootloader_dir()).unwrap_or_else(|e| die(&e.to_string()));
-    fs::copy(from.join(name), &dst).unwrap_or_else(|e| die(&format!("{name}: {e}")));
-    let line = format!("{}  {name}\n", sha256(&dst));
-    fs::write(bootloader_dir().join("SHA256SUMS"), &line).unwrap_or_else(|e| die(&e.to_string()));
-    print!("{line}");
+    let mut sums = String::new();
+    for name in BOOTLOADERS {
+        let dst = bootloader_dir().join(name);
+        if from.join(name).is_file() {
+            fs::copy(from.join(name), &dst).unwrap_or_else(|e| die(&format!("{name}: {e}")));
+        } else if name == BOOTLOADERS[0] {
+            die(&format!("{name} isn't in {}", from.display()));
+        }
+        if dst.is_file() {
+            sums += &format!("{}  {name}\n", sha256(&dst));
+        }
+    }
+    fs::write(bootloader_dir().join("SHA256SUMS"), &sums).unwrap_or_else(|e| die(&e.to_string()));
+    print!("{sums}");
 }
 
-/// The recorded bootloader, checked: a bundle never builds without it
+/// The recorded bootloaders, checked: a bundle never builds without them
 fn check_bootloader() {
-    let name = "bootloader-ipodvideo.ipod";
-    let path = bootloader_dir().join(name);
-    if !path.is_file() {
-        die("vendor/bootloader/bootloader-ipodvideo.ipod is missing: run `cargo xtask record-patcher <release folder>`");
-    }
     let sums = fs::read_to_string(bootloader_dir().join("SHA256SUMS")).unwrap_or_default();
-    let want = sums.split_whitespace().next().unwrap_or("");
-    if sha256(&path) != want {
-        die("vendor/bootloader/bootloader-ipodvideo.ipod isn't the recorded file");
+    for name in BOOTLOADERS {
+        let path = bootloader_dir().join(name);
+        if !path.is_file() {
+            die(&format!("vendor/bootloader/{name} is missing: run `cargo xtask record-patcher <release folder>`"));
+        }
+        let want = sums.lines().filter_map(|l| l.split_once("  ")).find(|(_, n)| *n == name).map(|(h, _)| h);
+        if want != Some(sha256(&path).as_str()) {
+            die(&format!("vendor/bootloader/{name} isn't the recorded file"));
+        }
     }
 }
 

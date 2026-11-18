@@ -45,7 +45,7 @@ fn expected(fw: &Path, games: Option<&Path>) -> BTreeMap<String, Vec<u8>> {
 }
 
 fn run(vol: &mut dyn Volume, fw: &Path, games: Option<&Path>, choice: GamesChoice, to: &str) -> Result<Outcome, EngineError> {
-    let mut f = Archive::open_firmware(fw).unwrap();
+    let mut f = Archive::open_firmware(fw, crate::model::Model::Video).unwrap();
     let mut g = games.map(|p| Archive::open(p).unwrap());
     let plan = plan(&*vol, &f, g.as_ref(), choice).unwrap();
     let mut job = Job { firmware: &mut f, games: g.as_mut(), plan, to: to.into(), tag: Some(format!("v{to}")) };
@@ -156,7 +156,7 @@ fn plain_rockbox_goes_aside_once() {
     assert_eq!(olds.len(), 1);
     assert_eq!(std::fs::read(root.join(&olds[0]).join("config.cfg")).unwrap(), b"theme: old\n");
     // the new .rockbox has the mark, so it isn't taken for another Rockbox
-    let a = Archive::open_firmware(&k.fw).unwrap();
+    let a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let p = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
     assert!(!p.moving_aside);
     assert_eq!(p.unfinished.as_ref().map(|m| m.to.as_str()), Some("1.4.1"));
@@ -229,7 +229,7 @@ fn a_read_error_stops_and_continue_finishes() {
     let k = kit("readerr", "1.4.1", 6);
     let (mut vol, f) = Faulty::new(DirVolume::new(volume_dir(&k)));
     f.borrow_mut().read_error = Some((".rockbox/fonts/24-Inter-Bold.fnt".into(), 1));
-    let mut a = Archive::open_firmware(&k.fw).unwrap();
+    let mut a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let plan = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
     let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None };
     let stop = AtomicBool::new(false);
@@ -271,7 +271,7 @@ fn a_crc_mismatch_is_written_once_more() {
 fn no_room_writes_nothing() {
     let k = kit("room", "1.4.1", 9);
     let (mut vol, f) = Faulty::new(DirVolume::new(volume_dir(&k)));
-    let a = Archive::open_firmware(&k.fw).unwrap();
+    let a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let p = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
     let s = space(&vol, &p, &a, None).unwrap();
     assert_eq!(s.need, a.total_bytes() + SPARE);
@@ -292,7 +292,7 @@ fn space_formula_counts_replaced_files() {
     let k = kit("formula", "1.4.1", 10);
     let mut vol = DirVolume::new(volume_dir(&k));
     run(&mut vol, &k.fw, Some(&k.games), GamesChoice::Add, "1.4.1").unwrap();
-    let a = Archive::open_firmware(&k.fw).unwrap();
+    let a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let g = Archive::open(&k.games).unwrap();
     let p = plan(&vol, &a, Some(&g), GamesChoice::Keep).unwrap();
     assert_eq!(p.games, GamesAction::Copy);
@@ -409,7 +409,7 @@ fn stop_after_the_current_file() {
     let mut vol = DirVolume::new(volume_dir(&k));
     run(&mut vol, &k.fw, None, GamesChoice::Keep, "1.4.0").unwrap();
     let before = snapshot(&vol, ".rockbox");
-    let mut a = Archive::open_firmware(&new.fw).unwrap();
+    let mut a = Archive::open_firmware(&new.fw, crate::model::Model::Video).unwrap();
     let plan = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
     let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None };
     let stop = AtomicBool::new(false);
@@ -488,7 +488,7 @@ fn fat32_image_full_then_room_made_and_finished() {
 
     // past the check (it was wrong, or the disk filled meanwhile): a real
     // "no space" from the file system
-    let mut a = Archive::open_firmware(&k.fw).unwrap();
+    let mut a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let plan = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
     let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None };
     let stop = AtomicBool::new(false);

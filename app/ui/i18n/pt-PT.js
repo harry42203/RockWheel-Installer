@@ -5,7 +5,6 @@ I18N.add("pt-PT", {
  "checkButton": "Verificar iPod",
  "checking": "A verificar…",
  "fromFolder": "Instalar a partir de uma pasta…",
- "optionsLink": "Opções…",
  "footChecks": "Procura novas versões ao abrir",
  "about": "Acerca",
  "download": "Descarregamento de {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("pt-PT", {
   "development_build": "Uma versão de desenvolvimento: não lhe é proposta nenhuma versão por si só.",
   "unknown_version": "RockWheel, mas não é possível ler a versão.",
   "no_release": "",
-  "not_supported": "Este iPod não é suportado: o RockWheel só funciona no iPod Video (5.ª e 5,5.ª geração).",
+  "not_supported": "Este iPod não é suportado: o RockWheel funciona no iPod Video (5.ª e 5,5.ª geração) e no iPod photo.",
+  "no_build": "A versão mais recente, {version}, não tem o RockWheel para este iPod.",
   "finish": "A atualização para {to} não terminou. Até terminar, o iPod arranca a versão anterior."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("pt-PT", {
   "refused": "Recusado"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Outro iPod (modelo {number})",
  "formatWin": "Windows (FAT32), «winpod»",
  "formatMac": "Mac (HFS+), «macpod»",
@@ -131,8 +132,8 @@ I18N.add("pt-PT", {
     "windows": "O Windows pede autorização"
    },
    "done": "iPod verificado",
-   "doneNote": "iPod Video, pronto para a atualização",
-   "doneNoteFirst": "iPod Video, pronto para o RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, pronto para a atualização} other {iPod Video, pronto para a atualização}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, pronto para o RockWheel} other {iPod Video, pronto para o RockWheel}}"
   },
   "prepare": {
    "now": "A preparar o iPod para arrancar o RockWheel",
@@ -160,14 +161,6 @@ I18N.add("pt-PT", {
    "mac": "O iPod foi ejetado.",
    "windows": "O iPod foi removido em segurança."
   },
-  "busy": {
-   "mac": "{by, select, none {Não foi possível ejetar o iPod. Ejete-o no Finder antes de o desligar.} other {Não foi possível ejetar o iPod: {by} está a usá-lo. Ejete-o no Finder antes de o desligar.}}",
-   "windows": "{by, select, none {Não foi possível remover o iPod em segurança. Remova-o no Explorador de Ficheiros antes de o desligar.} other {Não foi possível remover o iPod em segurança: {by} está a usá-lo. Remova-o no Explorador de Ficheiros antes de o desligar.}}"
-  },
-  "notEjected": {
-   "mac": "Ejete o iPod no Finder antes de o desligar.",
-   "windows": "Remova o iPod em segurança no Explorador de Ficheiros antes de o desligar."
-  },
   "next": "Desligue o iPod. Reinicia sozinho com {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("pt-PT", {
     "Desligue-o. A biblioteca é carregada enquanto a barra de progresso avança."
    ]
   },
-  "firstNote": "Para arrancar antes o firmware original, por exemplo para vídeo, ative o interruptor Hold durante o arranque.",
+  "firstNote": "{model, select, photo {Para arrancar antes o firmware original, ative o interruptor Hold durante o arranque.} other {Para arrancar antes o firmware original, por exemplo para vídeo, ative o interruptor Hold durante o arranque.}}",
   "rewritten": "{n, plural, one {# ficheiro foi escrito duas vezes: a primeira cópia não foi lida igual.} many {# de ficheiros foram escritos duas vezes: a primeira cópia não foi lida igual.} other {# ficheiros foram escritos duas vezes: a primeira cópia não foi lida igual.}}",
   "gamesMissing": "Estes ficheiros não têm os jogos adicionais, por isso os jogos ficaram como estavam.",
   "button": "OK"
@@ -207,12 +200,16 @@ I18N.add("pt-PT", {
    "text": "O carregador de arranque da versão não é um dos que a app conhece. Nada foi copiado."
   },
   "missing": {
-   "head": "O rockbox.zip não está nessa pasta",
+   "head": "Essa pasta não tem o RockWheel para este iPod",
    "text": "Escolha a pasta de uma versão do RockWheel, ou uma pasta de compilação com o rockbox.zip."
+  },
+  "no_build": {
+   "head": "Esta versão não tem o RockWheel para este iPod",
+   "text": "Instale a partir de uma pasta com o RockWheel para este iPod, ou aguarde uma versão que o tenha. Nada foi alterado."
   },
   "archive": {
    "head": "Não é possível ler os ficheiros",
-   "text": "O rockbox.zip está danificado ou não é o RockWheel para o iPod Video. Nada foi copiado."
+   "text": "O arquivo do firmware está danificado ou não é o RockWheel para este iPod. Nada foi copiado."
   },
   "files": {
    "head": "Não é possível ler os ficheiros",
@@ -242,11 +239,18 @@ I18N.add("pt-PT", {
   },
   "other_model": {
    "head": "Este iPod tem firmware para outro leitor",
-   "text": "O RockWheel só funciona no iPod Video (5.ª e 5,5.ª geração)."
+   "text": "O RockWheel funciona no iPod Video (5.ª e 5,5.ª geração) e no iPod photo."
   },
-  "not_video": {
-   "head": "Isto não é um iPod Video",
-   "text": "O RockWheel só funciona no iPod Video (5.ª e 5,5.ª geração). Nada foi alterado."
+  "not_supported": {
+   "head": "Este iPod não é suportado",
+   "text": "O RockWheel funciona no iPod Video (5.ª e 5,5.ª geração) e no iPod photo. Nada foi alterado."
+  },
+  "old_firmware": {
+   "head": "Este iPod precisa primeiro do software mais recente da Apple",
+   "text": {
+    "mac": "Tem o software {has} da Apple, e o RockWheel precisa do {needs}. Selecione o iPod no Finder e clique em Atualizar, não em Restaurar: atualizar mantém a sua música. Depois abra o RockWheel novamente. Nada foi alterado.",
+    "windows": "Tem o software {has} da Apple, e o RockWheel precisa do {needs}. Selecione o iPod no iTunes e clique em Atualizar, não em Restaurar: atualizar mantém a sua música. Depois abra o RockWheel novamente. Nada foi alterado."
+   }
   },
   "unreadable": {
    "head": "Não é possível ler o iPod",
@@ -258,7 +262,7 @@ I18N.add("pt-PT", {
   },
   "no_bootloader_file": {
    "head": "Estes ficheiros não podem preparar um iPod novo",
-   "text": "Uma primeira instalação precisa do bootloader-ipodvideo.ipod da versão. Escolha a pasta de uma versão, ou instale a versão mais recente. Nada foi alterado."
+   "text": "Uma primeira instalação precisa do bootloader da versão para este iPod. Escolha a pasta de uma versão, ou instale a versão mais recente. Nada foi alterado."
   },
   "no_room_bootloader": {
    "head": "O firmware do iPod não tem espaço para o arranque do RockWheel",
@@ -282,10 +286,7 @@ I18N.add("pt-PT", {
   },
   "restore_failed": {
    "head": "O iPod ficou meio preparado",
-   "text": {
-    "mac": "O RockWheel guardou neste computador o que alterou. Volte a ligar o iPod e prima Continuar: primeiro termina ou desfaz a alteração. Se entretanto o iPod não arrancar, o modo de disco continua a funcionar: mantenha premidos o botão central e Play enquanto reinicia.",
-    "windows": "Volte a ligar o iPod e prima Continuar: o RockWheel prepara-o de novo desde o início. Se entretanto o iPod não arrancar, o modo de disco continua a funcionar: mantenha premidos o botão central e Play enquanto reinicia."
-   }
+   "text": "O RockWheel guardou neste computador o que alterou. Volte a ligar o iPod e prima Continuar: primeiro termina ou desfaz a alteração. Se entretanto o iPod não arrancar, o modo de disco continua a funcionar: mantenha premidos o botão central e Play enquanto reinicia."
   },
   "backup_copy": {
    "head": "O RockWheel não conseguiu guardar a sua cópia de segurança",
@@ -362,13 +363,13 @@ I18N.add("pt-PT", {
  },
  "options": {
   "head": "Opções",
-  "done": "OK",
   "games": {
    "title": "Jogos adicionais",
    "text": "Oito jogos do Rockbox em Extras › Jogos, atualizados com cada atualização.",
    "pendingOn": "Os jogos adicionais são acrescentados ao instalar ou atualizar.",
    "pendingOff": "Os jogos adicionais são removidos ao instalar ou atualizar.",
-   "noIpod": "Ligue o iPod para escolher."
+   "noIpod": "Ligue o iPod para escolher.",
+   "noGames": "A versão mais recente não tem jogos extra para este iPod."
   },
   "folders": {
    "title": "Pastas de listas",
@@ -576,5 +577,31 @@ I18N.add("pt-PT", {
   "menu_minimize": "Minimizar",
   "menu_zoom": "Zoom",
   "menu_help": "Ajuda"
+ },
+ "eject": {
+  "button": "Ejetar iPod",
+  "label": "Ejetar o iPod",
+  "ejecting": {
+   "mac": "A ejetar…",
+   "windows": "A remover em segurança…"
+  },
+  "head": {
+   "mac": "O iPod foi ejetado",
+   "windows": "O iPod foi removido em segurança"
+  },
+  "text": "Já pode desligá-lo. O RockWheel atualiza a biblioteca ao arrancar, enquanto a barra de progresso avança.",
+  "textPlain": "Já pode desligá-lo.",
+  "busy": {
+   "mac": "{pid, select, none {{by} está a usar o iPod, por isso não foi ejetado. Feche-o, ou aguarde um momento, e tente novamente.} other {{by} (PID {pid}) está a usar o iPod, por isso não foi ejetado. Feche-o, ou aguarde um momento, e tente novamente.}}",
+   "windows": "{pid, select, none {{by} está a usar o iPod, por isso não foi removido em segurança. Feche-o, ou aguarde um momento, e tente novamente.} other {{by} (PID {pid}) está a usar o iPod, por isso não foi removido em segurança. Feche-o, ou aguarde um momento, e tente novamente.}}"
+  },
+  "busyUnknown": {
+   "mac": "Algo está a usar o iPod, por isso não foi ejetado. Feche qualquer janela aberta no iPod, aguarde um momento e tente novamente.",
+   "windows": "Algo está a usar o iPod, por isso não foi removido em segurança. Feche qualquer janela aberta no iPod, aguarde um momento e tente novamente."
+  },
+  "failed": {
+   "mac": "Não foi possível ejetar o iPod: {error}",
+   "windows": "Não foi possível remover o iPod em segurança: {error}"
+  }
  }
 });

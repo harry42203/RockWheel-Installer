@@ -44,6 +44,9 @@ pub struct PatcherList {
     pub model: Option<String>,
     pub kind: Option<PodKind>,
     pub is_video: bool,
+    /// The iPod RockWheel runs on that `model` names: `Video`, or
+    /// `Photo/Color`
+    pub ipod: Option<crate::model::Model>,
     pub ram_mb: Option<u32>,
     /// `Third-party bootloader` appears. None when ipodpatcher didn't
     /// recognise the disk: then nothing is known, and "no" would be wrong
@@ -75,6 +78,7 @@ pub fn parse_list(text: &str) -> PatcherList {
             if let Some((model, kind)) = model_line(line) {
                 out.ram_mb = ram_mb(&model);
                 out.is_video = model.contains("Video");
+                out.ipod = crate::model::Model::from_patcher(&model);
                 out.model = Some(model);
                 out.kind = Some(kind);
             }
@@ -341,11 +345,49 @@ mod tests {
         assert_eq!(l.model.as_deref(), Some("Video (aka 5th Generation) (64MB RAM)"));
     }
 
+    /// The owner's photo with upstream's v4.0, as the bundled ipodpatcher
+    /// (RockWheel-1.4.1) listed it on 2026-11-15: it knows the photo
+    #[test]
+    fn the_owners_photo() {
+        let text = "ipodpatcher RockWheel-1.4.1\n\
+            (C) Dave Chapman 2006-2009\n\
+            This is free software; see the source for copying conditions.  There is NO\n\
+            warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\
+            \n\
+            [INFO] Reading partition table from /dev/disk4\n\
+            [INFO] Sector size is 512 bytes\n\
+            [INFO] Read XML info (5209 bytes)\n\
+            [INFO] Part    Start Sector    End Sector   Size (MB)   Type\n\
+            [INFO]    0              63         80324        39.2   Empty (0x00)\n\
+            [INFO]    1           80325      58605119     28576.6   W95 FAT32 (0x0b)\n\
+            [INFO] iPod model: Photo/Color (\"winpod\")\n\
+            \n\
+            Listing firmware partition contents:\n\
+            \n\
+            Image 1:\n\
+            \x20   Main firmware - 5387776 bytes\n\
+            \x20   Third-party bootloader - 49988 bytes\n\
+            Image 2:\n\
+            \x20   AUPD - 1109716 bytes\n";
+        let l = parse_list(text);
+        assert_eq!(l.model.as_deref(), Some("Photo/Color"));
+        assert_eq!(l.kind, Some(PodKind::Winpod));
+        assert_eq!(l.ipod, Some(crate::model::Model::Photo));
+        assert!(!l.is_video);
+        assert_eq!(l.ram_mb, None);
+        assert_eq!(l.has_bootloader, Some(true));
+        assert_eq!(l.bootloader_bytes, Some(49_988));
+        assert_eq!(l.main_firmware_bytes, Some(5_387_776));
+        assert_eq!(l.partitions[0].end_sector, 80_324);
+        assert_eq!(l.images.len(), 3);
+    }
+
     #[test]
     fn other_model() {
         let l = parse_list(&nano());
         assert!(l.recognised());
         assert!(!l.is_video);
+        assert_eq!(l.ipod, None);
         assert_eq!(l.model.as_deref(), Some("1st Generation Nano"));
     }
 

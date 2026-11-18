@@ -5,7 +5,6 @@ I18N.add("eu", {
  "checkButton": "Egiaztatu iPoda",
  "checking": "Egiaztatzen…",
  "fromFolder": "Instalatu karpeta batetik…",
- "optionsLink": "Aukerak…",
  "footChecks": "Bertsio berriak bilatzen ditu irekitzean",
  "about": "Honi buruz",
  "download": "{mb} MB deskargatzeko",
@@ -62,7 +61,8 @@ I18N.add("eu", {
   "development_build": "Garapen-bertsio bat: ez zaio bertsiorik eskaintzen berez.",
   "unknown_version": "RockWheel, baina ezin da haren bertsioa irakurri.",
   "no_release": "",
-  "not_supported": "iPod hau ez da bateragarria: RockWheel iPod Video-n bakarrik dabil (5. eta 5,5. belaunaldiak).",
+  "not_supported": "iPod hau ez da bateragarria: RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil.",
+  "no_build": "Azken bertsioak, {version}, ez du RockWheel-ik iPod honetarako.",
   "finish": "{to} bertsiorako eguneratzea ez da amaitu. Amaitu arte, iPodak aurreko bertsioa abiarazten du."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("eu", {
   "refused": "Ukatua"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Beste iPod bat ({number} modeloa)",
  "formatWin": "Windows (FAT32), «winpod»",
  "formatMac": "Mac (HFS+), «macpod»",
@@ -131,8 +132,8 @@ I18N.add("eu", {
     "windows": "Windows-ek baimena eskatzen du"
    },
    "done": "iPoda egiaztatuta",
-   "doneNote": "iPod Video, eguneratzeko prest",
-   "doneNoteFirst": "iPod Video, RockWheel-erako prest"
+   "doneNote": "{model, select, photo {iPod photo, eguneratzeko prest} other {iPod Video, eguneratzeko prest}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel-erako prest} other {iPod Video, RockWheel-erako prest}}"
   },
   "prepare": {
    "now": "iPoda prestatzen RockWheel abiarazteko",
@@ -160,14 +161,6 @@ I18N.add("eu", {
    "mac": "iPoda egotzi da.",
    "windows": "iPoda segurtasunez kendu da."
   },
-  "busy": {
-   "mac": "{by, select, none {Ezin izan da iPoda egotzi. Egotzi Finder-en deskonektatu aurretik.} other {Ezin izan da iPoda egotzi: {by} ari da erabiltzen. Egotzi Finder-en deskonektatu aurretik.}}",
-   "windows": "{by, select, none {Ezin izan da iPoda segurtasunez kendu. Kendu Fitxategi-arakatzailetik deskonektatu aurretik.} other {Ezin izan da iPoda segurtasunez kendu: {by} ari da erabiltzen. Kendu Fitxategi-arakatzailetik deskonektatu aurretik.}}"
-  },
-  "notEjected": {
-   "mac": "Egotzi iPoda Finder-en deskonektatu aurretik.",
-   "windows": "Kendu iPoda segurtasunez Fitxategi-arakatzailean deskonektatu aurretik."
-  },
   "next": "Deskonektatu iPoda. Berez berrabiaraziko da {version} bertsioarekin.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("eu", {
     "Deskonektatu. Liburutegia aurrerapen-barrak dirauen bitartean kargatzen da."
    ]
   },
-  "firstNote": "Jatorrizko firmwarea abiarazteko, adibidez bideorako, aktibatu Hold etengailua abiarazten ari den bitartean.",
+  "firstNote": "{model, select, photo {Jatorrizko firmwarea abiarazteko, aktibatu Hold etengailua abiarazten ari den bitartean.} other {Jatorrizko firmwarea abiarazteko, adibidez bideorako, aktibatu Hold etengailua abiarazten ari den bitartean.}}",
   "rewritten": "{n, plural, one {Fitxategi # bi aldiz idatzi da: lehen kopia ez zen berdin irakurtzen.} other {# fitxategi bi aldiz idatzi dira: lehen kopia ez zen berdin irakurtzen.}}",
   "gamesMissing": "Fitxategi hauek ez dakarte joko gehigarririk; beraz, jokoak zeuden bezala utzi dira.",
   "button": "Eginda"
@@ -207,12 +200,16 @@ I18N.add("eu", {
    "text": "Bertsio honen abio-kargatzailea ez da aplikazioak ezagutzen duen bat. Ez da ezer kopiatu."
   },
   "missing": {
-   "head": "rockbox.zip ez dago karpeta horretan",
+   "head": "Karpeta horrek ez du RockWheel-ik iPod honetarako",
    "text": "Aukeratu RockWheel bertsio baten karpeta, edo rockbox.zip duen konpilazio-karpeta bat."
+  },
+  "no_build": {
+   "head": "Bertsio honek ez du RockWheel-ik iPod honetarako",
+   "text": "Instalatu iPod honetarako RockWheel duen karpeta batetik, edo itxaron hura duen bertsio bati. Ez da ezer aldatu."
   },
   "archive": {
    "head": "Ezin dira fitxategiak irakurri",
-   "text": "rockbox.zip hondatuta dago edo ez da iPod Video-rako RockWheel. Ez da ezer kopiatu."
+   "text": "Firmwarearen artxiboa hondatuta dago edo ez da iPod honetarako RockWheel. Ez da ezer kopiatu."
   },
   "files": {
    "head": "Ezin dira fitxategiak irakurri",
@@ -242,11 +239,18 @@ I18N.add("eu", {
   },
   "other_model": {
    "head": "iPod honek beste erreproduzitzaile baterako firmwarea du",
-   "text": "RockWheel iPod Video-n bakarrik dabil (5. eta 5,5. belaunaldiak)."
+   "text": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil."
   },
-  "not_video": {
-   "head": "Hau ez da iPod Video bat",
-   "text": "RockWheel iPod Video-n bakarrik dabil (5. eta 5,5. belaunaldiak). Ez da ezer aldatu."
+  "not_supported": {
+   "head": "iPod hau ez da bateragarria",
+   "text": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil. Ez da ezer aldatu."
+  },
+  "old_firmware": {
+   "head": "iPod honek Apple-ren software berriena behar du lehenik",
+   "text": {
+    "mac": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda Finder-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu.",
+    "windows": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda iTunes-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu."
+   }
   },
   "unreadable": {
    "head": "Ezin da iPoda irakurri",
@@ -258,7 +262,7 @@ I18N.add("eu", {
   },
   "no_bootloader_file": {
    "head": "Fitxategi hauek ezin dute iPod berri bat prestatu",
-   "text": "Lehen instalazio batek bertsioaren bootloader-ipodvideo.ipod behar du. Aukeratu bertsio baten karpeta, edo instalatu azken bertsioa. Ez da ezer aldatu."
+   "text": "Lehen instalazio batek bertsioaren abio-kargatzailea behar du iPod honetarako. Aukeratu bertsio baten karpeta, edo instalatu azken bertsioa. Ez da ezer aldatu."
   },
   "no_room_bootloader": {
    "head": "iPodaren firmwareak ez du tokirik RockWheel-en abiorako",
@@ -282,10 +286,7 @@ I18N.add("eu", {
   },
   "restore_failed": {
    "head": "iPoda erdi prestatuta geratu da",
-   "text": {
-    "mac": "RockWheel-ek aldatutakoa gorde du ordenagailu honetan. Konektatu berriro iPoda eta sakatu Jarraitu: lehenik aldaketa amaitu edo desegingo du. Bitartean iPodak abiarazten ez badu, disko modua dabil oraindik: eutsi erdiko botoiari eta Play-ri sakatuta berrabiarazten ari den bitartean.",
-    "windows": "Konektatu berriro iPoda eta sakatu Jarraitu: RockWheel-ek hasieratik prestatuko du berriro. Bitartean iPodak abiarazten ez badu, disko modua dabil oraindik: eutsi erdiko botoiari eta Play-ri sakatuta berrabiarazten ari den bitartean."
-   }
+   "text": "RockWheel-ek aldatutakoa gorde du ordenagailu honetan. Konektatu berriro iPoda eta sakatu Jarraitu: lehenik aldaketa amaitu edo desegingo du. Bitartean iPodak abiarazten ez badu, disko modua dabil oraindik: eutsi erdiko botoiari eta Play-ri sakatuta berrabiarazten ari den bitartean."
   },
   "backup_copy": {
    "head": "RockWheel-ek ezin izan du bere babeskopia gorde",
@@ -362,13 +363,13 @@ I18N.add("eu", {
  },
  "options": {
   "head": "Aukerak",
-  "done": "Eginda",
   "games": {
    "title": "Joko gehigarriak",
    "text": "Rockbox-en zortzi joko Gehigarriak › Jokuak atalean, eguneratze bakoitzarekin eguneratuta.",
    "pendingOn": "Joko gehigarriak instalatzean edo eguneratzean gehitzen dira.",
    "pendingOff": "Joko gehigarriak instalatzean edo eguneratzean kentzen dira.",
-   "noIpod": "Konektatu iPoda aukeratzeko."
+   "noIpod": "Konektatu iPoda aukeratzeko.",
+   "noGames": "Azken bertsioak ez du joko gehigarririk iPod honetarako."
   },
   "folders": {
    "title": "Zerrenden karpetak",
@@ -576,5 +577,31 @@ I18N.add("eu", {
   "menu_minimize": "Minimizatu",
   "menu_zoom": "Zooma",
   "menu_help": "Laguntza"
+ },
+ "eject": {
+  "button": "Egotzi iPoda",
+  "label": "Egotzi iPoda",
+  "ejecting": {
+   "mac": "Egozten…",
+   "windows": "Segurtasunez kentzen…"
+  },
+  "head": {
+   "mac": "iPoda egotzi da",
+   "windows": "iPoda segurtasunez kendu da"
+  },
+  "text": "Orain deskonekta dezakezu. RockWheel-ek bere liburutegia eguneratzen du abiaraztean, aurrerapen-barrak dirauen bitartean.",
+  "textPlain": "Orain deskonekta dezakezu.",
+  "busy": {
+   "mac": "{pid, select, none {{by} iPoda erabiltzen ari da; beraz, ez da egotzi. Itxi, edo itxaron une bat, eta saiatu berriro.} other {{by} (PID {pid}) iPoda erabiltzen ari da; beraz, ez da egotzi. Itxi, edo itxaron une bat, eta saiatu berriro.}}",
+   "windows": "{pid, select, none {{by} iPoda erabiltzen ari da; beraz, ez da segurtasunez kendu. Itxi, edo itxaron une bat, eta saiatu berriro.} other {{by} (PID {pid}) iPoda erabiltzen ari da; beraz, ez da segurtasunez kendu. Itxi, edo itxaron une bat, eta saiatu berriro.}}"
+  },
+  "busyUnknown": {
+   "mac": "Zerbait iPoda erabiltzen ari da; beraz, ez da egotzi. Itxi bertan irekita dagoen edozein leiho, itxaron une bat eta saiatu berriro.",
+   "windows": "Zerbait iPoda erabiltzen ari da; beraz, ez da segurtasunez kendu. Itxi bertan irekita dagoen edozein leiho, itxaron une bat eta saiatu berriro."
+  },
+  "failed": {
+   "mac": "Ezin izan da iPoda egotzi: {error}",
+   "windows": "Ezin izan da iPoda segurtasunez kendu: {error}"
+  }
  }
 });

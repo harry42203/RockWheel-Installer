@@ -64,7 +64,7 @@ pub(crate) fn start_covers(
         let _done = Done(app.clone());
         let _mine = Forget(app.clone());
         // the Last.fm helper doesn't send while the iPod is being written
-        let _lastfm = rw_agent::files::data_dir().and_then(|d| rw_agent::files::hold_runs(&d));
+        let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
         let end = make(&stop, &mut |p| {
             let _ = app.emit("covers", CoversEvent::Progress(p));
         });

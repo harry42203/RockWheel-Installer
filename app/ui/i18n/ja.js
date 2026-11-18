@@ -5,7 +5,6 @@ I18N.add("ja", {
  "checkButton": "iPodを確認",
  "checking": "確認中…",
  "fromFolder": "フォルダからインストール…",
- "optionsLink": "オプション…",
  "footChecks": "開くたびに新しいバージョンを確認します",
  "about": "情報",
  "download": "{mb} MBのダウンロード",
@@ -62,7 +61,8 @@ I18N.add("ja", {
   "development_build": "開発ビルドです。リリースは自動では提案されません。",
   "unknown_version": "RockWheelですが、バージョンを読み取れません。",
   "no_release": "",
-  "not_supported": "このiPodはサポートされていません。RockWheelはiPod Video（第5世代、第5.5世代）でのみ動作します。",
+  "not_supported": "このiPodはサポートされていません。RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作します。",
+  "no_build": "最新リリース{version}には、このiPod用のRockWheelがありません。",
   "finish": "{to}へのアップデートが完了していません。完了するまで、iPodは以前のバージョンで起動します。"
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("ja", {
   "refused": "拒否"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "別のiPod（モデル {number}）",
  "formatWin": "Windows（FAT32）、「winpod」",
  "formatMac": "Mac（HFS+）、「macpod」",
@@ -131,8 +132,8 @@ I18N.add("ja", {
     "windows": "Windowsが許可を求めます"
    },
    "done": "iPodを確認しました",
-   "doneNote": "iPod Video、アップデートの準備ができています",
-   "doneNoteFirst": "iPod Video、RockWheelの準備ができています"
+   "doneNote": "{model, select, photo {iPod photo、アップデートの準備ができています} other {iPod Video、アップデートの準備ができています}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo、RockWheelの準備ができています} other {iPod Video、RockWheelの準備ができています}}"
   },
   "prepare": {
    "now": "RockWheelを起動できるようiPodを準備中",
@@ -160,14 +161,6 @@ I18N.add("ja", {
    "mac": "iPodは取り出されました。",
    "windows": "iPodは安全に取り外せます。"
   },
-  "busy": {
-   "mac": "{by, select, none {iPodを取り出せませんでした。外す前にFinderで取り出してください。} other {iPodを取り出せませんでした：{by}が使用中です。外す前にFinderで取り出してください。}}",
-   "windows": "{by, select, none {iPodを安全に取り外せませんでした。外す前にエクスプローラーで取り外してください。} other {iPodを安全に取り外せませんでした：{by}が使用中です。外す前にエクスプローラーで取り外してください。}}"
-  },
-  "notEjected": {
-   "mac": "外す前にFinderでiPodを取り出してください。",
-   "windows": "外す前にエクスプローラーでiPodを安全に取り外してください。"
-  },
   "next": "iPodを外してください。自動で{version}として再起動します。",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("ja", {
     "外してください。進行状況バーが表示されている間にライブラリが読み込まれます。"
    ]
   },
-  "firstNote": "代わりに純正ファームウェアを起動するには（ビデオを見るときなど）、起動中にHoldスイッチをオンにしてください。",
+  "firstNote": "{model, select, photo {代わりに純正ファームウェアを起動するには、起動中にHoldスイッチをオンにしてください。} other {代わりに純正ファームウェアを起動するには（ビデオを見るときなど）、起動中にHoldスイッチをオンにしてください。}}",
   "rewritten": "{n, plural, other {#個のファイルを2回書き込みました：最初のコピーが同じに読み戻せなかったためです。}}",
   "gamesMissing": "これらのファイルには追加ゲームがないため、ゲームはそのままです。",
   "button": "完了"
@@ -207,12 +200,16 @@ I18N.add("ja", {
    "text": "このリリースのブートローダはこのアプリが知らないものです。何もコピーしていません。"
   },
   "missing": {
-   "head": "そのフォルダにrockbox.zipがありません",
+   "head": "そのフォルダにはこのiPod用のRockWheelがありません",
    "text": "RockWheelのリリースフォルダか、rockbox.zipのあるビルドフォルダを選んでください。"
+  },
+  "no_build": {
+   "head": "このリリースにはこのiPod用のRockWheelがありません",
+   "text": "このiPod用のRockWheelが入ったフォルダからインストールするか、それを含むリリースをお待ちください。何も変更されていません。"
   },
   "archive": {
    "head": "ファイルを読み取れません",
-   "text": "rockbox.zipが壊れているか、iPod Video用のRockWheelではありません。何もコピーしていません。"
+   "text": "ファームウェアのアーカイブが壊れているか、このiPod用のRockWheelではありません。何もコピーしていません。"
   },
   "files": {
    "head": "ファイルを読み取れません",
@@ -242,11 +239,18 @@ I18N.add("ja", {
   },
   "other_model": {
    "head": "このiPodには別のプレーヤー用のファームウェアが入っています",
-   "text": "RockWheelはiPod Video（第5世代、第5.5世代）でのみ動作します。"
+   "text": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作します。"
   },
-  "not_video": {
-   "head": "これはiPod Videoではありません",
-   "text": "RockWheelはiPod Video（第5世代、第5.5世代）でのみ動作します。何も変更されていません。"
+  "not_supported": {
+   "head": "このiPodはサポートされていません",
+   "text": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作します。 何も変更されていません。"
+  },
+  "old_firmware": {
+   "head": "このiPodには先にAppleの最新ソフトウェアが必要です",
+   "text": {
+    "mac": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。FinderでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。",
+    "windows": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。iTunesでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。"
+   }
   },
   "unreadable": {
    "head": "iPodを読み取れません",
@@ -258,7 +262,7 @@ I18N.add("ja", {
   },
   "no_bootloader_file": {
    "head": "これらのファイルでは新しいiPodを準備できません",
-   "text": "初回のインストールにはリリースのbootloader-ipodvideo.ipodが必要です。リリースフォルダを選ぶか、最新リリースをインストールしてください。何も変更されていません。"
+   "text": "初回のインストールには、リリースのこのiPod用ブートローダが必要です。リリースフォルダを選ぶか、最新リリースをインストールしてください。何も変更されていません。"
   },
   "no_room_bootloader": {
    "head": "iPodのファームウェアにRockWheelを起動する余地がありません",
@@ -282,10 +286,7 @@ I18N.add("ja", {
   },
   "restore_failed": {
    "head": "iPodの準備が途中で止まりました",
-   "text": {
-    "mac": "RockWheelは変更した内容をこのコンピュータに保管しています。iPodを接続し直して「続ける」を押すと、まず変更を完了するか元に戻します。その間にiPodが起動しなくても、ディスクモードは使えます。再起動中に中央ボタンとPlayを押し続けてください。",
-    "windows": "iPodを接続し直して「続ける」を押すと、RockWheelが最初から準備し直します。その間にiPodが起動しなくても、ディスクモードは使えます。再起動中に中央ボタンとPlayを押し続けてください。"
-   }
+   "text": "RockWheelは変更した内容をこのコンピュータに保管しています。iPodを接続し直して「続ける」を押すと、まず変更を完了するか元に戻します。その間にiPodが起動しなくても、ディスクモードは使えます。再起動中に中央ボタンとPlayを押し続けてください。"
   },
   "backup_copy": {
    "head": "RockWheelはバックアップを保管できませんでした",
@@ -362,13 +363,13 @@ I18N.add("ja", {
  },
  "options": {
   "head": "オプション",
-  "done": "完了",
   "games": {
    "title": "追加ゲーム",
    "text": "Rockboxのゲーム8本を「その他 › ゲーム」に。アップデートのたびに最新になります。",
    "pendingOn": "追加ゲームはインストールまたはアップデートのときに追加されます。",
    "pendingOff": "追加ゲームはインストールまたはアップデートのときに削除されます。",
-   "noIpod": "選ぶにはiPodを接続してください。"
+   "noIpod": "選ぶにはiPodを接続してください。",
+   "noGames": "最新リリースには、このiPod用の追加ゲームがありません。"
   },
   "folders": {
    "title": "プレイリストフォルダ",
@@ -576,5 +577,31 @@ I18N.add("ja", {
   "menu_minimize": "しまう",
   "menu_zoom": "拡大/縮小",
   "menu_help": "ヘルプ"
+ },
+ "eject": {
+  "button": "iPodを取り出す",
+  "label": "iPodを取り出す",
+  "ejecting": {
+   "mac": "取り出し中…",
+   "windows": "安全に取り外し中…"
+  },
+  "head": {
+   "mac": "iPodは取り出されました",
+   "windows": "iPodは安全に取り外せます"
+  },
+  "text": "もう外して構いません。RockWheelは起動時、進行状況バーが表示されている間にライブラリを更新します。",
+  "textPlain": "もう外して構いません。",
+  "busy": {
+   "mac": "{pid, select, none {{by}がiPodを使用中のため、取り出せませんでした。終了するか、少し待ってからもう一度お試しください。} other {{by} (PID {pid})がiPodを使用中のため、取り出せませんでした。終了するか、少し待ってからもう一度お試しください。}}",
+   "windows": "{pid, select, none {{by}がiPodを使用中のため、安全に取り外せませんでした。終了するか、少し待ってからもう一度お試しください。} other {{by} (PID {pid})がiPodを使用中のため、安全に取り外せませんでした。終了するか、少し待ってからもう一度お試しください。}}"
+  },
+  "busyUnknown": {
+   "mac": "何かがiPodを使用中のため、取り出せませんでした。iPodを開いているウインドウを閉じ、少し待ってからもう一度お試しください。",
+   "windows": "何かがiPodを使用中のため、安全に取り外せませんでした。iPodを開いているウインドウを閉じ、少し待ってからもう一度お試しください。"
+  },
+  "failed": {
+   "mac": "iPodを取り出せませんでした: {error}",
+   "windows": "iPodを安全に取り外せませんでした: {error}"
+  }
  }
 });

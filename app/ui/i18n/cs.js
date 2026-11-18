@@ -5,7 +5,6 @@ I18N.add("cs", {
  "checkButton": "Zkontrolovat iPod",
  "checking": "Kontrola…",
  "fromFolder": "Instalovat ze složky…",
- "optionsLink": "Volby…",
  "footChecks": "Při otevření hledá nové verze",
  "about": "O aplikaci",
  "download": "Stahování {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("cs", {
   "development_build": "Vývojová verze: sama o sobě nedostává nabídku žádné verze.",
   "unknown_version": "RockWheel, ale jeho verzi nelze přečíst.",
   "no_release": "",
-  "not_supported": "Tento iPod není podporovaný: RockWheel běží jen na iPodu Video (5. a 5,5. generace).",
+  "not_supported": "Tento iPod není podporovaný: RockWheel běží na iPodu Video (5. a 5,5. generace) a na iPodu photo.",
+  "no_build": "Nejnovější verze {version} nemá RockWheel pro tento iPod.",
   "finish": "Aktualizace na {to} nebyla dokončena. Do té doby iPod spouští předchozí verzi."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("cs", {
   "refused": "Odmítnuto"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Jiný iPod (model {number})",
  "formatWin": "Windows (FAT32), „winpod“",
  "formatMac": "Mac (HFS+), „macpod“",
@@ -131,8 +132,8 @@ I18N.add("cs", {
     "windows": "Windows se ptají na povolení"
    },
    "done": "iPod zkontrolován",
-   "doneNote": "iPod Video, připravený na aktualizaci",
-   "doneNoteFirst": "iPod Video, připravený na RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, připravený na aktualizaci} other {iPod Video, připravený na aktualizaci}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, připravený na RockWheel} other {iPod Video, připravený na RockWheel}}"
   },
   "prepare": {
    "now": "Příprava iPodu ke spuštění RockWheel",
@@ -160,14 +161,6 @@ I18N.add("cs", {
    "mac": "iPod je vysunutý.",
    "windows": "iPod je bezpečně odebraný."
   },
-  "busy": {
-   "mac": "{by, select, none {iPod se nepodařilo vysunout. Před odpojením ho vysuňte ve Finderu.} other {iPod se nepodařilo vysunout: používá ho {by}. Před odpojením ho vysuňte ve Finderu.}}",
-   "windows": "{by, select, none {iPod se nepodařilo bezpečně odebrat. Před odpojením ho odeberte v Průzkumníku souborů.} other {iPod se nepodařilo bezpečně odebrat: používá ho {by}. Před odpojením ho odeberte v Průzkumníku souborů.}}"
-  },
-  "notEjected": {
-   "mac": "Před odpojením iPod vysuňte ve Finderu.",
-   "windows": "Před odpojením iPod bezpečně odeberte v Průzkumníku souborů."
-  },
   "next": "Odpojte iPod. Sám se restartuje do verze {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("cs", {
     "Odpojte ho. Knihovna se načte, zatímco běží ukazatel průběhu."
    ]
   },
-  "firstNote": "Chcete-li místo toho spustit původní firmware, třeba kvůli videu, zapněte při startu přepínač Hold.",
+  "firstNote": "{model, select, photo {Chcete-li místo toho spustit původní firmware, zapněte při startu přepínač Hold.} other {Chcete-li místo toho spustit původní firmware, třeba kvůli videu, zapněte při startu přepínač Hold.}}",
   "rewritten": "{n, plural, one {# soubor byl zapsán dvakrát: první kopie se nepřečetla stejně.} few {# soubory byly zapsány dvakrát: první kopie se nepřečetla stejně.} many {# souboru bylo zapsáno dvakrát: první kopie se nepřečetla stejně.} other {# souborů bylo zapsáno dvakrát: první kopie se nepřečetla stejně.}}",
   "gamesMissing": "Tyto soubory nemají hry navíc, takže hry zůstaly, jak byly.",
   "button": "Hotovo"
@@ -207,12 +200,16 @@ I18N.add("cs", {
    "text": "Zavaděč této verze není žádný z těch, které aplikace zná. Nic se nezkopírovalo."
   },
   "missing": {
-   "head": "rockbox.zip v té složce není",
+   "head": "Ta složka nemá RockWheel pro tento iPod",
    "text": "Vyberte složku verze RockWheel, nebo složku sestavení, ve které je rockbox.zip."
+  },
+  "no_build": {
+   "head": "Tato verze nemá RockWheel pro tento iPod",
+   "text": "Nainstalujte ze složky s RockWheel pro tento iPod, nebo počkejte na verzi, která ho má. Nic se nezměnilo."
   },
   "archive": {
    "head": "Soubory nelze přečíst",
-   "text": "rockbox.zip je poškozený nebo to není RockWheel pro iPod Video. Nic se nezkopírovalo."
+   "text": "Archiv s firmwarem je poškozený nebo to není RockWheel pro tento iPod. Nic se nezkopírovalo."
   },
   "files": {
    "head": "Soubory nelze přečíst",
@@ -242,11 +239,18 @@ I18N.add("cs", {
   },
   "other_model": {
    "head": "Tento iPod má firmware pro jiný přehrávač",
-   "text": "RockWheel běží jen na iPodu Video (5. a 5,5. generace)."
+   "text": "RockWheel běží na iPodu Video (5. a 5,5. generace) a na iPodu photo."
   },
-  "not_video": {
-   "head": "Toto není iPod Video",
-   "text": "RockWheel běží jen na iPodu Video (5. a 5,5. generace). Nic se nezměnilo."
+  "not_supported": {
+   "head": "Tento iPod není podporovaný",
+   "text": "RockWheel běží na iPodu Video (5. a 5,5. generace) a na iPodu photo. Nic se nezměnilo."
+  },
+  "old_firmware": {
+   "head": "Tento iPod nejdřív potřebuje nejnovější software od Applu",
+   "text": {
+    "mac": "Má software Apple {has} a RockWheel potřebuje {needs}. Vyberte iPod ve Finderu a klikněte na Aktualizovat, ne na Obnovit: aktualizace zachová vaši hudbu. Pak RockWheel spusťte znovu. Nic se nezměnilo.",
+    "windows": "Má software Apple {has} a RockWheel potřebuje {needs}. Vyberte iPod v iTunes a klikněte na Aktualizovat, ne na Obnovit: aktualizace zachová vaši hudbu. Pak RockWheel spusťte znovu. Nic se nezměnilo."
+   }
   },
   "unreadable": {
    "head": "iPod nelze přečíst",
@@ -258,7 +262,7 @@ I18N.add("cs", {
   },
   "no_bootloader_file": {
    "head": "Tyto soubory nemohou připravit nový iPod",
-   "text": "První instalace potřebuje soubor bootloader-ipodvideo.ipod z verze. Vyberte složku verze, nebo nainstalujte nejnovější verzi. Nic se nezměnilo."
+   "text": "První instalace potřebuje zavaděč z verze pro tento iPod. Vyberte složku verze, nebo nainstalujte nejnovější verzi. Nic se nezměnilo."
   },
   "no_room_bootloader": {
    "head": "Firmware iPodu nemá místo pro start RockWheel",
@@ -282,10 +286,7 @@ I18N.add("cs", {
   },
   "restore_failed": {
    "head": "iPod zůstal napůl připravený",
-   "text": {
-    "mac": "RockWheel na tomto počítači uložil, co změnil. Znovu připojte iPod a stiskněte Pokračovat: nejdřív změnu dokončí nebo vrátí. Pokud iPod mezitím nenastartuje, jeho režim disku stále funguje: při restartu podržte prostřední tlačítko a Play.",
-    "windows": "Znovu připojte iPod a stiskněte Pokračovat: RockWheel ho připraví znovu od začátku. Pokud iPod mezitím nenastartuje, jeho režim disku stále funguje: při restartu podržte prostřední tlačítko a Play."
-   }
+   "text": "RockWheel na tomto počítači uložil, co změnil. Znovu připojte iPod a stiskněte Pokračovat: nejdřív změnu dokončí nebo vrátí. Pokud iPod mezitím nenastartuje, jeho režim disku stále funguje: při restartu podržte prostřední tlačítko a Play."
   },
   "backup_copy": {
    "head": "RockWheel nemohl uložit svou zálohu",
@@ -362,13 +363,13 @@ I18N.add("cs", {
  },
  "options": {
   "head": "Volby",
-  "done": "Hotovo",
   "games": {
    "title": "Hry navíc",
    "text": "Osm her z Rockboxu v Doplňky › Hry, aktualizovaných s každou aktualizací.",
    "pendingOn": "Hry navíc se přidají při instalaci nebo aktualizaci.",
    "pendingOff": "Hry navíc se odeberou při instalaci nebo aktualizaci.",
-   "noIpod": "Pro volbu připojte iPod."
+   "noIpod": "Pro volbu připojte iPod.",
+   "noGames": "Nejnovější verze nemá další hry pro tento iPod."
   },
   "folders": {
    "title": "Složky playlistů",
@@ -576,5 +577,31 @@ I18N.add("cs", {
   "menu_minimize": "Minimalizovat",
   "menu_zoom": "Zvětšit/zmenšit",
   "menu_help": "Nápověda"
+ },
+ "eject": {
+  "button": "Vysunout iPod",
+  "label": "Vysunout iPod",
+  "ejecting": {
+   "mac": "Vysunování…",
+   "windows": "Bezpečné odebírání…"
+  },
+  "head": {
+   "mac": "iPod je vysunutý",
+   "windows": "iPod je bezpečně odebraný"
+  },
+  "text": "Teď ho můžete odpojit. RockWheel si při startu aktualizuje knihovnu, zatímco běží ukazatel průběhu.",
+  "textPlain": "Teď ho můžete odpojit.",
+  "busy": {
+   "mac": "{pid, select, none {iPod používá {by}, a proto se nevysunul. Ukončete ho, nebo chvíli počkejte, a zkuste to znovu.} other {iPod používá {by} (PID {pid}), a proto se nevysunul. Ukončete ho, nebo chvíli počkejte, a zkuste to znovu.}}",
+   "windows": "{pid, select, none {iPod používá {by}, a proto nebyl bezpečně odebrán. Ukončete ho, nebo chvíli počkejte, a zkuste to znovu.} other {iPod používá {by} (PID {pid}), a proto nebyl bezpečně odebrán. Ukončete ho, nebo chvíli počkejte, a zkuste to znovu.}}"
+  },
+  "busyUnknown": {
+   "mac": "Něco iPod používá, a proto se nevysunul. Zavřete všechna okna na iPodu, chvíli počkejte a zkuste to znovu.",
+   "windows": "Něco iPod používá, a proto nebyl bezpečně odebrán. Zavřete všechna okna na iPodu, chvíli počkejte a zkuste to znovu."
+  },
+  "failed": {
+   "mac": "iPod se nepodařilo vysunout: {error}",
+   "windows": "iPod se nepodařilo bezpečně odebrat: {error}"
+  }
  }
 });

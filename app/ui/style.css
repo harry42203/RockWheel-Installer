@@ -1,7 +1,7 @@
 /* The screens of the approved mockups (mockups.html): the main screen, the
-   Options sheet, the progress, done, an error, and the Full Disk Access
-   instructions. Light and dark follow the system; body.windows gives the
-   Options sheet Windows' own form. */
+   progress, done, an error, and the Full Disk Access instructions, with
+   Options always in a column beside them (part 2, mockup A). Light and dark
+   follow the system; body.windows gives the switches Windows' own form. */
 :root {
   --bg: #fbfbfc;
   --fg: #1d1d1f;
@@ -17,6 +17,7 @@
   --warn: #b25e00;
   --danger: #c9182b;
   --scrim: rgba(250, 250, 252, 0.72);
+  --side-bg: #f3f3f6;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -34,6 +35,7 @@
     --warn: #f0a24a;
     --danger: #ff6b6b;
     --scrim: rgba(24, 24, 27, 0.7);
+    --side-bg: #1a1a1d;
   }
 }
 
@@ -58,9 +60,12 @@ body {
   user-select: none;
   cursor: default;
 }
-/* Each screen fills the window: its content scrolls when it is taller, and
+/* The window: the screen on one side (one at a time), the Options column on
+   the other, each the window's height and scrolling by itself */
+body { display: flex; height: 100vh; overflow: hidden; }
+/* Each screen fills its part: its content scrolls when it is taller, and
    its bottom part (the button, the links, the footer) always shows */
-.body { padding: 22px 24px 16px; height: 100vh; display: flex; flex-direction: column; }
+.body { padding: 22px 24px 16px; height: 100vh; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .body > .scroll {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
   /* room for a focus ring and the cards' shadows at the edges */
@@ -91,6 +96,14 @@ body {
 #device-name { white-space: normal; unicode-bidi: isolate; }
 .device .meta { color: var(--muted); }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-inline-end: 6px; vertical-align: 1px; }
+/* the card's Eject, at its far end */
+.device .eject {
+  flex: none; margin-inline-start: auto; width: 28px; height: 28px; border-radius: 14px;
+  border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer;
+}
+.device .eject:hover:not(:disabled) { background: var(--track); color: var(--fg); }
+.device .eject:disabled { opacity: .4; cursor: default; }
+.device .eject:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
 
 .message { margin: 18px 2px 0; }
 .heads { font-size: 15px; font-weight: 600; margin: 0; }
@@ -211,8 +224,16 @@ ol.next li { margin: 4px 0; }
   padding: 6px 18px; font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.3; cursor: pointer;
 }
 
-/* Options (mockup 2): a sheet from the top of the window */
-#options .sheet { max-height: calc(100vh - 16px); overflow: auto; }
+/* Options (part 2, mockup A): a column beside the screens, 360 px of the
+   920 px window, 340 of the narrowest, 820 px */
+.side {
+  flex: 0 0 360px; height: 100vh; overflow-y: auto; min-width: 0;
+  border-inline-start: 1px solid var(--rule); background: var(--side-bg);
+  padding: 22px 22px 16px;
+  -webkit-user-select: text; user-select: text;
+}
+@media (max-width: 899px) { .side { flex-basis: 340px; } }
+.side h2 { margin: 0 0 12px; font-size: 15px; }
 .opt { display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid var(--rule); }
 .opt:first-of-type { border-top: 0; padding-top: 2px; }
 .opt .txt { flex: 1; min-width: 0; }
@@ -220,7 +241,6 @@ ol.next li { margin: 4px 0; }
 .opt .s { color: var(--muted); }
 .opt .s.more { margin-top: 4px; }
 .opt .hint { color: var(--muted); font-size: 11.5px; margin: 3px 0 0; text-align: start; }
-#options h3 { margin-bottom: 12px; }
 .opt-act { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 .opt .status { margin-top: 6px; font-size: 12px; }
 .opt .status:empty { display: none; }
@@ -258,15 +278,13 @@ ol.next li { margin: 4px 0; }
 #ahead .status:empty { display: none; }
 .adv { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-/* Windows: a dialog in the middle of the window, Windows 11's switches */
-body.windows #options { align-items: center; }
-body.windows #options .sheet { border-top: 1px solid var(--card-rule); border-radius: 8px; }
+/* Windows: Windows 11's switches */
 body.windows .sw { width: 40px; background: transparent; border: 1px solid var(--muted); }
 body.windows .sw::after { top: 3px; inset-inline-start: 4px; width: 12px; height: 12px; background: var(--muted); box-shadow: none; }
 body.windows .sw[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
 body.windows .sw[aria-checked="true"]::after { inset-inline-start: 23px; background: #fff; }
 
-/* The language picker, in the sheet */
+/* The language picker, in the Options column */
 select.lang {
   flex: none; align-self: center; max-width: 60%;
   font: inherit; color: var(--fg); background: var(--card);

@@ -5,7 +5,6 @@ I18N.add("is", {
  "checkButton": "Athuga iPod",
  "checking": "Athuga…",
  "fromFolder": "Setja upp úr möppu…",
- "optionsLink": "Valkostir…",
  "footChecks": "Leitar að nýjum útgáfum þegar það er opnað",
  "about": "Um",
  "download": "{mb} MB niðurhal",
@@ -62,7 +61,8 @@ I18N.add("is", {
   "development_build": "Þróunarútgáfa: henni er ekki boðin nein útgáfa af sjálfu sér.",
   "unknown_version": "RockWheel, en ekki er hægt að lesa útgáfuna.",
   "no_release": "",
-  "not_supported": "Þessi iPod er ekki studdur: RockWheel keyrir aðeins á iPod Video (5. og 5,5. kynslóð).",
+  "not_supported": "Þessi iPod er ekki studdur: RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo.",
+  "no_build": "Nýjasta útgáfan, {version}, er ekki með RockWheel fyrir þennan iPod.",
   "finish": "Uppfærslunni í {to} lauk ekki. Þangað til ræsir iPodinn fyrri útgáfu sína."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("is", {
   "refused": "Hafnað"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Annar iPod (gerð {number})",
  "formatWin": "Windows (FAT32), „winpod“",
  "formatMac": "Mac (HFS+), „macpod“",
@@ -131,8 +132,8 @@ I18N.add("is", {
     "windows": "Windows biður um leyfi"
    },
    "done": "iPod athugaður",
-   "doneNote": "iPod Video, tilbúinn fyrir uppfærsluna",
-   "doneNoteFirst": "iPod Video, tilbúinn fyrir RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, tilbúinn fyrir uppfærsluna} other {iPod Video, tilbúinn fyrir uppfærsluna}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, tilbúinn fyrir RockWheel} other {iPod Video, tilbúinn fyrir RockWheel}}"
   },
   "prepare": {
    "now": "Undirbý iPodinn til að ræsa RockWheel",
@@ -160,14 +161,6 @@ I18N.add("is", {
    "mac": "iPodinn hefur verið aftengdur.",
    "windows": "iPodinn hefur verið fjarlægður á öruggan hátt."
   },
-  "busy": {
-   "mac": "{by, select, none {Ekki tókst að aftengja iPodinn. Aftengdu hann í Finder áður en þú tekur hann úr sambandi.} other {Ekki tókst að aftengja iPodinn: {by} er að nota hann. Aftengdu hann í Finder áður en þú tekur hann úr sambandi.}}",
-   "windows": "{by, select, none {Ekki tókst að fjarlægja iPodinn á öruggan hátt. Fjarlægðu hann í Skráarkönnuði áður en þú tekur hann úr sambandi.} other {Ekki tókst að fjarlægja iPodinn á öruggan hátt: {by} er að nota hann. Fjarlægðu hann í Skráarkönnuði áður en þú tekur hann úr sambandi.}}"
-  },
-  "notEjected": {
-   "mac": "Aftengdu iPodinn í Finder áður en þú tekur hann úr sambandi.",
-   "windows": "Fjarlægðu iPodinn á öruggan hátt í Skráarkönnuði áður en þú tekur hann úr sambandi."
-  },
   "next": "Taktu iPodinn úr sambandi. Hann endurræsir sig sjálfur í {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("is", {
     "Taktu hann úr sambandi. Safnið hleðst inn á meðan framvindustikan gengur."
    ]
   },
-  "firstNote": "Til að ræsa upprunalega fastbúnaðinn í staðinn, til dæmis fyrir myndskeið, kveiktu á Hold-rofanum á meðan hann ræsist.",
+  "firstNote": "{model, select, photo {Til að ræsa upprunalega fastbúnaðinn í staðinn, kveiktu á Hold-rofanum á meðan hann ræsist.} other {Til að ræsa upprunalega fastbúnaðinn í staðinn, til dæmis fyrir myndskeið, kveiktu á Hold-rofanum á meðan hann ræsist.}}",
   "rewritten": "{n, plural, one {# skrá var skrifuð tvisvar: fyrsta afritið las ekki eins til baka.} other {# skrár voru skrifaðar tvisvar: fyrsta afritið las ekki eins til baka.}}",
   "gamesMissing": "Þessar skrár eru ekki með aukaleikjunum, svo leikjunum var haldið eins og þeir voru.",
   "button": "Lokið"
@@ -207,12 +200,16 @@ I18N.add("is", {
    "text": "Ræsiforrit útgáfunnar er ekki eitt af þeim sem þetta forrit þekkir. Ekkert var afritað."
   },
   "missing": {
-   "head": "rockbox.zip er ekki í þessari möppu",
+   "head": "Þessi mappa er ekki með RockWheel fyrir þennan iPod",
    "text": "Veldu útgáfumöppu RockWheel, eða smíðamöppu með rockbox.zip."
+  },
+  "no_build": {
+   "head": "Þessi útgáfa er ekki með RockWheel fyrir þennan iPod",
+   "text": "Settu upp úr möppu með RockWheel fyrir þennan iPod, eða bíddu eftir útgáfu sem er með það. Engu var breytt."
   },
   "archive": {
    "head": "Ekki er hægt að lesa skrárnar",
-   "text": "rockbox.zip er skemmt eða er ekki RockWheel fyrir iPod Video. Ekkert var afritað."
+   "text": "Safnskrá fastbúnaðarins er skemmd eða er ekki RockWheel fyrir þennan iPod. Ekkert var afritað."
   },
   "files": {
    "head": "Ekki er hægt að lesa skrárnar",
@@ -242,11 +239,18 @@ I18N.add("is", {
   },
   "other_model": {
    "head": "Þessi iPod er með fastbúnað fyrir annan spilara",
-   "text": "RockWheel keyrir aðeins á iPod Video (5. og 5,5. kynslóð)."
+   "text": "RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo."
   },
-  "not_video": {
-   "head": "Þetta er ekki iPod Video",
-   "text": "RockWheel keyrir aðeins á iPod Video (5. og 5,5. kynslóð). Engu var breytt."
+  "not_supported": {
+   "head": "Þessi iPod er ekki studdur",
+   "text": "RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo. Engu var breytt."
+  },
+  "old_firmware": {
+   "head": "Þessi iPod þarf fyrst nýjasta hugbúnað Apple",
+   "text": {
+    "mac": "Hann er með hugbúnað Apple {has}, og RockWheel þarf {needs}. Veldu iPodinn í Finder og smelltu á Uppfæra, ekki Endurheimta: uppfærsla heldur tónlistinni. Keyrðu síðan RockWheel aftur. Engu var breytt.",
+    "windows": "Hann er með hugbúnað Apple {has}, og RockWheel þarf {needs}. Veldu iPodinn í iTunes og smelltu á Uppfæra, ekki Endurheimta: uppfærsla heldur tónlistinni. Keyrðu síðan RockWheel aftur. Engu var breytt."
+   }
   },
   "unreadable": {
    "head": "Ekki er hægt að lesa iPodinn",
@@ -258,7 +262,7 @@ I18N.add("is", {
   },
   "no_bootloader_file": {
    "head": "Þessar skrár geta ekki undirbúið nýjan iPod",
-   "text": "Fyrsta uppsetning þarf bootloader-ipodvideo.ipod útgáfunnar. Veldu útgáfumöppu, eða settu upp nýjustu útgáfuna. Engu var breytt."
+   "text": "Fyrsta uppsetning þarf ræsiforrit útgáfunnar fyrir þennan iPod. Veldu útgáfumöppu, eða settu upp nýjustu útgáfuna. Engu var breytt."
   },
   "no_room_bootloader": {
    "head": "Fastbúnaður iPodsins hefur ekki pláss fyrir ræsingu RockWheel",
@@ -282,10 +286,7 @@ I18N.add("is", {
   },
   "restore_failed": {
    "head": "iPodinn varð eftir hálfundirbúinn",
-   "text": {
-    "mac": "RockWheel geymdi á þessari tölvu það sem það breytti. Tengdu iPodinn aftur og ýttu á Halda áfram: það lýkur fyrst við breytinguna eða afturkallar hana. Ef iPodinn ræsist ekki á meðan virkar diskhamur hans enn: haltu miðjuhnappnum og Play inni á meðan hann endurræsist.",
-    "windows": "Tengdu iPodinn aftur og ýttu á Halda áfram: RockWheel undirbýr hann aftur frá byrjun. Ef iPodinn ræsist ekki á meðan virkar diskhamur hans enn: haltu miðjuhnappnum og Play inni á meðan hann endurræsist."
-   }
+   "text": "RockWheel geymdi á þessari tölvu það sem það breytti. Tengdu iPodinn aftur og ýttu á Halda áfram: það lýkur fyrst við breytinguna eða afturkallar hana. Ef iPodinn ræsist ekki á meðan virkar diskhamur hans enn: haltu miðjuhnappnum og Play inni á meðan hann endurræsist."
   },
   "backup_copy": {
    "head": "RockWheel gat ekki geymt öryggisafritið sitt",
@@ -362,13 +363,13 @@ I18N.add("is", {
  },
  "options": {
   "head": "Valkostir",
-  "done": "Lokið",
   "games": {
    "title": "Aukaleikir",
    "text": "Átta leikir frá Rockbox í Aukaefni › Leikir, uppfærðir með hverri uppfærslu.",
    "pendingOn": "Aukaleikjunum er bætt við þegar þú setur upp eða uppfærir.",
    "pendingOff": "Aukaleikirnir eru fjarlægðir þegar þú setur upp eða uppfærir.",
-   "noIpod": "Tengdu iPodinn til að velja."
+   "noIpod": "Tengdu iPodinn til að velja.",
+   "noGames": "Nýjasta útgáfan er ekki með aukaleiki fyrir þennan iPod."
   },
   "folders": {
    "title": "Spilunarlistamöppur",
@@ -576,5 +577,31 @@ I18N.add("is", {
   "menu_minimize": "Lágmarka",
   "menu_zoom": "Aðdráttur",
   "menu_help": "Hjálp"
+ },
+ "eject": {
+  "button": "Aftengja iPod",
+  "label": "Aftengja iPodinn",
+  "ejecting": {
+   "mac": "Aftengi…",
+   "windows": "Fjarlægi á öruggan hátt…"
+  },
+  "head": {
+   "mac": "iPodinn hefur verið aftengdur",
+   "windows": "iPodinn hefur verið fjarlægður á öruggan hátt"
+  },
+  "text": "Þú getur tekið hann úr sambandi núna. RockWheel uppfærir safnið sitt þegar hann ræsist, á meðan framvindustikan gengur.",
+  "textPlain": "Þú getur tekið hann úr sambandi núna.",
+  "busy": {
+   "mac": "{pid, select, none {{by} er að nota iPodinn, svo hann var ekki aftengdur. Hættu í því, eða bíddu aðeins, og reyndu aftur.} other {{by} (PID {pid}) er að nota iPodinn, svo hann var ekki aftengdur. Hættu í því, eða bíddu aðeins, og reyndu aftur.}}",
+   "windows": "{pid, select, none {{by} er að nota iPodinn, svo hann var ekki fjarlægður á öruggan hátt. Hættu í því, eða bíddu aðeins, og reyndu aftur.} other {{by} (PID {pid}) er að nota iPodinn, svo hann var ekki fjarlægður á öruggan hátt. Hættu í því, eða bíddu aðeins, og reyndu aftur.}}"
+  },
+  "busyUnknown": {
+   "mac": "Eitthvað er að nota iPodinn, svo hann var ekki aftengdur. Lokaðu öllum gluggum á honum, bíddu aðeins og reyndu aftur.",
+   "windows": "Eitthvað er að nota iPodinn, svo hann var ekki fjarlægður á öruggan hátt. Lokaðu öllum gluggum á honum, bíddu aðeins og reyndu aftur."
+  },
+  "failed": {
+   "mac": "Ekki tókst að aftengja iPodinn: {error}",
+   "windows": "Ekki tókst að fjarlægja iPodinn á öruggan hátt: {error}"
+  }
  }
 });

@@ -13,9 +13,9 @@
       {
         "label": "main",
         "title": "RockWheel",
-        "width": 560,
+        "width": 920,
         "height": 680,
-        "minWidth": 480,
+        "minWidth": 820,
         "minHeight": 520,
         "resizable": true
       }

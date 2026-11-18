@@ -22,7 +22,7 @@ const bad = (m) => {
 const sample = {
   mb: 50, n: 3, size: "30.0 GB", free: "11.4 GB", target: "ipodnano2g", to: "1.4.1", from: "1.4.0", version: "1.4.1", latest: "1.4.1",
   error: "x", number: "0x60", name: "Rockbox bootloader v4.0", offset: "0x4800", length: "0x742b14", entry: "0x736000", done: 2, total: 365,
-  by: "Finder", folders: 6, playlists: 14, language: "English (UK)", system: "macOS", short_mb: 12,
+  by: "Finder", folders: 6, playlists: 14, language: "English (UK)", system: "macOS", short_mb: 12, model: "photo", has: "1.0", needs: "1.2.1", pid: "401",
 };
 function walk(o, path, f) {
   if (typeof o === "function") return f(path, o);
@@ -97,7 +97,7 @@ for (const [got, want] of corner) if (got !== want) bad(`format: ${JSON.stringif
 // a message a catalog lacks falls back to English (UK)
 I18N.add("xx-test", { checkButton: "Prüfen" });
 const X = I18N.strings("xx-test");
-if (X.checkButton !== "Prüfen" || X.optionsLink !== I18N.strings("en-GB").optionsLink) bad("fallback to English (UK)");
+if (X.checkButton !== "Prüfen" || X.fromFolder !== I18N.strings("en-GB").fromFolder) bad("fallback to English (UK)");
 
 // a few renderings, for the log
 const R = I18N.strings("ru"), A = I18N.strings("ar");

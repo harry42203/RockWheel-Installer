@@ -14,10 +14,16 @@
 //! asked about again.
 //!
 //! Windows: the helper's `inspect` with UAC, then for a first install its
-//! `add-bootloader`, a second UAC, as install.ps1 asks twice. A cut write
-//! there isn't put back: Continue runs the install again, which plans afresh
-//! from what the disk holds then (a first install's cut leaves the
-//! directory, written last, as it was).
+//! `add-bootloader`, a second UAC, as install.ps1 asks twice (three times
+//! when the disk turns out the other model than the files: flow.rs). A backup of
+//! this volume's whose write didn't finish (a cut cable) goes into that
+//! launch folder, and the helper settles it first, as a Mac's run does: a
+//! write that moved images (the photo's) can't simply be planned afresh,
+//! since the move overwrote the old images' bytes before the directory.
+//!
+//! The disk check reads the iPod's model from its firmware partition; when
+//! it isn't the model the files are for, nothing is written, and the run
+//! takes that model's files (flow.rs, Stop::WrongModel).
 //!
 //! The helper ties its write to the music volume the app checked by that
 //! volume's serial number, and returns its plan; the app keeps it with its
@@ -34,7 +40,9 @@ use rw_core::bootwrite::{self, HelperOutcome, Plan};
 #[cfg(target_os = "macos")]
 use rw_core::bootwrite::BootFile;
 use rw_core::diskinfo::Readiness;
-use rw_core::inspect::{Report, RESULT_FILE};
+use rw_core::inspect::{Report, PENDING_DIR, RESULT_FILE};
+#[cfg(not(target_os = "macos"))]
+use rw_core::model::Model;
 use rw_core::source::Files;
 use rw_core::state::IpodDisk;
 use std::path::{Path, PathBuf};
@@ -49,16 +57,17 @@ pub(crate) fn backups(data: &Path) -> PathBuf {
     data.join(BACKUPS)
 }
 
-/// The bootloader: the one built into the app, or else the release's file;
-/// either must be in the app's table. Read once, into memory. (Windows: the
-/// helper writes the one built into it.)
+/// The bootloader for the files' model (the disk's: the check compared
+/// them): the one built into the app, or else the release's file; either
+/// must be in the app's table for that model. Read once, into memory.
+/// (Windows: the helper writes the one built into it.)
 #[cfg(target_os = "macos")]
 fn boot_file(files: &Files) -> Result<BootFile, Stop> {
-    if let Some(b) = rw_core::bootloaders::embedded() {
+    if let Some(b) = rw_core::bootloaders::embedded(files.model) {
         return bootwrite::known_file(b).map_err(|e| fail("prepare", "unknown_bootloader", e.to_string()));
     }
     let path = files.bootloader.clone().ok_or_else(|| {
-        fail("prepare", "no_bootloader_file", "the files have no bootloader-ipodvideo.ipod")
+        fail("prepare", "no_bootloader_file", format!("the files have no {}", files.model.bootloader_file()))
     })?;
     let bytes = std::fs::read(&path).map_err(|e| fail("prepare", "no_bootloader_file", e.to_string()))?;
     bootwrite::known_file(&bytes).map_err(|e| fail("prepare", "unknown_bootloader", e.to_string()))
@@ -67,8 +76,11 @@ fn boot_file(files: &Files) -> Result<BootFile, Stop> {
 #[cfg(target_os = "macos")]
 fn plan_stop(e: bootwrite::BootError) -> Stop {
     match e {
-        bootwrite::BootError::NoRoom { .. } | bootwrite::BootError::TooBig => fail("prepare", "no_room_bootloader", e.to_string()),
+        bootwrite::BootError::NoRoom { .. } | bootwrite::BootError::TooBig | bootwrite::BootError::TooMuchToMove { .. } => {
+            fail("prepare", "no_room_bootloader", e.to_string())
+        }
         bootwrite::BootError::Read(_) => fail_continue("prepare", "check_failed", e.to_string(), false),
+        bootwrite::BootError::OldFirmware { has, needs } => Stop::OldFirmware { has, needs },
         _ => fail("prepare", "prepare_refused", e.to_string()),
     }
 }
@@ -104,12 +116,27 @@ fn store(plan: &Plan, data: &Path, status: &str) -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// The newest backup of this volume's whose write may not have finished
+#[cfg_attr(target_os = "macos", allow(dead_code))]
+fn pending_for(data: &Path, serial: Option<u32>) -> Option<PathBuf> {
+    let serial = serial?;
+    bootwrite::pending(&backups(data))
+        .into_iter()
+        .find(|d| bootwrite::load(d).is_ok_and(|p| p.volume_serial() == Some(serial)))
+}
+
 /// The helper's `add-bootloader`, elevated: Windows, and a Mac where authopen
 /// can't write even after Full Disk Access. On a Mac the disk must be
-/// unmounted already.
-fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Path, hwnd: isize) -> Result<(), Stop> {
+/// unmounted already. `pending`: a backup of this volume's whose write
+/// didn't finish, for the helper to settle first. True when the helper
+/// wrote a bootloader; false when the disk had one it keeps.
+fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Path, hwnd: isize, pending: Option<&Path>) -> Result<bool, Stop> {
     let helper = crate::elevate::helper_path().map_err(|e| fail("prepare", "prepare_failed", e))?;
     let run = crate::elevate::RunDir::create(cache).map_err(|e| fail("prepare", "prepare_failed", e.to_string()))?;
+    if let Some(dir) = pending {
+        let plan = bootwrite::load(dir).map_err(|e| fail("prepare", "backup", e.to_string()))?;
+        bootwrite::keep(&plan, &run.path().join(PENDING_DIR)).map_err(|e| fail("prepare", "backup", e.to_string()))?;
+    }
     let serial = format!("{serial:08x}");
     let outcome = crate::elevate::run_elevated(&helper, run.path(), &["add-bootloader", &ipod.disk, &serial], hwnd);
     if matches!(outcome, crate::elevate::Outcome::Cancelled) {
@@ -138,6 +165,17 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
         }
     };
     cx.details.push(("Helper".into(), format!("{} {:?} {:?}", w.outcome, w.detail, report.as_ref().and_then(|r| r.refused.clone()))));
+    // the pending backup first: its new status, kept with the app's backups
+    if let (Some(dir), Some(s)) = (pending, report.as_ref().and_then(|r| r.settled.clone())) {
+        cx.details.push(("Recovery".into(), format!("{}: {} {:?}", dir.display(), s.outcome, s.detail)));
+        if let Some(status) = &s.status {
+            bootwrite::set_status(dir, status)
+                .map_err(|e| fail("prepare", "backup", format!("couldn't set {}'s status to {status}: {e}", dir.display())))?;
+        }
+        if s.outcome == "put_back_failed" {
+            return Err(fail_continue("prepare", "restore_failed", s.detail.unwrap_or_default(), false));
+        }
+    }
     if let Some(plan) = &w.plan {
         let status = match w.outcome.as_str() {
             "written" => "done",
@@ -164,7 +202,8 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
     }
     let detail = w.detail.clone().unwrap_or_default();
     match w.outcome.as_str() {
-        "written" => Ok(()),
+        "written" => Ok(true),
+        "kept" => Ok(false),
         "rolled_back" => Err(fail_continue("prepare", "rolled_back", detail, false)),
         "restore_failed" => Err(fail_continue("prepare", "restore_failed", detail, false)),
         "refused" => Err(fail("prepare", "prepare_refused", detail)),
@@ -216,22 +255,29 @@ pub(crate) fn check_and_prepare(
         };
         cx.details.push(("Disk check".into(), format!("{summary:?}")));
         let unusual = summary.direct_error.is_some();
+        // the files must be for the disk's model before anything is written
+        if let Some(m) = summary.model_number.and_then(|n| Model::from_fw_model(n as u32)) {
+            if m != files.model {
+                return Err(Stop::WrongModel(m));
+            }
+        }
+        let pending = pending_for(data, ipod.volume_serial);
         match summary.readiness() {
-            Some(Readiness::Ready) if !unusual => {
+            Some(Readiness::Ready) if !unusual && pending.is_none() => {
                 cx.step("ipod", "done", None);
                 Ok(false)
             }
-            Some(Readiness::NeedsBootloader) if !unusual => {
+            Some(Readiness::Ready | Readiness::NeedsBootloader) if !unusual => {
                 cx.step("ipod", "done", None);
                 cx.step("prepare", "now", None);
-                // the helper writes the bootloader built into it
-                let _ = files;
+                // the helper settles a cut write first, then writes the
+                // bootloader built into it for the disk's model, if needed
                 let serial = ipod
                     .volume_serial
                     .ok_or_else(|| fail("prepare", "prepare_refused", "Windows gave no serial number for the iPod's volume"))?;
-                by_helper(cx, ipod, serial, data, cache, hwnd)?;
+                let written = by_helper(cx, ipod, serial, data, cache, hwnd, pending.as_deref())?;
                 cx.step("prepare", "done", None);
-                Ok(true)
+                Ok(written)
             }
             other => Err(readiness_stop(other, summary.direct_error.or(summary.patcher_error))),
         }
@@ -240,7 +286,8 @@ pub(crate) fn check_and_prepare(
 
 fn readiness_stop(r: Option<Readiness>, why: Option<String>) -> Stop {
     match r {
-        Some(Readiness::NotVideo) => fail("ipod", "not_video", "not an iPod Video"),
+        Some(Readiness::NotSupported) => fail("ipod", "not_supported", "neither an iPod Video nor an iPod photo"),
+        Some(Readiness::OldFirmware { has, needs }) => Stop::OldFirmware { has, needs },
         Some(Readiness::MacFormatted) => fail("ipod", "mac_formatted", "macpod"),
         Some(Readiness::Unusual) => fail("ipod", "check_unknown", "the firmware directory isn't laid out as ipodpatcher expects"),
         _ => fail_continue("ipod", "check_unknown", why.unwrap_or_default(), false),
@@ -375,7 +422,13 @@ mod mac {
         if recover(cx, &mut s, &mut rd, &ipod.disk, data, after_fda)? {
             (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;
         }
-        cx.details.push(("Disk check".into(), format!("via {:?}: {:?}", rd.via, info.bootloader)));
+        cx.details.push(("Disk check".into(), format!("via {:?}: {:?} {:?}", rd.via, info.model, info.bootloader)));
+        // the files must be for the disk's model before anything is written
+        if let Some(m) = info.model {
+            if m != files.model {
+                return Err(Stop::WrongModel(m));
+            }
+        }
         match rw_core::diskinfo::readiness(&info) {
             Readiness::Ready => {
                 cx.step("ipod", "done", None);
@@ -394,7 +447,7 @@ mod mac {
         // plan and backup, through the read-only descriptor
         let boot = boot_file(files)?;
         let (sector, bytes) = (rd.sector, rd.bytes);
-        let plan = bootwrite::plan(&mut rd, sector, bytes, &boot, bootwrite::Policy::FirstInstallOnly).map_err(plan_stop)?;
+        let plan = bootwrite::plan(&mut rd, sector, bytes, &boot, bootwrite::Policy::Replaceable).map_err(plan_stop)?;
         drop(rd);
         let dir = backups(data).join(rw_core::install::stamp());
         let kept = bootwrite::keep(&plan, &dir).map_err(|e| fail("prepare", "backup", e.to_string()))?;
@@ -450,7 +503,7 @@ mod mac {
                     .ok_or_else(|| fail("prepare", "prepare_refused", "no volume serial in the plan"))?;
                 wait_for_volume(&ipod.disk)?;
                 unmount(&ipod.disk)?;
-                let r = by_helper(cx, ipod, serial, data, cache, 0);
+                let r = by_helper(cx, ipod, serial, data, cache, 0, None);
                 let _ = mount_disk(&ipod.disk);
                 r?;
             }

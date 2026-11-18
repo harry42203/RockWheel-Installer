@@ -32,6 +32,9 @@ I18N.args({
   "version",
   "latest"
  ],
+ "offers.no_build": [
+  "version"
+ ],
  "offers.finish": [
   "to"
  ],
@@ -74,6 +77,12 @@ I18N.args({
  "run.files.now": [
   "version"
  ],
+ "run.ipod.doneNote": [
+  "model"
+ ],
+ "run.ipod.doneNoteFirst": [
+  "model"
+ ],
  "run.copy": [
   "version"
  ],
@@ -88,14 +97,14 @@ I18N.args({
  "done.head": [
   "version"
  ],
- "done.busy": [
-  "by"
- ],
  "done.next": [
   "version"
  ],
  "done.rewritten": [
   "n"
+ ],
+ "done.firstNote": [
+  "model"
  ],
  "errors.no_room.head": [
   "@"
@@ -180,5 +189,15 @@ I18N.args({
  ],
  "lastfm.moveFailed": [
   "error"
+ ],
+ "eject.busy": [
+  "by",
+  "pid"
+ ],
+ "eject.failed": [
+  "error"
+ ],
+ "errors.old_firmware.text": [
+  "@"
  ]
 });

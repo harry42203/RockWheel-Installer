@@ -1,6 +1,7 @@
 //! rw-core: the RockWheel Installer's engine, with no window dependencies.
 //!
-//! - What is connected and what is on it: [`discover`], [`state`].
+//! - What is connected and what is on it: [`discover`], [`state`]; which of
+//!   the two iPods RockWheel runs on it is: [`model`].
 //! - The latest release and its files: [`release`], [`source`].
 //! - What the iPod's disk holds, read without writing: [`fwpart`], [`diskinfo`]
 //!   ([`authopen`] on a Mac), [`patcher`] and [`inspect`] for the helper.
@@ -28,6 +29,7 @@ pub mod fwpart;
 pub mod inspect;
 pub mod install;
 pub mod itunesdb;
+pub mod model;
 #[cfg(target_os = "macos")]
 pub mod mac_volume;
 pub mod patcher;

@@ -1,14 +1,14 @@
 //! What the iPod's disk says about itself, read in the app's own process from
-//! a disk opened read-only (through authopen on a Mac): the partition table,
-//! the firmware partition's image directory, the model, and the bootloader's
-//! bytes, named by their hash. A few sectors and the bootloader (about 52 KB).
+//! a disk opened read-only (through authopen on a Mac), or by the helper:
+//! the partition table, the firmware partition's image directory, the model,
+//! and the bootloader's bytes, named by their hash. A few sectors and the
+//! bootloader (about 50 KB).
 
-use crate::bootloaders;
+use crate::bootloaders::{self, Role};
 use crate::fwpart::{read_layout, Gap, Layout, LayoutError, Scheme, SectorRead};
+use crate::model::Model;
 use serde::Serialize;
 
-/// `getmodel`'s number for the iPod Video, 5th and 5.5th generation
-pub const MODEL_VIDEO: u32 = 0xb0;
 /// No bootloader of this installer's era is anywhere near this
 const MAX_BOOTLOADER: u32 = 1 << 20;
 
@@ -31,7 +31,15 @@ pub struct DiskInfo {
     pub scheme: Scheme,
     /// `vers >> 8` of the OSOS image, as `getmodel` reads it
     pub model_number: u32,
-    pub is_video: bool,
+    /// The iPod RockWheel runs on that number names (0xb0 the Video, 0x60
+    /// the photo), if any
+    pub model: Option<Model>,
+    /// OSOS's `vers`, and Apple's firmware version it means, where known
+    pub osos_vers: u32,
+    pub apple_software: Option<String>,
+    /// OSOS's stored checksum against the sum of its bytes: equal on Apple's
+    /// own images and after ipodpatcher; a write needs it equal
+    pub osos_checksum: Option<OsosChecksum>,
     pub fw_partition_bytes: u64,
     /// ipodpatcher takes image 0 for OSOS (`ipod_has_bootloader`,
     /// `add_bootloader`); an iPod Video has it there
@@ -80,7 +88,23 @@ fn read_span(r: &mut impl SectorRead, sector: u32, offset: u64, len: usize) -> R
     Ok(buf[at..at + len].to_vec())
 }
 
-fn bootloader_of(r: &mut impl SectorRead, l: &Layout) -> Result<Bootloader, InfoError> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct OsosChecksum {
+    pub stored: u32,
+    pub sum: u32,
+    pub matches: bool,
+}
+
+/// OSOS's checksum against its bytes (5 to 7.5 MB read)
+pub fn osos_checksum(r: &mut impl SectorRead, l: &Layout) -> Result<OsosChecksum, InfoError> {
+    let o = l.osos();
+    let bytes = read_span(r, l.sector_size, l.fw_offset + o.dev_offset as u64, o.len as usize)?;
+    let sum = bytes.iter().fold(0u32, |s, &b| s.wrapping_add(b as u32));
+    Ok(OsosChecksum { stored: o.chksum, sum, matches: sum == o.chksum })
+}
+
+/// The bootloader in OSOS, named by its hash
+pub fn bootloader_of(r: &mut impl SectorRead, l: &Layout) -> Result<Bootloader, InfoError> {
     let o = l.osos();
     if o.entry_offset == 0 {
         return Ok(Bootloader::None);
@@ -100,6 +124,12 @@ fn bootloader_of(r: &mut impl SectorRead, l: &Layout) -> Result<Bootloader, Info
 
 /// Everything above from a disk; `disk_bytes` from the device, if known
 pub fn read(r: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>) -> Result<DiskInfo, InfoError> {
+    read_with(r, sector, disk_bytes, true)
+}
+
+/// As [`read`]; `checksum`: OSOS's checksum against its bytes too (5 to
+/// 7.5 MB more to read: the writer's own check after a write leaves it out)
+pub fn read_with(r: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>, checksum: bool) -> Result<DiskInfo, InfoError> {
     let l = read_layout(r, sector).map_err(InfoError::Layout)?;
     let gap = l.gap();
     let bootloader = bootloader_of(r, &l)?;
@@ -107,7 +137,12 @@ pub fn read(r: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>) -> Re
         sector_size: sector,
         scheme: l.scheme,
         model_number: gap.model_number,
-        is_video: gap.model_number == MODEL_VIDEO,
+        model: Model::from_fw_model(gap.model_number),
+        osos_vers: l.osos().vers,
+        apple_software: Model::from_fw_model(gap.model_number)
+            .and_then(|m| m.apple_version(l.osos().vers))
+            .map(str::to_string),
+        osos_checksum: if checksum { osos_checksum(r, &l).ok() } else { None },
         fw_partition_bytes: l.fw_size,
         osos_index: l.osos_index,
         gap,
@@ -120,28 +155,61 @@ pub fn read(r: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>) -> Re
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Readiness {
-    /// A Video, FAT32, with a bootloader: an update copies files only
+    /// A Video or a photo, FAT32, with a bootloader it keeps: an update
+    /// copies files only
     Ready,
-    /// A Video, FAT32, no bootloader: a first install writes it first
+    /// A Video or a photo, FAT32, with no bootloader, or one the app's table
+    /// replaces (the photo's v4.0): a first install writes it first
     NeedsBootloader,
-    NotVideo,
+    /// As NeedsBootloader, but on Apple's firmware older than its last for
+    /// this iPod (the photo's 1.0), where RockWheel's bootloader doesn't
+    /// start: nothing is written until Apple's Update. `has`: its version,
+    /// or OSOS's vers when unknown
+    OldFirmware { has: String, needs: String },
+    /// Neither a Video nor a photo
+    NotSupported,
     MacFormatted,
     /// A directory laid out otherwise than ipodpatcher expects: nothing is
     /// written to it
     Unusual,
 }
 
+/// A bootloader of these bytes is one the table replaces on `model`
+pub fn is_replaced(model: Model, sha256: &str) -> bool {
+    bootloaders::by_payload_hash(sha256).is_some_and(|k| k.model == model && k.role == Role::Replaced)
+}
+
 pub fn readiness(i: &DiskInfo) -> Readiness {
-    if !i.is_video {
-        Readiness::NotVideo
-    } else if i.scheme == Scheme::Apple {
+    let Some(model) = i.model else {
+        return Readiness::NotSupported;
+    };
+    if i.scheme == Scheme::Apple {
         Readiness::MacFormatted
     } else if i.osos_index != 0 {
         Readiness::Unusual
-    } else if i.bootloader == Bootloader::None {
-        Readiness::NeedsBootloader
     } else {
-        Readiness::Ready
+        let needs = match &i.bootloader {
+            Bootloader::None => true,
+            Bootloader::Installed { sha256, .. } => is_replaced(model, sha256),
+        };
+        if !needs {
+            Readiness::Ready
+        } else {
+            to_write(model, i.osos_vers, i.osos_checksum.map(|c| c.matches))
+        }
+    }
+}
+
+/// What a disk that needs a bootloader may do: Apple's last firmware, and
+/// OSOS's checksum its bytes' (when it was read)
+pub fn to_write(model: Model, osos_vers: u32, checksum_ok: Option<bool>) -> Readiness {
+    if !model.has_latest_apple(osos_vers) {
+        let has = model.apple_version(osos_vers).map(str::to_string).unwrap_or_else(|| format!("{osos_vers:#06x}"));
+        Readiness::OldFirmware { has, needs: model.latest_apple().1.to_string() }
+    } else if checksum_ok == Some(false) {
+        Readiness::Unusual
+    } else {
+        Readiness::NeedsBootloader
     }
 }
 
@@ -168,7 +236,7 @@ mod tests {
         let img = with_bootloader(&boot);
         let mut r: &[u8] = &img.data;
         let i = read(&mut r, 512, Some(img.data.len() as u64)).unwrap();
-        assert!(i.is_video);
+        assert_eq!(i.model, Some(Model::Video));
         assert_eq!(i.kind(), "winpod");
         match &i.bootloader {
             Bootloader::Installed { bytes, sha256, known } => {
@@ -194,7 +262,7 @@ mod tests {
         e[0].vers = 0x62 << 8;
         let img = synth::winpod(512, 63, 160587, &e);
         let mut r: &[u8] = &img.data;
-        assert_eq!(readiness(&read(&mut r, 512, None).unwrap()), Readiness::NotVideo);
+        assert_eq!(readiness(&read(&mut r, 512, None).unwrap()), Readiness::NotSupported);
 
         // entryOffset past the image's length
         let mut e = synth::video_entries(0x100, 0);
@@ -207,5 +275,24 @@ mod tests {
         let img = with_bootloader(&[1u8; 4000]);
         let mut r: &[u8] = &img.data[..img.data.len() - 4000];
         assert!(matches!(read(&mut r, 512, None), Err(InfoError::Layout(LayoutError::Read(_)))));
+    }
+
+    /// The photo: model 0x60; its upstream v4.0 is replaced, an earlier
+    /// RockWheel bootloader or a stranger's is kept
+    #[test]
+    fn the_photo_and_what_it_keeps() {
+        use crate::bootwrite::testimg::{bootloader, build, Layout};
+        let mut r = crate::bootwrite::MemDisk(build(&Layout::photo_stock(), None, 1));
+        let i = read(&mut r, 512, None).unwrap();
+        assert_eq!((i.model, i.model_number), (Some(Model::Photo), 0x60));
+        assert_eq!(readiness(&i), Readiness::NeedsBootloader);
+        for (len, seed, want) in [(49_988, 400, Readiness::NeedsBootloader), (56_232, 401, Readiness::Ready), (56_488, 402, Readiness::Ready), (50_000, 9, Readiness::Ready)] {
+            let l = Layout::photo(0x523600 + len as u32, 0x523600, 0x534000);
+            let mut r = crate::bootwrite::MemDisk(build(&l, Some(&bootloader(len, seed)), 2));
+            assert_eq!(readiness(&read(&mut r, 512, None).unwrap()), want, "{seed}");
+        }
+        // the Video's table entry isn't the photo's to replace
+        assert!(!is_replaced(Model::Video, "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940"));
+        assert!(is_replaced(Model::Photo, "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940"));
     }
 }

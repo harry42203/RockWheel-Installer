@@ -5,7 +5,6 @@ I18N.add("nn", {
  "checkButton": "Sjekk iPod",
  "checking": "Sjekkar …",
  "fromFolder": "Installer frå ei mappe …",
- "optionsLink": "Val …",
  "footChecks": "Ser etter nye versjonar når han blir opna",
  "about": "Om",
  "download": "Nedlasting på {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("nn", {
   "development_build": "Ein utviklarversjon: det blir ikkje tilbode nokon versjon for han av seg sjølv.",
   "unknown_version": "RockWheel, men versjonen kan ikkje lesast.",
   "no_release": "",
-  "not_supported": "Denne iPod-en er ikkje støtta: RockWheel køyrer berre på iPod Video (5. og 5,5. generasjon).",
+  "not_supported": "Denne iPod-en er ikkje støtta: RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo.",
+  "no_build": "Den nyaste versjonen, {version}, har ikkje RockWheel for denne iPod-en.",
   "finish": "Oppdateringa til {to} vart ikkje fullført. Til ho blir det, startar iPod-en den førre versjonen."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("nn", {
   "refused": "Avvist"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Ein annan iPod (modell {number})",
  "formatWin": "Windows (FAT32), «winpod»",
  "formatMac": "Mac (HFS+), «macpod»",
@@ -131,8 +132,8 @@ I18N.add("nn", {
     "windows": "Windows ber om løyve"
    },
    "done": "iPod sjekka",
-   "doneNote": "iPod Video, klar for oppdateringa",
-   "doneNoteFirst": "iPod Video, klar for RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, klar for oppdateringa} other {iPod Video, klar for oppdateringa}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, klar for RockWheel} other {iPod Video, klar for RockWheel}}"
   },
   "prepare": {
    "now": "Gjer iPod-en klar til å starte RockWheel",
@@ -160,14 +161,6 @@ I18N.add("nn", {
    "mac": "iPod-en er mata ut.",
    "windows": "iPod-en er trygt fjerna."
   },
-  "busy": {
-   "mac": "{by, select, none {iPod-en kunne ikkje matast ut. Mat han ut i Finder før du koplar han frå.} other {iPod-en kunne ikkje matast ut: {by} brukar han. Mat han ut i Finder før du koplar han frå.}}",
-   "windows": "{by, select, none {iPod-en kunne ikkje fjernast trygt. Fjern han i Filutforskar før du koplar han frå.} other {iPod-en kunne ikkje fjernast trygt: {by} brukar han. Fjern han i Filutforskar før du koplar han frå.}}"
-  },
-  "notEjected": {
-   "mac": "Mat ut iPod-en i Finder før du koplar han frå.",
-   "windows": "Fjern iPod-en trygt i Filutforskar før du koplar han frå."
-  },
   "next": "Kople frå iPod-en. Han startar sjølv på nytt med {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("nn", {
     "Kople han frå. Biblioteket blir lasta inn medan framdriftslinja går."
    ]
   },
-  "firstNote": "Vil du heller starte den originale fastvara, til dømes for video, slår du på Hold-brytaren medan han startar.",
+  "firstNote": "{model, select, photo {Vil du heller starte den originale fastvara, slår du på Hold-brytaren medan han startar.} other {Vil du heller starte den originale fastvara, til dømes for video, slår du på Hold-brytaren medan han startar.}}",
   "rewritten": "{n, plural, one {# fil vart skriven to gonger: den første kopien las ikkje likt tilbake.} other {# filer vart skrivne to gonger: den første kopien las ikkje likt tilbake.}}",
   "gamesMissing": "Desse filene har ikkje ekstraspela, så spela vart latne vere som dei var.",
   "button": "Ferdig"
@@ -207,12 +200,16 @@ I18N.add("nn", {
    "text": "Oppstartslastaren til versjonen er ikkje ein denne appen kjenner. Ingenting vart kopiert."
   },
   "missing": {
-   "head": "rockbox.zip er ikkje i den mappa",
+   "head": "Den mappa har ikkje RockWheel for denne iPod-en",
    "text": "Vel ei versjonsmappe for RockWheel, eller ei byggjemappe med rockbox.zip i."
+  },
+  "no_build": {
+   "head": "Denne versjonen har ikkje RockWheel for denne iPod-en",
+   "text": "Installer frå ei mappe med RockWheel for denne iPod-en, eller vent på ein versjon som har det. Ingenting vart endra."
   },
   "archive": {
    "head": "Filene kan ikkje lesast",
-   "text": "rockbox.zip er skadd eller er ikkje RockWheel for iPod Video. Ingenting vart kopiert."
+   "text": "Fastvarearkivet er skadd eller er ikkje RockWheel for denne iPod-en. Ingenting vart kopiert."
   },
   "files": {
    "head": "Filene kan ikkje lesast",
@@ -242,11 +239,18 @@ I18N.add("nn", {
   },
   "other_model": {
    "head": "Denne iPod-en har fastvare for ein annan spelar",
-   "text": "RockWheel køyrer berre på iPod Video (5. og 5,5. generasjon)."
+   "text": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo."
   },
-  "not_video": {
-   "head": "Dette er ikkje ein iPod Video",
-   "text": "RockWheel køyrer berre på iPod Video (5. og 5,5. generasjon). Ingenting vart endra."
+  "not_supported": {
+   "head": "Denne iPod-en er ikkje støtta",
+   "text": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo. Ingenting vart endra."
+  },
+  "old_firmware": {
+   "head": "Denne iPod-en treng først den nyaste programvara frå Apple",
+   "text": {
+    "mac": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i Finder og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra.",
+    "windows": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i iTunes og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra."
+   }
   },
   "unreadable": {
    "head": "iPod-en kan ikkje lesast",
@@ -258,7 +262,7 @@ I18N.add("nn", {
   },
   "no_bootloader_file": {
    "head": "Desse filene kan ikkje klargjere ein ny iPod",
-   "text": "Ein første installasjon treng bootloader-ipodvideo.ipod frå versjonen. Vel ei versjonsmappe, eller installer den nyaste versjonen. Ingenting vart endra."
+   "text": "Ein første installasjon treng oppstartslastaren frå versjonen for denne iPod-en. Vel ei versjonsmappe, eller installer den nyaste versjonen. Ingenting vart endra."
   },
   "no_room_bootloader": {
    "head": "Fastvara til iPod-en har ikkje plass til oppstarten av RockWheel",
@@ -282,10 +286,7 @@ I18N.add("nn", {
   },
   "restore_failed": {
    "head": "iPod-en vart ståande halvvegs klargjort",
-   "text": {
-    "mac": "RockWheel har teke vare på det han endra, på denne datamaskina. Kople til iPod-en att, og trykk på Hald fram: han fullfører eller angrar endringa først. Viss iPod-en ikkje startar i mellomtida, verkar diskmodusen framleis: hald inne midtknappen og Play medan han startar på nytt.",
-    "windows": "Kople til iPod-en att, og trykk på Hald fram: RockWheel klargjer han på nytt frå starten. Viss iPod-en ikkje startar i mellomtida, verkar diskmodusen framleis: hald inne midtknappen og Play medan han startar på nytt."
-   }
+   "text": "RockWheel har teke vare på det han endra, på denne datamaskina. Kople til iPod-en att, og trykk på Hald fram: han fullfører eller angrar endringa først. Viss iPod-en ikkje startar i mellomtida, verkar diskmodusen framleis: hald inne midtknappen og Play medan han startar på nytt."
   },
   "backup_copy": {
    "head": "RockWheel kunne ikkje ta vare på tryggingskopien sin",
@@ -362,13 +363,13 @@ I18N.add("nn", {
  },
  "options": {
   "head": "Val",
-  "done": "Ferdig",
   "games": {
    "title": "Ekstraspel",
    "text": "Åtte spel frå Rockbox i Ekstra › Spel, haldne oppdaterte med kvar oppdatering.",
    "pendingOn": "Ekstraspela blir lagde til når du installerer eller oppdaterer.",
    "pendingOff": "Ekstraspela blir fjerna når du installerer eller oppdaterer.",
-   "noIpod": "Kople til iPod-en for å velje."
+   "noIpod": "Kople til iPod-en for å velje.",
+   "noGames": "Den nyaste versjonen har ingen ekstraspel for denne iPod-en."
   },
   "folders": {
    "title": "Spelelistemapper",
@@ -576,5 +577,31 @@ I18N.add("nn", {
   "menu_minimize": "Minimer",
   "menu_zoom": "Zoom",
   "menu_help": "Hjelp"
+ },
+ "eject": {
+  "button": "Mat ut iPod",
+  "label": "Mat ut iPod-en",
+  "ejecting": {
+   "mac": "Matar ut…",
+   "windows": "Fjernar trygt…"
+  },
+  "head": {
+   "mac": "iPod-en er mata ut",
+   "windows": "iPod-en er trygt fjerna"
+  },
+  "text": "Du kan kople han frå no. RockWheel oppdaterer biblioteket sitt når han startar, medan framdriftslinja går.",
+  "textPlain": "Du kan kople han frå no.",
+  "busy": {
+   "mac": "{pid, select, none {{by} brukar iPod-en, så han vart ikkje mata ut. Avslutt programmet, eller vent litt, og prøv igjen.} other {{by} (PID {pid}) brukar iPod-en, så han vart ikkje mata ut. Avslutt programmet, eller vent litt, og prøv igjen.}}",
+   "windows": "{pid, select, none {{by} brukar iPod-en, så han vart ikkje fjerna trygt. Avslutt programmet, eller vent litt, og prøv igjen.} other {{by} (PID {pid}) brukar iPod-en, så han vart ikkje fjerna trygt. Avslutt programmet, eller vent litt, og prøv igjen.}}"
+  },
+  "busyUnknown": {
+   "mac": "Noko brukar iPod-en, så han vart ikkje mata ut. Lukk alle vindauge på iPod-en, vent litt, og prøv igjen.",
+   "windows": "Noko brukar iPod-en, så han vart ikkje fjerna trygt. Lukk alle vindauge på iPod-en, vent litt, og prøv igjen."
+  },
+  "failed": {
+   "mac": "iPod-en kunne ikkje matast ut: {error}",
+   "windows": "iPod-en kunne ikkje fjernast trygt: {error}"
+  }
  }
 });

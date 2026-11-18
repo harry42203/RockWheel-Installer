@@ -5,7 +5,6 @@ I18N.add("lt", {
  "checkButton": "Tikrinti iPod",
  "checking": "Tikrinama…",
  "fromFolder": "Įdiegti iš aplanko…",
- "optionsLink": "Parinktys…",
  "footChecks": "Atidarant ieško naujų versijų",
  "about": "Apie",
  "download": "Atsisiuntimas {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("lt", {
   "development_build": "Kūrimo versija: jai pačiai savaime nesiūloma jokia versija.",
   "unknown_version": "RockWheel, bet jo versijos nepavyksta nuskaityti.",
   "no_release": "",
-  "not_supported": "Šis iPod nepalaikomas: RockWheel veikia tik iPod Video (5 ir 5,5 kartos).",
+  "not_supported": "Šis iPod nepalaikomas: RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo.",
+  "no_build": "Naujausioje versijoje {version} nėra RockWheel, skirtos šiam iPod.",
   "finish": "Atnaujinimas į {to} nebaigtas. Iki tol iPod paleidžia ankstesnę savo versiją."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("lt", {
   "refused": "Atsisakyta"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Kitas iPod (modelis {number})",
  "formatWin": "Windows (FAT32), „winpod“",
  "formatMac": "Mac (HFS+), „macpod“",
@@ -131,8 +132,8 @@ I18N.add("lt", {
     "windows": "„Windows“ prašo leidimo"
    },
    "done": "iPod patikrintas",
-   "doneNote": "iPod Video, paruoštas atnaujinimui",
-   "doneNoteFirst": "iPod Video, paruoštas RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, paruoštas atnaujinimui} other {iPod Video, paruoštas atnaujinimui}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, paruoštas RockWheel} other {iPod Video, paruoštas RockWheel}}"
   },
   "prepare": {
    "now": "iPod ruošiamas paleisti RockWheel",
@@ -160,14 +161,6 @@ I18N.add("lt", {
    "mac": "iPod išstumtas.",
    "windows": "iPod saugiai pašalintas."
   },
-  "busy": {
-   "mac": "{by, select, none {iPod nepavyko išstumti. Išstumkite jį programoje Finder prieš atjungdami.} other {iPod nepavyko išstumti: jį naudoja {by}. Išstumkite jį programoje Finder prieš atjungdami.}}",
-   "windows": "{by, select, none {iPod nepavyko saugiai pašalinti. Pašalinkite jį failų naršyklėje prieš atjungdami.} other {iPod nepavyko saugiai pašalinti: jį naudoja {by}. Pašalinkite jį failų naršyklėje prieš atjungdami.}}"
-  },
-  "notEjected": {
-   "mac": "Išstumkite iPod programoje Finder prieš atjungdami.",
-   "windows": "Saugiai pašalinkite iPod failų naršyklėje prieš atjungdami."
-  },
   "next": "Atjunkite iPod. Jis pats persikraus su {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("lt", {
     "Atjunkite jį. Biblioteka įkeliama, kol slenka eigos juosta."
    ]
   },
-  "firstNote": "Jei vietoj to norite paleisti originalią programinę įrangą, pavyzdžiui, vaizdo įrašams, paleidimo metu įjunkite jungiklį Hold.",
+  "firstNote": "{model, select, photo {Jei vietoj to norite paleisti originalią programinę įrangą, paleidimo metu įjunkite jungiklį Hold.} other {Jei vietoj to norite paleisti originalią programinę įrangą, pavyzdžiui, vaizdo įrašams, paleidimo metu įjunkite jungiklį Hold.}}",
   "rewritten": "{n, plural, one {# failas įrašytas du kartus: pirmoji kopija nenusiskaitė taip pat.} few {# failai įrašyti du kartus: pirmoji kopija nenusiskaitė taip pat.} many {# failo įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.} other {# failų įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.}}",
   "gamesMissing": "Šiuose failuose nėra papildomų žaidimų, todėl žaidimai liko tokie, kokie buvo.",
   "button": "Atlikta"
@@ -207,12 +200,16 @@ I18N.add("lt", {
    "text": "Versijos paleidyklė nėra iš tų, kurias žino ši programa. Niekas nenukopijuota."
   },
   "missing": {
-   "head": "Tame aplanke nėra rockbox.zip",
+   "head": "Tame aplanke nėra RockWheel, skirtos šiam iPod",
    "text": "Pasirinkite RockWheel versijos aplanką arba kompiliavimo aplanką su rockbox.zip."
+  },
+  "no_build": {
+   "head": "Šioje versijoje nėra RockWheel, skirtos šiam iPod",
+   "text": "Įdiekite iš aplanko su RockWheel, skirta šiam iPod, arba palaukite versijos, kurioje ji yra. Niekas nepakeista."
   },
   "archive": {
    "head": "Failų negalima nuskaityti",
-   "text": "rockbox.zip sugadintas arba nėra RockWheel, skirta iPod Video. Niekas nenukopijuota."
+   "text": "Programinės įrangos archyvas sugadintas arba nėra RockWheel, skirta šiam iPod. Niekas nenukopijuota."
   },
   "files": {
    "head": "Failų negalima nuskaityti",
@@ -242,11 +239,18 @@ I18N.add("lt", {
   },
   "other_model": {
    "head": "Šiame iPod yra programinė įranga kitam grotuvui",
-   "text": "RockWheel veikia tik iPod Video (5 ir 5,5 kartos)."
+   "text": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo."
   },
-  "not_video": {
-   "head": "Tai ne iPod Video",
-   "text": "RockWheel veikia tik iPod Video (5 ir 5,5 kartos). Niekas nepakeista."
+  "not_supported": {
+   "head": "Šis iPod nepalaikomas",
+   "text": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo. Niekas nepakeista."
+  },
+  "old_firmware": {
+   "head": "Šiam iPod pirmiausia reikia naujausios Apple programinės įrangos",
+   "text": {
+    "mac": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. Finder pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista.",
+    "windows": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. iTunes pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista."
+   }
   },
   "unreadable": {
    "head": "iPod negalima nuskaityti",
@@ -258,7 +262,7 @@ I18N.add("lt", {
   },
   "no_bootloader_file": {
    "head": "Šiais failais negalima paruošti naujo iPod",
-   "text": "Pirmam įdiegimui reikia versijos failo bootloader-ipodvideo.ipod. Pasirinkite versijos aplanką arba įdiekite naujausią versiją. Niekas nepakeista."
+   "text": "Pirmam įdiegimui reikia versijos paleidyklės, skirtos šiam iPod. Pasirinkite versijos aplanką arba įdiekite naujausią versiją. Niekas nepakeista."
   },
   "no_room_bootloader": {
    "head": "iPod programinėje įrangoje nėra vietos RockWheel paleidimui",
@@ -282,10 +286,7 @@ I18N.add("lt", {
   },
   "restore_failed": {
    "head": "iPod liko pusiau paruoštas",
-   "text": {
-    "mac": "RockWheel šiame kompiuteryje išsaugojo tai, ką pakeitė. Prijunkite iPod iš naujo ir paspauskite Tęsti: pirmiausia jis baigs arba atšauks pakeitimą. Jei iPod tuo metu nepasileidžia, jo disko režimas vis tiek veikia: persikrovimo metu laikykite paspaudę vidurinį mygtuką ir Play.",
-    "windows": "Prijunkite iPod iš naujo ir paspauskite Tęsti: RockWheel jį paruoš iš naujo nuo pradžių. Jei iPod tuo metu nepasileidžia, jo disko režimas vis tiek veikia: persikrovimo metu laikykite paspaudę vidurinį mygtuką ir Play."
-   }
+   "text": "RockWheel šiame kompiuteryje išsaugojo tai, ką pakeitė. Prijunkite iPod iš naujo ir paspauskite Tęsti: pirmiausia jis baigs arba atšauks pakeitimą. Jei iPod tuo metu nepasileidžia, jo disko režimas vis tiek veikia: persikrovimo metu laikykite paspaudę vidurinį mygtuką ir Play."
   },
   "backup_copy": {
    "head": "RockWheel nepavyko išsaugoti savo atsarginės kopijos",
@@ -362,13 +363,13 @@ I18N.add("lt", {
  },
  "options": {
   "head": "Parinktys",
-  "done": "Atlikta",
   "games": {
    "title": "Papildomi žaidimai",
    "text": "Aštuoni Rockbox žaidimai skiltyje Papildomai › Žaidimai, atnaujinami su kiekvienu atnaujinimu.",
    "pendingOn": "Papildomi žaidimai bus pridėti diegiant arba atnaujinant.",
    "pendingOff": "Papildomi žaidimai bus pašalinti diegiant arba atnaujinant.",
-   "noIpod": "Norėdami pasirinkti, prijunkite iPod."
+   "noIpod": "Norėdami pasirinkti, prijunkite iPod.",
+   "noGames": "Naujausioje versijoje nėra papildomų žaidimų šiam iPod."
   },
   "folders": {
    "title": "Grojaraščių aplankai",
@@ -576,5 +577,31 @@ I18N.add("lt", {
   "menu_minimize": "Sumažinti",
   "menu_zoom": "Mastelis",
   "menu_help": "Žinynas"
+ },
+ "eject": {
+  "button": "Išstumti iPod",
+  "label": "Išstumti iPod",
+  "ejecting": {
+   "mac": "Išstumiama…",
+   "windows": "Saugiai šalinama…"
+  },
+  "head": {
+   "mac": "iPod išstumtas",
+   "windows": "iPod saugiai pašalintas"
+  },
+  "text": "Dabar galite jį atjungti. RockWheel paleidžiamas atnaujina savo biblioteką, kol slenka eigos juosta.",
+  "textPlain": "Dabar galite jį atjungti.",
+  "busy": {
+   "mac": "{pid, select, none {iPod naudoja {by}, todėl jis nebuvo išstumtas. Uždarykite jį arba šiek tiek palaukite ir bandykite dar kartą.} other {iPod naudoja {by} (PID {pid}), todėl jis nebuvo išstumtas. Uždarykite jį arba šiek tiek palaukite ir bandykite dar kartą.}}",
+   "windows": "{pid, select, none {iPod naudoja {by}, todėl jis nebuvo saugiai pašalintas. Uždarykite jį arba šiek tiek palaukite ir bandykite dar kartą.} other {iPod naudoja {by} (PID {pid}), todėl jis nebuvo saugiai pašalintas. Uždarykite jį arba šiek tiek palaukite ir bandykite dar kartą.}}"
+  },
+  "busyUnknown": {
+   "mac": "Kažkas naudoja iPod, todėl jis nebuvo išstumtas. Uždarykite visus jo langus, šiek tiek palaukite ir bandykite dar kartą.",
+   "windows": "Kažkas naudoja iPod, todėl jis nebuvo saugiai pašalintas. Uždarykite visus jo langus, šiek tiek palaukite ir bandykite dar kartą."
+  },
+  "failed": {
+   "mac": "iPod nepavyko išstumti: {error}",
+   "windows": "iPod nepavyko saugiai pašalinti: {error}"
+  }
  }
 });

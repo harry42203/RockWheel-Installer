@@ -8,9 +8,14 @@
 //!   rw-core-cli read-image <file> [<sector size>]
 //!                                  partition table, image directory and
 //!                                  bootloader of a disk image file
-//!   rw-core-cli fetch <tag> [--cache <dir>]
-//!                                  a release's files by exact tag, checked and kept
+//!   rw-core-cli fetch <tag> [--photo] [--cache <dir>]
+//!                                  a release's files by exact tag, checked and
+//!                                  kept: the Video's, or with --photo the iPod
+//!                                  photo's
 //!   rw-core-cli plan    --volume <folder> (--tag <tag> | --from <folder or zip>) [--games keep|add|remove]
+//!                                  (the model is the folder's, as the app reads
+//!                                  it: its rockbox-info.txt or SysInfo; else the
+//!                                  Video)
 //!   rw-core-cli install --volume <folder> (--tag <tag> | --from <folder or zip>) [--games keep|add|remove]
 //!   rw-core-cli check   --volume <folder> (--tag <tag> | --from <folder or zip>)
 //!                                  plan shows the plan and the room check;
@@ -38,6 +43,7 @@
 //! mounted disk: the CLI refuses anything under /Volumes. Nothing here needs
 //! administrator rights.
 
+use rw_core::model::Model;
 use rw_core::archive::Archive;
 use rw_core::install::{self, GamesChoice, Job};
 use rw_core::source::{self, Files};
@@ -79,8 +85,10 @@ fn main() -> ExitCode {
             Ok(n) => read_image(Path::new(file), n),
             Err(_) => return usage(),
         },
-        ["fetch", tag] => fetch(tag, &default_cache()).map(|f| print_json(&f)),
-        ["fetch", tag, "--cache", dir] => fetch(tag, Path::new(dir)).map(|f| print_json(&f)),
+        ["fetch", tag] => fetch(tag, Model::Video, &default_cache()).map(|f| print_json(&f)),
+        ["fetch", tag, "--photo"] => fetch(tag, Model::Photo, &default_cache()).map(|f| print_json(&f)),
+        ["fetch", tag, "--cache", dir] => fetch(tag, Model::Video, Path::new(dir)).map(|f| print_json(&f)),
+        ["fetch", tag, "--photo", "--cache", dir] => fetch(tag, Model::Photo, Path::new(dir)).map(|f| print_json(&f)),
         ["mark", folder] => mark(Path::new(folder)),
         ["folders", answer, rest @ ..] => match folders_opts(rest) {
             Some((hex, volume)) => folders(Path::new(answer), hex, volume),
@@ -230,10 +238,10 @@ fn read_image(file: &Path, sector: u32) -> Result<(), String> {
     Ok(())
 }
 
-fn fetch(tag: &str, cache: &Path) -> Result<Files, String> {
+fn fetch(tag: &str, model: Model, cache: &Path) -> Result<Files, String> {
     let stop = AtomicBool::new(false);
     let mut shown = (String::new(), 0u64);
-    source::fetch_release(&source::Http, &release::GITHUB, tag, cache, &stop, &mut |p| {
+    source::fetch_release(&source::Http, &release::GITHUB, tag, model, cache, &stop, &mut |p| {
         let mb = p.done >> 23; // every 8 MB
         if (p.file.as_str(), mb) != (shown.0.as_str(), shown.1) || Some(p.done) == p.total {
             eprintln!("  {}: {} of {} MB", p.file, p.done >> 20, p.total.unwrap_or(0) >> 20);
@@ -325,13 +333,14 @@ fn folder_only(p: &Path) -> Result<(), String> {
 
 fn run(cmd: &str, o: &Opts) -> Result<(), String> {
     folder_only(&o.volume)?;
+    let model = rw_core::model::model_of(&o.volume).unwrap_or(Model::Video);
     let files = match (&o.tag, &o.from) {
-        (Some(tag), None) => fetch(tag, &default_cache())?,
-        (None, Some(from)) => source::from_folder(from).map_err(|e| format!("{e} [{}]", e.code()))?,
+        (Some(tag), None) => fetch(tag, model, &default_cache())?,
+        (None, Some(from)) => source::from_folder(from, model).map_err(|e| format!("{e} [{}]", e.code()))?,
         _ => unreachable!("Opts::parse"),
     };
-    eprintln!("Files: {} ({}), version {}", files.firmware.display(), files.firmware_sha256, files.version_text());
-    let mut fw = Archive::open_firmware(&files.firmware).map_err(|e| e.to_string())?;
+    eprintln!("Files for the {model:?}: {} ({}), version {}", files.firmware.display(), files.firmware_sha256, files.version_text());
+    let mut fw = Archive::open_firmware(&files.firmware, model).map_err(|e| e.to_string())?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| e.to_string())?;
     let mut vol = DirVolume::new(&o.volume);
     let plan = install::plan(&vol, &fw, games.as_ref(), o.games).map_err(|e| e.to_string())?;

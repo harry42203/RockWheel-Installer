@@ -5,7 +5,6 @@ I18N.add("eo", {
  "checkButton": "Kontroli iPod-on",
  "checking": "Kontrolante…",
  "fromFolder": "Instali el dosierujo…",
- "optionsLink": "Agordoj…",
  "footChecks": "Serĉas novajn versiojn, kiam ĝi malfermiĝas",
  "about": "Pri",
  "download": "Elŝuto de {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("eo", {
   "development_build": "Programista versio: neniu eldono estas proponata por ĝi per si mem.",
   "unknown_version": "RockWheel, sed ĝia versio ne legeblas.",
   "no_release": "",
-  "not_supported": "Ĉi tiu iPod ne estas subtenata: RockWheel funkcias nur ĉe iPod Video (5-a kaj 5,5-a generacioj).",
+  "not_supported": "Ĉi tiu iPod ne estas subtenata: RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo.",
+  "no_build": "La plej nova eldono, {version}, ne havas RockWheel por ĉi tiu iPod.",
   "finish": "La ĝisdatigo al {to} ne finiĝis. Ĝis ĝi finiĝos, la iPod startigas sian antaŭan version."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("eo", {
   "refused": "Rifuzita"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Alia iPod (modelo {number})",
  "formatWin": "Windows (FAT32), «winpod»",
  "formatMac": "Mac (HFS+), «macpod»",
@@ -131,8 +132,8 @@ I18N.add("eo", {
     "windows": "Windows petas vian permeson"
    },
    "done": "iPod kontrolita",
-   "doneNote": "iPod Video, preta por la ĝisdatigo",
-   "doneNoteFirst": "iPod Video, preta por RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, preta por la ĝisdatigo} other {iPod Video, preta por la ĝisdatigo}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, preta por RockWheel} other {iPod Video, preta por RockWheel}}"
   },
   "prepare": {
    "now": "Preparante la iPod-on por startigi RockWheel",
@@ -160,14 +161,6 @@ I18N.add("eo", {
    "mac": "La iPod estas elĵetita.",
    "windows": "La iPod estas sekure forigita."
   },
-  "busy": {
-   "mac": "{by, select, none {Ne eblis elĵeti la iPod-on. Elĵetu ĝin en Finder antaŭ ol malkonekti ĝin.} other {Ne eblis elĵeti la iPod-on: {by} uzas ĝin. Elĵetu ĝin en Finder antaŭ ol malkonekti ĝin.}}",
-   "windows": "{by, select, none {Ne eblis sekure forigi la iPod-on. Forigu ĝin el la Dosieresplorilo antaŭ ol malkonekti ĝin.} other {Ne eblis sekure forigi la iPod-on: {by} uzas ĝin. Forigu ĝin el la Dosieresplorilo antaŭ ol malkonekti ĝin.}}"
-  },
-  "notEjected": {
-   "mac": "Elĵetu la iPod-on en Finder antaŭ ol malkonekti ĝin.",
-   "windows": "Sekure forigu la iPod-on en la Dosieresplorilo antaŭ ol malkonekti ĝin."
-  },
   "next": "Malkonektu la iPod-on. Ĝi mem restartos en {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("eo", {
     "Malkonektu ĝin. La biblioteko ŝargiĝas, dum la progresbreto moviĝas."
    ]
   },
-  "firstNote": "Por anstataŭe startigi la originalan mikroprogramon, ekzemple por video, ŝaltu la ŝaltilon Hold dum ĝi startas.",
+  "firstNote": "{model, select, photo {Por anstataŭe startigi la originalan mikroprogramon, ŝaltu la ŝaltilon Hold dum ĝi startas.} other {Por anstataŭe startigi la originalan mikroprogramon, ekzemple por video, ŝaltu la ŝaltilon Hold dum ĝi startas.}}",
   "rewritten": "{n, plural, one {# dosiero estis skribita dufoje: la unua kopio ne relegiĝis same.} other {# dosieroj estis skribitaj dufoje: la unua kopio ne relegiĝis same.}}",
   "gamesMissing": "Ĉi tiuj dosieroj ne havas la kromajn ludojn, do la ludoj restis kiel ili estis.",
   "button": "Farite"
@@ -207,12 +200,16 @@ I18N.add("eo", {
    "text": "La startŝargilo de la eldono ne estas unu, kiun ĉi tiu aplikaĵo konas. Nenio estis kopiita."
   },
   "missing": {
-   "head": "rockbox.zip ne estas en tiu dosierujo",
+   "head": "Tiu dosierujo ne havas RockWheel por ĉi tiu iPod",
    "text": "Elektu dosierujon de eldono de RockWheel, aŭ konstruan dosierujon kun rockbox.zip en ĝi."
+  },
+  "no_build": {
+   "head": "Ĉi tiu eldono ne havas RockWheel por ĉi tiu iPod",
+   "text": "Instalu el dosierujo kun RockWheel por ĉi tiu iPod, aŭ atendu eldonon, kiu havas ĝin. Nenio ŝanĝiĝis."
   },
   "archive": {
    "head": "La dosieroj ne legeblas",
-   "text": "rockbox.zip estas difektita aŭ ne estas RockWheel por iPod Video. Nenio estis kopiita."
+   "text": "La arkivo de la mikroprogramo estas difektita aŭ ne estas RockWheel por ĉi tiu iPod. Nenio estis kopiita."
   },
   "files": {
    "head": "La dosieroj ne legeblas",
@@ -242,11 +239,18 @@ I18N.add("eo", {
   },
   "other_model": {
    "head": "Ĉi tiu iPod havas mikroprogramon por alia ludilo",
-   "text": "RockWheel funkcias nur ĉe iPod Video (5-a kaj 5,5-a generacioj)."
+   "text": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo."
   },
-  "not_video": {
-   "head": "Ĉi tio ne estas iPod Video",
-   "text": "RockWheel funkcias nur ĉe iPod Video (5-a kaj 5,5-a generacioj). Nenio ŝanĝiĝis."
+  "not_supported": {
+   "head": "Ĉi tiu iPod ne estas subtenata",
+   "text": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo. Nenio ŝanĝiĝis."
+  },
+  "old_firmware": {
+   "head": "Ĉi tiu iPod unue bezonas la plej novan programaron de Apple",
+   "text": {
+    "mac": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en Finder kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis.",
+    "windows": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en iTunes kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis."
+   }
   },
   "unreadable": {
    "head": "La iPod ne legeblas",
@@ -258,7 +262,7 @@ I18N.add("eo", {
   },
   "no_bootloader_file": {
    "head": "Ĉi tiuj dosieroj ne povas prepari novan iPod-on",
-   "text": "Unua instalo bezonas la dosieron bootloader-ipodvideo.ipod de la eldono. Elektu dosierujon de eldono, aŭ instalu la plej novan eldonon. Nenio ŝanĝiĝis."
+   "text": "Unua instalo bezonas la startigilon de la eldono por ĉi tiu iPod. Elektu dosierujon de eldono, aŭ instalu la plej novan eldonon. Nenio ŝanĝiĝis."
   },
   "no_room_bootloader": {
    "head": "La mikroprogramo de la iPod ne havas lokon por la starto de RockWheel",
@@ -282,10 +286,7 @@ I18N.add("eo", {
   },
   "restore_failed": {
    "head": "La iPod restis duone preparita",
-   "text": {
-    "mac": "RockWheel konservis en ĉi tiu komputilo tion, kion ĝi ŝanĝis. Rekonektu la iPod-on kaj premu Daŭrigi: ĝi unue finas aŭ malfaras la ŝanĝon. Se la iPod intertempe ne startas, ĝia diska reĝimo ankoraŭ funkcias: tenu la mezan butonon kaj Play, dum ĝi restartas.",
-    "windows": "Rekonektu la iPod-on kaj premu Daŭrigi: RockWheel preparas ĝin denove de la komenco. Se la iPod intertempe ne startas, ĝia diska reĝimo ankoraŭ funkcias: tenu la mezan butonon kaj Play, dum ĝi restartas."
-   }
+   "text": "RockWheel konservis en ĉi tiu komputilo tion, kion ĝi ŝanĝis. Rekonektu la iPod-on kaj premu Daŭrigi: ĝi unue finas aŭ malfaras la ŝanĝon. Se la iPod intertempe ne startas, ĝia diska reĝimo ankoraŭ funkcias: tenu la mezan butonon kaj Play, dum ĝi restartas."
   },
   "backup_copy": {
    "head": "RockWheel ne povis konservi sian sekurkopion",
@@ -362,13 +363,13 @@ I18N.add("eo", {
  },
  "options": {
   "head": "Agordoj",
-  "done": "Farite",
   "games": {
    "title": "Kromaj ludoj",
    "text": "Ok ludoj de Rockbox en Aldonaĵoj › Ludoj, ĝisdatigataj kun ĉiu ĝisdatigo.",
    "pendingOn": "La kromaj ludoj aldoniĝas, kiam vi instalas aŭ ĝisdatigas.",
    "pendingOff": "La kromaj ludoj foriĝas, kiam vi instalas aŭ ĝisdatigas.",
-   "noIpod": "Konektu la iPod-on por elekti."
+   "noIpod": "Konektu la iPod-on por elekti.",
+   "noGames": "La plej nova eldono ne havas kromajn ludojn por ĉi tiu iPod."
   },
   "folders": {
    "title": "Dosierujoj de ludlistoj",
@@ -576,5 +577,31 @@ I18N.add("eo", {
   "menu_minimize": "Minimumigi",
   "menu_zoom": "Zomi",
   "menu_help": "Helpo"
+ },
+ "eject": {
+  "button": "Elĵeti iPod",
+  "label": "Elĵeti la iPod-on",
+  "ejecting": {
+   "mac": "Elĵetante…",
+   "windows": "Sekure forigante…"
+  },
+  "head": {
+   "mac": "La iPod estas elĵetita",
+   "windows": "La iPod estas sekure forigita"
+  },
+  "text": "Vi povas malkonekti ĝin nun. RockWheel ĝisdatigas sian bibliotekon, kiam ĝi startas, dum la progresbreto moviĝas.",
+  "textPlain": "Vi povas malkonekti ĝin nun.",
+  "busy": {
+   "mac": "{pid, select, none {{by} uzas la iPod-on, do ĝi ne estis elĵetita. Ĉesigu ĝin, aŭ atendu momenton, kaj reprovu.} other {{by} (PID {pid}) uzas la iPod-on, do ĝi ne estis elĵetita. Ĉesigu ĝin, aŭ atendu momenton, kaj reprovu.}}",
+   "windows": "{pid, select, none {{by} uzas la iPod-on, do ĝi ne estis sekure forigita. Ĉesigu ĝin, aŭ atendu momenton, kaj reprovu.} other {{by} (PID {pid}) uzas la iPod-on, do ĝi ne estis sekure forigita. Ĉesigu ĝin, aŭ atendu momenton, kaj reprovu.}}"
+  },
+  "busyUnknown": {
+   "mac": "Io uzas la iPod-on, do ĝi ne estis elĵetita. Fermu ĉiun fenestron sur ĝi, atendu momenton kaj reprovu.",
+   "windows": "Io uzas la iPod-on, do ĝi ne estis sekure forigita. Fermu ĉiun fenestron sur ĝi, atendu momenton kaj reprovu."
+  },
+  "failed": {
+   "mac": "La iPod ne povis esti elĵetita: {error}",
+   "windows": "La iPod ne povis esti sekure forigita: {error}"
+  }
  }
 });

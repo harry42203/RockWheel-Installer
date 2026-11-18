@@ -18,10 +18,12 @@
 //!   needs ipodpatcher beside it, so the app uses it only on Windows: a Mac
 //!   reads through authopen in the app itself, and root there runs a private
 //!   copy of the helper with nothing beside it.
-//! - `add-bootloader` writes the bootloader built into the helper with
-//!   rw_core::bootwrite on its own descriptor: the same 27 sectors, identity
-//!   check, read-back and putting back as the app's own write on a Mac. It
-//!   runs no ipodpatcher.
+//! - `add-bootloader` writes the bootloader built into the helper for the
+//!   disk's model with rw_core::bootwrite on its own descriptor: the same
+//!   regions, identity check, read-back and putting back as the app's own
+//!   write on a Mac. Before that it settles a backup of the app's whose write
+//!   didn't finish, when the app put one in the launch folder (`pending/`),
+//!   as a Mac's next run does. It runs no ipodpatcher.
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
@@ -29,8 +31,10 @@ mod device;
 
 use rw_core::bootwrite;
 use rw_core::fwpart;
+use rw_core::diskinfo::{self, Readiness};
 use rw_core::inspect::{
-    is_run_dir_name, parse_args, Action, ArgError, DirectRead, Disk, PatcherRun, Platform, Report, RESULT_FILE,
+    is_run_dir_name, parse_args, Action, ArgError, DirectRead, Disk, PatcherRun, Platform, Report, PENDING_DIR,
+    PENDING_FILES, RESULT_FILE,
 };
 use rw_core::patcher::parse_list;
 use std::fs::OpenOptions;
@@ -53,7 +57,7 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    if let Err(e) = check_run_dir() {
+    if let Err(e) = check_run_dir(matches!(action, Action::AddBootloader { .. })) {
         eprintln!("rw-helper: {e}");
         return ExitCode::from(3);
     }
@@ -64,7 +68,7 @@ fn main() -> ExitCode {
     let ok = report.refused.is_none()
         && report.patcher.error.is_none()
         && report.direct.error.is_none()
-        && report.write.as_ref().is_none_or(|w| w.outcome == "written");
+        && report.write.as_ref().is_none_or(|w| w.outcome == "written" || w.outcome == "kept");
     if let Err(e) = write_report(&report) {
         eprintln!("rw-helper: couldn't write {RESULT_FILE}: {e}");
         return ExitCode::from(4);
@@ -77,8 +81,10 @@ fn main() -> ExitCode {
 }
 
 /// The working directory is the app's launch folder: `rw-run-<16 hex>`, a
-/// real folder, not writable by others, and empty: nothing planted in it
-fn check_run_dir() -> Result<(), String> {
+/// real folder, not writable by others, and empty: nothing planted in it.
+/// For add-bootloader it may hold the app's pending backup: a real folder
+/// `pending` with the backup's files only, plain files.
+fn check_run_dir(pending_allowed: bool) -> Result<(), String> {
     let cwd = std::env::current_dir().map_err(|e| format!("no working directory: {e}"))?;
     let name = cwd.file_name().and_then(|n| n.to_str()).unwrap_or("");
     if !is_run_dir_name(name) {
@@ -95,11 +101,27 @@ fn check_run_dir() -> Result<(), String> {
             return Err("the launch folder is writable by others".into());
         }
     }
-    let mut entries = std::fs::read_dir(&cwd).map_err(|e| e.to_string())?;
-    if entries.next().is_some() {
-        return Err("the launch folder isn't fresh: it isn't empty".into());
+    for e in std::fs::read_dir(&cwd).map_err(|e| e.to_string())? {
+        let e = e.map_err(|e| e.to_string())?;
+        if !(pending_allowed && e.file_name() == PENDING_DIR && is_pending_dir(&e.path())) {
+            return Err("the launch folder isn't fresh: it isn't empty".into());
+        }
     }
     Ok(())
+}
+
+fn is_pending_dir(dir: &std::path::Path) -> bool {
+    let plain = |p: &std::path::Path, dir: bool| {
+        std::fs::symlink_metadata(p).is_ok_and(|m| if dir { m.is_dir() } else { m.is_file() })
+    };
+    plain(dir, true)
+        && std::fs::read_dir(dir).is_ok_and(|entries| {
+            entries.into_iter().all(|e| {
+                e.is_ok_and(|e| {
+                    e.file_name().to_str().is_some_and(|n| PENDING_FILES.contains(&n)) && plain(&e.path(), false)
+                })
+            })
+        })
 }
 
 /// Written only as a new file: never over an existing one or through a link
@@ -168,11 +190,17 @@ fn inspect(disk: Disk) -> Report {
 /// The bootloader built into the helper, by rw_core::bootwrite::first_install
 /// on the raw device opened here:
 /// 1. the disk is one discovery calls an external iPod;
-/// 2. the built-in file is in the table (never a file from the user's folder);
-/// 3. the plan: a Video, FAT32, OSOS first, no bootloader, room without
-///    moving images, and the music volume's serial is the one the app gave;
-/// 4. the backup kept in the launch folder (created new, no links), then
-///    the write: identity, 27 sectors, read-back, putting back on failure.
+/// 2. a pending backup of the app's, if it gave one, settled first
+///    (rw_core::bootwrite::settle_pending: only for this volume's serial,
+///    and only as the backup checks out against the disk);
+/// 3. the disk's model and bootloader: one it keeps, written "kept";
+/// 4. the built-in file for that model, in the table (never a file from the
+///    user's folder);
+/// 5. the plan: a Video or a photo, FAT32, OSOS first, no bootloader (or one
+///    the table replaces), and the music volume's serial is the one the app
+///    gave;
+/// 6. the backup kept in the launch folder (created new, no links), then
+///    the write: identity, the regions, read-back, putting back on failure.
 ///
 /// A Mac's volumes must be unmounted by the app first, for the read-write open.
 fn add_bootloader(disk: Disk, serial: u32) -> Report {
@@ -180,14 +208,12 @@ fn add_bootloader(disk: Disk, serial: u32) -> Report {
     if !check_disk(&mut report, &disk) {
         return report;
     }
-    let boot = match rw_core::bootloaders::embedded().map(bootwrite::known_file) {
-        Some(Ok(b)) => b,
+    let pending = std::path::Path::new(PENDING_DIR);
+    let pending = match pending.exists().then(|| bootwrite::load(pending)) {
+        None => None,
+        Some(Ok(p)) => Some(p),
         Some(Err(e)) => {
-            report.refused = Some(format!("the built-in bootloader: {e}"));
-            return report;
-        }
-        None => {
-            report.refused = Some("this helper was built without a bootloader".into());
+            report.refused = Some(format!("the pending backup can't be read: {e}"));
             return report;
         }
     };
@@ -199,9 +225,45 @@ fn add_bootloader(disk: Disk, serial: u32) -> Report {
         }
     };
     let (sector, bytes) = (dev.sector_size(), dev.bytes());
-    let outcome = bootwrite::first_install(&mut dev, sector, bytes, &boot, serial, std::path::Path::new("."));
+    if let Some(p) = pending {
+        let s = bootwrite::settle_pending(&mut dev, &p, bytes, serial);
+        let failed = s.outcome == "put_back_failed";
+        report.settled = Some(s);
+        if failed {
+            drop(dev);
+            report.direct = read_direct(&disk);
+            return report;
+        }
+    }
+    let info = match diskinfo::read(&mut dev, sector, bytes) {
+        Ok(i) => i,
+        Err(e) => {
+            report.refused = Some(format!("the disk can't be read: {e}"));
+            return report;
+        }
+    };
+    match (diskinfo::readiness(&info), info.model) {
+        (Readiness::NeedsBootloader, Some(model)) => {
+            let boot = match rw_core::bootloaders::embedded(model).map(bootwrite::known_file) {
+                Some(Ok(b)) => b,
+                Some(Err(e)) => {
+                    report.refused = Some(format!("the built-in bootloader: {e}"));
+                    return report;
+                }
+                None => {
+                    report.refused = Some(format!("this helper was built without a bootloader for the {model:?}"));
+                    return report;
+                }
+            };
+            report.write = Some(bootwrite::first_install(&mut dev, sector, bytes, &boot, serial, std::path::Path::new(".")));
+        }
+        // settled into a disk with its bootloader in: nothing to write
+        (Readiness::Ready, _) => {
+            report.write = Some(bootwrite::HelperOutcome { outcome: "kept".into(), detail: None, plan: None });
+        }
+        (r, _) => report.refused = Some(format!("the disk isn't one to write to: {r:?}")),
+    }
     drop(dev);
-    report.write = Some(outcome);
     report.direct = read_direct(&disk);
     report
 }
@@ -293,6 +355,11 @@ fn read_direct(disk: &Disk) -> DirectRead {
     match fwpart::read_layout(&mut dev, sector) {
         Ok(layout) => {
             direct.gap = Some(layout.gap());
+            match diskinfo::bootloader_of(&mut dev, &layout) {
+                Ok(b) => direct.bootloader = Some(b),
+                Err(e) => direct.error = Some(e.to_string()),
+            }
+            direct.osos_checksum = diskinfo::osos_checksum(&mut dev, &layout).ok();
             direct.layout = Some(layout);
         }
         Err(e) => direct.error = Some(e.to_string()),

@@ -1045,3 +1045,20 @@ fn an_unclear_lookup_answer_is_read_again() {
     assert!(r.log_emptied, "{r:?}");
     env.assert_each_play_once();
 }
+
+/// A run that finds the data folder's lock held (an install's hold, taken in
+/// the instant after the helper's own check) touches nothing and says the
+/// words rw-lastfm-agent takes for "busy, again in a minute", not a failure
+#[test]
+fn a_held_lock_is_busy_and_touches_nothing() {
+    let env = Env::new();
+    let (vol, data) = ipod("held");
+    let before = log_of(&vol);
+    let hold = rw_lastfm::fsutil::RunLock::acquire(&data).unwrap();
+    let e = env.run(&vol, &data, NOW, &NoHooks).unwrap_err();
+    assert!(e.contains(rw_lastfm::fsutil::BUSY), "{e}");
+    assert_eq!(log_of(&vol), before);
+    assert!(env.mock.state().scrobbles.is_empty());
+    drop(hold);
+    assert!(env.run(&vol, &data, NOW, &NoHooks).unwrap().log_emptied);
+}

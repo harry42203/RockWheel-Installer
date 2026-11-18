@@ -14,8 +14,6 @@ use std::path::{Path, PathBuf};
 /// install.ps1 use the same one.
 pub const ROCKWHEEL_MARKER: &str = ".rockbox/wps/iClassic-Square/About Backdrop.bmp";
 pub const ROCKBOX_INFO: &str = ".rockbox/rockbox-info.txt";
-/// The only target RockWheel supports
-pub const TARGET: &str = "ipodvideo";
 
 /// How the iPod's music partition is formatted, as far as can be seen without
 /// administrator rights
@@ -67,7 +65,8 @@ pub enum Installed {
     /// A `.rockbox` folder without the marker: plain Rockbox or another fork.
     /// Its folder would be kept as `.rockbox-old-<date>`.
     Rockbox { version: Option<VersionKind> },
-    /// rockbox-info.txt names another player
+    /// rockbox-info.txt names a player RockWheel doesn't run on (neither
+    /// `ipodvideo` nor `ipodcolor`)
     OtherModel { target: String },
     /// The volume couldn't be read: on a Mac, access to removable volumes
     /// refused in Privacy & Security
@@ -124,7 +123,7 @@ impl GamesFound {
         }
     }
 
-    /// A run's choice: the person's, from the Options sheet, or else what the
+    /// A run's choice: the person's, from the Options column, or else what the
     /// iPod has, so that an update keeps it; with neither, `Keep`, which adds
     /// nothing and notes nothing
     pub fn choice(self, asked: Option<crate::install::GamesChoice>) -> crate::install::GamesChoice {
@@ -188,7 +187,7 @@ pub fn with_mark(installed: Installed, mark: Option<Mark>, info: Option<&Rockbox
 /// The rules, apart from the file system
 pub fn installed_from(info: Option<&RockboxInfo>, rockwheel_marker: bool) -> Installed {
     if let Some(target) = info.and_then(|i| i.target.as_deref()) {
-        if target != TARGET {
+        if crate::model::Model::from_target(target).is_none() {
             return Installed::OtherModel { target: target.to_string() };
         }
     }
@@ -383,6 +382,15 @@ mod tests {
         assert_eq!(
             installed_from(Some(&info("1.4.1", "ipodnano2g")), true),
             Installed::OtherModel { target: "ipodnano2g".into() }
+        );
+        // the photo's, since 1.5: RockWheel or Rockbox like the Video's
+        assert_eq!(
+            installed_from(Some(&info("0c02f94422M-261115", "ipodcolor")), true),
+            Installed::RockWheel { version: Some(VersionKind::classify("0c02f94422M-261115")) }
+        );
+        assert_eq!(
+            installed_from(Some(&info("4.0", "ipodcolor")), false),
+            Installed::Rockbox { version: Some(VersionKind::Release { version: "4.0".into() }) }
         );
         // no Target line: not held against it
         let no_target = RockboxInfo { version: Some("1.3.0".into()), target: None };

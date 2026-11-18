@@ -51,7 +51,7 @@ fn diskutil(args: &[&str]) -> io::Result<Vec<u8>> {
         let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
         let by = crate::eject::dissenter(&text);
         Err(io::Error::other(match by {
-            Some(app) => format!("{app} is using the iPod"),
+            Some((app, _)) => format!("{app} is using the iPod"),
             None => text.trim().to_string(),
         }))
     }

@@ -2,8 +2,9 @@
 //! writes, a read-back that doesn't match, a disk swapped between the check
 //! and the write. All on disks in memory.
 
-use super::testimg::{bootloader, build, ipod_file, Layout};
+use super::testimg::{bootloader, build, ipod_file, ipod_file_for, Layout, PHOTO_AUPD_LEN};
 use super::*;
+use crate::model::Model;
 use crate::testvol::scratch;
 
 /// The owner's Video without a bootloader: Apple's firmware ends 1000 bytes
@@ -164,18 +165,19 @@ fn policies_and_refusals() {
     assert!(matches!(plan(&mut d, 2048, None, &ours(), Policy::AllowKnown), Err(BootError::AlreadyInstalled { .. })));
     assert!(plan(&mut d, 2048, None, &ours(), Policy::AllowAny).is_ok());
 
-    // too big to fit before RSRC: ipodpatcher would move the images
+    // too big to fit before RSRC: RSRC and AUPD move, as ipodpatcher moves them
     let (_, img) = stock_owner(3);
     let big = parse_ipod_file(&ipod_file(&bootloader(60_000, 2))).unwrap();
-    let e = plan(&mut MemDisk(img), 2048, None, &big, Policy::FirstInstallOnly).unwrap_err();
-    assert!(matches!(e, BootError::NoRoom { .. }), "{e}");
+    let p = plan(&mut MemDisk(img), 2048, None, &big, Policy::FirstInstallOnly).unwrap();
+    assert_eq!(p.regions.len(), 3);
+    assert_eq!(p.delta, 0x4800 + 0x736000 + 61_440 - 0x748000 + 2048);
 
-    // the largest that fits: 0x748000 - 0x4800 - 0x736000 = 55,296
+    // the largest that fits without moving: 0x748000 - 0x4800 - 0x736000 = 55,296
     let (_, img) = stock_owner(4);
     let edge = parse_ipod_file(&ipod_file(&bootloader(55_296, 3))).unwrap();
-    assert!(plan(&mut MemDisk(img.clone()), 2048, None, &edge, Policy::FirstInstallOnly).is_ok());
+    assert_eq!(plan(&mut MemDisk(img.clone()), 2048, None, &edge, Policy::FirstInstallOnly).unwrap().delta, 0);
     let over = parse_ipod_file(&ipod_file(&bootloader(55_297, 3))).unwrap();
-    assert!(matches!(plan(&mut MemDisk(img), 2048, None, &over, Policy::FirstInstallOnly), Err(BootError::NoRoom { .. })));
+    assert_eq!(plan(&mut MemDisk(img), 2048, None, &over, Policy::FirstInstallOnly).unwrap().delta, 2 * 2048);
 
     // OSOS not first, another model
     let mut l = Layout::owner(0x736000 - 1000, 0);
@@ -185,7 +187,15 @@ fn policies_and_refusals() {
     let mut l = Layout::owner(0x736000 - 1000, 0);
     l.images[0].vers = 0x62 << 8;
     let img = build(&l, None, 6);
-    assert_eq!(plan(&mut MemDisk(img), 2048, None, &ours(), Policy::FirstInstallOnly), Err(BootError::NotVideo));
+    assert_eq!(plan(&mut MemDisk(img), 2048, None, &ours(), Policy::FirstInstallOnly), Err(BootError::NotSupported));
+    // a photo's disk takes no Video bootloader
+    let mut l = Layout::owner(0x736000 - 1000, 0);
+    l.images[0].vers = 0x60 << 8 | 1;
+    let img = build(&l, None, 7);
+    assert_eq!(
+        plan(&mut MemDisk(img), 2048, None, &ours(), Policy::FirstInstallOnly),
+        Err(BootError::WrongModel { disk: Model::Photo, file: Model::Video })
+    );
 }
 
 #[test]
@@ -288,31 +298,85 @@ fn a_failing_sync_rolls_back_to_the_original() {
 
 /// Every place the cable can come out during the write. After the cut the
 /// disk is reconnected and the kept backup applied (as the next run does):
-/// - a replace ends as the original or the new disk, byte for byte;
-/// - a first install the same, except where it was cut before its directory
-///   sector changed: that is settled without writing, the directory and
-///   everything outside the bootloader's sectors being the original's.
+/// - a replace, or a write that moves images, ends as the original or the
+///   new disk, byte for byte;
+/// - a first install that moves nothing the same, except where it was cut
+///   before its directory sector changed: that is settled without writing,
+///   the directory and everything outside the bootloader's sectors being the
+///   original's.
+///
+/// (A replace is the photo's v4.0, below: the app replaces no other one.)
 #[test]
 fn a_cut_at_every_write() {
-    let older = bootloader(49_000, 77);
-    let replace = build(&Layout::owner(0x736000 + 49_000, 0x736000), Some(&older), 90);
-    for (name, img, policy) in [("first install", stock_owner(9).1, Policy::FirstInstallOnly), ("replace", replace, Policy::AllowAny)] {
-        cuts(name, img, policy);
-    }
+    cuts("first install", stock_owner(9).1, 2048, &ours(), Policy::FirstInstallOnly, &known);
 }
 
-fn cuts(name: &str, img: Vec<u8>, policy: Policy) {
+/// Review of fix1, F1-1: a kept backup of a write over a bootloader the
+/// table doesn't replace (a stranger's, AllowAny, which the app never uses)
+/// isn't put back after a cut, whatever it says of the old one
+#[test]
+fn a_cut_replace_of_a_stranger_s_bootloader_isnt_put_back() {
+    let older = bootloader(49_000, 77);
+    let img = build(&Layout::owner(0x736000 + 49_000, 0x736000), Some(&older), 90);
+    let p = plan(&mut MemDisk(img.clone()), 2048, None, &ours(), Policy::AllowAny).unwrap();
+    assert!(matches!(p.existing, Existing::Unknown { .. }));
+    // cut inside the bootloader's sectors
+    let mut cut = img.clone();
+    let b = p.regions[0].offset as usize;
+    cut[b..b + 4096].copy_from_slice(&p.regions[0].new[..4096]);
+    let mut d = MemDisk(cut.clone());
+    assert!(matches!(recovery_with(&mut d, &p, None, &known), Recovery::Stale { .. }));
+    assert!(restore_with(&mut d, &p, None, &known).is_err());
+    assert!(d.0 == cut, "written");
+    // the photo's v4.0 named as an unknown one, coherent with its bytes
+    let (_, v4) = photo_v4(292);
+    let mut q = plan(&mut MemDisk(v4.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    let x = q.regions[2].old.windows(8).position(|w| w == b"!ATAsoso").unwrap();
+    let len = le32(&q.regions[2].old, x + 16) - q.entry_offset;
+    q.existing = Existing::Unknown { sha256: crate::archive::sha256_bytes(&q.regions[1].old[..len as usize]), bytes: len };
+    let mut mixed = v4.clone();
+    let m = &q.regions[0];
+    mixed[m.offset as usize..m.offset as usize + 4096].copy_from_slice(&m.new[..4096]);
+    let mut d = MemDisk(mixed.clone());
+    match recovery_with(&mut d, &q, None, &photo_known) {
+        Recovery::Stale { why } => assert!(why.contains("old bootloader"), "{why}"),
+        r => panic!("{r:?}"),
+    }
+    assert!(d.0 == mixed);
+}
+
+/// The same on the photo, where each write moves its AUPD
+#[test]
+fn a_cut_at_every_write_on_the_photo() {
+    cuts("photo first install", build(&Layout::photo_stock(), None, 92), 512, &photo_ours(), Policy::Replaceable, &photo_known);
+    cuts("photo v4.0 replaced", photo_v4(93).1, 512, &photo_ours(), Policy::Replaceable, &photo_known);
+}
+
+fn cuts(name: &str, img: Vec<u8>, sector: u32, boot: &BootFile, policy: Policy, known: Known) {
+    let ss = sector as usize;
     let mut clean = MemDisk(img.clone());
-    let p = plan(&mut clean, 2048, None, &ours(), policy).unwrap();
+    let p = plan(&mut clean, sector, None, boot, policy).unwrap();
     let (k, dir) = kept(&p, &format!("cuts-{}", name.replace(' ', "-")));
     write(&mut clean, &p, None, &k).unwrap();
     let new_img = clean.0.clone();
-    let boot = p.regions[0].new.len() as u64;
-    let dirs = p.regions[1].new.len() as u64;
-    let (b0, b1) = (p.regions[0].offset as usize, p.regions[0].offset as usize + boot as usize);
-    // ...and inside entry 0's changed bytes (528..552 of the directory
-    // sector): a torn directory sector
-    let points = [0, 1, boot / 2, boot - 1, boot, boot + 1, boot + 530, boot + 545, boot + dirs / 2, boot + dirs - 1, boot + dirs];
+    let dir_r = p.regions.last().unwrap();
+    let boot_r = &p.regions[p.regions.len() - 2];
+    let (b0, b1) = (boot_r.offset as usize, boot_r.offset as usize + boot_r.new.len());
+    let x = crate::fwpart::read_layout(&mut MemDisk(img.clone()), sector).unwrap().dir_offset % sector as u64;
+    // the start, the middle and the end of each region, and inside the
+    // directory sector's changed bytes (entry 0's fields, entry 1's
+    // devOffset): a torn directory sector
+    let mut points = Vec::new();
+    let mut at = 0u64;
+    for r in &p.regions {
+        let n = r.new.len() as u64;
+        points.extend([at, at + 1, at + n / 2, at + n - 1]);
+        if r.offset == dir_r.offset {
+            points.extend([at + x + 17, at + x + 30, at + x + 53]);
+        }
+        at += n;
+    }
+    points.push(at);
     let mut table = Vec::new();
     for &at in &points {
         let mut d = Faulty::new(img.clone());
@@ -321,11 +385,11 @@ fn cuts(name: &str, img: Vec<u8>, policy: Policy) {
         d.cut = false;
         d.cut_after = None;
         let after_cut = state(&mut d, &p).unwrap();
-        let dir_at = p.regions[1].offset as usize;
-        let dir_old = d.d.0[dir_at..dir_at + 2048] == p.regions[1].old[..];
+        let dir_at = dir_r.offset as usize;
+        let dir_old = d.d.0[dir_at..dir_at + ss] == dir_r.old[..];
         // reconnected: the backup from the computer
         let plan_back = load(&dir.join("backup")).unwrap();
-        let r = restore_with(&mut d, &plan_back, None, &known).unwrap();
+        let r = restore_with(&mut d, &plan_back, None, known).unwrap();
         let outside_same = d.d.0[..b0] == img[..b0] && d.d.0[b1..] == img[b1..];
         let fin = if d.d.0 == img {
             "original"
@@ -337,16 +401,19 @@ fn cuts(name: &str, img: Vec<u8>, policy: Policy) {
             "NEITHER"
         };
         table.push(format!(
-            "{name}: cut after {at:>6} bytes: write {:?}; then {after_cut:?}; restore {r:?}; result {fin}",
+            "{name}: cut after {at:>7} bytes: write {:?}; then {after_cut:?}; restore {r:?}; result {fin}",
             res.err().map(|e| e.to_string().chars().take(40).collect::<String>())
         ));
         assert_ne!(fin, "NEITHER", "{}", table.last().unwrap());
-        match (after_cut, policy) {
-            (State::Mixed, Policy::FirstInstallOnly) if dir_old => assert_eq!(r, Restored::Settled),
-            (State::Mixed, _) => assert_eq!(r, Restored::PutBack),
-            (State::Original, _) => assert_eq!(fin, "original"),
-            (State::New, _) => assert_eq!(fin, "new"),
-            (State::Foreign, _) => panic!("a cut can't leave a foreign sector"),
+        match after_cut {
+            State::Mixed if p.delta == 0 && p.existing == Existing::None && dir_old => assert_eq!(r, Restored::Settled),
+            State::Mixed => {
+                assert_eq!(r, Restored::PutBack);
+                assert_eq!(fin, "original", "{}", table.last().unwrap());
+            }
+            State::Original => assert_eq!(fin, "original"),
+            State::New => assert_eq!(fin, "new"),
+            State::Foreign => panic!("a cut can't leave a foreign sector"),
         }
     }
     eprintln!("{}", table.join("\n"));
@@ -356,13 +423,11 @@ fn cuts(name: &str, img: Vec<u8>, policy: Policy) {
 /// A cut while putting back after a mismatch, the directory going back
 /// first: 100 bytes into the old directory sector (its first 528 bytes are
 /// the same old and new) leaves it new; 100 bytes into the old bootloader
-/// sectors leaves the directory old, which settles a first install and puts
-/// a replace back
+/// sectors leaves the directory old, which settles a first install (the
+/// photo's tests put a replace back)
 #[test]
 fn a_cut_during_the_putting_back() {
-    let older = bootloader(49_000, 78);
-    let replace = build(&Layout::owner(0x736000 + 49_000, 0x736000), Some(&older), 91);
-    for (img, policy) in [(stock_owner(10).1, Policy::FirstInstallOnly), (replace, Policy::AllowAny)] {
+    for (img, policy) in [(stock_owner(10).1, Policy::FirstInstallOnly)] {
         let p = plan(&mut MemDisk(img.clone()), 2048, None, &ours(), policy).unwrap();
         let (k, dir) = kept(&p, &format!("cutback-{policy:?}"));
         let total = p.regions[0].new.len() as u64 + p.regions[1].new.len() as u64;
@@ -455,16 +520,23 @@ fn another_disk_between_the_check_and_the_write() {
 fn a_stale_or_planted_backup_writes_nothing() {
     let (_, img) = stock_owner(17);
     let p = plan(&mut MemDisk(img.clone()), 2048, None, &ours(), Policy::FirstInstallOnly).unwrap();
-    // a write cut inside the directory sector's changed bytes would be New;
-    // make a Mixed disk the honest way: the directory new, one bootloader
-    // sector still old (a replace-like Mixed, which would be put back)
+    // a Mixed disk the honest way, one that is put back: the bootloader's
+    // sectors written, then the cable out inside the directory sector's
+    // changed bytes (entry 0's len new, the rest of it old)
     let mut mixed = img.clone();
     let dir_at = p.regions[1].offset as usize;
-    mixed[dir_at..dir_at + 2048].copy_from_slice(&p.regions[1].new);
     let b = p.regions[0].offset as usize;
-    mixed[b + 2048..b + p.regions[0].new.len()].copy_from_slice(&p.regions[0].new[2048..]);
+    mixed[b..b + p.regions[0].new.len()].copy_from_slice(&p.regions[0].new);
+    mixed[dir_at..dir_at + 532].copy_from_slice(&p.regions[1].new[..532]);
     assert_eq!(state(&mut MemDisk(mixed.clone()), &p).unwrap(), State::Mixed);
     assert_eq!(recovery_with(&mut MemDisk(mixed.clone()), &p, None, &known), Recovery::PutBack);
+    // the directory new over a bootloader sector still old: no cut leaves
+    // that (the directory goes last, after a sync), so it isn't put back
+    let mut odd = img.clone();
+    odd[dir_at..dir_at + 2048].copy_from_slice(&p.regions[1].new);
+    odd[b + 2048..b + p.regions[0].new.len()].copy_from_slice(&p.regions[0].new[2048..]);
+    assert_eq!(state(&mut MemDisk(odd.clone()), &p).unwrap(), State::Mixed);
+    assert!(matches!(recovery_with(&mut MemDisk(odd.clone()), &p, None, &known), Recovery::Stale { .. }));
 
     // (a) since then something else changed a sector: foreign, nothing written
     let mut foreign = mixed.clone();
@@ -639,4 +711,502 @@ fn hex_in_a_backup_is_ascii_only() {
     for bad in [r#"{"v":"0é"}"#, r#"{"v":"éé"}"#, r#"{"v":"0"}"#, r#"{"v":"zz"}"#, r#"{"v":"+1"}"#] {
         assert!(serde_json::from_str::<H>(bad).is_err(), "{bad}");
     }
+}
+
+// The iPod photo: its AUPD follows OSOS directly, so a bootloader moves it
+
+fn photo_file(len: usize, seed: u64) -> BootFile {
+    parse_ipod_file(&ipod_file_for(Model::Photo, &bootloader(len, seed))).unwrap()
+}
+
+/// The test table's bootloader to write on the photo (seed 402, rw-bl2's size)
+fn photo_ours() -> BootFile {
+    photo_file(56_488, 402)
+}
+
+fn photo_known(sha: &str) -> bool {
+    sha == photo_ours().payload_sha256
+}
+
+/// The photo with upstream's v4.0 (the test table's "replaced", seed 400) as
+/// Rockbox Utility leaves Apple's 1.2.1: OSOS 0x523514 long, v4.0 at
+/// 0x523600, AUPD at 0x534000
+fn photo_v4(seed: u64) -> (Layout, Vec<u8>) {
+    let l = Layout::photo(0x523600 + 49_988, 0x523600, 0x534000);
+    let img = build(&l, Some(&bootloader(49_988, 400)), seed);
+    (l, img)
+}
+
+/// What a write changed lies in its regions only
+fn only_regions_changed(before: &[u8], after: &[u8], p: &Plan) {
+    let in_region = |i: usize| p.regions.iter().any(|r| (r.offset as usize..r.offset as usize + r.new.len()).contains(&i));
+    if let Some(i) = (0..before.len()).find(|&i| before[i] != after[i] && !in_region(i)) {
+        panic!("{i:#x} changed outside the regions");
+    }
+}
+
+/// AUPD's bytes, where a disk's directory puts them
+fn aupd(img: &[u8]) -> Vec<u8> {
+    let l = crate::fwpart::read_layout(&mut MemDisk(img.to_vec()), 512).unwrap();
+    let a = l.images[1];
+    let at = l.fw_offset as usize + a.dev_offset as usize;
+    img[at..at + a.len as usize].to_vec()
+}
+
+#[test]
+fn a_photo_first_install_moves_its_aupd() {
+    let l = Layout::photo_stock();
+    let img = build(&l, None, 200);
+    let mut d = MemDisk(img.clone());
+    let p = plan(&mut d, 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    assert_eq!(p.entry_offset, 0x4cc000);
+    assert_eq!(p.padded, 56_832);
+    assert_eq!(p.existing, Existing::None);
+    // devOffset0 + entryOffset + padded - devOffset1 + a sector
+    let delta = 0x4400 + 0x4cc000 + 56_832 - 0x4d0600 + 512;
+    assert_eq!(p.delta, delta);
+    assert_eq!(p.version, 2);
+    let fw = l.fw_start() as u64;
+    assert_eq!(p.regions.len(), 3);
+    assert_eq!(p.regions[0].offset, fw + 0x4d0600 + delta as u64);
+    // from a sector before AUPD's data to its end, rounded up to a sector
+    let block = (0x4d0600 + 512 + PHOTO_AUPD_LEN as u64).div_ceil(512) * 512 - 0x4d0600;
+    assert_eq!(p.regions[0].new.len() as u64, block);
+    // the bootloader's sectors end where the moved bytes begin
+    assert_eq!(p.regions[1].offset + p.padded as u64, p.regions[0].offset);
+    check_plan_with(&mut MemDisk(img.clone()), &p, None, &photo_known).unwrap();
+
+    let (k, dir) = kept(&p, "photo-first");
+    // the backup holds the moved bytes, old and new, as hex
+    let size = std::fs::metadata(k.dir().join("backup.json")).unwrap().len();
+    assert!(size > 4 * block && size < MAX_BACKUP, "{size}");
+    write(&mut d, &p, None, &k).unwrap();
+    only_regions_changed(&img, &d.0, &p);
+    let after = crate::fwpart::read_layout(&mut d, 512).unwrap();
+    assert_eq!(after.images[1].dev_offset, 0x4d0600 + delta);
+    assert!(aupd(&d.0) == aupd(&img), "AUPD isn't the same where it is now");
+    let info = crate::diskinfo::read(&mut d, 512, None).unwrap();
+    assert_eq!(crate::diskinfo::readiness(&info), crate::diskinfo::Readiness::Ready);
+    assert_eq!(state(&mut d, &p).unwrap(), State::New);
+    check_plan_with(&mut d, &p, None, &photo_known).unwrap();
+    assert_eq!(recovery_with(&mut d.clone(), &p, None, &photo_known), Recovery::Settle { status: "done".into() });
+
+    // the same bootloader again: nothing moves, nothing changes
+    let again = plan(&mut d, 512, None, &photo_ours(), Policy::AllowKnown).unwrap();
+    assert_eq!(again.delta, 0);
+    assert!(again.regions.iter().all(|r| r.old == r.new));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn the_photo_s_v4_is_replaced_and_its_aupd_moves() {
+    let (_, img) = photo_v4(201);
+    let mut d = MemDisk(img.clone());
+    let e = plan(&mut d, 512, None, &photo_ours(), Policy::FirstInstallOnly).unwrap_err();
+    assert_eq!(e, BootError::AlreadyInstalled { known: Some("test: replaced".into()) });
+    let p = plan(&mut d, 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    assert_eq!(p.existing, Existing::Known { name: "test: replaced".into() });
+    assert_eq!(p.entry_offset, 0x523600);
+    assert_eq!(p.delta, 0x4400 + 0x523600 + 56_832 - 0x534000 + 512);
+    let (k, dir) = kept(&p, "photo-v4");
+    write(&mut d, &p, None, &k).unwrap();
+    only_regions_changed(&img, &d.0, &p);
+    assert!(aupd(&d.0) == aupd(&img));
+    match crate::diskinfo::read(&mut d, 512, None).unwrap().bootloader {
+        crate::diskinfo::Bootloader::Installed { known, bytes, .. } => {
+            assert_eq!(known.as_deref(), Some("test: writes"));
+            assert_eq!(bytes, 56_488);
+        }
+        b => panic!("{b:?}"),
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// Replaceable replaces only what the table marks to be replaced, on its model
+#[test]
+fn what_a_first_install_of_rockwheel_replaces() {
+    let at = |len: usize, seed: u64| {
+        let l = Layout::photo(0x523600 + len as u32, 0x523600, 0x534000);
+        build(&l, Some(&bootloader(len, seed)), 202 + seed)
+    };
+    // the earlier RockWheel bootloader is kept, ours is there, a stranger's
+    for (img, known) in [(at(56_232, 401), Some("test: kept")), (at(56_488, 402), Some("test: writes")), (at(50_000, 9), None)] {
+        let e = plan(&mut MemDisk(img), 512, None, &photo_ours(), Policy::Replaceable).unwrap_err();
+        assert_eq!(e, BootError::AlreadyInstalled { known: known.map(str::to_string) });
+    }
+    // none on a Video: written as before
+    assert!(plan(&mut MemDisk(stock_owner(25).1), 2048, None, &ours(), Policy::Replaceable).is_ok());
+    // a photo's bootloader on a Video's disk, and the other way round
+    assert_eq!(
+        plan(&mut MemDisk(stock_owner(26).1), 2048, None, &photo_ours(), Policy::Replaceable),
+        Err(BootError::WrongModel { disk: Model::Video, file: Model::Photo })
+    );
+    assert_eq!(
+        plan(&mut MemDisk(build(&Layout::photo_stock(), None, 27)), 512, None, &ours(), Policy::Replaceable),
+        Err(BootError::WrongModel { disk: Model::Photo, file: Model::Video })
+    );
+}
+
+/// The layouts where a move wouldn't mean what ipodpatcher assumes
+#[test]
+fn moves_it_refuses() {
+    let refuse = |l: &Layout, why: &str| {
+        let img = build(l, None, 210);
+        let e = plan(&mut MemDisk(img), 512, None, &photo_ours(), Policy::Replaceable).unwrap_err();
+        assert!(e.to_string().contains(why), "{why}: {e}");
+    };
+    // AUPD starting inside OSOS
+    refuse(&Layout::photo(0x4cbff8, 0, 0x4d0200), "aren't in order");
+    // AUPD not on a sector
+    refuse(&Layout::photo(0x4cbff8, 0, 0x4d0610), "on a sector");
+    // the moved bytes would end past the partition: they end at 0x5ec400,
+    // 12,130 sectors
+    let mut l = Layout::photo_stock();
+    l.fw_sectors = 12_129;
+    refuse(&l, "past the next image");
+    l.fw_sectors = 12_130;
+    assert!(plan(&mut MemDisk(build(&l, None, 211)), 512, None, &photo_ours(), Policy::Replaceable).is_ok());
+    // a version-2 directory (fwoffset is the partition's start)
+    let l = Layout::photo_stock();
+    let mut img = build(&l, None, 212);
+    img[l.fw_start() + 0x10a] = 2;
+    let e = plan(&mut MemDisk(img), 512, None, &photo_ours(), Policy::Replaceable).unwrap_err();
+    assert!(matches!(e, BootError::Unusual(_)), "{e}");
+    // more than 16 MB to move
+    let mut big = crate::fwpart::read_layout(&mut MemDisk(build(&Layout::photo_stock(), None, 213)), 512).unwrap();
+    big.images[1].len = MAX_MOVE as u32;
+    big.fw_size = 1 << 30;
+    assert!(matches!(move_for(&big, 0x4d0600 + 1, 0), Err(BootError::TooMuchToMove { .. })));
+    big.images[1].len = MAX_MOVE as u32 - 2048;
+    assert!(matches!(move_for(&big, 0x4d0600 + 1, 0), Ok(Some(_))));
+}
+
+#[test]
+fn a_mismatch_on_the_photo_puts_everything_back() {
+    let img = build(&Layout::photo_stock(), None, 220);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    let (k, dir) = kept(&p, "photo-mismatch");
+    for (what, region) in [("read", 0), ("read", 1), ("read", 2), ("write", 0), ("write", 1), ("write", 2)] {
+        let mut d = Faulty::new(img.clone());
+        if what == "read" {
+            d.garble_read_at = Some((p.regions[region].offset, 1));
+        } else {
+            d.garble_write_at = Some(p.regions[region].offset);
+        }
+        let e = write(&mut d, &p, None, &k).unwrap_err();
+        assert!(matches!(e, WriteError::RolledBack(_)), "{what} {region}: {e}");
+        assert!(d.d.0 == img, "{what} {region}: not the original");
+    }
+    // short writes: the same disk as one write each
+    let mut clean = MemDisk(img.clone());
+    write(&mut clean, &p, None, &k).unwrap();
+    let mut d = Faulty::new(img.clone());
+    d.short = Some(4096);
+    write(&mut d, &p, None, &k).unwrap();
+    assert!(d.writes > 250);
+    assert!(d.d.0 == clean.0, "short writes gave another disk");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A cut while putting back on the photo: the directory goes back first. 10
+/// bytes into it nothing has changed yet (its first 16 bytes are the same old
+/// and new): the disk is the new one. 100 bytes in, the directory is the old
+/// one again with the rest still new, and 1,000 bytes into the bootloader's
+/// old bytes the same; so is a cut inside the moved bytes, which go back
+/// last: all are put back to the original.
+#[test]
+fn a_cut_during_the_putting_back_on_the_photo() {
+    for (name, img) in [("first", build(&Layout::photo_stock(), None, 230)), ("v4", photo_v4(231).1)] {
+        cut_back_on_the_photo(name, img);
+    }
+}
+
+fn cut_back_on_the_photo(name: &str, img: Vec<u8>) {
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    let (k, dir) = kept(&p, &format!("photo-cutback-{name}"));
+    let total: u64 = p.regions.iter().map(|r| r.new.len() as u64).sum();
+    // and inside the moved bytes' putting back, the last to go back
+    let block = p.regions[0].new.len() as u64;
+    let moved_back = total + 512 + 56_832;
+    for (cut, then, restored) in [
+        (total + 10, State::New, Restored::WasNew),
+        (total + 100, State::Mixed, Restored::PutBack),
+        (total + 512 + 1000, State::Mixed, Restored::PutBack),
+        (moved_back + 1, State::Mixed, Restored::PutBack),
+        (moved_back + block / 2, State::Mixed, Restored::PutBack),
+        (moved_back + block - 1, State::Mixed, Restored::PutBack),
+    ] {
+        let mut d = Faulty::new(img.clone());
+        d.garble_read_at = Some((p.regions[2].offset, 1));
+        d.cut_after = Some(cut);
+        let e = write(&mut d, &p, None, &k).unwrap_err();
+        assert!(matches!(e, WriteError::RestoreFailed { .. }), "{e}");
+        d.cut = false;
+        d.cut_after = None;
+        assert_eq!(state(&mut d, &p).unwrap(), then, "{cut}");
+        assert_eq!(restore_with(&mut d, &load(&dir.join("backup")).unwrap(), None, &photo_known).unwrap(), restored);
+        if restored == Restored::PutBack {
+            assert!(d.d.0 == img, "not the original");
+        }
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A kept move is put back only when it checks out: its moved bytes, where
+/// they go and what they were, and the directory's moved devOffsets
+#[test]
+fn a_stale_or_planted_move_writes_nothing() {
+    let img = build(&Layout::photo_stock(), None, 240);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    // cut before the directory: the moved images and the bootloader written
+    let mut mixed = img.clone();
+    for r in &p.regions[..2] {
+        mixed[r.offset as usize..r.offset as usize + r.new.len()].copy_from_slice(&r.new);
+    }
+    assert_eq!(state(&mut MemDisk(mixed.clone()), &p).unwrap(), State::Mixed);
+    // the old directory, but AUPD's old bytes overwritten: put back, never settled
+    assert_eq!(recovery_with(&mut MemDisk(mixed.clone()), &p, None, &photo_known), Recovery::PutBack);
+    let mut d = MemDisk(mixed.clone());
+    assert_eq!(restore_with(&mut d, &p, None, &photo_known).unwrap(), Restored::PutBack);
+    assert!(d.0 == img);
+
+    let planted = |f: &dyn Fn(&mut Plan)| {
+        let mut q = p.clone();
+        f(&mut q);
+        q
+    };
+    let cases: Vec<(&str, Plan)> = vec![
+        ("a moved byte", planted(&|q| q.regions[0].new[1000] ^= 1)),
+        ("an old byte where the images go", planted(&|q| q.regions[0].old[10] ^= 1)),
+        ("an old byte of the bootloader's sectors", planted(&|q| q.regions[1].old[100] ^= 1)),
+        ("another delta", planted(&|q| q.delta += 512)),
+        ("the moved bytes elsewhere", planted(&|q| q.regions[0].offset += 512)),
+        ("AUPD's new devOffset", planted(&|q| q.regions[2].new[52] ^= 1)),
+        ("no moved region", planted(&|q| {
+            q.regions.remove(0);
+        })),
+        ("no delta", planted(&|q| q.delta = 0)),
+        ("a moved region without a delta", planted(&|q| {
+            q.delta = 0;
+            q.regions.remove(0);
+        })),
+    ];
+    for (what, q) in &cases {
+        let mut d = MemDisk(mixed.clone());
+        assert!(matches!(recovery_with(&mut d, q, None, &photo_known), Recovery::Stale { .. }), "{what}");
+        assert!(restore_with(&mut d, q, None, &photo_known).is_err(), "{what}");
+        assert!(d.0 == mixed, "{what}");
+    }
+    // the real table knows the test table's bootloader to write
+    assert_eq!(recovery(&mut MemDisk(mixed.clone()), &p, None), Recovery::PutBack);
+}
+
+/// The helper replaces the photo's v4.0, moving AUPD
+#[test]
+fn the_helpers_first_install_on_the_photo() {
+    let (_, img) = photo_v4(250);
+    let serial = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap().volume_serial().unwrap();
+    let run = scratch("helper-photo");
+    let mut d = MemDisk(img.clone());
+    let o = first_install(&mut d, 512, Some(img.len() as u64), &photo_ours(), serial, &run);
+    assert_eq!(o.outcome, "written", "{:?}", o.detail);
+    assert_eq!(o.plan.as_ref().unwrap().regions.len(), 3);
+    assert_eq!(status(&run).as_deref(), Some("done"));
+    assert!(aupd(&d.0) == aupd(&img));
+    std::fs::remove_dir_all(&run).unwrap();
+}
+
+/// Windows' next run after a cut: the helper settles the app's pending
+/// backup first, as a Mac's next run does
+#[test]
+fn the_helper_settles_a_pending_backup_first() {
+    let img = build(&Layout::photo_stock(), None, 260);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    let serial = p.volume_serial().unwrap();
+    // cut inside the moved bytes: put back to the original
+    let mut cut = img.clone();
+    let r = &p.regions[0];
+    cut[r.offset as usize..r.offset as usize + 4096].copy_from_slice(&r.new[..4096]);
+    let mut d = MemDisk(cut);
+    let s = settle_pending(&mut d, &p, None, serial);
+    assert_eq!((s.outcome.as_str(), s.status.as_deref()), ("put_back", Some("restored")), "{s:?}");
+    assert!(d.0 == img);
+    // then a fresh plan is the same plan
+    assert_eq!(plan(&mut d, 512, None, &photo_ours(), Policy::Replaceable).unwrap(), p);
+    // nothing written yet: restored, nothing written
+    let s = settle_pending(&mut d, &p, None, serial);
+    assert_eq!((s.outcome.as_str(), s.status.as_deref()), ("settled", Some("restored")));
+    // another volume's backup, or the iPod changed since: nothing written
+    assert_eq!(settle_pending(&mut d, &p, None, serial ^ 1).outcome, "not_this_disk");
+    let mut changed = img.clone();
+    changed[r.offset as usize + 9] ^= 0x10;
+    let mut d = MemDisk(changed.clone());
+    let s = settle_pending(&mut d, &p, None, serial);
+    assert_eq!((s.outcome.as_str(), s.status.as_deref()), ("stale", Some("stale")), "{s:?}");
+    assert!(d.0 == changed);
+}
+
+/// The cable out at each single write call, the writes 256 KB at most (so
+/// the photo's moved bytes take five): as one call ends, and one byte into the
+/// next. Reconnected, the backup puts the disk back to the original or leaves
+/// it new, byte for byte.
+#[test]
+fn a_cut_at_each_write_call_on_the_photo() {
+    const CALL: u64 = 256 << 10;
+    for (name, img) in [("first", build(&Layout::photo_stock(), None, 270)), ("v4", photo_v4(271).1)] {
+        let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+        let (k, dir) = kept(&p, &format!("photo-calls-{name}"));
+        let mut clean = Faulty::new(img.clone());
+        clean.short = Some(CALL as usize);
+        write(&mut clean, &p, None, &k).unwrap();
+        let new_img = clean.d.0.clone();
+        // the bytes written when each call ends
+        let mut ends = Vec::new();
+        let mut sum = 0u64;
+        for r in &p.regions {
+            let mut left = r.new.len() as u64;
+            while left > 0 {
+                let n = left.min(CALL);
+                sum += n;
+                left -= n;
+                ends.push(sum);
+            }
+        }
+        assert_eq!(ends.len(), clean.writes);
+        assert!(ends.len() >= 7, "{}", ends.len());
+        let mut seen = std::collections::BTreeSet::new();
+        for &end in &ends {
+            for cut in [end, end + 1] {
+                let mut d = Faulty::new(img.clone());
+                d.short = Some(CALL as usize);
+                d.cut_after = Some(cut);
+                if write(&mut d, &p, None, &k).is_ok() {
+                    // the last call's end: everything was written before the cut
+                    assert_eq!(cut, sum + 1);
+                    continue;
+                }
+                d.cut = false;
+                d.cut_after = None;
+                let after = state(&mut d, &p).unwrap();
+                let r = restore_with(&mut d, &load(&dir.join("backup")).unwrap(), None, &photo_known).unwrap();
+                let fin = if d.d.0 == img { "original" } else if d.d.0 == new_img { "new" } else { "NEITHER" };
+                assert_ne!(fin, "NEITHER", "{name}: cut after {cut} bytes: {after:?}, {r:?}");
+                seen.insert(format!("{after:?} {r:?} {fin}"));
+            }
+        }
+        eprintln!("{name}: {} write calls; {seen:?}", ends.len());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+/// Inside one region the sectors may reach the disk in any order (a drive's
+/// cache): written back to front and cut halfway, in the moved bytes, then
+/// in the bootloader's after the moved bytes were all written, it is put
+/// back to the original
+#[test]
+fn sectors_of_a_region_out_of_order() {
+    let img = build(&Layout::photo_stock(), None, 280);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    let back_to_front = |disk: &mut Vec<u8>, r: &Region| {
+        let n = r.new.len() / 512;
+        for s in (n / 2..n).rev() {
+            let at = r.offset as usize + s * 512;
+            disk[at..at + 512].copy_from_slice(&r.new[s * 512..s * 512 + 512]);
+        }
+    };
+    let mut half_moved = img.clone();
+    back_to_front(&mut half_moved, &p.regions[0]);
+    let mut half_boot = img.clone();
+    let m = &p.regions[0];
+    half_boot[m.offset as usize..m.offset as usize + m.new.len()].copy_from_slice(&m.new);
+    back_to_front(&mut half_boot, &p.regions[1]);
+    for (what, disk) in [("the moved bytes", half_moved), ("the bootloader's", half_boot)] {
+        let mut d = MemDisk(disk);
+        assert_eq!(state(&mut d, &p).unwrap(), State::Mixed, "{what}");
+        assert_eq!(recovery_with(&mut d, &p, None, &photo_known), Recovery::PutBack, "{what}");
+        assert_eq!(restore_with(&mut d, &p, None, &photo_known).unwrap(), Restored::PutBack, "{what}");
+        assert!(d.0 == img, "{what}: not the original");
+    }
+}
+
+/// Review of part 1, P1: a planted move plan made coherent with itself, on
+/// a photo whose install finished. Its moved region is the disk's now
+/// ("old"), its bootloader's old bytes 0xa5, its old entry 0 another
+/// checksum and loadAddr: before the fix it was put back, and the photo
+/// started nothing. Now its old checksum isn't the disk's, and no cut leaves
+/// the moved bytes old under a new bootloader and directory: nothing is
+/// written. With the true old fields kept, the order alone refuses it.
+#[test]
+fn a_coherent_planted_move_plan_on_an_installed_photo() {
+    let img = build(&Layout::photo_stock(), None, 240);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    let mut installed = img.clone();
+    for r in &p.regions {
+        installed[r.offset as usize..r.offset as usize + r.new.len()].copy_from_slice(&r.new);
+    }
+    assert_eq!(recovery_with(&mut MemDisk(installed.clone()), &p, None, &photo_known), Recovery::Settle { status: "done".into() });
+    let planted = |fields: bool| {
+        let mut q = p.clone();
+        let (dest, block) = (q.regions[0].offset as usize, q.regions[0].new.len());
+        let boot_at = q.regions[1].offset as usize;
+        let src = dest - q.delta as usize;
+        let src_end = src + block;
+        let x = q.regions[2].old.windows(8).position(|w| w == b"!ATAsoso").unwrap();
+        if fields {
+            q.regions[2].old[x + 28..x + 32].copy_from_slice(&0xdead_beefu32.to_le_bytes());
+            q.regions[2].old[x + 36..x + 40].copy_from_slice(&0x1234_5678u32.to_le_bytes());
+        }
+        for b in q.regions[1].old.iter_mut() {
+            *b = 0xa5;
+        }
+        q.regions[0].old = installed[dest..dest + block].to_vec();
+        let mut was = installed[src.min(boot_at)..boot_at].to_vec();
+        was.extend_from_slice(&q.regions[1].old[src.max(boot_at) - boot_at..dest - boot_at]);
+        was.extend_from_slice(&q.regions[0].old[..src_end - dest]);
+        q.regions[0].new = was;
+        q
+    };
+    for (what, q, why) in [
+        ("the reviewer's", planted(true), "old checksum"),
+        ("with the true old fields", planted(false), "cut"),
+    ] {
+        let mut d = MemDisk(installed.clone());
+        match recovery_with(&mut d, &q, None, &photo_known) {
+            Recovery::Stale { why: w } => assert!(w.contains(why), "{what}: {w}"),
+            r => panic!("{what}: {r:?}"),
+        }
+        assert!(restore_with(&mut d, &q, None, &photo_known).is_err(), "{what}");
+        assert!(d.0 == installed, "{what}: written");
+    }
+}
+
+/// P1's binding on a replace: the old bootloader the backup names must be
+/// the one its old bytes are, with a bootloader's loadAddr
+#[test]
+fn a_replace_s_old_bootloader_is_the_one_named() {
+    let (_, img) = photo_v4(290);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &photo_ours(), Policy::Replaceable).unwrap();
+    check_plan_with(&mut MemDisk(img.clone()), &p, None, &photo_known).unwrap();
+    let mut other_bytes = p.clone();
+    other_bytes.regions[1].old[100] ^= 1;
+    let mut other_name = p.clone();
+    other_name.existing = Existing::Known { name: "test: kept".into() };
+    let mut load = p.clone();
+    let x = load.regions[2].old.windows(8).position(|w| w == b"!ATAsoso").unwrap();
+    load.regions[2].old[x + 36..x + 40].copy_from_slice(&0x1000_0000u32.to_le_bytes());
+    for (what, q) in [("other bytes", other_bytes), ("another name", other_name), ("loadAddr", load)] {
+        let e = check_plan_with(&mut MemDisk(img.clone()), &q, None, &photo_known).unwrap_err();
+        assert!(e.contains("old bootloader") || e.contains("old checksum") || e.contains("moved bytes") || e.contains("directory sectors"), "{what}: {e}");
+    }
+}
+
+/// A firmware whose checksum isn't its bytes' sum isn't one to write to
+#[test]
+fn a_wrong_osos_checksum_is_refused() {
+    let l = Layout::photo_stock();
+    let mut img = build(&l, None, 291);
+    let dir = l.fw_start() + 0x4200;
+    img[dir + 28] ^= 1;
+    let e = plan(&mut MemDisk(img), 512, None, &photo_ours(), Policy::Replaceable).unwrap_err();
+    assert!(matches!(e, BootError::Unusual(ref w) if w.contains("checksum")), "{e}");
 }

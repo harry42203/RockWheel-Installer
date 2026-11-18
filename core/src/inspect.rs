@@ -4,7 +4,9 @@
 //!
 //! The helper takes an action and a disk number, nothing else: no paths, no
 //! options. It writes [`RESULT_FILE`] into its working directory, which the
-//! app creates for each launch and names `rw-run-<16 hex digits>`.
+//! app creates for each launch and names `rw-run-<16 hex digits>`. For
+//! add-bootloader that folder may hold [`PENDING_DIR`]: a backup of the
+//! app's whose write didn't finish, settled first.
 
 use crate::fwpart::{Gap, Layout};
 use crate::patcher::PatcherList;
@@ -12,6 +14,10 @@ use serde::{Deserialize, Serialize};
 use std::fmt;
 
 pub const RESULT_FILE: &str = "result.json";
+/// The app's pending backup in add-bootloader's launch folder: the files
+/// rw_core::bootwrite::keep writes, and nothing else
+pub const PENDING_DIR: &str = "pending";
+pub const PENDING_FILES: [&str; 3] = ["backup.json", "backup.json.sha256", "status"];
 pub const RUN_DIR_PREFIX: &str = "rw-run-";
 
 /// What the helper can do
@@ -23,10 +29,12 @@ pub enum Action {
     Inspect,
     /// A first install's bootloader (Windows, and a Mac where authopen can't
     /// write), with rw_core::bootwrite on the helper's own descriptor: the
-    /// bootloader built into the helper, only on an iPod Video without one,
-    /// only where it fits, only on the music volume with this serial number
-    /// (the one the app checked). The backup is kept in the launch folder
-    /// (files created new, never through a link) and returned in the report.
+    /// bootloader built into the helper for the disk's model, only on an
+    /// iPod Video or photo without one (or with one the table replaces),
+    /// only on the music volume with this serial number (the one the app
+    /// checked). A pending backup the app put in the launch folder is
+    /// settled first. The new backup is kept in the launch folder (files
+    /// created new, never through a link) and returned in the report.
     AddBootloader { serial: u32 },
 }
 
@@ -198,6 +206,12 @@ pub struct DirectRead {
     pub layout: Option<Layout>,
     #[serde(skip_deserializing)]
     pub gap: Option<Gap>,
+    /// The bootloader in OSOS, named by its hash
+    #[serde(skip_deserializing)]
+    pub bootloader: Option<crate::diskinfo::Bootloader>,
+    /// OSOS's checksum against its bytes
+    #[serde(skip_deserializing)]
+    pub osos_checksum: Option<crate::diskinfo::OsosChecksum>,
     pub error: Option<String>,
 }
 
@@ -215,6 +229,9 @@ pub struct Report {
     pub refused: Option<String>,
     /// add-bootloader: what happened to the disk, with the plan (the backup)
     pub write: Option<crate::bootwrite::HelperOutcome>,
+    /// add-bootloader: what happened to the app's pending backup, first
+    #[serde(default)]
+    pub settled: Option<crate::bootwrite::Settled>,
 }
 
 /// The summary the window shows, read back from a report's JSON
@@ -227,7 +244,8 @@ pub struct Summary {
     pub model: Option<String>,
     /// winpod or macpod
     pub format: Option<String>,
-    pub is_video: Option<bool>,
+    /// An iPod RockWheel runs on (a Video or a photo); None when unknown
+    pub supported: Option<bool>,
     pub has_bootloader: Option<bool>,
     pub bootloader_bytes: Option<u64>,
     pub sector_size: Option<u32>,
@@ -239,6 +257,11 @@ pub struct Summary {
     pub gap_after_osos: Option<i64>,
     pub max_bootloader_without_move: Option<i64>,
     pub model_number: Option<u64>,
+    /// OSOS's `vers`, and Apple's firmware version it means
+    pub osos_vers: Option<u64>,
+    pub apple_software: Option<String>,
+    /// OSOS's stored checksum is the sum of its bytes
+    pub osos_checksum_matches: Option<bool>,
     /// The installed bootloader's name, when its hash is in the app's table
     pub bootloader_known: Option<String>,
     pub bootloader_sha256: Option<String>,
@@ -250,12 +273,22 @@ impl Summary {
     /// What an install may do, when the check found out; None when it
     /// couldn't tell (a refused read is never taken for "no bootloader")
     pub fn readiness(&self) -> Option<crate::diskinfo::Readiness> {
-        use crate::diskinfo::Readiness;
-        match (self.is_video, self.format.as_deref(), self.has_bootloader) {
-            (Some(false), _, _) => Some(Readiness::NotVideo),
+        use crate::diskinfo::{is_replaced, Readiness};
+        let model = self.model_number.and_then(|n| crate::model::Model::from_fw_model(n as u32));
+        // a bootloader the table replaces (the photo's v4.0) is as none
+        let replaced = match (model, &self.bootloader_sha256) {
+            (Some(m), Some(sha)) => is_replaced(m, sha),
+            _ => false,
+        };
+        match (self.supported, self.format.as_deref(), self.has_bootloader) {
+            (Some(false), _, _) => Some(Readiness::NotSupported),
             (Some(true), Some("macpod"), _) => Some(Readiness::MacFormatted),
-            (Some(true), Some("winpod"), Some(true)) => Some(Readiness::Ready),
-            (Some(true), Some("winpod"), Some(false)) => Some(Readiness::NeedsBootloader),
+            (Some(true), Some("winpod"), Some(true)) if !replaced => Some(Readiness::Ready),
+            // a bootloader to write: Apple's last firmware, OSOS's checksum
+            (Some(true), Some("winpod"), Some(_)) => match (model, self.osos_vers) {
+                (Some(m), Some(v)) => Some(crate::diskinfo::to_write(m, v as u32, self.osos_checksum_matches)),
+                _ => None,
+            },
             _ => None,
         }
     }
@@ -269,13 +302,12 @@ impl Summary {
         };
         Summary {
             disk: disk.to_string(),
-            model: Some(if i.is_video {
-                "Video (aka 5th Generation)".to_string()
-            } else {
-                format!("another iPod (model {:#x})", i.model_number)
+            model: Some(match i.model {
+                Some(m) => m.patcher_name().to_string(),
+                None => format!("another iPod (model {:#x})", i.model_number),
             }),
             format: Some(i.kind().to_string()),
-            is_video: Some(i.is_video),
+            supported: Some(i.model.is_some()),
             has_bootloader: Some(has),
             bootloader_bytes: bytes,
             sector_size: Some(i.sector_size),
@@ -287,6 +319,9 @@ impl Summary {
             gap_after_osos: i.gap.gap_after_osos,
             max_bootloader_without_move: i.gap.max_bootloader_without_move,
             model_number: Some(i.model_number as u64),
+            osos_vers: Some(i.osos_vers as u64),
+            apple_software: i.apple_software.clone(),
+            osos_checksum_matches: i.osos_checksum.map(|c| c.matches),
             bootloader_known: known,
             bootloader_sha256: sha,
             method: Some(method.to_string()),
@@ -324,7 +359,6 @@ pub fn summarize(json: &str) -> Result<Summary, String> {
     let s = |p: &str| v.pointer(p).and_then(|x| x.as_str()).map(str::to_string);
     let u = |p: &str| v.pointer(p).and_then(|x| x.as_u64());
     let i = |p: &str| v.pointer(p).and_then(|x| x.as_i64());
-    let b = |p: &str| v.pointer(p).and_then(|x| x.as_bool());
     Ok(Summary {
         disk: s("/disk").unwrap_or_default(),
         refused: s("/refused"),
@@ -332,8 +366,12 @@ pub fn summarize(json: &str) -> Result<Summary, String> {
         direct_error: s("/direct/error"),
         model: s("/patcher/list/model"),
         format: s("/patcher/list/kind"),
-        // false only means "not a Video" when ipodpatcher recognised the disk
-        is_video: b("/patcher/list/is_video").filter(|_| v.pointer("/patcher/list/kind").is_some_and(|k| k.is_string())),
+        // "not supported" only when ipodpatcher recognised the disk: its
+        // model line names a Video or a photo, or another iPod
+        supported: v
+            .pointer("/patcher/list/kind")
+            .filter(|k| k.is_string())
+            .map(|_| v.pointer("/patcher/list/ipod").is_some_and(|m| m.is_string())),
         has_bootloader: bootloader_state(&v),
         bootloader_bytes: u("/patcher/list/bootloader_bytes"),
         sector_size: u("/direct/sector_size").map(|n| n as u32),
@@ -345,8 +383,15 @@ pub fn summarize(json: &str) -> Result<Summary, String> {
         gap_after_osos: i("/direct/gap/gap_after_osos"),
         max_bootloader_without_move: i("/direct/gap/max_bootloader_without_move"),
         model_number: u("/direct/gap/model_number"),
+        osos_vers: u("/direct/gap/osos_vers"),
+        apple_software: u("/direct/gap/model_number")
+            .zip(u("/direct/gap/osos_vers"))
+            .and_then(|(n, v)| crate::model::Model::from_fw_model(n as u32)?.apple_version(v as u32))
+            .map(str::to_string),
+        osos_checksum_matches: v.pointer("/direct/osos_checksum/matches").and_then(|x| x.as_bool()),
+        bootloader_known: s("/direct/bootloader/known"),
+        bootloader_sha256: s("/direct/bootloader/sha256"),
         method: Some("helper".into()),
-        ..Default::default()
     })
 }
 
@@ -485,7 +530,7 @@ mod tests {
         assert_eq!(summarize(refused).unwrap().has_bootloader, None);
         let fixed = refused.replace(r#""has_bootloader":false"#, r#""has_bootloader":null"#);
         assert_eq!(summarize(&fixed).unwrap().has_bootloader, None);
-        assert_eq!(summarize(refused).unwrap().is_video, None);
+        assert_eq!(summarize(refused).unwrap().supported, None);
         assert_eq!(summarize(refused).unwrap().readiness(), None);
         // the direct read alone decides when ipodpatcher failed
         let direct = fixed.replace(
@@ -518,15 +563,18 @@ mod tests {
                 sector_size: Some(512),
                 gap: Some(layout.gap()),
                 layout: Some(layout),
+                bootloader: None,
+                osos_checksum: None,
                 error: None,
             },
             refused: None,
             write: None,
+            settled: None,
         };
         let json = serde_json::to_string(&report).unwrap();
         let s = summarize(&json).unwrap();
         assert_eq!(s.format.as_deref(), Some("winpod"));
-        assert_eq!(s.is_video, Some(true));
+        assert_eq!(s.supported, Some(true));
         assert_eq!(s.has_bootloader, Some(true));
         assert_eq!(s.bootloader_bytes, Some(51988));
         assert_eq!(s.fw_partition_bytes, Some(160587 * 512));
@@ -534,5 +582,42 @@ mod tests {
         assert_eq!(s.next_dev_offset, Some(0x640000));
         assert_eq!(s.model_number, Some(0xb0));
         assert!(s.gap_after_osos.unwrap() > 0);
+    }
+
+    /// The photo through the helper (Windows): ipodpatcher's model line and
+    /// the bootloader's hash from the direct read decide; its v4.0 is
+    /// replaced, as none would be
+    #[test]
+    fn summary_of_a_photo_report() {
+        use crate::bootwrite::testimg::{bootloader, build, Layout as Img};
+        use crate::patcher::parse_list;
+        let list = "[INFO] Sector size is 512 bytes\n[INFO] iPod model: Photo/Color (\"winpod\")\n\
+                    Image 1:\n    Main firmware - 5387776 bytes\n    Third-party bootloader - 49988 bytes\n";
+        let report = |boot: (usize, u64)| {
+            let l = Img::photo(0x523600 + boot.0 as u32, 0x523600, 0x534000);
+            let mut d = crate::bootwrite::MemDisk(build(&l, Some(&bootloader(boot.0, boot.1)), 3));
+            let layout = crate::fwpart::read_layout(&mut d, 512).unwrap();
+            let b = crate::diskinfo::bootloader_of(&mut d, &layout).unwrap();
+            let r = Report {
+                patcher: PatcherRun { ran: true, exit_code: Some(0), list: Some(parse_list(list)), ..Default::default() },
+                direct: DirectRead { sector_size: Some(512), gap: Some(layout.gap()), layout: Some(layout), bootloader: Some(b), osos_checksum: None, error: None },
+                ..Default::default()
+            };
+            summarize(&serde_json::to_string(&r).unwrap()).unwrap()
+        };
+        let s = report((49_988, 400));
+        assert_eq!(s.supported, Some(true));
+        assert_eq!(s.model_number, Some(0x60));
+        assert_eq!(s.bootloader_known.as_deref(), Some("test: replaced"));
+        assert_eq!(s.readiness(), Some(crate::diskinfo::Readiness::NeedsBootloader));
+        assert_eq!(report((56_232, 401)).readiness(), Some(crate::diskinfo::Readiness::Ready));
+        // a Nano: recognised, not supported
+        let nano = Report {
+            patcher: PatcherRun { list: Some(parse_list(&crate::patcher::fixtures::nano())), ..Default::default() },
+            ..Default::default()
+        };
+        let s = summarize(&serde_json::to_string(&nano).unwrap()).unwrap();
+        assert_eq!(s.supported, Some(false));
+        assert_eq!(s.readiness(), Some(crate::diskinfo::Readiness::NotSupported));
     }
 }

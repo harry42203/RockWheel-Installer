@@ -5,7 +5,6 @@ I18N.add("tr", {
  "checkButton": "iPod'u Denetle",
  "checking": "Denetleniyor…",
  "fromFolder": "Klasörden Yükle…",
- "optionsLink": "Seçenekler…",
  "footChecks": "Açılırken yeni sürümleri denetler",
  "about": "Hakkında",
  "download": "{mb} MB indirme",
@@ -62,7 +61,8 @@ I18N.add("tr", {
   "development_build": "Bir geliştirme sürümü: kendiliğinden ona hiçbir sürüm önerilmez.",
   "unknown_version": "RockWheel, ancak sürümü okunamıyor.",
   "no_release": "",
-  "not_supported": "Bu iPod desteklenmiyor: RockWheel yalnızca iPod Video'da (5. ve 5,5. nesil) çalışır.",
+  "not_supported": "Bu iPod desteklenmiyor: RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır.",
+  "no_build": "En yeni sürümde ({version}) bu iPod için RockWheel yok.",
   "finish": "{to} güncellemesi tamamlanmadı. Tamamlanana kadar iPod önceki sürümünü başlatır."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("tr", {
   "refused": "Reddedildi"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Başka bir iPod (model {number})",
  "formatWin": "Windows (FAT32), “winpod”",
  "formatMac": "Mac (HFS+), “macpod”",
@@ -131,8 +132,8 @@ I18N.add("tr", {
     "windows": "Windows izin istiyor"
    },
    "done": "iPod denetlendi",
-   "doneNote": "iPod Video, güncellemeye hazır",
-   "doneNoteFirst": "iPod Video, RockWheel'e hazır"
+   "doneNote": "{model, select, photo {iPod photo, güncellemeye hazır} other {iPod Video, güncellemeye hazır}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel'e hazır} other {iPod Video, RockWheel'e hazır}}"
   },
   "prepare": {
    "now": "iPod RockWheel'i başlatmaya hazırlanıyor",
@@ -160,14 +161,6 @@ I18N.add("tr", {
    "mac": "iPod çıkarıldı.",
    "windows": "iPod güvenli şekilde kaldırıldı."
   },
-  "busy": {
-   "mac": "{by, select, none {iPod çıkarılamadı. Çıkarmadan önce Finder'da çıkarın.} other {iPod çıkarılamadı: {by} onu kullanıyor. Çıkarmadan önce Finder'da çıkarın.}}",
-   "windows": "{by, select, none {iPod güvenli şekilde kaldırılamadı. Kabloyu çıkarmadan önce Dosya Gezgini'nden kaldırın.} other {iPod güvenli şekilde kaldırılamadı: {by} onu kullanıyor. Kabloyu çıkarmadan önce Dosya Gezgini'nden kaldırın.}}"
-  },
-  "notEjected": {
-   "mac": "Kabloyu çıkarmadan önce iPod'u Finder'da çıkarın.",
-   "windows": "Kabloyu çıkarmadan önce iPod'u Dosya Gezgini'nde güvenli şekilde kaldırın."
-  },
   "next": "iPod'un kablosunu çıkarın. Kendiliğinden {version} ile yeniden başlar.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("tr", {
     "Kablosunu çıkarın. İlerleme çubuğu ilerlerken arşiv yüklenir."
    ]
   },
-  "firstNote": "Bunun yerine orijinal yazılımı başlatmak için, örneğin video için, açılırken Hold anahtarını açın.",
+  "firstNote": "{model, select, photo {Bunun yerine orijinal yazılımı başlatmak için açılırken Hold anahtarını açın.} other {Bunun yerine orijinal yazılımı başlatmak için, örneğin video için, açılırken Hold anahtarını açın.}}",
   "rewritten": "{n, plural, one {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.} other {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.}}",
   "gamesMissing": "Bu dosyalarda ek oyunlar yok, bu yüzden oyunlar olduğu gibi bırakıldı.",
   "button": "Bitti"
@@ -207,12 +200,16 @@ I18N.add("tr", {
    "text": "Sürümün önyükleyicisi bu uygulamanın tanıdığı biri değil. Hiçbir şey kopyalanmadı."
   },
   "missing": {
-   "head": "rockbox.zip o klasörde değil",
+   "head": "O klasörde bu iPod için RockWheel yok",
    "text": "Bir RockWheel sürüm klasörü ya da içinde rockbox.zip olan bir derleme klasörü seçin."
+  },
+  "no_build": {
+   "head": "Bu sürümde bu iPod için RockWheel yok",
+   "text": "Bu iPod için RockWheel içeren bir klasörden yükleyin ya da onu içeren bir sürümü bekleyin. Hiçbir şey değişmedi."
   },
   "archive": {
    "head": "Dosyalar okunamıyor",
-   "text": "rockbox.zip bozuk ya da iPod Video için RockWheel değil. Hiçbir şey kopyalanmadı."
+   "text": "Yazılım arşivi bozuk ya da bu iPod için RockWheel değil. Hiçbir şey kopyalanmadı."
   },
   "files": {
    "head": "Dosyalar okunamıyor",
@@ -242,11 +239,18 @@ I18N.add("tr", {
   },
   "other_model": {
    "head": "Bu iPod'da başka bir çalar için yazılım var",
-   "text": "RockWheel yalnızca iPod Video'da (5. ve 5,5. nesil) çalışır."
+   "text": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır."
   },
-  "not_video": {
-   "head": "Bu bir iPod Video değil",
-   "text": "RockWheel yalnızca iPod Video'da (5. ve 5,5. nesil) çalışır. Hiçbir şey değişmedi."
+  "not_supported": {
+   "head": "Bu iPod desteklenmiyor",
+   "text": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır. Hiçbir şey değişmedi."
+  },
+  "old_firmware": {
+   "head": "Bu iPod'a önce Apple'ın en yeni yazılımı gerekiyor",
+   "text": {
+    "mac": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u Finder'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi.",
+    "windows": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u iTunes'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi."
+   }
   },
   "unreadable": {
    "head": "iPod okunamıyor",
@@ -258,7 +262,7 @@ I18N.add("tr", {
   },
   "no_bootloader_file": {
    "head": "Bu dosyalar yeni bir iPod'u hazırlayamaz",
-   "text": "İlk yükleme için sürümün bootloader-ipodvideo.ipod dosyası gerekir. Bir sürüm klasörü seçin ya da en yeni sürümü yükleyin. Hiçbir şey değişmedi."
+   "text": "İlk yükleme için sürümün bu iPod'a ait önyükleyicisi gerekir. Bir sürüm klasörü seçin ya da en yeni sürümü yükleyin. Hiçbir şey değişmedi."
   },
   "no_room_bootloader": {
    "head": "iPod'un yazılımında RockWheel'in başlangıcı için yer yok",
@@ -282,10 +286,7 @@ I18N.add("tr", {
   },
   "restore_failed": {
    "head": "iPod yarı hazırlanmış kaldı",
-   "text": {
-    "mac": "RockWheel değiştirdiklerini bu bilgisayarda tuttu. iPod'u yeniden bağlayın ve Devam'a basın: önce değişikliği bitirir ya da geri alır. Bu sırada iPod başlamazsa disk kipi yine çalışır: yeniden başlarken orta düğmeyi ve Play'i basılı tutun.",
-    "windows": "iPod'u yeniden bağlayın ve Devam'a basın: RockWheel onu baştan yeniden hazırlar. Bu sırada iPod başlamazsa disk kipi yine çalışır: yeniden başlarken orta düğmeyi ve Play'i basılı tutun."
-   }
+   "text": "RockWheel değiştirdiklerini bu bilgisayarda tuttu. iPod'u yeniden bağlayın ve Devam'a basın: önce değişikliği bitirir ya da geri alır. Bu sırada iPod başlamazsa disk kipi yine çalışır: yeniden başlarken orta düğmeyi ve Play'i basılı tutun."
   },
   "backup_copy": {
    "head": "RockWheel yedeğini tutamadı",
@@ -362,13 +363,13 @@ I18N.add("tr", {
  },
  "options": {
   "head": "Seçenekler",
-  "done": "Bitti",
   "games": {
    "title": "Ek oyunlar",
    "text": "Rockbox'tan sekiz oyun Ekstralar › Oyunlar'da, her güncellemeyle güncel tutulur.",
    "pendingOn": "Ek oyunlar yükleme ya da güncelleme sırasında eklenir.",
    "pendingOff": "Ek oyunlar yükleme ya da güncelleme sırasında kaldırılır.",
-   "noIpod": "Seçmek için iPod'u bağlayın."
+   "noIpod": "Seçmek için iPod'u bağlayın.",
+   "noGames": "En yeni sürümde bu iPod için ek oyun yok."
   },
   "folders": {
    "title": "Çalma listesi klasörleri",
@@ -576,5 +577,31 @@ I18N.add("tr", {
   "menu_minimize": "Küçült",
   "menu_zoom": "Büyüt/Küçült",
   "menu_help": "Yardım"
+ },
+ "eject": {
+  "button": "iPod'u çıkar",
+  "label": "iPod'u çıkar",
+  "ejecting": {
+   "mac": "Çıkarılıyor…",
+   "windows": "Güvenli şekilde kaldırılıyor…"
+  },
+  "head": {
+   "mac": "iPod çıkarıldı",
+   "windows": "iPod güvenli şekilde kaldırıldı"
+  },
+  "text": "Artık kablosunu çıkarabilirsiniz. RockWheel açılırken, ilerleme çubuğu ilerlerken arşivini günceller.",
+  "textPlain": "Artık kablosunu çıkarabilirsiniz.",
+  "busy": {
+   "mac": "{pid, select, none {{by} iPod'u kullanıyor, bu yüzden çıkarılmadı. Ondan çıkın ya da biraz bekleyin ve yeniden deneyin.} other {{by} (PID {pid}) iPod'u kullanıyor, bu yüzden çıkarılmadı. Ondan çıkın ya da biraz bekleyin ve yeniden deneyin.}}",
+   "windows": "{pid, select, none {{by} iPod'u kullanıyor, bu yüzden güvenli şekilde kaldırılmadı. Ondan çıkın ya da biraz bekleyin ve yeniden deneyin.} other {{by} (PID {pid}) iPod'u kullanıyor, bu yüzden güvenli şekilde kaldırılmadı. Ondan çıkın ya da biraz bekleyin ve yeniden deneyin.}}"
+  },
+  "busyUnknown": {
+   "mac": "iPod'u bir şey kullanıyor, bu yüzden çıkarılmadı. iPod'da açık pencereleri kapatın, biraz bekleyin ve yeniden deneyin.",
+   "windows": "iPod'u bir şey kullanıyor, bu yüzden güvenli şekilde kaldırılmadı. iPod'da açık pencereleri kapatın, biraz bekleyin ve yeniden deneyin."
+  },
+  "failed": {
+   "mac": "iPod çıkarılamadı: {error}",
+   "windows": "iPod güvenli şekilde kaldırılamadı: {error}"
+  }
  }
 });

@@ -308,6 +308,9 @@ pub struct Gap {
     pub bootloader_len: Option<u32>,
     /// The `getmodel` number, `vers >> 8`: 0xb0 is the Video
     pub model_number: u32,
+    /// OSOS's whole `vers`: its low byte tells Apple's firmware version
+    /// (rw_core::model::Model::apple_version)
+    pub osos_vers: u32,
     /// ipodpatcher's add_bootloader compares with image 1's devOffset; this is
     /// the image after OSOS in the directory
     pub next_index: Option<usize>,
@@ -345,6 +348,7 @@ impl Layout {
             osos_entry_offset: o.entry_offset,
             bootloader_len: (o.entry_offset > 0).then(|| o.len.saturating_sub(o.entry_offset)),
             model_number: o.vers >> 8,
+            osos_vers: o.vers,
             next_index,
             next_dev_offset: next,
             nearest_dev_offset: nearest.filter(|&d| Some(d) != next),
@@ -374,7 +378,8 @@ pub(crate) mod synth {
         pub vers: u32,
     }
 
-    pub const VIDEO_VERS: u32 = 0xb0 << 8 | 0x0001;
+    /// Apple's 1.3 for the Video
+    pub const VIDEO_VERS: u32 = 0xb0 << 8 | 0x12;
 
     /// A winpod: partition 0 at sector `fw_lba` of `fw_sectors`, FAT32 after it,
     /// the directory at 0x4200 of the firmware partition
@@ -415,7 +420,8 @@ pub(crate) mod synth {
             dir[p + 16..p + 20].copy_from_slice(&e.len.to_le_bytes());
             dir[p + 20..p + 24].copy_from_slice(&0x1000_0000u32.to_le_bytes());
             dir[p + 24..p + 28].copy_from_slice(&e.entry_offset.to_le_bytes());
-            dir[p + 28..p + 32].copy_from_slice(&0x1234_5678u32.to_le_bytes());
+            // the sum of an image's bytes, which these images leave zero
+            dir[p + 28..p + 32].copy_from_slice(&0u32.to_le_bytes());
             dir[p + 32..p + 36].copy_from_slice(&e.vers.to_le_bytes());
             dir[p + 36..p + 40].copy_from_slice(&0xffff_ffffu32.to_le_bytes());
         }

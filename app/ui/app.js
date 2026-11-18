@@ -1,5 +1,5 @@
 // The window: the main screen (the iPod's state, polled; the latest release,
-// once when the window opens; Check iPod), the Options sheet (the extra games
+// once when the window opens; Check iPod), the Options column (the extra games
 // for the next run, playlist folders, the covers hint, covers for songs added
 // without syncing, Install from a Folder…), and an install or update told by
 // the backend's "install" events:
@@ -21,7 +21,7 @@ let lastKey = "";
 let view = null; // the last StateView
 let note = ""; // a one-time line under the versions, by its key ("cancelledNote")
 
-// The Options sheet's games switch, for the iPod it was set for: kept in the
+// The Options column's games switch, for the iPod it was set for: kept in the
 // window until a run takes it to the iPod, or another iPod is connected
 let games = null; // { key, on }
 let bringing = false; // playlist folders are being read and written
@@ -29,6 +29,10 @@ let bringing = false; // playlist folders are being read and written
 // and whether Stop was asked
 let covering = null; // { progress, stopping }
 let coversAnswer = null; // the last run's end, for a change of language
+let ejecting = false; // the iPod is being ejected: nothing polls or writes
+let ejectNote = null; // { key, text }: a refused eject's words, for that iPod
+let ejected = null; // the last eject worked ("rockwheel", "plain"): said until an iPod shows again
+let ejectAsked = false; // Eject's refresh before it ejects
 
 // the run in progress or just ended
 let run = null; // { tag, folder, games, version, finishing, checkOnly, fromFolder }
@@ -36,7 +40,11 @@ let lastFailure = null;
 let fdaRun = null; // the run the Full Disk Access screen came from, for Try Again
 
 const per = (table) => (typeof table === "string" ? table : table[platform] || table.mac);
-const val = (x, arg) => (typeof x === "function" ? x(arg) : per(x));
+// a message, or a per-system one, with its arguments when it takes some
+const val = (x, arg) => {
+  const v = typeof x === "function" ? x : per(x);
+  return typeof v === "function" ? v(arg) : v;
+};
 // A size in GB, one decimal below 100, in the language's digits
 function gb(b) {
   if (b == null) return null;
@@ -73,6 +81,9 @@ function setText(id, text) {
 
 function screen(name) {
   for (const s of ["main", "run", "done", "error", "fda"]) show(`screen-${s}`, s === name);
+  // the Options column stays: what waits for a run follows it
+  renderOptions();
+  if (!$("ahead").hidden) renderAhead();
   markOverflow();
 }
 
@@ -138,13 +149,15 @@ let checkedModel = null; // { disk, number } from the last Check iPod of this iP
 const own = (table, key) => (key != null && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined);
 
 // What the window knows of the model: Check iPod's answer for this disk,
-// else the iPod's SysInfoExtended, else the firmware's target on the
+// else the iPod's SysInfoExtended, else the model RockWheel takes it for
+// (its firmware's target, SysInfo), else another player's target on the
 // volume; the Video by default
 function modelPic(st) {
   if (st && st.ipod && checkedModel && checkedModel.disk === st.ipod.disk && own(BY_NUMBER, checkedModel.number)) {
     return own(BY_NUMBER, checkedModel.number);
   }
   if (st && st.ipod && view && view.state === st && own(PICS, view.model)) return view.model;
+  if (st && st.ipod && view && view.state === st && own(PICS, view.ipod_model)) return view.ipod_model;
   if (st && st.installed && st.installed.kind === "other_model" && own(BY_TARGET, st.installed.target)) return own(BY_TARGET, st.installed.target);
   return "video";
 }
@@ -161,6 +174,8 @@ function devicePic(key) {
 
 function deviceCard(ipod) {
   $("device").classList.toggle("absent", !ipod);
+  show("eject", !!ipod);
+  $("eject").disabled = !canEject();
   devicePic(modelPic(view && view.state));
   show("dot", !!ipod);
   // a name from the iPod keeps its own direction; the catalog's take the window's
@@ -211,10 +226,28 @@ function installedCell(installed) {
   }
 }
 
+// The latest release's firmware for this iPod's model (rockbox.zip for the
+// Video, rockbox-ipodcolor.zip for the photo), if it has one
+function releaseAsset() {
+  const rel = latest && latest.release;
+  const name = (view && view.firmware_zip) || "rockbox.zip";
+  return rel && Array.isArray(rel.assets) ? rel.assets.find((a) => a && a.name === name) : undefined;
+}
+
+// An offer of the latest release, whose files have no firmware for this
+// iPod's model (a release before 1.5 has none for the photo). A release
+// that lists no files at all says nothing either way.
+function noBuild(offer) {
+  const rel = latest && latest.release;
+  const listed = !!(rel && Array.isArray(rel.assets) && rel.assets.length > 0);
+  return !!(listed && offer && ["install", "update", "up_to_date"].includes(offer.kind) && !releaseAsset());
+}
+
 function offerText(offer, installed) {
   if (installed && installed.kind === "unreadable") return per(S.cantReadText);
   if (!offer) return "";
   const o = S.offers;
+  if (noBuild(offer)) return o.no_build(latest.release.version || latest.release.tag);
   switch (offer.kind) {
     case "install":
       return installed.kind === "rockbox" ? o.rockbox : o.install(offer.to);
@@ -240,7 +273,7 @@ function offerText(offer, installed) {
 // What the big button does for an offer: [label, start arguments, secondary]
 function goFor(offer) {
   const tag = latest && latest.release && latest.release.tag;
-  if (!offer) return null;
+  if (!offer || noBuild(offer)) return null;
   switch (offer.kind) {
     case "install":
       return tag ? [S.go.install(offer.to), { tag }, false] : null;
@@ -265,7 +298,9 @@ function render(v) {
   switch (st.kind) {
     case "no_ipod":
       deviceCard(null);
-      message(S.connectHead, per(S.connectText));
+      // just ejected: what happens next, until an iPod shows again
+      if (ejected) message(per(S.eject.head), ejected === "rockwheel" ? S.eject.text : S.eject.textPlain);
+      else message(S.connectHead, per(S.connectText));
       break;
     case "more_than_one":
       deviceCard(null);
@@ -299,9 +334,12 @@ function render(v) {
       break;
     }
   }
+  if (st.kind !== "no_ipod") ejected = null;
+  // an eject that was refused, for this iPod: what holds it
+  const refused = ejectNote && st.ipod && ejectNote.key === ipodKey(st) ? ejectNote.text : "";
   const noteEl = $("note");
-  noteEl.classList.toggle("warn", st.kind === "one" && ["unreadable", "other_model", "unfinished"].includes(st.installed.kind));
-  noteEl.textContent = (note && S[note]) || text;
+  noteEl.classList.toggle("warn", !!refused || (st.kind === "one" && ["unreadable", "other_model", "unfinished"].includes(st.installed.kind)));
+  noteEl.textContent = refused || (note && S[note]) || text;
   // a change the next run makes: games added, or games there taken off
   const pending = gamesChoice();
   const change = pending === "add" ? S.options.games.pendingOn : pending === "remove" && gamesOnIpod() ? S.options.games.pendingOff : "";
@@ -314,28 +352,32 @@ function render(v) {
   if (go) {
     goBtn.textContent = go[0];
     goBtn.classList.toggle("sec", go[2]);
-    goBtn.disabled = busy || bringing || !!covering;
+    goBtn.disabled = busy || bringing || !!covering || ejecting;
   }
   setText("hint", go ? per(S.goNote) : canCheck ? per(S.passwordNote) : "");
   // the download's size, only when the button would download that release:
   // a development build, or no button, is offered nothing to download
   const rel = latest && latest.release;
-  const downloads = go && rel && go[1].tag === rel.tag && rel.download_bytes;
-  setText("foot-left", downloads ? S.download(Math.round(rel.download_bytes / 1e6)) : "");
+  const asset = releaseAsset();
+  const downloads = go && rel && go[1].tag === rel.tag && asset && asset.size;
+  setText("foot-left", downloads ? S.download(Math.round(asset.size / 1e6)) : "");
   const btn = $("check");
-  btn.disabled = busy || !canCheck || bringing || !!covering;
+  btn.disabled = busy || !canCheck || bringing || !!covering || ejecting;
   btn.textContent = busy ? S.checking : S.checkButton;
-  $("from-folder").disabled = busy || bringing || !!covering || st.kind !== "one";
+  $("from-folder").disabled = busy || bringing || !!covering || ejecting || st.kind !== "one";
   // a different iPod (or none): old results no longer apply
   const key = st.ipod ? st.ipod.disk : st.kind;
-  if (key !== lastKey) show("result", false);
+  if (key !== lastKey) {
+    show("result", false);
+    forgetOptionsAnswers();
+  }
   lastKey = key;
-  if (!$("options").hidden) renderOptions();
+  renderOptions();
   markOverflow();
 }
 
 async function refresh(reread) {
-  if (run) return;
+  if (run || ejecting) return;
   try {
     const v = await invoke("ipod_state", {
       latest: (latest && latest.release && latest.release.version) || null,
@@ -343,7 +385,7 @@ async function refresh(reread) {
     });
     platform = v.platform;
     document.body.classList.toggle("windows", platform === "windows");
-    if (!run) render(v);
+    if (!run && !ejecting) render(v);
   } catch (e) {
     deviceCard(null);
     message(S.searching, String(e));
@@ -407,8 +449,9 @@ function showResult(res) {
       deviceCard(view.state.ipod);
     }
     row(dl, r.refused, s.refused, true);
-    const model = s.model_number == null ? s.model : s.model_number === 0xb0 ? S.modelVideo : S.modelOther(hex(s.model_number));
-    row(dl, r.model, model, s.is_video === false);
+    const model =
+      s.model_number == null ? s.model : s.model_number === 0xb0 ? S.modelVideo : s.model_number === 0x60 ? S.modelPhoto : S.modelOther(hex(s.model_number));
+    row(dl, r.model, model, s.supported === false);
     row(dl, r.format, s.format === "winpod" ? S.formatWin : s.format === "macpod" ? S.formatMac : s.format);
     row(dl, r.bootloader, bootloaderText(s), s.has_bootloader == null);
     if (s.fw_partition_bytes != null) row(dl, r.partition, S.bytes(s.fw_partition_bytes));
@@ -428,7 +471,7 @@ function showResult(res) {
 }
 
 async function check(afterFda) {
-  if (busy || run || bringing || covering) return;
+  if (busy || run || bringing || covering || ejecting) return;
   busy = true;
   note = "";
   $("check").disabled = true;
@@ -464,6 +507,16 @@ function gamesOnIpod() {
   return !!(view && view.games === "added");
 }
 
+// The latest release has extra games for this iPod's model: false only when
+// it lists its files and they have none for it (a release before 1.5 has
+// none for the photo)
+function releaseHasGames() {
+  const rel = latest && latest.release;
+  if (!rel || !Array.isArray(rel.assets) || rel.assets.length === 0) return true;
+  const name = (view && view.games_zip) || "rockbox-games.zip";
+  return rel.assets.some((a) => a && a.name === name);
+}
+
 // The switch's place for the current iPod: the person's, or else the iPod's
 function gamesOn() {
   const st = optionsIpod();
@@ -491,15 +544,19 @@ function toggleGames() {
 function renderOptions() {
   const o = S.options;
   setText("options-title", o.head);
+  // During an install or update the column stays in view: what writes to
+  // the iPod or starts a run waits for it to end (the games switch is the
+  // run's own choice); the language and Last.fm's account and switches stay
   const st = optionsIpod();
 
   setText("games-title", o.games.title);
   setText("games-text", o.games.text);
   const sw = $("games-switch");
-  sw.disabled = !st || bringing;
+  const noGames = !!st && !releaseHasGames();
+  sw.disabled = !st || bringing || noGames || !!run;
   sw.setAttribute("aria-checked", st && gamesOn() ? "true" : "false");
-  show("games-hint", !st);
-  setText("games-hint", st ? "" : o.games.noIpod);
+  show("games-hint", !st || noGames);
+  setText("games-hint", !st ? o.games.noIpod : noGames ? o.games.noGames : "");
 
   const f = o.folders;
   setText("folders-title", f.title);
@@ -509,14 +566,14 @@ function renderOptions() {
   const go = $("folders-go");
   const hasRockWheel = !!st && ["rockwheel", "unfinished"].includes(st.installed.kind);
   go.textContent = per(f.go);
-  go.disabled = busy || bringing || !!run || !!covering || !hasRockWheel;
+  go.disabled = busy || bringing || !!run || !!covering || ejecting || !hasRockWheel;
   const status = $("folders-status");
   if (bringing) {
     status.className = "status";
     status.textContent = per(f.reading);
     status.title = "";
   } else if (!status.dataset.kept) {
-    // the last result stays until the sheet is opened again
+    // the last result stays until another iPod is connected
     status.className = "status";
     status.textContent = st && !hasRockWheel ? f.needsRockWheel : "";
     status.title = "";
@@ -557,34 +614,101 @@ function renderOptions() {
     );
   }
 
-  $("from-folder").disabled = busy || bringing || !!run || !!covering || !(view && view.state.kind === "one");
-  setText("options-done", o.done);
+  $("from-folder").disabled = busy || bringing || !!run || !!covering || ejecting || !(view && view.state.kind === "one");
+  for (const id of ["folders-eject", "extcovers-eject"]) {
+    setText(id, S.eject.button);
+    $(id).disabled = !canEject();
+  }
 }
 
-function openOptions() {
-  if (run) return;
+// What the window can eject: the iPod it shows, while nothing reads or
+// writes it (Check iPod, an install or update, covers, playlist folders)
+function canEject() {
+  const st = view && view.state;
+  return !!(st && st.ipod) && ["one", "mac_formatted", "no_music_volume"].includes(st.kind) && !busy && !run && !bringing && !covering && !ejecting && !ejectAsked;
+}
+
+// An eject's answer in words
+function ejectWords(res) {
+  const E = S.eject;
+  if (res.kind === "ejected") return per(E.head);
+  if (res.kind === "busy") return res.by ? per(E.busy)(res.by, res.pid == null ? "none" : String(res.pid)) : per(E.busyUnknown);
+  return per(E.failed)(res.detail || "");
+}
+
+// Eject, from the card (⏏), a done screen, or the column after covers or
+// playlist folders. The backend lets the Last.fm helper's send finish and
+// holds the next one off, then ejects the whole disk.
+async function ejectIpod(from) {
+  if (!canEject() || ejectAsked) return;
+  // the iPod discovery shows now: one unplugged and connected again since
+  // the last poll is another disk, and that one is ejected
+  ejectAsked = true;
+  try {
+    await refresh(true);
+  } finally {
+    ejectAsked = false;
+  }
+  if (!canEject()) {
+    if (from === "done") gone();
+    return;
+  }
+  const st = view.state;
+  const key = ipodKey(st);
+  // what to say afterwards: RockWheel's library comes in as it starts
+  const withRockWheel = from === "done" || (st.kind === "one" && ["rockwheel", "unfinished"].includes(st.installed.kind));
+  ejecting = true;
+  ejectNote = null;
+  render(view);
+  if (from === "done") {
+    setText("done-eject", per(S.eject.ejecting));
+    $("done-eject").disabled = true;
+  }
+  let res;
+  try {
+    res = await invoke("eject_ipod", { disk: st.ipod.disk });
+  } catch (e) {
+    // gone since the poll: nothing was ejected, and there is no iPod
+    res = String(e) === "not_connected" ? { kind: "gone" } : { kind: "failed", detail: String(e) };
+  }
+  ejecting = false;
+  if (res.kind === "ejected") ejected = withRockWheel ? "rockwheel" : "plain";
+  else if (res.kind !== "gone") ejectNote = { key, text: ejectWords(res) };
+  if (from === "done") {
+    if (res.kind === "gone") gone();
+    else {
+      setText("done-sub", res.kind === "ejected" ? per(S.done.ejected) : ejectWords(res));
+      show("done-eject", res.kind !== "ejected");
+      setText("done-eject", S.eject.button);
+      $("done-eject").disabled = false;
+    }
+  }
+  await refresh(true);
+  if (view) render(view);
+}
+
+// The done screen's Eject found no iPod: it says so, and offers nothing
+function gone() {
+  setText("done-sub", S.noDevice);
+  show("done-eject", false);
+}
+
+// Another iPod (or none): the playlist folders' and the covers' last answers
+// were about the one before
+function forgetOptionsAnswers() {
   const status = $("folders-status");
   if (!bringing) {
     status.textContent = "";
     delete status.dataset.kept;
     show("folders-open", false);
   }
-  // the last covers' answer stays only until the sheet is opened again
   if (!covering) coversAnswer = null;
-  renderOptions();
-  show("options", true);
-  refreshLastfm();
-  const sw = $("games-switch");
-  (sw.disabled ? $("options-done") : sw).focus();
-}
-
-function closeOptions() {
-  show("options", false);
-  $("options-open").focus();
+  show("folders-eject", false);
+  show("extcovers-eject", false);
 }
 
 async function bringFolders() {
-  if (busy || bringing || run || covering) return;
+  if (busy || bringing || run || covering || ejecting) return;
   bringing = true;
   const status = $("folders-status");
   show("folders-open", false);
@@ -619,12 +743,14 @@ function renderExtCovers(hasRockWheel) {
   const p = covering && covering.progress;
   go.textContent = covering ? c.stop : c.go;
   // Stop can't take effect once the file is being written
-  go.disabled = covering ? covering.stopping || (!!p && p.phase === "writing") : busy || bringing || !!run || !hasRockWheel;
+  go.disabled = covering ? covering.stopping || (!!p && p.phase === "writing") : busy || bringing || !!run || ejecting || !hasRockWheel;
   const bar = $("extcovers-bar");
   bar.hidden = !(p && p.total > 0);
   if (!bar.hidden) $("extcovers-bar-fill").style.width = `${Math.min(1, p.done / p.total) * 100}%`;
   const status = $("extcovers-status");
   status.title = "";
+  // after covers were made, the iPod can be ejected from here
+  show("extcovers-eject", !covering && !!coversAnswer && coversAnswer.kind === "done");
   if (covering) {
     status.className = "status";
     status.textContent = covering.stopping ? c.stopping : coversProgress(p);
@@ -691,7 +817,7 @@ async function extCovers() {
     }
     return;
   }
-  if (busy || bringing || run) return;
+  if (busy || bringing || run || ejecting) return;
   covering = { progress: null, stopping: false };
   coversAnswer = null;
   renderOptions();
@@ -711,13 +837,15 @@ function onCovers(e) {
     covering = null;
     coversAnswer = e;
   }
-  if (!$("options").hidden) renderOptions();
+  renderOptions();
   if (view) render(view);
 }
 
 function foldersStatus(res) {
   const status = $("folders-status");
   const f = S.options.folders;
+  // after the folders went over, the iPod can be ejected from here
+  show("folders-eject", res.kind === "done");
   if (res.kind === "done") {
     status.className = "status ok";
     status.textContent = f.done(res.folders, res.playlists);
@@ -781,7 +909,7 @@ function startScreen() {
 }
 
 async function start(args) {
-  if (run || bringing || covering) return;
+  if (run || bringing || covering || ejecting) return;
   note = "";
   run = {
     tag: args.tag || null,
@@ -814,6 +942,7 @@ function onEvent(e) {
   switch (e.kind) {
     case "begin":
       run.version = e.version;
+      run.model = e.model;
       setText("run-head", runHead());
       setStep("copy", null, S.run.copy(e.version));
       break;
@@ -822,10 +951,10 @@ function onEvent(e) {
         setStep("files", "done", run.fromFolder ? S.run.files.doneFolder : S.run.files.done, "");
       } else if (e.step === "ipod") {
         if (e.state === "now") setStep("ipod", "now", S.run.ipod.now, per(S.run.ipod.nowNote));
-        else setStep("ipod", "done", S.run.ipod.done, S.run.ipod.doneNote);
+        else setStep("ipod", "done", S.run.ipod.done, S.run.ipod.doneNote(run.model || "video"));
       } else if (e.step === "prepare") {
         if (e.state === "now") {
-          setStep("ipod", "done", null, S.run.ipod.doneNoteFirst);
+          setStep("ipod", "done", null, S.run.ipod.doneNoteFirst(run.model || "video"));
           setStep("prepare", "now", S.run.prepare.now, per(S.run.prepare.nowNote));
         } else {
           setStep("prepare", "done", S.run.prepare.done, S.run.prepare.doneNote);
@@ -882,8 +1011,13 @@ function doneScreen(e) {
   const ej = e.ejected;
   setText(
     "done-sub",
-    ej.kind === "ejected" ? per(S.done.ejected) : ej.kind === "busy" ? per(S.done.busy)(ej.by) : per(S.done.notEjected)
+    // not ejected: what holds it, as the Eject iPod button beside Done says
+    ej.kind === "ejected" ? per(S.done.ejected) : ejectWords(ej)
   );
+  // the run's own eject didn't take: the person's, from here
+  show("done-eject", ej.kind !== "ejected");
+  setText("done-eject", S.eject.button);
+  $("done-eject").disabled = false;
   const extra = [];
   if (e.first_install) {
     show("done-next", false);
@@ -896,7 +1030,7 @@ function doneScreen(e) {
       })
     );
     show("done-steps", true);
-    extra.push(S.done.firstNote);
+    extra.push(S.done.firstNote(e.model || "video"));
   } else {
     show("done-next", true);
     show("done-steps", false);
@@ -993,8 +1127,7 @@ function backToMain() {
 }
 
 async function fromFolder() {
-  if (run || busy || bringing || covering) return;
-  show("options", false);
+  if (run || busy || bringing || covering || ejecting) return;
   let folder = null;
   try {
     folder = await invoke("pick_folder");
@@ -1060,7 +1193,7 @@ async function refreshLastfm() {
   } catch {
     lf = null;
   }
-  if (!$("options").hidden) renderLastfm();
+  renderLastfm();
   if (!$("ahead").hidden) renderAhead();
 }
 
@@ -1170,7 +1303,8 @@ function renderLastfm() {
     const b = $("lastfm-act");
     b.dataset.act = act[0];
     b.textContent = act[1];
-    b.disabled = lfBusy;
+    // moving the app quits this copy: never during an install or update
+    b.disabled = lfBusy || (act[0] === "move" && !!run);
   }
 }
 
@@ -1278,7 +1412,9 @@ function renderAhead() {
   setText("ahead-note", A.note);
   setText("ahead-keep", A.keep);
   setText("ahead-aside", A.setAside);
-  $("ahead-aside").disabled = lfAside || !plays.length;
+  // setting them aside sends from the iPod now: after an install or update
+  // and not while playlist folders are being written to it
+  $("ahead-aside").disabled = lfAside || !plays.length || !!run || bringing;
   $("ahead-keep").disabled = lfAside;
 }
 
@@ -1291,7 +1427,7 @@ function openAhead() {
 
 function closeAhead() {
   show("ahead", false);
-  if (!$("options").hidden) $("lastfm-act").focus();
+  $("lastfm-act").focus();
 }
 
 async function setAside() {
@@ -1317,8 +1453,9 @@ function relabel() {
   setText("foot-right", S.footChecks);
   setText("check", busy ? S.checking : S.checkButton);
   setText("from-folder", S.fromFolder);
-  setText("options-open", S.optionsLink);
   setText("about-open", S.about);
+  $("eject").setAttribute("aria-label", S.eject.label);
+  $("eject").title = S.eject.label;
 }
 
 // Loads and shows a language: the choice, or the system's, or English
@@ -1346,7 +1483,7 @@ async function applyLanguage(choice) {
   renderLatest();
   if (lastResult && !$("result").hidden && lastResult.kind !== "needs_full_disk_access") showResult(lastResult);
   if (foldersAnswer && $("folders-status").dataset.kept && !bringing) foldersStatus(foldersAnswer);
-  if (!$("options").hidden) renderOptions();
+  renderOptions();
   if (!$("ahead").hidden) renderAhead();
 }
 
@@ -1402,12 +1539,11 @@ $("fda-again").addEventListener("click", () => {
 });
 $("fda-open").addEventListener("click", () => invoke("open_privacy_settings").catch(() => {}));
 $("about-open").addEventListener("click", showAbout);
-$("options-open").addEventListener("click", openOptions);
-$("options-done").addEventListener("click", closeOptions);
 $("extcovers-go").addEventListener("click", extCovers);
-$("options").addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeOptions();
-});
+$("eject").addEventListener("click", () => ejectIpod("card"));
+$("done-eject").addEventListener("click", () => ejectIpod("done"));
+$("folders-eject").addEventListener("click", () => ejectIpod("folders"));
+$("extcovers-eject").addEventListener("click", () => ejectIpod("covers"));
 $("games-switch").addEventListener("click", toggleGames);
 $("lang-select").addEventListener("change", (e) => chooseLanguage(e.target.value));
 $("folders-go").addEventListener("click", bringFolders);
@@ -1438,7 +1574,7 @@ $("ahead").addEventListener("keydown", (e) => {
 });
 listen("lastfm-page", (ev) => {
   lfPage = ev.payload;
-  if (!$("options").hidden) renderLastfm();
+  renderLastfm();
 });
 
 listen("install", (ev) => onEvent(ev.payload));
@@ -1469,10 +1605,12 @@ screen("main");
   testBanner();
   refresh(false);
   loadLatest();
+  refreshLastfm();
 })();
 setInterval(() => {
   if (!busy && !run && document.visibilityState === "visible") refresh(false);
-  if (document.visibilityState === "visible" && (!$("options").hidden || !$("ahead").hidden)) refreshLastfm();
+  // the column shows Last.fm's state all the time
+  if (document.visibilityState === "visible") refreshLastfm();
 }, POLL_MS);
 window.addEventListener("focus", () => {
   if (!busy && !run) refresh(false);

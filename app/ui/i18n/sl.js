@@ -5,7 +5,6 @@ I18N.add("sl", {
  "checkButton": "Preveri iPod",
  "checking": "Preverjanje …",
  "fromFolder": "Namesti iz mape …",
- "optionsLink": "Možnosti …",
  "footChecks": "Ob odpiranju poišče nove različice",
  "about": "Vizitka",
  "download": "Prenos {mb} MB",
@@ -62,7 +61,8 @@ I18N.add("sl", {
   "development_build": "Razvojna različica: sama od sebe ne dobi ponudbe nobene različice.",
   "unknown_version": "RockWheel, vendar njegove različice ni mogoče prebrati.",
   "no_release": "",
-  "not_supported": "Ta iPod ni podprt: RockWheel deluje samo na iPodu Video (5. in 5,5. generacija).",
+  "not_supported": "Ta iPod ni podprt: RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo.",
+  "no_build": "Najnovejša izdaja, {version}, nima RockWheela za ta iPod.",
   "finish": "Posodobitev na {to} ni bila dokončana. Do takrat iPod zažene svojo prejšnjo različico."
  },
  "go": {
@@ -100,6 +100,7 @@ I18N.add("sl", {
   "refused": "Zavrnjeno"
  },
  "modelVideo": "iPod Video",
+ "modelPhoto": "iPod photo",
  "modelOther": "Drug iPod (model {number})",
  "formatWin": "Windows (FAT32), »winpod«",
  "formatMac": "Mac (HFS+), »macpod«",
@@ -131,8 +132,8 @@ I18N.add("sl", {
     "windows": "Windows zahteva dovoljenje"
    },
    "done": "iPod preverjen",
-   "doneNote": "iPod Video, pripravljen na posodobitev",
-   "doneNoteFirst": "iPod Video, pripravljen na RockWheel"
+   "doneNote": "{model, select, photo {iPod photo, pripravljen na posodobitev} other {iPod Video, pripravljen na posodobitev}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, pripravljen na RockWheel} other {iPod Video, pripravljen na RockWheel}}"
   },
   "prepare": {
    "now": "Pripravljanje iPoda za zagon RockWheel",
@@ -160,14 +161,6 @@ I18N.add("sl", {
    "mac": "iPod je izvržen.",
    "windows": "iPod je varno odstranjen."
   },
-  "busy": {
-   "mac": "{by, select, none {iPoda ni bilo mogoče izvreči. Izvrzite ga v Finderju, preden ga izključite.} other {iPoda ni bilo mogoče izvreči: uporablja ga {by}. Izvrzite ga v Finderju, preden ga izključite.}}",
-   "windows": "{by, select, none {iPoda ni bilo mogoče varno odstraniti. Odstranite ga v Raziskovalcu, preden ga izključite.} other {iPoda ni bilo mogoče varno odstraniti: uporablja ga {by}. Odstranite ga v Raziskovalcu, preden ga izključite.}}"
-  },
-  "notEjected": {
-   "mac": "Izvrzite iPod v Finderju, preden ga izključite.",
-   "windows": "Varno odstranite iPod v Raziskovalcu, preden ga izključite."
-  },
   "next": "Izključite iPod. Sam se bo znova zagnal z {version}.",
   "firstSteps": {
    "mac": [
@@ -181,7 +174,7 @@ I18N.add("sl", {
     "Izključite ga. Knjižnica se naloži, medtem ko teče vrstica napredka."
    ]
   },
-  "firstNote": "Če želite namesto tega zagnati izvirno strojno programsko opremo, na primer za video, med zagonom vklopite stikalo Hold.",
+  "firstNote": "{model, select, photo {Če želite namesto tega zagnati izvirno strojno programsko opremo, med zagonom vklopite stikalo Hold.} other {Če želite namesto tega zagnati izvirno strojno programsko opremo, na primer za video, med zagonom vklopite stikalo Hold.}}",
   "rewritten": "{n, plural, one {# datoteka je bila zapisana dvakrat: prva kopija se ni prebrala enako.} two {# datoteki sta bili zapisani dvakrat: prva kopija se ni prebrala enako.} few {# datoteke so bile zapisane dvakrat: prva kopija se ni prebrala enako.} other {# datotek je bilo zapisanih dvakrat: prva kopija se ni prebrala enako.}}",
   "gamesMissing": "Te datoteke nimajo dodatnih iger, zato so igre ostale, kot so bile.",
   "button": "Končano"
@@ -207,12 +200,16 @@ I18N.add("sl", {
    "text": "Zagonski nalagalnik izdaje ni eden od tistih, ki jih aplikacija pozna. Nič ni bilo kopirano."
   },
   "missing": {
-   "head": "rockbox.zip ni v tej mapi",
+   "head": "Ta mapa nima RockWheela za ta iPod",
    "text": "Izberite mapo izdaje RockWheel ali mapo gradnje, v kateri je rockbox.zip."
+  },
+  "no_build": {
+   "head": "Ta izdaja nima RockWheela za ta iPod",
+   "text": "Namestite iz mape z RockWheelom za ta iPod ali počakajte na izdajo, ki ga ima. Nič ni bilo spremenjeno."
   },
   "archive": {
    "head": "Datotek ni mogoče prebrati",
-   "text": "rockbox.zip je poškodovan ali ni RockWheel za iPod Video. Nič ni bilo kopirano."
+   "text": "Arhiv strojne programske opreme je poškodovan ali ni RockWheel za ta iPod. Nič ni bilo kopirano."
   },
   "files": {
    "head": "Datotek ni mogoče prebrati",
@@ -242,11 +239,18 @@ I18N.add("sl", {
   },
   "other_model": {
    "head": "Ta iPod ima strojno programsko opremo za drug predvajalnik",
-   "text": "RockWheel deluje samo na iPodu Video (5. in 5,5. generacija)."
+   "text": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo."
   },
-  "not_video": {
-   "head": "To ni iPod Video",
-   "text": "RockWheel deluje samo na iPodu Video (5. in 5,5. generacija). Nič ni bilo spremenjeno."
+  "not_supported": {
+   "head": "Ta iPod ni podprt",
+   "text": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo. Nič ni bilo spremenjeno."
+  },
+  "old_firmware": {
+   "head": "Ta iPod najprej potrebuje najnovejšo Applovo programsko opremo",
+   "text": {
+    "mac": "Ima Applovo programsko opremo {has}, RockWheel pa potrebuje {needs}. Izberite iPod v Finderju in kliknite Posodobi, ne Obnovi: posodobitev ohrani vašo glasbo. Nato znova zaženite RockWheel. Nič ni bilo spremenjeno.",
+    "windows": "Ima Applovo programsko opremo {has}, RockWheel pa potrebuje {needs}. Izberite iPod v iTunesu in kliknite Posodobi, ne Obnovi: posodobitev ohrani vašo glasbo. Nato znova zaženite RockWheel. Nič ni bilo spremenjeno."
+   }
   },
   "unreadable": {
    "head": "iPoda ni mogoče prebrati",
@@ -258,7 +262,7 @@ I18N.add("sl", {
   },
   "no_bootloader_file": {
    "head": "Te datoteke ne morejo pripraviti novega iPoda",
-   "text": "Prva namestitev potrebuje datoteko bootloader-ipodvideo.ipod iz izdaje. Izberite mapo izdaje ali namestite najnovejšo izdajo. Nič ni bilo spremenjeno."
+   "text": "Prva namestitev potrebuje zagonski nalagalnik iz izdaje za ta iPod. Izberite mapo izdaje ali namestite najnovejšo izdajo. Nič ni bilo spremenjeno."
   },
   "no_room_bootloader": {
    "head": "Strojna programska oprema iPoda nima prostora za zagon RockWheel",
@@ -282,10 +286,7 @@ I18N.add("sl", {
   },
   "restore_failed": {
    "head": "iPod je ostal napol pripravljen",
-   "text": {
-    "mac": "RockWheel je na tem računalniku shranil, kar je spremenil. Znova priključite iPod in pritisnite Nadaljuj: najprej dokonča ali razveljavi spremembo. Če se iPod medtem ne zažene, njegov način diska še vedno deluje: med ponovnim zagonom držite srednji gumb in Play.",
-    "windows": "Znova priključite iPod in pritisnite Nadaljuj: RockWheel ga znova pripravi od začetka. Če se iPod medtem ne zažene, njegov način diska še vedno deluje: med ponovnim zagonom držite srednji gumb in Play."
-   }
+   "text": "RockWheel je na tem računalniku shranil, kar je spremenil. Znova priključite iPod in pritisnite Nadaljuj: najprej dokonča ali razveljavi spremembo. Če se iPod medtem ne zažene, njegov način diska še vedno deluje: med ponovnim zagonom držite srednji gumb in Play."
   },
   "backup_copy": {
    "head": "RockWheel ni mogel shraniti svoje varnostne kopije",
@@ -362,13 +363,13 @@ I18N.add("sl", {
  },
  "options": {
   "head": "Možnosti",
-  "done": "Končano",
   "games": {
    "title": "Dodatne igre",
    "text": "Osem iger iz Rockboxa v Dodatki › Igre, posodobljenih z vsako posodobitvijo.",
    "pendingOn": "Dodatne igre se dodajo ob namestitvi ali posodobitvi.",
    "pendingOff": "Dodatne igre se odstranijo ob namestitvi ali posodobitvi.",
-   "noIpod": "Za izbiro priključite iPod."
+   "noIpod": "Za izbiro priključite iPod.",
+   "noGames": "Najnovejša izdaja nima dodatnih iger za ta iPod."
   },
   "folders": {
    "title": "Mape seznamov predvajanja",
@@ -576,5 +577,31 @@ I18N.add("sl", {
   "menu_minimize": "Minimiraj",
   "menu_zoom": "Povečava",
   "menu_help": "Pomoč"
+ },
+ "eject": {
+  "button": "Izvrzi iPod",
+  "label": "Izvrzi iPod",
+  "ejecting": {
+   "mac": "Izvrženje…",
+   "windows": "Varna odstranitev…"
+  },
+  "head": {
+   "mac": "iPod je izvržen",
+   "windows": "iPod je varno odstranjen"
+  },
+  "text": "Zdaj ga lahko izključite. RockWheel ob zagonu posodobi svojo knjižnico, medtem ko teče vrstica napredka.",
+  "textPlain": "Zdaj ga lahko izključite.",
+  "busy": {
+   "mac": "{pid, select, none {iPod uporablja {by}, zato ni bil izvržen. Zaprite ga ali počakajte trenutek in poskusite znova.} other {iPod uporablja {by} (PID {pid}), zato ni bil izvržen. Zaprite ga ali počakajte trenutek in poskusite znova.}}",
+   "windows": "{pid, select, none {iPod uporablja {by}, zato ni bil varno odstranjen. Zaprite ga ali počakajte trenutek in poskusite znova.} other {iPod uporablja {by} (PID {pid}), zato ni bil varno odstranjen. Zaprite ga ali počakajte trenutek in poskusite znova.}}"
+  },
+  "busyUnknown": {
+   "mac": "Nekaj uporablja iPod, zato ni bil izvržen. Zaprite vsa okna na iPodu, počakajte trenutek in poskusite znova.",
+   "windows": "Nekaj uporablja iPod, zato ni bil varno odstranjen. Zaprite vsa okna na iPodu, počakajte trenutek in poskusite znova."
+  },
+  "failed": {
+   "mac": "iPoda ni bilo mogoče izvreči: {error}",
+   "windows": "iPoda ni bilo mogoče varno odstraniti: {error}"
+  }
  }
 });
