@@ -1404,6 +1404,14 @@ function renderLastfm() {
     $("lastfm-notify").setAttribute("aria-checked", lf.notify ? "true" : "false");
     for (const id of ["lastfm-login", "lastfm-notify", "lastfm-signout"]) $(id).disabled = lfBusy;
   }
+  // on here and off in the system: the line under the switch, until the
+  // helper sees them on again
+  const off = !!(on && lf.notify && lf.notifications_off);
+  show("lastfm-notify-off", off);
+  if (off) {
+    setText("lastfm-notify-off-text", lf.notifications_off === "preferences" ? L.notifyOffOld : L.notifyOff);
+    setText("lastfm-notify-open", lf.notifications_off === "preferences" ? L.notifyOpenOld : L.notifyOpen);
+  }
 
   // what happened last, and the one thing to do about it
   let status = "";
@@ -1720,6 +1728,7 @@ $("lastfm-signout").addEventListener("click", async () => {
   await refreshLastfm();
 });
 $("lastfm-cancel").addEventListener("click", () => invoke("lastfm_cancel_sign_in").catch(() => {}));
+$("lastfm-notify-open").addEventListener("click", () => invoke("open_notification_settings").catch(() => {}));
 $("lastfm-page").addEventListener("click", () => lfPage && invoke("lastfm_open_page", { url: lfPage }).catch(() => {}));
 $("lastfm-act").addEventListener("click", lfAct);
 $("ahead-keep").addEventListener("click", closeAhead);

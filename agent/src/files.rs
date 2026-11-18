@@ -17,6 +17,10 @@
 //! - `stopped`: there after the menu's Quit (the helper writes it), until
 //!   the window or the helper starts again (both remove it);
 //! - `sending`: there while the helper sends or, after Send Now, looks;
+//! - `notifications.json` ([`Notifications`]): what macOS says of the
+//!   helper's notifications, written by the helper (a Mac's) when it starts,
+//!   when notifications are turned on in the window, and when it changes;
+//!   read by the window, which says in Options when they are off;
 //! - `agent.lock`: held by the running helper;
 //! - `agent.log`: what the helper and `send-now` noticed and did, for a
 //!   report; it starts over past 256 KB, and lines of two processes at the
@@ -36,6 +40,7 @@ const STOPPED: &str = "stopped";
 const HELPER: &str = "helper.json";
 const QUIT_REQUEST: &str = "quit-request";
 const SENDING: &str = "sending";
+const NOTIFICATIONS: &str = "notifications.json";
 const ALIVE: &str = "agent.lock";
 const LOG: &str = "agent.log";
 const LOG_MAX: u64 = 256 * 1024;
@@ -192,6 +197,35 @@ pub fn save_last_send(dir: &Path, l: &LastSend) -> io::Result<()> {
 
 pub fn last_send_stamp(dir: &Path) -> Option<std::time::SystemTime> {
     fs::metadata(dir.join(LAST)).and_then(|m| m.modified()).ok()
+}
+
+/// What macOS says of the helper's notifications (getNotificationSettings)
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Notifications {
+    /// authorizationStatus: "not_determined", "denied", "authorized",
+    /// "provisional", "ephemeral", or "unknown"
+    pub status: String,
+    /// alertStyle: "none", "banner", "alert", or "unknown"
+    pub alert_style: String,
+    /// The helper's bundle identifier, whose own page in System Settings the
+    /// window opens
+    pub bundle: String,
+}
+
+impl Notifications {
+    /// A notification of the helper's wouldn't show: refused, or allowed with
+    /// the alert style None (it goes to Notification Center silently)
+    pub fn off(&self) -> bool {
+        self.status == "denied" || (matches!(self.status.as_str(), "authorized" | "provisional" | "ephemeral") && self.alert_style == "none")
+    }
+}
+
+pub fn notifications(dir: &Path) -> Option<Notifications> {
+    read_json(&dir.join(NOTIFICATIONS))
+}
+
+pub fn save_notifications(dir: &Path, n: &Notifications) -> io::Result<()> {
+    write_json(dir, NOTIFICATIONS, n)
 }
 
 /// Whether the helper was quit from its menu since it last started
@@ -480,6 +514,27 @@ pub(crate) mod tests {
         assert_eq!(settings(&d), Settings { enabled: true, ..Settings::default() });
         fs::write(d.join(SETTINGS), b"{not json").unwrap();
         assert_eq!(settings(&d), Settings::default());
+    }
+
+    #[test]
+    fn notifications_written_whole_and_read() {
+        let d = scratch("notifications");
+        assert_eq!(notifications(&d), None);
+        let n = |status: &str, style: &str| Notifications { status: status.into(), alert_style: style.into(), bundle: "io.example.helper".into() };
+        save_notifications(&d, &n("denied", "none")).unwrap();
+        assert_eq!(notifications(&d), Some(n("denied", "none")));
+        // no temporary file left beside it
+        assert_eq!(fs::read_dir(&d).unwrap().count(), 1);
+        // off: refused, or allowed and shown nowhere
+        assert!(n("denied", "banner").off());
+        assert!(n("authorized", "none").off());
+        assert!(n("provisional", "none").off());
+        assert!(!n("authorized", "banner").off());
+        assert!(!n("authorized", "alert").off());
+        // not asked yet: the next start asks
+        assert!(!n("not_determined", "none").off());
+        fs::write(d.join(NOTIFICATIONS), b"{not json").unwrap();
+        assert_eq!(notifications(&d), None);
     }
 
     #[test]

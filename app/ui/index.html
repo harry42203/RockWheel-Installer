@@ -236,7 +236,12 @@
           </div>
           <div class="lf-row">
             <span id="lastfm-notify-label"></span>
-            <button class="sw" type="button" role="switch" aria-checked="false" id="lastfm-notify" aria-labelledby="lastfm-notify-label"></button>
+            <button class="sw" type="button" role="switch" aria-checked="false" id="lastfm-notify" aria-labelledby="lastfm-notify-label" aria-describedby="lastfm-notify-off-text"></button>
+          </div>
+          <!-- on, and off in the system: where to turn them on (a Mac's) -->
+          <div class="lf-note" id="lastfm-notify-off" hidden>
+            <span id="lastfm-notify-off-text"></span>
+            <button class="link small" type="button" id="lastfm-notify-open"></button>
           </div>
         </div>
         <div class="status" id="lastfm-status" role="status" aria-live="polite"></div>

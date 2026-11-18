@@ -280,6 +280,9 @@ ol.erase-steps { padding-inline-start: 34px; margin-top: 14px; }
 .lf-account .s { overflow-wrap: anywhere; }
 .lf-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 6px; }
 .lf-row .sw { transform: scale(0.85); }
+/* the helper's notifications off in the system, under their switch */
+.lf-note { display: flex; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; margin-top: 4px; font-size: 12px; }
+.lf-note span { color: var(--warn); }
 /* the last send, then what waits, each on its own line */
 #lastfm-status { white-space: pre-line; }
 /* The plays logged far ahead */

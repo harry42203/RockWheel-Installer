@@ -15,6 +15,7 @@ use std::ffi::c_void;
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Sender};
 use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 use tao::event::{Event, StartCause};
 use tao::event_loop::{ControlFlow, EventLoopBuilder};
 use tao::platform::macos::{ActivationPolicy, EventLoopExtMacOS};
@@ -138,7 +139,77 @@ fn when(at: i64, tag: &str) -> When {
     When { day, time, date: day_text }
 }
 
-fn notify(text: &str) {
+/// The last of each kind of line about notifications in the log: each is
+/// logged once per change, not at every look
+static ASKED: Mutex<Option<String>> = Mutex::new(None);
+static ADD_FAILED: Mutex<Option<String>> = Mutex::new(None);
+static SAVE_FAILED: Mutex<Option<String>> = Mutex::new(None);
+/// The state last logged (written or not)
+static ASKED_STATE: Mutex<Option<String>> = Mutex::new(None);
+/// The notification state last written to the shared folder
+static STATE: Mutex<Option<files::Notifications>> = Mutex::new(None);
+/// How often the helper looks whether the state changed (System Settings
+/// tells it nothing)
+const LOOK_EVERY: Duration = Duration::from_secs(10);
+
+fn log_once(slot: &Mutex<Option<String>>, dir: &std::path::Path, line: String) {
+    let mut last = slot.lock().unwrap_or_else(|p| p.into_inner());
+    if last.as_deref() != Some(line.as_str()) {
+        files::log(dir, &line);
+        *last = Some(line);
+    }
+}
+
+/// An NSError's domain, code and description
+fn error_text(err: *mut objc2_foundation::NSError) -> Option<String> {
+    // SAFETY: the framework's error, or null
+    let e = unsafe { err.as_ref() }?;
+    Some(format!("{} {}: {}", e.domain(), e.code(), e.localizedDescription()))
+}
+
+/// macOS's word on the helper's notifications, written to the shared folder
+/// when it changed (and logged then)
+fn look_at_notifications(dir: PathBuf) {
+    use objc2_user_notifications::{UNAlertStyle, UNAuthorizationStatus, UNNotificationSettings, UNUserNotificationCenter};
+    // the User Notifications framework needs the helper's own bundle
+    let Some(bundle) = objc2_foundation::NSBundle::mainBundle().bundleIdentifier().map(|b| b.to_string()) else {
+        return;
+    };
+    let seen = block2::RcBlock::new(move |settings: std::ptr::NonNull<UNNotificationSettings>| {
+        // SAFETY: the settings object the framework hands the handler
+        let s = unsafe { settings.as_ref() };
+        let status = match s.authorizationStatus() {
+            UNAuthorizationStatus::NotDetermined => "not_determined",
+            UNAuthorizationStatus::Denied => "denied",
+            UNAuthorizationStatus::Authorized => "authorized",
+            UNAuthorizationStatus::Provisional => "provisional",
+            UNAuthorizationStatus::Ephemeral => "ephemeral",
+            _ => "unknown",
+        };
+        let style = match s.alertStyle() {
+            UNAlertStyle::None => "none",
+            UNAlertStyle::Banner => "banner",
+            UNAlertStyle::Alert => "alert",
+            _ => "unknown",
+        };
+        let n = files::Notifications { status: status.into(), alert_style: style.into(), bundle: bundle.clone() };
+        let mut last = STATE.lock().unwrap_or_else(|p| p.into_inner());
+        if last.as_ref() != Some(&n) {
+            log_once(&ASKED_STATE, &dir, format!("notifications: {status}, alert style {style}"));
+            // not written: tried again at the next look, logged once per
+            // state and error
+            if let Err(e) = files::save_notifications(&dir, &n) {
+                log_once(&SAVE_FAILED, &dir, format!("the notifications' state ({status}, {style}) couldn't be written: {e}"));
+                return;
+            }
+            *SAVE_FAILED.lock().unwrap_or_else(|p| p.into_inner()) = None;
+            *last = Some(n);
+        }
+    });
+    UNUserNotificationCenter::currentNotificationCenter().getNotificationSettingsWithCompletionHandler(&seen);
+}
+
+fn notify(dir: &std::path::Path, text: &str) {
     use objc2_user_notifications::{UNMutableNotificationContent, UNNotificationRequest, UNUserNotificationCenter};
     let center = UNUserNotificationCenter::currentNotificationCenter();
     let content = UNMutableNotificationContent::new();
@@ -146,7 +217,12 @@ fn notify(text: &str) {
     content.setBody(&NSString::from_str(text));
     let id = NSString::from_str(&format!("send-{}", rw_lastfm::time::now()));
     let req = UNNotificationRequest::requestWithIdentifier_content_trigger(&id, &content, None);
-    center.addNotificationRequest_withCompletionHandler(&req, None);
+    let d = dir.to_path_buf();
+    let done = block2::RcBlock::new(move |err: *mut objc2_foundation::NSError| match error_text(err) {
+        Some(e) => log_once(&ADD_FAILED, &d, format!("a notification wasn't added: {e}")),
+        None => *ADD_FAILED.lock().unwrap_or_else(|p| p.into_inner()) = None,
+    });
+    center.addNotificationRequest_withCompletionHandler(&req, Some(&done));
 }
 
 #[link(name = "CoreFoundation", kind = "framework")]
@@ -195,7 +271,7 @@ fn alert(text: String) {
 /// can't be asked: a notification during Focus waits in Notification
 /// Center.) Asking for permission when it was given or refused before asks
 /// nothing and gives the stored answer.
-fn answer(text: String) {
+fn answer(dir: PathBuf, text: String) {
     use objc2_user_notifications::{UNAlertStyle, UNAuthorizationOptions, UNNotificationSettings, UNUserNotificationCenter};
     // the User Notifications framework needs the helper's own bundle
     if objc2_foundation::NSBundle::mainBundle().bundleIdentifier().is_none() {
@@ -209,13 +285,14 @@ fn answer(text: String) {
             return;
         }
         let t = text.clone();
+        let d = dir.clone();
         let seen = block2::RcBlock::new(move |settings: std::ptr::NonNull<UNNotificationSettings>| {
             // SAFETY: the settings object the framework hands the handler
             let style = unsafe { settings.as_ref() }.alertStyle();
             if style == UNAlertStyle::None {
                 alert(t.clone());
             } else {
-                notify(&t);
+                notify(&d, &t);
             }
         });
         UNUserNotificationCenter::currentNotificationCenter().getNotificationSettingsWithCompletionHandler(&seen);
@@ -223,12 +300,25 @@ fn answer(text: String) {
     center.requestAuthorizationWithOptions_completionHandler(UNAuthorizationOptions::Alert, &done);
 }
 
-/// Asks once whether the helper may show notifications; the system
-/// remembers the answer
-fn ask_for_notifications() {
+/// Asks whether the helper may show notifications: the system shows its
+/// question the first time and remembers the answer, or answers at once,
+/// without a question, when they are off in System Settings. The answer and
+/// its error go to the log (once per change), and the state to the shared
+/// folder.
+fn ask_for_notifications(dir: PathBuf) {
     use objc2_user_notifications::{UNAuthorizationOptions, UNUserNotificationCenter};
+    if objc2_foundation::NSBundle::mainBundle().bundleIdentifier().is_none() {
+        return;
+    }
     let center = UNUserNotificationCenter::currentNotificationCenter();
-    let done = block2::RcBlock::new(|_granted: objc2::runtime::Bool, _err: *mut objc2_foundation::NSError| {});
+    let done = block2::RcBlock::new(move |granted: objc2::runtime::Bool, err: *mut objc2_foundation::NSError| {
+        let line = match error_text(err) {
+            Some(e) => format!("notifications asked for: granted {}, error {e}", granted.as_bool()),
+            None => format!("notifications asked for: granted {}", granted.as_bool()),
+        };
+        log_once(&ASKED, &dir, line);
+        look_at_notifications(dir.clone());
+    });
     center.requestAuthorizationWithOptions_completionHandler(UNAuthorizationOptions::Alert, &done);
 }
 
@@ -261,6 +351,16 @@ pub fn run(dir: PathBuf, alive: Alive) {
         let send = |i: &work::Ipod| work::send_one(i, &wdir, false);
         let has = |i: &work::Ipod| work::plays_in(&i.volume);
         let settle = || std::thread::sleep(work::SETTLE);
+        // whether notifications were turned on or off in System Settings
+        let ndir = wdir.clone();
+        let looked = Mutex::new(Instant::now());
+        let turn = move || {
+            let mut l = looked.lock().unwrap_or_else(|p| p.into_inner());
+            if l.elapsed() >= LOOK_EVERY {
+                *l = Instant::now();
+                look_at_notifications(ndir.clone());
+            }
+        };
         let world = World {
             data: &wdir,
             scan: &work::connected,
@@ -271,7 +371,7 @@ pub fn run(dir: PathBuf, alive: Alive) {
             tick: work::TICK,
             when: &when,
             me: &me,
-            turn: &|| {},
+            turn: &turn,
         };
         work::run(&world, &rx, &|u| {
             let _ = p.send_event(UserEvent::Work(u));
@@ -317,14 +417,16 @@ pub fn run(dir: PathBuf, alive: Alive) {
                         .ok();
                 }
                 if files::settings(&dir).notify {
-                    ask_for_notifications();
+                    ask_for_notifications(dir.clone());
+                } else {
+                    look_at_notifications(dir.clone());
                 }
             }
             Event::UserEvent(UserEvent::Work(Update::Show(s))) => {
                 // notifications turned on in the window since: ask (once;
                 // the system keeps the answer)
                 if s.settings.notify && shown.as_ref().is_some_and(|o| !o.settings.notify) {
-                    ask_for_notifications();
+                    ask_for_notifications(dir.clone());
                 }
                 let t = Texts::new(&s.settings);
                 status.set_text(t.status(s.sending, s.denied, s.last.as_ref(), &|at| when(at, t.tag())));
@@ -336,8 +438,8 @@ pub fn run(dir: PathBuf, alive: Alive) {
                 quit.set_text(t.get("quit"));
                 shown = Some(s);
             }
-            Event::UserEvent(UserEvent::Work(Update::Notify(text))) => notify(&text),
-            Event::UserEvent(UserEvent::Work(Update::Answer(text))) => answer(text),
+            Event::UserEvent(UserEvent::Work(Update::Notify(text))) => notify(&dir, &text),
+            Event::UserEvent(UserEvent::Work(Update::Answer(text))) => answer(dir.clone(), text),
             Event::UserEvent(UserEvent::Work(Update::Quit)) => {
                 tray = None;
                 *control_flow = ControlFlow::Exit;

@@ -746,6 +746,7 @@ fn main() {
             test_source,
             about,
             lastfm::lastfm_state,
+            lastfm::open_notification_settings,
             lastfm::lastfm_set,
             lastfm::lastfm_start,
             lastfm::lastfm_texts,

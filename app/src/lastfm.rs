@@ -324,9 +324,60 @@ pub struct LastfmView {
     last: Option<LastSend>,
     /// The computer's time, UTC seconds
     now: i64,
+    /// A Mac's: the helper's notifications are on in Options and off in the
+    /// system (refused, or the alert style None), as the helper last wrote:
+    /// "settings" (System Settings, macOS 13 and later) or "preferences"
+    /// (System Preferences, 11 and 12)
+    notifications_off: Option<&'static str>,
 }
 
 static API: Mutex<Option<bool>> = Mutex::new(None);
+
+fn notifications_off(dir: &std::path::Path, s: &Settings) -> Option<&'static str> {
+    if !cfg!(target_os = "macos") || !s.notify || !files::notifications(dir).is_some_and(|n| n.off()) {
+        return None;
+    }
+    Some(if rw_core::report::macos_major().is_some_and(|m| m < 13) { "preferences" } else { "settings" })
+}
+
+/// A bundle identifier as macOS writes one: letters, digits, dots and hyphens
+fn bundle_id_ok(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 255 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
+}
+
+/// The helper's notifications in the system's settings, by a fixed name (the
+/// window passes no URL): on macOS 13 and later its own page, by the bundle
+/// identifier the helper wrote (the Notifications pane without one); on 11
+/// and 12 the Notifications pane of System Preferences
+#[tauri::command]
+pub fn open_notification_settings() -> Result<(), String> {
+    if !cfg!(target_os = "macos") {
+        return Err("a Mac's only".into());
+    }
+    let url = if rw_core::report::macos_major().is_some_and(|m| m < 13) {
+        "x-apple.systempreferences:com.apple.preference.notifications".to_string()
+    } else {
+        let id = data().ok().and_then(|d| files::notifications(&d)).map(|n| n.bundle).filter(|b| bundle_id_ok(b));
+        match id {
+            Some(id) => format!("x-apple.systempreferences:com.apple.Notifications-Settings.extension?id={id}"),
+            None => "x-apple.systempreferences:com.apple.Notifications-Settings.extension".to_string(),
+        }
+    };
+    crate::open_url(&url)
+}
+
+#[cfg(test)]
+mod notification_tests {
+    use super::*;
+
+    #[test]
+    fn only_a_bundle_identifier_goes_into_the_url() {
+        assert!(bundle_id_ok("io.github.ssarkisy.rockwheel-installer.lastfm"));
+        for bad in ["", "io.x?y=1", "io x", "io.x&a", "io.x/../y", "io.x#y", "é.x"] {
+            assert!(!bundle_id_ok(bad), "{bad}");
+        }
+    }
+}
 
 #[tauri::command]
 pub async fn lastfm_state() -> Result<LastfmView, String> {
@@ -356,6 +407,7 @@ pub async fn lastfm_state() -> Result<LastfmView, String> {
             misplaced: misplaced(),
             last: files::last_send(&dir),
             now: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0),
+            notifications_off: notifications_off(&dir, &s),
         })
     })
     .await
