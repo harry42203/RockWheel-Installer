@@ -1,0 +1,580 @@
+// RockWheel's window in et: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("et", {
+ "checkButton": "Kontrolli iPodi",
+ "checking": "Kontrollin…",
+ "fromFolder": "Paigalda kaustast…",
+ "optionsLink": "Valikud…",
+ "footChecks": "Avamisel otsib uusi versioone",
+ "about": "Teave",
+ "download": "Allalaadimine {mb} MB",
+ "searching": "Otsin sinu iPodi…",
+ "connectHead": "Ühenda oma iPod",
+ "connectText": {
+  "mac": "Ühenda see kaabliga. Originaalpüsivaraga peaks see ilmuma Finderisse; kui ei ilmu, luba esmalt Finderis selle kasutamine kettana.",
+  "windows": "Ühenda see kaabliga. Originaalpüsivaraga peaks see ilmuma Failihaldurisse; kui ei ilmu, lülita esmalt iTunesis sisse „Luba kettakasutus”."
+ },
+ "moreHead": "Ühendatud on rohkem kui üks iPod",
+ "moreText": "{n, plural, one {Ühendatud on # iPod. Jäta ühendatuks ainult see, millele paigaldad.} other {Ühendatud on # iPodi. Jäta ühendatuks ainult see, millele paigaldad.}}",
+ "macHead": {
+  "mac": "See iPod on vormindatud Maci jaoks",
+  "windows": "See iPod pole vormindatud Windowsi jaoks"
+ },
+ "macText": {
+  "mac": "RockWheel vajab Windowsi vormingut (FAT32). Vormingu muutmiseks tuleb iPod kustutada: sünkrooni see esmalt, ülejäänu selgitab README.",
+  "windows": "RockWheel vajab Windowsi vormingut (FAT32). Taasta iPod iTunesis selles arvutis: nii saab see FAT32 vormingu ja kustutatakse. Sünkrooni see esmalt, seejärel paigalda RockWheel."
+ },
+ "macLink": "Kuidas vormingut muuta",
+ "noVolumeHead": "iPodi muusikaketast pole",
+ "noVolumeText": {
+  "mac": "Mac näeb iPodi, kuid pole selle muusikaketast ühendanud. Oota hetk või ühenda see lahti ja uuesti.",
+  "windows": "Windows näeb iPodi, kuid pole andnud sellele draivitähte. Võib-olla on see vormindatud Maci jaoks: „Kontrolli iPodi” ütleb seda."
+ },
+ "cantReadText": {
+  "mac": "RockWheelil ei lubatud iPodi lugeda. Luba see: Süsteemiseaded › Privaatsus ja turvalisus › Failid ja kaustad › Eemaldatavad kettad.",
+  "windows": "RockWheel ei saanud iPodi draivi lugeda."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vaba}}",
+ "gb": "{n} GB",
+ "noDevice": "iPodi pole",
+ "onYourIpod": "Sinu iPodis",
+ "latest": "Uusim",
+ "available": "Saadaval",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Ainult originaalpüsivara",
+ "kindDev": "Arendusversioon",
+ "kindUnfinished": "Uuendus pole lõpetatud",
+ "kindOther": "Püsivara teisele mängijale ({target})",
+ "noRockWheel": "Puudub",
+ "versionUnknown": "Teadmata",
+ "latestUnknown": "—",
+ "latestOffline": "Ei saanud kontrollida",
+ "latestChecking": "Kontrollin…",
+ "offers": {
+  "install": "RockWheel {to} on võimalik paigaldada. Sinu muusika jääb iPodi, ka originaalpüsivara jääb alles.",
+  "rockbox": "Rockbox. Selle seaded säilitataks kaustas nimega .rockbox-old.",
+  "update": "Uuendus {from} → {to} on saadaval. Sinu seaded, muusikakogu ja esitusloendurid jäävad samaks.",
+  "up_to_date": "Ajakohane: {version} on uusim väljalase.",
+  "newer": "{version} on uuem kui uusim väljalase, {latest}.",
+  "development_build": "Arendusversioon: sellele ei pakuta iseenesest ühtegi väljalaset.",
+  "unknown_version": "RockWheel, kuid selle versiooni ei saa lugeda.",
+  "no_release": "",
+  "not_supported": "Seda iPodi ei toetata: RockWheel töötab ainult iPod Videol (5. ja 5,5. põlvkond).",
+  "finish": "Uuendus versioonile {to} jäi lõpetamata. Seni käivitab iPod oma eelmise versiooni."
+ },
+ "go": {
+  "install": "Paigalda RockWheel {to}",
+  "update": "Uuenda versioonile {to}",
+  "reinstall": "Paigalda {version} uuesti",
+  "finish": "Lõpeta uuendus versioonile {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS küsib iPodi ketta lugemiseks sinu parooli. „Kontrolli iPodi” ei kirjuta midagi.",
+  "windows": "Windows küsib iPodi ketta lugemiseks sinu luba. „Kontrolli iPodi” ei kirjuta midagi."
+ },
+ "goNote": {
+  "mac": "macOS küsib iPodi ketta kontrollimiseks ühe korra sinu parooli.",
+  "windows": "Windows küsib iPodi ketta kontrollimiseks ühe korra sinu luba."
+ },
+ "cancelledNote": "Tühistatud. Midagi ei muudetud.",
+ "resultHead": "Kontrolli tulemused",
+ "resultRaw": "Täielik aruanne",
+ "cancelled": "Kontroll tühistati. Midagi ei loetud.",
+ "failed": "Kontroll nurjus: {error}",
+ "rows": {
+  "model": "Mudel",
+  "format": "Vorming",
+  "bootloader": "Alglaadur",
+  "partition": "Püsivara partitsioon",
+  "sector": "Sektori suurus",
+  "osos": "Püsivara põhitõmmis",
+  "next": "Järgmine tõmmis",
+  "gap": "Ruum alglaaduri järel",
+  "maxBoot": "Suurim kohale mahtuv alglaadur",
+  "method": "Loetud läbi",
+  "patcherError": "ipodpatcher",
+  "directError": "Otselugemine",
+  "refused": "Keeldutud"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Teine iPod (mudel {number})",
+ "formatWin": "Windows (FAT32), „winpod”",
+ "formatMac": "Mac (HFS+), „macpod”",
+ "bootloaderYes": "{name, select, none {Paigaldatud, {n, plural, one {# bait} other {# baiti}}} other {Paigaldatud, {n, plural, one {# bait} other {# baiti}} ({name})}}",
+ "bootloaderNo": "Pole paigaldatud",
+ "bootloaderUnknown": "Teadmata: ketast ei saanud lugeda",
+ "bytes": "{n, plural, one {# bait} other {# baiti}}",
+ "osos": "kohal {offset}, pikkus {length}, alglaadur kohal +{entry}",
+ "methods": {
+  "authopen": "macOS-i authopen",
+  "direct": "otselugemine",
+  "helper": "abiprogramm"
+ },
+ "run": {
+  "headUpdate": "Uuendan versioonile {version}",
+  "headFinish": "Lõpetan uuendust versioonile {version}",
+  "headFolder": "Paigaldan kaustast",
+  "sub": "Hoia iPod ühendatuna.",
+  "files": {
+   "now": "Laadin alla versiooni {version}",
+   "nowFolder": "Kontrollin faile",
+   "done": "Alla laaditud ja kontrollitud",
+   "doneFolder": "Failid kontrollitud"
+  },
+  "ipod": {
+   "now": "Kontrollin iPodi",
+   "nowNote": {
+    "mac": "macOS küsib sinu parooli",
+    "windows": "Windows küsib luba"
+   },
+   "done": "iPod kontrollitud",
+   "doneNote": "iPod Video, valmis uuenduseks",
+   "doneNoteFirst": "iPod Video, valmis RockWheeli jaoks"
+  },
+  "prepare": {
+   "now": "Valmistan iPodi RockWheeli käivitamiseks ette",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows küsib uuesti luba"
+   },
+   "done": "iPod on valmis RockWheeli käivitama",
+   "doneNote": "Ka iPodi oma püsivara jääb alles"
+  },
+  "copy": "Kopeerin RockWheeli {version}",
+  "check": "Kontrollin koopiat",
+  "eject": {
+   "mac": "Väljastan",
+   "windows": "Eemaldan turvaliselt"
+  },
+  "filesOf": "{total, plural, one {{done} / # fail} other {{done} / # faili}}",
+  "mbOf": "{done} / {total} MB",
+  "stop": "Peata",
+  "stopping": "Peatan pärast seda faili…"
+ },
+ "done": {
+  "head": "RockWheel {version} on sinu iPodis",
+  "ejected": {
+   "mac": "iPod on väljastatud.",
+   "windows": "iPod on turvaliselt eemaldatud."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPodi ei saanud väljastada. Väljasta see Finderis, enne kui selle lahti ühendad.} other {iPodi ei saanud väljastada: seda kasutab {by}. Väljasta see Finderis, enne kui selle lahti ühendad.}}",
+   "windows": "{by, select, none {iPodi ei saanud turvaliselt eemaldada. Eemalda see Failihalduris, enne kui selle lahti ühendad.} other {iPodi ei saanud turvaliselt eemaldada: seda kasutab {by}. Eemalda see Failihalduris, enne kui selle lahti ühendad.}}"
+  },
+  "notEjected": {
+   "mac": "Väljasta iPod Finderis, enne kui selle lahti ühendad.",
+   "windows": "Eemalda iPod Failihalduris turvaliselt, enne kui selle lahti ühendad."
+  },
+  "next": "Ühenda iPod lahti. See taaskäivitub ise versiooniga {version}.",
+  "firstSteps": {
+   "mac": [
+    "Ühenda iPod lahti. Kui see ise ei taaskäivitu, hoia all nuppe Menu ja keskmist nuppu, kuni see taaskäivitub.",
+    "Ühenda see uuesti. See ilmub Finderisse iPodina: sünkrooni oma muusika sealt. Ära vali Finderis Taasta: see kustutab iPodi ja eemaldab RockWheeli.",
+    "Ühenda see lahti. Muusikakogu laaditakse edenemisriba ajal."
+   ],
+   "windows": [
+    "Ühenda iPod lahti. Kui see ise ei taaskäivitu, hoia all nuppe Menu ja keskmist nuppu, kuni see taaskäivitub.",
+    "Ühenda see uuesti. See ilmub iTunesisse iPodina: sünkrooni oma muusika sealt. Ära vali iTunesis Taasta: see kustutab iPodi ja eemaldab RockWheeli.",
+    "Ühenda see lahti. Muusikakogu laaditakse edenemisriba ajal."
+   ]
+  },
+  "firstNote": "Originaalpüsivara käivitamiseks, näiteks video jaoks, lülita käivitamise ajal sisse Hold-lüliti.",
+  "rewritten": "{n, plural, one {# fail kirjutati kaks korda: esimene koopia ei lugenud samamoodi.} other {# faili kirjutati kaks korda: esimene koopia ei lugenud samamoodi.}}",
+  "gamesMissing": "Nendes failides pole lisamänge, seega jäeti mängud nii, nagu need olid.",
+  "button": "Valmis"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod vajab veel {short_mb} MB vaba ruumi",
+   "text": {
+    "mac": "Vabasta veidi ruumi (eemalda Finderis mõned albumid) ja proovi uuesti. iPodis ei muudetud midagi.",
+    "windows": "Vabasta veidi ruumi (eemalda iTunesis mõned albumid) ja proovi uuesti. iPodis ei muudetud midagi."
+   }
+  },
+  "download": {
+   "head": "RockWheeli ei saanud alla laadida",
+   "text": "Kontrolli internetiühendust ja vajuta Jätka."
+  },
+  "damaged": {
+   "head": "Allalaaditu on rikutud",
+   "text": "Selle kontrollsummad ei klapi, seega ei kopeeritud midagi. Proovi hiljem uuesti."
+  },
+  "unknown_bootloader": {
+   "head": "Alglaadur pole oodatud",
+   "text": "Väljalaske alglaadur pole selline, mida see rakendus tunneb. Midagi ei kopeeritud."
+  },
+  "missing": {
+   "head": "rockbox.zip pole selles kaustas",
+   "text": "Vali RockWheeli väljalaske kaust või ehituskaust, milles on rockbox.zip."
+  },
+  "archive": {
+   "head": "Faile ei saa lugeda",
+   "text": "rockbox.zip on rikutud või pole RockWheel iPod Video jaoks. Midagi ei kopeeritud."
+  },
+  "files": {
+   "head": "Faile ei saa lugeda",
+   "text": "Kopeeri aruanne probleemist teatamiseks."
+  },
+  "no_ipod": {
+   "head": "iPod pole ühendatud",
+   "text": "Ühenda see ja vajuta Jätka."
+  },
+  "no_volume": {
+   "head": "iPodi muusikaketast pole",
+   "text": "Oota hetk või ühenda iPod lahti ja uuesti, seejärel vajuta Jätka."
+  },
+  "more_than_one": {
+   "head": "Ühendatud on rohkem kui üks iPod",
+   "text": "Jäta ühendatuks ainult see, millele paigaldad."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "See iPod on vormindatud Maci jaoks",
+    "windows": "See iPod pole vormindatud Windowsi jaoks"
+   },
+   "text": {
+    "mac": "RockWheel vajab Windowsi vormingut (FAT32). Selle muutmine kustutab iPodi: README selgitab, kuidas. Midagi ei muudetud.",
+    "windows": "RockWheel vajab Windowsi vormingut (FAT32). Taasta iPod iTunesis selles arvutis: nii saab see FAT32 vormingu ja kustutatakse. Midagi ei muudetud."
+   }
+  },
+  "other_model": {
+   "head": "Selles iPodis on teise mängija püsivara",
+   "text": "RockWheel töötab ainult iPod Videol (5. ja 5,5. põlvkond)."
+  },
+  "not_video": {
+   "head": "See pole iPod Video",
+   "text": "RockWheel töötab ainult iPod Videol (5. ja 5,5. põlvkond). Midagi ei muudetud."
+  },
+  "unreadable": {
+   "head": "iPodi ei saa lugeda",
+   "text": "Ühenda see uuesti ja vajuta Jätka."
+  },
+  "not_allowed": {
+   "head": "Parooli ei aktsepteeritud",
+   "text": "iPodi ketta lugemiseks ja ettevalmistamiseks on vaja administraatori parooli. Midagi ei muudetud."
+  },
+  "no_bootloader_file": {
+   "head": "Need failid ei saa uut iPodi ette valmistada",
+   "text": "Esmapaigaldus vajab väljalaske faili bootloader-ipodvideo.ipod. Vali väljalaske kaust või paigalda uusim väljalase. Midagi ei muudetud."
+  },
+  "no_room_bootloader": {
+   "head": "iPodi püsivaras pole ruumi RockWheeli käivitusele",
+   "text": "Selle püsivara partitsioon on ebatavaliselt paigutatud. Kopeeri aruanne probleemist teatamiseks. Midagi ei muudetud."
+  },
+  "prepare_refused": {
+   "head": "iPodi ei saa ette valmistada",
+   "text": "Selle püsivara pole paigutatud nii, nagu oodati. Kopeeri aruanne probleemist teatamiseks. Midagi ei muudetud."
+  },
+  "backup": {
+   "head": "RockWheel ei saanud varukoopiat säilitada",
+   "text": "See säilitab esmalt selles arvutis koopia sellest, mida muudab, ega saanud seda teha. Midagi ei muudetud."
+  },
+  "unmount": {
+   "head": "iPod on kasutusel",
+   "text": "{by, select, none {Sulge kõik iPodis avatud aknad ja vajuta Jätka. Midagi ei muudetud.} other {iPodi kasutab {by}. Sulge see ja vajuta Jätka. Midagi ei muudetud.}}"
+  },
+  "rolled_back": {
+   "head": "iPodi ei saanud ette valmistada",
+   "text": "Kirjutatu ei lugenud samamoodi, seega taastas RockWheel iPodi endise oleku. Ühenda see uuesti ja vajuta Jätka, et uuesti proovida."
+  },
+  "restore_failed": {
+   "head": "iPod jäi pooleldi ettevalmistatuks",
+   "text": {
+    "mac": "RockWheel säilitas selles arvutis selle, mida muutis. Ühenda iPod uuesti ja vajuta Jätka: esmalt lõpetab või tühistab see muudatuse. Kui iPod vahepeal ei käivitu, töötab selle kettarežiim endiselt: hoia taaskäivitumise ajal all keskmist nuppu ja Play-nuppu.",
+    "windows": "Ühenda iPod uuesti ja vajuta Jätka: RockWheel valmistab selle uuesti algusest peale ette. Kui iPod vahepeal ei käivitu, töötab selle kettarežiim endiselt: hoia taaskäivitumise ajal all keskmist nuppu ja Play-nuppu."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel ei saanud oma varukoopiat säilitada",
+   "text": "iPodi varukoopiat ei saanud kopeerida rakenduse enda kausta, seega jäi see sinna, kus aruanne ütleb. Kopeeri aruanne probleemist teatamiseks."
+  },
+  "fda_refused": {
+   "head": "macOS keeldub endiselt iPodi kettast",
+   "text": "Täielik kettale juurdepääs on sees, kuid macOS ei lasknud RockWheelil ikkagi iPodi kettani jõuda. Kopeeri aruanne probleemist teatamiseks. Midagi ei muudetud."
+  },
+  "prepare_failed": {
+   "head": "iPodi ei saanud ette valmistada",
+   "text": "iPodis ei muudetud midagi. Üksikasjad ütlevad, miks; vajuta Jätka, et uuesti proovida, ja kopeeri aruanne, kui see kordub."
+  },
+  "check_unknown": {
+   "head": "iPodi ketast ei saanud lugeda",
+   "text": "Ühenda iPod uuesti ja vajuta Jätka. Midagi ei muudetud."
+  },
+  "check_failed": {
+   "head": "iPodi ei saanud kontrollida",
+   "text": "Ühenda iPod uuesti ja vajuta Jätka. Midagi ei muudetud."
+  },
+  "ipod_changed": {
+   "head": "iPod muutus",
+   "text": "Ühenda ainult see iPod, millega alustasid, ja vajuta Jätka."
+  },
+  "write": {
+   "head": "Kopeerimine peatus",
+   "text": "Ühenda iPod uuesti ja vajuta Jätka: uuendus jätkub siit. Seni käivitab iPod oma eelmise versiooni."
+  },
+  "full": {
+   "head": "iPod on täis",
+   "text": "Vabasta veidi ruumi ja vajuta Jätka. Seni käivitab iPod oma eelmise versiooni."
+  },
+  "read": {
+   "head": "Koopiat ei saanud uuesti lugeda",
+   "text": "Ühenda iPod uuesti ja vajuta Jätka, et seda uuesti kontrollida."
+  },
+  "remount": {
+   "head": "Koopiat ei saanud kontrollida",
+   "text": "{by, select, none {Sulge kõik iPodis avatud Finderi aknad ja vajuta Jätka.} other {iPodi kasutab {by}. Sulge see ja vajuta Jätka.}}"
+  },
+  "mismatch": {
+   "head": "Koopia ei klappinud kaks korda",
+   "text": "Fail luges pärast uuesti kirjutamist teisiti. iPodil võib olla kettaprobleem: kopeeri aruanne probleemist teatamiseks, seejärel vajuta Jätka, et veel korra proovida."
+  },
+  "generic": {
+   "head": "Midagi läks valesti",
+   "text": "Kopeeri aruanne probleemist teatamiseks."
+  }
+ },
+ "stopped": {
+  "head": "Peatatud",
+  "text": "Uuendus pole lõpetatud. Kuni see pole lõpetatud, käivitab iPod oma eelmise versiooni. Rakendus pakub järgmisel korral selle lõpetamist.",
+  "textEarly": "iPodis ei muudetud midagi."
+ },
+ "copyReport": "Kopeeri aruanne",
+ "copied": "Kopeeritud",
+ "continueButton": "Jätka",
+ "finishButton": "Lõpeta uuendus",
+ "back": "Tagasi",
+ "details": "Üksikasjad",
+ "fda": {
+  "head": "Luba RockWheelil iPodi kettani jõuda",
+  "text": "macOS ei lasknud RockWheelil iPodi ketast lugeda ega ette valmistada, isegi sinu parooliga. See vajab ühe korra täielikku kettale juurdepääsu:",
+  "steps": [
+   "Ava Süsteemiseaded › Privaatsus ja turvalisus › Täielik kettale juurdepääs.",
+   "Lülita RockWheel sisse. Kui seda loendis pole, lisa see nupuga +: see on kaustas Rakendused.",
+   "Kui macOS palub RockWheelist väljuda, luba seda ja ava see uuesti.",
+   "Vajuta Proovi uuesti."
+  ],
+  "open": "Ava Privaatsus ja turvalisus",
+  "again": "Proovi uuesti",
+  "note": "RockWheel kasutab seda ainult iPodi ketta jaoks. Hiljem võid juurdepääsu jälle välja lülitada."
+ },
+ "options": {
+  "head": "Valikud",
+  "done": "Valmis",
+  "games": {
+   "title": "Lisamängud",
+   "text": "Kaheksa Rockboxi mängu jaotises Lisad › Mängud, iga uuendusega ajakohased.",
+   "pendingOn": "Lisamängud lisatakse paigaldamisel või uuendamisel.",
+   "pendingOff": "Lisamängud eemaldatakse paigaldamisel või uuendamisel.",
+   "noIpod": "Valimiseks ühenda iPod."
+  },
+  "folders": {
+   "title": "Esitusloendite kaustad",
+   "text": {
+    "mac": "Finder ei sünkrooni esitusloendite kaustu sellesse iPodi. Too need üle rakendusest Music ja need ilmuvad pärast järgmist sünkroonimist.",
+    "windows": "iTunes ei sünkrooni esitusloendite kaustu sellesse iPodi. Too need üle iTunesist ja need ilmuvad pärast järgmist sünkroonimist."
+   },
+   "more": {
+    "mac": "Muutsid oma kaustu? Too need uuesti üle. iPodi lähevad ainult kaustade nimed ja see, millised esitusloendid neis on, ning miski ei lahku sellest Macist.",
+    "windows": "Muutsid oma kaustu? Too need uuesti üle. iPodi lähevad ainult kaustade nimed ja see, millised esitusloendid neis on, ning miski ei lahku sellest arvutist."
+   },
+   "hint": {
+    "mac": "macOS küsib ühe korra, kas RockWheel tohib lugeda sinu esitusloendeid rakenduses Music.",
+    "windows": "Vaja on iTunesi Apple'i veebisaidilt: Microsoft Store'i oma ei saa lugeda."
+   },
+   "go": {
+    "mac": "Too üle rakendusest Music",
+    "windows": "Too üle iTunesist"
+   },
+   "reading": {
+    "mac": "Loen sinu esitusloendeid rakenduses Music…",
+    "windows": "Loen sinu esitusloendeid iTunesis…"
+   },
+   "done": "{folders, plural, one {# kaust, milles on {playlists, plural, one {# esitusloend} other {# esitusloendit}}, viidi iPodi. See ilmub pärast järgmist sünkroonimist.} other {# kausta, milles on {playlists, plural, one {# esitusloend} other {# esitusloendit}}, viidi iPodi. Need ilmuvad pärast järgmist sünkroonimist.}}",
+   "none": {
+    "mac": "Rakenduses Music pole esitusloendite kaustu, seega ei kirjutatud midagi: iPod jätab oma kaustad alles. Kui Music just avati, oota, kuni muusikakogu laaditakse, ja proovi uuesti.",
+    "windows": "iTunesis pole esitusloendite kaustu, seega ei kirjutatud midagi: iPod jätab oma kaustad alles. Kui iTunes just avati, oota, kuni muusikakogu laaditakse, ja proovi uuesti."
+   },
+   "needsRockWheel": "Paigalda esmalt RockWheel: kaustad lähevad selle enda kausta iPodis.",
+   "openAutomation": "Ava Privaatsus ja turvalisus",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheelil pole luba rakendust Music lugeda. Lülita jaotises Süsteemiseaded › Privaatsus ja turvalisus › Automatiseerimine RockWheeli all sisse Music ja proovi uuesti. Midagi ei kirjutatud.",
+     "windows": "iTunes keeldus. Midagi ei kirjutatud."
+    },
+    "no_answer": {
+     "mac": "Music ei vastanud. Ava Music, sulge kõik selle näidatud aknad ja proovi uuesti. Midagi ei kirjutatud.",
+     "windows": "iTunes ei vastanud. Ava iTunes, sulge kõik selle näidatud aknad ja proovi uuesti. Midagi ei kirjutatud."
+    },
+    "no_itunes": "iTunesiga ei saanud ühendust. Paigalda iTunes Apple'i veebisaidilt (Microsoft Store'i oma ei saa lugeda), ava see üks kord ja proovi uuesti. Midagi ei kirjutatud.",
+    "unreadable": {
+     "mac": "Rakenduse Music vastust ei saanud lugeda. Midagi ei kirjutatud.",
+     "windows": "iTunesi vastust ei saanud lugeda. Midagi ei kirjutatud."
+    },
+    "failed": {
+     "mac": "Esitusloendite lugemine rakenduses Music nurjus. Midagi ei kirjutatud.",
+     "windows": "Esitusloendite lugemine iTunesis nurjus. Midagi ei kirjutatud."
+    },
+    "no_rockwheel": "Paigalda esmalt RockWheel: kaustad lähevad selle enda kausta iPodis. Midagi ei kirjutatud.",
+    "no_ipod": "Ühenda iPod ja proovi uuesti. Midagi ei kirjutatud.",
+    "more_than_one": "Ühendatud on rohkem kui üks iPod. Jäta ainult üks ja proovi uuesti. Midagi ei kirjutatud.",
+    "mac_formatted": "See iPod vajab esmalt Windowsi vormingut (FAT32). Midagi ei kirjutatud.",
+    "no_volume": "iPodi muusikaketast pole. Oota hetk ja proovi uuesti. Midagi ei kirjutatud.",
+    "ipod_changed": "iPod muutus esitusloendite lugemise ajal. Ühenda see uuesti ja proovi uuesti. Midagi ei kirjutatud.",
+    "write": "Kaustu ei saanud iPodi kirjutada. Ühenda see uuesti ja too need uuesti üle.",
+    "generic": "Midagi läks valesti. Midagi ei kirjutatud."
+   }
+  },
+  "covers": {
+   "title": "Loo sünkroonitud kaaned uuesti",
+   "text": "Järgmisel sünkroonimisel teeb arvuti kõik kaaned uuesti, teravad peamenüü jaoks.",
+   "hint": "iPodis: Seaded › Loo sünkroonitud kaaned uuesti, seejärel sünkrooni."
+  },
+  "extcovers": {
+   "title": "Kaaned ilma sünkroonimata lisatud lugudele",
+   "text": {
+    "mac": "Lugudele, mille kopeerisid iPodi ise. See Mac teeb nende kaaned palju kiiremini kui iPod, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita.",
+    "windows": "Lugudele, mille kopeerisid iPodi ise. See arvuti teeb nende kaaned palju kiiremini kui iPod, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita."
+   },
+   "hint": "Pildid tulevad lugudest endist või nende kõrval olevatest failidest cover.jpg ja folder.jpg.",
+   "go": "Tee kaaned",
+   "stop": "Peata",
+   "stopping": "Peatan…",
+   "reading": "Loen iPodis olevaid lugusid…",
+   "readingCount": "Loen iPodis olevaid lugusid… {done}/{total}",
+   "making": "Teen kaasi… {done}/{total}",
+   "writing": "Kirjutan kaaned iPodi…",
+   "done": "{n, plural, one {# kaas läks iPodi.} other {# kaant läks iPodi.}}",
+   "leftOut": "{n, plural, one {# ei mahtunud: iPod teeb selle ise, kui suudab.} other {# ei mahtunud: iPod teeb need, mida suudab, ise.}}",
+   "clashing": "{n, plural, one {# pilt jäi iPodi teha: see algab ja lõpeb nagu teine ning iPod ajaks need segi.} other {# pilti jäi iPodi teha: igaüks algab ja lõpeb nagu mõni teine ning iPod ajaks need segi.}}",
+   "undecodable": "{n, plural, one {# pilti ei saanud lugeda.} other {# pilti ei saanud lugeda.}}",
+   "eject": "Väljuta see ja kaaned ilmuvad, kui iPod on oma kogu uuendanud.",
+   "noSongs": "Selles iPodis pole ilma sünkroonimata lisatud lugusid.",
+   "noPictures": "Ühelgi ilma sünkroonimata lisatud lool pole pilti, ei loos ega selle kõrval.",
+   "allKnown": "iPodis on juba kõigi ilma sünkroonimata lisatud lugude kaaned.",
+   "knownRest": "Ülejäänud on iPodis juba olemas.",
+   "unreadable": "Nende lugude pilte ei saanud lugeda. Midagi ei kirjutatud.",
+   "noRoom": "iPodis pole kaante jaoks ruumi. Vabasta ruumi ja proovi uuesti. Midagi ei kirjutatud.",
+   "stopped": "Peatatud. Midagi ei kirjutatud.",
+   "needsRockWheel": "Paigalda esmalt RockWheel: kaaned lähevad selle enda kausta iPodis.",
+   "errors": {
+    "older": "Uuenda esmalt RockWheeli: selle iPodi versioon ei võta kaasi arvutist. Midagi ei kirjutatud.",
+    "read": "iPodis olevaid lugusid ei saanud lugeda. Ühenda see uuesti ja proovi uuesti. Midagi ei kirjutatud.",
+    "not_allowed": "macOS ei lase RockWheelil iPodi lugeda: luba see menüüs Süsteemiseaded › Privaatsus ja turvalisus › Failid ja kaustad › RockWheel › Eemaldatavad köited. Midagi ei kirjutatud.",
+    "not_allowed_old": "macOS ei lase RockWheelil iPodi lugeda: luba see menüüs Süsteemieelistused › Turvalisus ja privaatsus › Privaatsus › Failid ja kaustad › RockWheel › Eemaldatavad köited. Midagi ei kirjutatud.",
+    "write": "Kaasi ei saanud iPodi kirjutada. Ühenda see uuesti ja proovi uuesti."
+   }
+  },
+  "language": {
+   "title": "Keel",
+   "automatic": "Automaatne: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Saada minu kuulamised Last.fm-i",
+  "text": {
+   "mac": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon menüüribal.",
+   "windows": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon teavitusalal."
+  },
+  "signingIn": "Luba RockWheel brauseris Last.fm-i lehel ja tule siis siia tagasi.",
+  "openPage": "Ava leht uuesti",
+  "cancel": "Tühista",
+  "signInFailed": "Sisselogimine ei õnnestunud: {error}",
+  "failed": "Saatmine ei õnnestunud: {error}",
+  "loginFailed": "Sisselogimisel käivitamist ei õnnestunud muuta: {error}",
+  "moveFirst": "Teisalda RockWheel esmalt kausta Rakendused: Last.fm-i abiline käivitub sisselogimisel sealt, kus RockWheel on.",
+  "move": "Teisalda kausta Rakendused",
+  "moveFailed": "RockWheeli ei õnnestunud teisaldada: {error}",
+  "moveDenied": "macOS ei lubanud RockWheelil kaustas Rakendused olevat koopiat muuta. Lohista RockWheel ise sinna või luba see menüüs Süsteemiseaded › Privaatsus ja turvalisus › Rakenduste haldus ning proovi uuesti.",
+  "moveNotYours": "Kaustas Rakendused olev RockWheeli koopia kuulub teisele kasutajale või macOS-ile, seega see koopia ei saa seda asendada. Lohista RockWheel ise sinna: Finder küsib sinu parooli.",
+  "logKept": "iPodi logi ei õnnestunud tühjendada, seega kontrollitakse selle kuulamisi järgmisel korral uuesti; midagi ei saadeta kaks korda.",
+  "signedIn": "Sisse logitud: {name}",
+  "signOut": "Logi Last.fm-ist välja",
+  "atLogin": "Käivita sisselogimisel",
+  "notify": "Anna pärast iga saatmist teada",
+  "stopped": "Saatmine on peatatud: midagi ei saadeta enne, kui käivitad selle siit või logid uuesti sisse.",
+  "start": "Käivita",
+  "signInAgain": "Logi uuesti sisse",
+  "waitingPlays": "{n, plural, one {# kuulamine ootab järgmist saatmist.} other {# kuulamist ootab järgmist saatmist.}}",
+  "tooOld": "{n, plural, one {# kuulamine oli vanem kui kaks nädalat ja Last.fm seda vastu ei võta.} other {# kuulamist olid vanemad kui kaks nädalat ja Last.fm neid vastu ei võta.}}",
+  "ahead": "{n, plural, one {# kuulamise aeg on üle ööpäeva selle arvuti kellast ees: iPodi kell oli ilmselt vale.} other {# kuulamise ajad on üle ööpäeva selle arvuti kellast ees: iPodi kell oli ilmselt vale.}}",
+  "review": "Vaata…",
+  "aheadSheet": {
+   "head": "Tulevikku dateeritud kuulamised",
+   "text": "Selle arvuti kell näitab {now} ({zone}). iPod logis need kuulamised üle ööpäeva hilisemaks, seega Last.fm neid vastu ei võtaks: need ootavad iPodi logis.",
+   "logged": "Logitud",
+   "song": "Lugu",
+   "setAside": "Pane kõrvale",
+   "keep": "Oota edasi",
+   "note": "Kõrvale pandud kuulamisi ei saadeta ja nende koopia jääb sellesse arvutisse. Seejärel sea iPodi kell õigeks.",
+   "needsIpod": "Kõrvale panemiseks ühenda iPod."
+  },
+  "agent": {
+   "waiting": "Ootan iPodi",
+   "sending": "Saadan kuulamisi Last.fm-i…",
+   "sent": "{n, plural, one {Saadetud # kuulamine, {when}} other {Saadetud # kuulamist, {when}}}",
+   "nothing": "Pole midagi uut saata, {when}",
+   "allSent": "Uusi kuulamisi pole: kõik on juba saadetud (kontrollitud {when})",
+   "when": "{day, select, today {täna kell {time}} yesterday {eile kell {time}} other {{date} kell {time}}}",
+   "notSignedIn": "Logi RockWheelis Last.fm-i sisse",
+   "signInAgain": "Last.fm palub uuesti sisse logida",
+   "network": "Last.fm-iga ei saa ühendust: proovin hiljem uuesti",
+   "dailyLimit": "Last.fm-i päevane piir on täis: ülejäänu läheb homme",
+   "noApi": "See versioon ei saa Last.fm-i saata",
+   "failed": "Saatmine ei õnnestunud: vaata RockWheeli",
+   "sendNow": "Saada kohe",
+   "open": "Ava RockWheel…",
+   "atLogin": "Käivita sisselogimisel",
+   "quit": "Lõpeta",
+   "notifySent": "{n, plural, one {Last.fm-i saadeti # kuulamine} other {Last.fm-i saadeti # kuulamist}}",
+   "notifySignIn": "Last.fm palub uuesti sisse logida: ava RockWheel",
+   "notifyAllSent": "Uusi kuulamisi pole: kõik on juba Last.fm-i saadetud",
+   "busy": "RockWheel tegeleb iPodiga: proovi minuti pärast uuesti",
+   "noIpod": "RockWheeliga iPodi pole ühendatud",
+   "unreadable": "iPodi logi ei õnnestunud lugeda: proovi hetke pärast uuesti",
+   "notAllowed": "macOS ei lase RockWheel Last.fm-il iPodi lugeda: luba see menüüs Süsteemiseaded › Privaatsus ja turvalisus › Failid ja kaustad › RockWheel Last.fm › Eemaldatavad köited",
+   "notAllowedOld": "macOS ei lase RockWheel Last.fm-il iPodi lugeda: luba see menüüs Süsteemieelistused › Turvalisus ja privaatsus › Privaatsus › Failid ja kaustad › RockWheel Last.fm › Eemaldatavad köited"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Rakenduse versioon {version}",
+  "line": "{version} · {system}",
+  "licence": "Vaba tarkvara: võid seda jagada ja muuta GNU üldise avaliku litsentsi versiooni 3 või hilisema alusel. Selle lähtekood on GPL-i versiooni 2 või hilisema all; rakendus on ehitatud Tauri aknateegiga, mis on Apache'i litsentsi 2.0 all, seega on rakendus tervikuna versiooni 3 või hilisema all.",
+  "network": "Avamisel küsib see GitHubilt ühe korra uusimat RockWheeli väljalaset ja laadib alla ainult selle väljalaske failid. Sinust, sellest arvutist ega sinu iPodist ei saadeta midagi. Kui „Saada minu kuulamised Last.fm-i“ on sees, lähevad sinu iPodis mängitud lood sinu Last.fm-i kontole.",
+  "close": "Sulge"
+ },
+ "system": {
+  "prompt_check": "RockWheel soovib lugeda sinu iPodi ketast, et näha, millise püsivara see käivitab.",
+  "prompt_install": "RockWheel soovib kontrollida sinu iPodi ketast ja valmistada selle ette RockWheeli käivitamiseks.",
+  "prompt_prepare": "RockWheel soovib valmistada sinu iPodi ketta ette RockWheeli käivitamiseks.",
+  "prompt_admin_read": "RockWheel soovib otse lugeda sinu iPodi ketast.",
+  "prompt_admin_prepare": "RockWheel soovib valmistada sinu iPodi ketta ette RockWheeli käivitamiseks.",
+  "picker_title": "Vali RockWheeli väljalaske kaust või ehituskaust, milles on rockbox.zip",
+  "plist_apple_events": "RockWheel loeb sinu esitusloendite kaustu rakendusest Music, et näidata neid sinu iPodis.",
+  "plist_removable_volumes": "RockWheel loeb, milline selle püsivara versioon on sinu iPodis.",
+  "menu_about": "Teave: RockWheel",
+  "menu_services": "Teenused",
+  "menu_hide": "Peida RockWheel",
+  "menu_hide_others": "Peida teised",
+  "menu_show_all": "Näita kõiki",
+  "menu_quit": "Välju RockWheelist",
+  "menu_file": "Fail",
+  "menu_close_window": "Sulge aken",
+  "menu_edit": "Muuda",
+  "menu_undo": "Võta tagasi",
+  "menu_redo": "Tee uuesti",
+  "menu_cut": "Lõika",
+  "menu_copy": "Kopeeri",
+  "menu_paste": "Kleebi",
+  "menu_select_all": "Vali kõik",
+  "menu_view": "Vaade",
+  "menu_fullscreen": "Täisekraanirežiim",
+  "menu_window": "Aken",
+  "menu_minimize": "Minimeeri",
+  "menu_zoom": "Suumi",
+  "menu_help": "Abi"
+ }
+});

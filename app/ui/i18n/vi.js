@@ -1,0 +1,580 @@
+// RockWheel's window in vi: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("vi", {
+ "checkButton": "Kiểm tra iPod",
+ "checking": "Đang kiểm tra…",
+ "fromFolder": "Cài đặt từ thư mục…",
+ "optionsLink": "Tùy chọn…",
+ "footChecks": "Kiểm tra phiên bản mới khi mở",
+ "about": "Giới thiệu",
+ "download": "Tải về {mb} MB",
+ "searching": "Đang tìm iPod của bạn…",
+ "connectHead": "Kết nối iPod của bạn",
+ "connectText": {
+  "mac": "Kết nối iPod bằng cáp của nó. Với firmware gốc, iPod sẽ xuất hiện trong Finder; nếu không, trước tiên hãy bật dùng làm ổ đĩa cho iPod trong Finder.",
+  "windows": "Kết nối iPod bằng cáp của nó. Với firmware gốc, iPod sẽ xuất hiện trong Trình khám phá Tệp; nếu không, trước tiên hãy bật “Cho phép sử dụng ổ đĩa” cho iPod trong iTunes."
+ },
+ "moreHead": "Có nhiều hơn một iPod được kết nối",
+ "moreText": "{n, plural, other {Có # iPod được kết nối. Chỉ giữ lại iPod bạn muốn cài đặt.}}",
+ "macHead": {
+  "mac": "iPod này được định dạng cho Mac",
+  "windows": "iPod này chưa được định dạng cho Windows"
+ },
+ "macText": {
+  "mac": "RockWheel cần định dạng Windows (FAT32). Để đổi định dạng, phải xóa iPod: hãy đồng bộ trước; phần còn lại có trong README.",
+  "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Hãy đồng bộ trước, sau đó cài đặt RockWheel."
+ },
+ "macLink": "Cách đổi định dạng",
+ "noVolumeHead": "Không thấy ổ nhạc của iPod",
+ "noVolumeText": {
+  "mac": "Mac thấy iPod nhưng chưa gắn ổ nhạc của nó. Hãy chờ một chút, hoặc rút ra rồi kết nối lại.",
+  "windows": "Windows thấy iPod nhưng chưa gán ký tự ổ đĩa. Có thể iPod được định dạng cho Mac: “Kiểm tra iPod” sẽ cho biết."
+ },
+ "cantReadText": {
+  "mac": "RockWheel không được phép đọc iPod. Hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Tệp và thư mục › Ổ đĩa di động.",
+  "windows": "RockWheel không đọc được ổ đĩa của iPod."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · trống {free}}}",
+ "gb": "{n} GB",
+ "noDevice": "Không có iPod",
+ "onYourIpod": "Trên iPod của bạn",
+ "latest": "Mới nhất",
+ "available": "Có sẵn",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Chỉ có firmware gốc",
+ "kindDev": "Bản phát triển",
+ "kindUnfinished": "Cập nhật chưa xong",
+ "kindOther": "Firmware cho máy nghe nhạc khác ({target})",
+ "noRockWheel": "Không có",
+ "versionUnknown": "Không rõ",
+ "latestUnknown": "—",
+ "latestOffline": "Không kiểm tra được",
+ "latestChecking": "Đang kiểm tra…",
+ "offers": {
+  "install": "Có thể cài đặt RockWheel {to}. Nhạc của bạn vẫn ở trên iPod, firmware gốc cũng vậy.",
+  "rockbox": "Rockbox. Cài đặt của nó sẽ được giữ trong thư mục tên .rockbox-old.",
+  "update": "Có bản cập nhật {from} → {to}. Cài đặt, thư viện và số lần phát của bạn vẫn giữ nguyên.",
+  "up_to_date": "Đã mới nhất: {version} là phiên bản mới nhất.",
+  "newer": "{version} mới hơn phiên bản phát hành mới nhất, {latest}.",
+  "development_build": "Một bản phát triển: tự nó sẽ không được đề xuất phiên bản nào.",
+  "unknown_version": "RockWheel, nhưng không đọc được phiên bản.",
+  "no_release": "",
+  "not_supported": "iPod này không được hỗ trợ: RockWheel chỉ chạy trên iPod Video (thế hệ 5 và 5.5).",
+  "finish": "Cập nhật lên {to} chưa xong. Cho đến khi xong, iPod khởi động phiên bản trước."
+ },
+ "go": {
+  "install": "Cài đặt RockWheel {to}",
+  "update": "Cập nhật lên {to}",
+  "reinstall": "Cài lại {version}",
+  "finish": "Hoàn tất cập nhật lên {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS sẽ hỏi mật khẩu của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả.",
+  "windows": "Windows sẽ hỏi quyền của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả."
+ },
+ "goNote": {
+  "mac": "macOS sẽ hỏi mật khẩu của bạn một lần, để kiểm tra ổ đĩa của iPod.",
+  "windows": "Windows sẽ hỏi quyền của bạn một lần, để kiểm tra ổ đĩa của iPod."
+ },
+ "cancelledNote": "Đã hủy. Không có gì thay đổi.",
+ "resultHead": "Kết quả kiểm tra",
+ "resultRaw": "Báo cáo đầy đủ",
+ "cancelled": "Đã hủy kiểm tra. Không đọc gì cả.",
+ "failed": "Kiểm tra không thành công: {error}",
+ "rows": {
+  "model": "Kiểu máy",
+  "format": "Định dạng",
+  "bootloader": "Trình khởi động",
+  "partition": "Phân vùng firmware",
+  "sector": "Kích thước sector",
+  "osos": "Ảnh firmware chính",
+  "next": "Ảnh tiếp theo",
+  "gap": "Chỗ trống sau trình khởi động",
+  "maxBoot": "Trình khởi động lớn nhất vừa chỗ",
+  "method": "Đọc qua",
+  "patcherError": "ipodpatcher",
+  "directError": "Đọc trực tiếp",
+  "refused": "Bị từ chối"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "iPod khác (kiểu máy {number})",
+ "formatWin": "Windows (FAT32), “winpod”",
+ "formatMac": "Mac (HFS+), “macpod”",
+ "bootloaderYes": "{name, select, none {Đã cài, {n, plural, other {# byte}}} other {Đã cài, {n, plural, other {# byte}} ({name})}}",
+ "bootloaderNo": "Chưa cài",
+ "bootloaderUnknown": "Không rõ: không đọc được ổ đĩa",
+ "bytes": "{n, plural, other {# byte}}",
+ "osos": "tại {offset}, dài {length}, trình khởi động tại +{entry}",
+ "methods": {
+  "authopen": "authopen của macOS",
+  "direct": "đọc trực tiếp",
+  "helper": "chương trình trợ giúp"
+ },
+ "run": {
+  "headUpdate": "Đang cập nhật lên {version}",
+  "headFinish": "Đang hoàn tất cập nhật lên {version}",
+  "headFolder": "Đang cài đặt từ thư mục",
+  "sub": "Hãy giữ iPod được kết nối.",
+  "files": {
+   "now": "Đang tải về {version}",
+   "nowFolder": "Đang kiểm tra các tệp",
+   "done": "Đã tải về và kiểm tra",
+   "doneFolder": "Đã kiểm tra các tệp"
+  },
+  "ipod": {
+   "now": "Đang kiểm tra iPod",
+   "nowNote": {
+    "mac": "macOS đang hỏi mật khẩu của bạn",
+    "windows": "Windows đang hỏi quyền"
+   },
+   "done": "Đã kiểm tra iPod",
+   "doneNote": "iPod Video, sẵn sàng để cập nhật",
+   "doneNoteFirst": "iPod Video, sẵn sàng cho RockWheel"
+  },
+  "prepare": {
+   "now": "Đang chuẩn bị iPod để khởi động RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows lại hỏi quyền"
+   },
+   "done": "iPod đã sẵn sàng khởi động RockWheel",
+   "doneNote": "Firmware riêng của iPod cũng được giữ lại"
+  },
+  "copy": "Đang sao chép RockWheel {version}",
+  "check": "Đang kiểm tra bản sao",
+  "eject": {
+   "mac": "Đang đẩy ra",
+   "windows": "Đang tháo an toàn"
+  },
+  "filesOf": "{total, plural, other {{done} / # tệp}}",
+  "mbOf": "{done} / {total} MB",
+  "stop": "Dừng",
+  "stopping": "Sẽ dừng sau tệp này…"
+ },
+ "done": {
+  "head": "RockWheel {version} đã có trên iPod của bạn",
+  "ejected": {
+   "mac": "iPod đã được đẩy ra.",
+   "windows": "iPod đã được tháo an toàn."
+  },
+  "busy": {
+   "mac": "{by, select, none {Không đẩy iPod ra được. Hãy đẩy ra trong Finder trước khi rút.} other {Không đẩy iPod ra được: {by} đang dùng nó. Hãy đẩy ra trong Finder trước khi rút.}}",
+   "windows": "{by, select, none {Không tháo iPod an toàn được. Hãy tháo trong Trình khám phá Tệp trước khi rút.} other {Không tháo iPod an toàn được: {by} đang dùng nó. Hãy tháo trong Trình khám phá Tệp trước khi rút.}}"
+  },
+  "notEjected": {
+   "mac": "Hãy đẩy iPod ra trong Finder trước khi rút.",
+   "windows": "Hãy tháo iPod an toàn trong Trình khám phá Tệp trước khi rút."
+  },
+  "next": "Rút iPod ra. iPod sẽ tự khởi động lại vào {version}.",
+  "firstSteps": {
+   "mac": [
+    "Rút iPod ra. Nếu iPod không tự khởi động lại, hãy giữ Menu và nút giữa cho đến khi nó khởi động lại.",
+    "Kết nối lại. iPod xuất hiện trong Finder như một iPod: hãy đồng bộ nhạc từ đó. Đừng chọn Khôi phục trong Finder: việc đó xóa iPod và gỡ RockWheel.",
+    "Rút iPod ra. Thư viện được nạp trong khi thanh tiến trình chạy."
+   ],
+   "windows": [
+    "Rút iPod ra. Nếu iPod không tự khởi động lại, hãy giữ Menu và nút giữa cho đến khi nó khởi động lại.",
+    "Kết nối lại. iPod xuất hiện trong iTunes như một iPod: hãy đồng bộ nhạc từ đó. Đừng chọn Khôi phục trong iTunes: việc đó xóa iPod và gỡ RockWheel.",
+    "Rút iPod ra. Thư viện được nạp trong khi thanh tiến trình chạy."
+   ]
+  },
+  "firstNote": "Để khởi động firmware gốc thay vào đó, chẳng hạn để xem video, hãy bật công tắc Hold khi máy đang khởi động.",
+  "rewritten": "{n, plural, other {# tệp đã được ghi hai lần: bản sao đầu tiên đọc lại không giống.}}",
+  "gamesMissing": "Các tệp này không có trò chơi bổ sung, nên các trò chơi được giữ nguyên.",
+  "button": "Xong"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod cần thêm {short_mb} MB dung lượng trống",
+   "text": {
+    "mac": "Hãy giải phóng một ít dung lượng (gỡ vài album trong Finder) rồi thử lại. Không có gì thay đổi trên iPod.",
+    "windows": "Hãy giải phóng một ít dung lượng (gỡ vài album trong iTunes) rồi thử lại. Không có gì thay đổi trên iPod."
+   }
+  },
+  "download": {
+   "head": "Không tải về được RockWheel",
+   "text": "Hãy kiểm tra kết nối Internet rồi bấm Tiếp tục."
+  },
+  "damaged": {
+   "head": "Tệp tải về bị hỏng",
+   "text": "Tổng kiểm tra không khớp, nên không sao chép gì cả. Hãy thử lại sau."
+  },
+  "unknown_bootloader": {
+   "head": "Trình khởi động không như mong đợi",
+   "text": "Trình khởi động của phiên bản này không phải loại mà ứng dụng biết. Không sao chép gì cả."
+  },
+  "missing": {
+   "head": "Không có rockbox.zip trong thư mục đó",
+   "text": "Hãy chọn thư mục phiên bản RockWheel, hoặc thư mục bản dựng có chứa rockbox.zip."
+  },
+  "archive": {
+   "head": "Không đọc được các tệp",
+   "text": "rockbox.zip bị hỏng hoặc không phải RockWheel cho iPod Video. Không sao chép gì cả."
+  },
+  "files": {
+   "head": "Không đọc được các tệp",
+   "text": "Hãy sao chép báo cáo để gửi báo lỗi."
+  },
+  "no_ipod": {
+   "head": "iPod chưa được kết nối",
+   "text": "Hãy kết nối rồi bấm Tiếp tục."
+  },
+  "no_volume": {
+   "head": "Không thấy ổ nhạc của iPod",
+   "text": "Hãy chờ một chút, hoặc rút iPod ra rồi kết nối lại, sau đó bấm Tiếp tục."
+  },
+  "more_than_one": {
+   "head": "Có nhiều hơn một iPod được kết nối",
+   "text": "Chỉ giữ lại iPod bạn muốn cài đặt."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "iPod này được định dạng cho Mac",
+    "windows": "iPod này chưa được định dạng cho Windows"
+   },
+   "text": {
+    "mac": "RockWheel cần định dạng Windows (FAT32). Đổi định dạng sẽ xóa iPod: README hướng dẫn cách làm. Không có gì thay đổi.",
+    "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Không có gì thay đổi."
+   }
+  },
+  "other_model": {
+   "head": "iPod này có firmware của máy nghe nhạc khác",
+   "text": "RockWheel chỉ chạy trên iPod Video (thế hệ 5 và 5.5)."
+  },
+  "not_video": {
+   "head": "Đây không phải iPod Video",
+   "text": "RockWheel chỉ chạy trên iPod Video (thế hệ 5 và 5.5). Không có gì thay đổi."
+  },
+  "unreadable": {
+   "head": "Không đọc được iPod",
+   "text": "Hãy kết nối lại rồi bấm Tiếp tục."
+  },
+  "not_allowed": {
+   "head": "Mật khẩu không được chấp nhận",
+   "text": "Cần mật khẩu quản trị viên để đọc và chuẩn bị ổ đĩa của iPod. Không có gì thay đổi."
+  },
+  "no_bootloader_file": {
+   "head": "Các tệp này không thể chuẩn bị iPod mới",
+   "text": "Lần cài đặt đầu tiên cần tệp bootloader-ipodvideo.ipod của phiên bản. Hãy chọn thư mục phiên bản, hoặc cài đặt phiên bản mới nhất. Không có gì thay đổi."
+  },
+  "no_room_bootloader": {
+   "head": "Firmware của iPod không còn chỗ cho phần khởi động của RockWheel",
+   "text": "Phân vùng firmware của nó được sắp xếp bất thường. Hãy sao chép báo cáo để gửi báo lỗi. Không có gì thay đổi."
+  },
+  "prepare_refused": {
+   "head": "Không chuẩn bị được iPod",
+   "text": "Firmware của nó không được sắp xếp như mong đợi. Hãy sao chép báo cáo để gửi báo lỗi. Không có gì thay đổi."
+  },
+  "backup": {
+   "head": "RockWheel không giữ được bản sao lưu",
+   "text": "Trước tiên nó giữ trên máy tính này một bản sao những gì nó thay đổi, và đã không làm được. Không có gì thay đổi."
+  },
+  "unmount": {
+   "head": "iPod đang được sử dụng",
+   "text": "{by, select, none {Hãy đóng mọi cửa sổ đang mở trên iPod rồi bấm Tiếp tục. Không có gì thay đổi.} other {{by} đang dùng iPod. Hãy thoát ứng dụng đó rồi bấm Tiếp tục. Không có gì thay đổi.}}"
+  },
+  "rolled_back": {
+   "head": "Không chuẩn bị được iPod",
+   "text": "Những gì đã ghi đọc lại không giống, nên RockWheel đã đưa iPod về như cũ. Hãy kết nối lại rồi bấm Tiếp tục để thử lại."
+  },
+  "restore_failed": {
+   "head": "iPod mới được chuẩn bị một nửa",
+   "text": {
+    "mac": "RockWheel đã giữ trên máy tính này những gì nó thay đổi. Hãy kết nối lại iPod rồi bấm Tiếp tục: trước tiên nó sẽ hoàn tất hoặc hoàn tác thay đổi. Nếu trong lúc đó iPod không khởi động, chế độ ổ đĩa của nó vẫn hoạt động: hãy giữ nút giữa và Play trong khi máy khởi động lại.",
+    "windows": "Hãy kết nối lại iPod rồi bấm Tiếp tục: RockWheel sẽ chuẩn bị lại từ đầu. Nếu trong lúc đó iPod không khởi động, chế độ ổ đĩa của nó vẫn hoạt động: hãy giữ nút giữa và Play trong khi máy khởi động lại."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel không giữ được bản sao lưu của nó",
+   "text": "Không sao chép được bản sao lưu của iPod vào thư mục riêng của ứng dụng, nên nó vẫn ở nơi báo cáo cho biết. Hãy sao chép báo cáo để gửi báo lỗi."
+  },
+  "fda_refused": {
+   "head": "macOS vẫn từ chối ổ đĩa của iPod",
+   "text": "Truy cập toàn bộ ổ đĩa đã bật, nhưng macOS vẫn không cho RockWheel tiếp cận ổ đĩa của iPod. Hãy sao chép báo cáo để gửi báo lỗi. Không có gì thay đổi."
+  },
+  "prepare_failed": {
+   "head": "Không chuẩn bị được iPod",
+   "text": "Không có gì thay đổi trên iPod. Chi tiết cho biết lý do; hãy bấm Tiếp tục để thử lại, và sao chép báo cáo nếu lỗi lặp lại."
+  },
+  "check_unknown": {
+   "head": "Không đọc được ổ đĩa của iPod",
+   "text": "Hãy kết nối lại iPod rồi bấm Tiếp tục. Không có gì thay đổi."
+  },
+  "check_failed": {
+   "head": "Không kiểm tra được iPod",
+   "text": "Hãy kết nối lại iPod rồi bấm Tiếp tục. Không có gì thay đổi."
+  },
+  "ipod_changed": {
+   "head": "iPod đã thay đổi",
+   "text": "Chỉ kết nối iPod bạn đã dùng lúc đầu, rồi bấm Tiếp tục."
+  },
+  "write": {
+   "head": "Quá trình sao chép đã dừng",
+   "text": "Hãy kết nối lại iPod rồi bấm Tiếp tục: bản cập nhật sẽ tiếp tục từ đây. Cho đến lúc đó, iPod khởi động phiên bản trước."
+  },
+  "full": {
+   "head": "iPod đã đầy",
+   "text": "Hãy giải phóng một ít dung lượng rồi bấm Tiếp tục. Cho đến lúc đó, iPod khởi động phiên bản trước."
+  },
+  "read": {
+   "head": "Không đọc lại được bản sao",
+   "text": "Hãy kết nối lại iPod rồi bấm Tiếp tục để kiểm tra lại."
+  },
+  "remount": {
+   "head": "Không kiểm tra được bản sao",
+   "text": "{by, select, none {Hãy đóng mọi cửa sổ Finder đang mở trên iPod rồi bấm Tiếp tục.} other {{by} đang dùng iPod. Hãy thoát ứng dụng đó rồi bấm Tiếp tục.}}"
+  },
+  "mismatch": {
+   "head": "Bản sao không khớp, hai lần",
+   "text": "Một tệp đọc lại khác đi sau khi được ghi lại. iPod có thể gặp sự cố ổ đĩa: hãy sao chép báo cáo để gửi báo lỗi, rồi bấm Tiếp tục để thử thêm một lần."
+  },
+  "generic": {
+   "head": "Đã xảy ra lỗi",
+   "text": "Hãy sao chép báo cáo để gửi báo lỗi."
+  }
+ },
+ "stopped": {
+  "head": "Đã dừng",
+  "text": "Bản cập nhật chưa xong. Cho đến khi xong, iPod khởi động phiên bản trước. Lần sau ứng dụng sẽ đề nghị hoàn tất.",
+  "textEarly": "Không có gì thay đổi trên iPod."
+ },
+ "copyReport": "Sao chép báo cáo",
+ "copied": "Đã sao chép",
+ "continueButton": "Tiếp tục",
+ "finishButton": "Hoàn tất cập nhật",
+ "back": "Quay lại",
+ "details": "Chi tiết",
+ "fda": {
+  "head": "Cho phép RockWheel tiếp cận ổ đĩa của iPod",
+  "text": "macOS không cho RockWheel đọc hoặc chuẩn bị ổ đĩa của iPod, kể cả với mật khẩu của bạn. Nó cần Truy cập toàn bộ ổ đĩa một lần:",
+  "steps": [
+   "Mở Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Truy cập toàn bộ ổ đĩa.",
+   "Bật RockWheel. Nếu không có trong danh sách, hãy thêm bằng +: nó nằm trong Ứng dụng.",
+   "Nếu macOS yêu cầu thoát RockWheel, hãy cho phép rồi mở lại.",
+   "Bấm Thử lại."
+  ],
+  "open": "Mở Cài đặt",
+  "again": "Thử lại",
+  "note": "RockWheel chỉ dùng quyền này cho ổ đĩa của iPod. Sau đó bạn có thể tắt lại quyền truy cập."
+ },
+ "options": {
+  "head": "Tùy chọn",
+  "done": "Xong",
+  "games": {
+   "title": "Trò chơi bổ sung",
+   "text": "Tám trò chơi từ Rockbox trong Tiện ích › Trò chơi, luôn được cập nhật cùng mỗi bản cập nhật.",
+   "pendingOn": "Trò chơi bổ sung sẽ được thêm khi bạn cài đặt hoặc cập nhật.",
+   "pendingOff": "Trò chơi bổ sung sẽ được gỡ khi bạn cài đặt hoặc cập nhật.",
+   "noIpod": "Hãy kết nối iPod để chọn."
+  },
+  "folders": {
+   "title": "Thư mục danh sách phát",
+   "text": {
+    "mac": "Finder không đồng bộ thư mục danh sách phát sang iPod này. Hãy chuyển chúng từ Nhạc, chúng sẽ xuất hiện sau lần đồng bộ tiếp theo.",
+    "windows": "iTunes không đồng bộ thư mục danh sách phát sang iPod này. Hãy chuyển chúng từ iTunes, chúng sẽ xuất hiện sau lần đồng bộ tiếp theo."
+   },
+   "more": {
+    "mac": "Đã đổi thư mục? Hãy chuyển lại. Chỉ tên các thư mục và danh sách phát nào nằm trong đó được đưa sang iPod, và không có gì rời khỏi máy Mac này.",
+    "windows": "Đã đổi thư mục? Hãy chuyển lại. Chỉ tên các thư mục và danh sách phát nào nằm trong đó được đưa sang iPod, và không có gì rời khỏi PC này."
+   },
+   "hint": {
+    "mac": "macOS sẽ hỏi một lần xem RockWheel có được đọc danh sách phát của bạn trong Nhạc không.",
+    "windows": "Cần iTunes từ trang web của Apple: bản từ Microsoft Store không đọc được."
+   },
+   "go": {
+    "mac": "Chuyển từ Nhạc",
+    "windows": "Chuyển từ iTunes"
+   },
+   "reading": {
+    "mac": "Đang đọc danh sách phát của bạn trong Nhạc…",
+    "windows": "Đang đọc danh sách phát của bạn trong iTunes…"
+   },
+   "done": "{folders, plural, other {Đã chuyển # thư mục chứa {playlists, plural, other {# danh sách phát}} sang iPod. Chúng sẽ xuất hiện sau lần đồng bộ tiếp theo.}}",
+   "none": {
+    "mac": "Nhạc không có thư mục danh sách phát nào, nên không ghi gì cả: iPod giữ các thư mục đang có. Nếu Nhạc vừa mới mở, hãy chờ thư viện tải xong rồi thử lại.",
+    "windows": "iTunes không có thư mục danh sách phát nào, nên không ghi gì cả: iPod giữ các thư mục đang có. Nếu iTunes vừa mới mở, hãy chờ thư viện tải xong rồi thử lại."
+   },
+   "needsRockWheel": "Hãy cài đặt RockWheel trước: các thư mục được đưa vào thư mục riêng của nó trên iPod.",
+   "openAutomation": "Mở Cài đặt",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel không được phép đọc Nhạc. Trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Tự động hóa, hãy bật Nhạc dưới RockWheel rồi thử lại. Không ghi gì cả.",
+     "windows": "iTunes đã từ chối. Không ghi gì cả."
+    },
+    "no_answer": {
+     "mac": "Nhạc không phản hồi. Hãy mở Nhạc, đóng mọi cửa sổ nó hiển thị rồi thử lại. Không ghi gì cả.",
+     "windows": "iTunes không phản hồi. Hãy mở iTunes, đóng mọi cửa sổ nó hiển thị rồi thử lại. Không ghi gì cả."
+    },
+    "no_itunes": "Không kết nối được với iTunes. Hãy cài iTunes từ trang web của Apple (bản từ Microsoft Store không đọc được), mở nó một lần rồi thử lại. Không ghi gì cả.",
+    "unreadable": {
+     "mac": "Không đọc được phản hồi của Nhạc. Không ghi gì cả.",
+     "windows": "Không đọc được phản hồi của iTunes. Không ghi gì cả."
+    },
+    "failed": {
+     "mac": "Đọc danh sách phát trong Nhạc không thành công. Không ghi gì cả.",
+     "windows": "Đọc danh sách phát trong iTunes không thành công. Không ghi gì cả."
+    },
+    "no_rockwheel": "Hãy cài đặt RockWheel trước: các thư mục được đưa vào thư mục riêng của nó trên iPod. Không ghi gì cả.",
+    "no_ipod": "Hãy kết nối iPod rồi thử lại. Không ghi gì cả.",
+    "more_than_one": "Có nhiều hơn một iPod được kết nối. Chỉ giữ lại một chiếc rồi thử lại. Không ghi gì cả.",
+    "mac_formatted": "iPod này cần định dạng Windows (FAT32) trước. Không ghi gì cả.",
+    "no_volume": "Không thấy ổ nhạc của iPod. Hãy chờ một chút rồi thử lại. Không ghi gì cả.",
+    "ipod_changed": "iPod đã thay đổi trong khi đang đọc danh sách phát. Hãy kết nối lại rồi thử lại. Không ghi gì cả.",
+    "write": "Không ghi được các thư mục vào iPod. Hãy kết nối lại rồi chuyển lại chúng.",
+    "generic": "Đã xảy ra lỗi. Không ghi gì cả."
+   }
+  },
+  "covers": {
+   "title": "Tạo lại ảnh bìa đã đồng bộ",
+   "text": "Ở lần đồng bộ tới, máy tính tạo lại mọi ảnh bìa, sắc nét cho menu chính.",
+   "hint": "Trên iPod: Cài đặt › Tạo lại ảnh bìa đã đồng bộ, sau đó đồng bộ."
+  },
+  "extcovers": {
+   "title": "Ảnh bìa cho bài hát thêm vào mà không đồng bộ",
+   "text": {
+    "mac": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy Mac này tạo ảnh bìa cho chúng nhanh hơn iPod rất nhiều, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
+    "windows": "Dành cho những bài hát bạn tự sao chép vào iPod. PC này tạo ảnh bìa cho chúng nhanh hơn iPod rất nhiều, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được."
+   },
+   "hint": "Hình được lấy từ chính bài hát, hoặc từ cover.jpg hay folder.jpg nằm cạnh bài hát.",
+   "go": "Tạo ảnh bìa",
+   "stop": "Dừng",
+   "stopping": "Đang dừng…",
+   "reading": "Đang đọc bài hát trên iPod…",
+   "readingCount": "Đang đọc bài hát trên iPod… {done}/{total}",
+   "making": "Đang tạo ảnh bìa… {done}/{total}",
+   "writing": "Đang ghi ảnh bìa vào iPod…",
+   "done": "{n, plural, other {Đã đưa # ảnh bìa vào iPod.}}",
+   "leftOut": "{n, plural, other {# ảnh không đủ chỗ: iPod tự tạo những ảnh nó có thể.}}",
+   "clashing": "{n, plural, other {# hình được để iPod tự tạo: mỗi hình có phần đầu và cuối giống một hình khác, và iPod sẽ nhầm chúng.}}",
+   "undecodable": "{n, plural, other {Không đọc được # hình.}}",
+   "eject": "Hãy tháo iPod ra, ảnh bìa sẽ xuất hiện sau khi nó cập nhật thư viện.",
+   "noSongs": "iPod này không có bài hát nào thêm vào mà không đồng bộ.",
+   "noPictures": "Không bài hát nào thêm vào mà không đồng bộ có hình, cả trong bài hát lẫn bên cạnh.",
+   "allKnown": "iPod đã có ảnh bìa của mọi bài hát thêm vào mà không đồng bộ.",
+   "knownRest": "iPod đã có những ảnh còn lại.",
+   "unreadable": "Không đọc được hình của các bài hát này. Không ghi gì cả.",
+   "noRoom": "iPod không còn chỗ cho ảnh bìa. Hãy giải phóng dung lượng rồi thử lại. Không ghi gì cả.",
+   "stopped": "Đã dừng. Không ghi gì cả.",
+   "needsRockWheel": "Hãy cài đặt RockWheel trước: ảnh bìa được đưa vào thư mục riêng của nó trên iPod.",
+   "errors": {
+    "older": "Hãy cập nhật RockWheel trước: phiên bản trên iPod này không nhận ảnh bìa từ máy tính. Không ghi gì cả.",
+    "read": "Không đọc được bài hát trên iPod. Hãy kết nối lại rồi thử lại. Không ghi gì cả.",
+    "not_allowed": "macOS không cho RockWheel đọc iPod: hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Tệp và thư mục › RockWheel › Ổ đĩa di động. Không ghi gì cả.",
+    "not_allowed_old": "macOS không cho RockWheel đọc iPod: hãy cho phép trong Tùy chọn Hệ thống › Bảo mật & Quyền riêng tư › Quyền riêng tư › Tệp và thư mục › RockWheel › Ổ đĩa di động. Không ghi gì cả.",
+    "write": "Không ghi được ảnh bìa vào iPod. Hãy kết nối lại rồi thử lại."
+   }
+  },
+  "language": {
+   "title": "Ngôn ngữ",
+   "automatic": "Tự động: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Gửi các bài tôi đã nghe lên Last.fm",
+  "text": {
+   "mac": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trên thanh menu sẽ cho biết.",
+   "windows": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trong vùng thông báo sẽ cho biết."
+  },
+  "signingIn": "Cho phép RockWheel trên trang Last.fm trong trình duyệt, rồi quay lại đây.",
+  "openPage": "Mở lại trang",
+  "cancel": "Hủy",
+  "signInFailed": "Không đăng nhập được: {error}",
+  "failed": "Không gửi được: {error}",
+  "loginFailed": "Không thể thay đổi việc khởi động khi đăng nhập: {error}",
+  "moveFirst": "Trước hết hãy chuyển RockWheel vào thư mục Ứng dụng: trình trợ giúp Last.fm khởi động khi đăng nhập từ nơi RockWheel đang nằm.",
+  "move": "Chuyển vào Ứng dụng",
+  "moveFailed": "Không thể chuyển RockWheel: {error}",
+  "moveDenied": "macOS không cho RockWheel thay đổi bản sao trong thư mục Ứng dụng. Hãy tự kéo RockWheel vào đó, hoặc cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Quản lý ứng dụng, rồi thử lại.",
+  "moveNotYours": "Bản sao RockWheel trong thư mục Ứng dụng thuộc về người dùng khác hoặc macOS, nên bản này không thay thế được. Hãy tự kéo RockWheel vào đó: Finder sẽ hỏi mật khẩu của bạn.",
+  "logKept": "Không thể làm trống nhật ký của iPod, nên các lượt phát sẽ được kiểm tra lại vào lần sau; không lượt nào bị gửi hai lần.",
+  "signedIn": "Đã đăng nhập là {name}",
+  "signOut": "Đăng xuất khỏi Last.fm",
+  "atLogin": "Khởi động khi đăng nhập",
+  "notify": "Báo cho tôi sau mỗi lần gửi",
+  "stopped": "Đã dừng gửi: sẽ không gửi gì cho đến khi bạn bắt đầu lại ở đây hoặc đăng nhập lại.",
+  "start": "Bắt đầu",
+  "signInAgain": "Đăng nhập lại",
+  "waitingPlays": "{n, plural, other {# lượt phát đang chờ lần gửi tới.}}",
+  "tooOld": "{n, plural, other {# lượt phát cũ hơn hai tuần, Last.fm không nhận.}}",
+  "ahead": "{n, plural, other {# lượt phát có ngày giờ sớm hơn đồng hồ máy tính này hơn một ngày: có lẽ đồng hồ của iPod bị sai.}}",
+  "review": "Xem lại…",
+  "aheadSheet": {
+   "head": "Lượt phát có ngày trong tương lai",
+   "text": "Đồng hồ của máy tính này chỉ {now} ({zone}). iPod đã ghi các lượt phát này muộn hơn hơn một ngày, nên Last.fm sẽ không nhận: chúng đang chờ trong nhật ký của iPod.",
+   "logged": "Thời điểm ghi",
+   "song": "Bài hát",
+   "setAside": "Để riêng",
+   "keep": "Tiếp tục chờ",
+   "note": "Các lượt để riêng sẽ không được gửi, và một bản sao được giữ trên máy tính này. Sau đó hãy chỉnh đồng hồ của iPod.",
+   "needsIpod": "Kết nối iPod để để riêng chúng."
+  },
+  "agent": {
+   "waiting": "Đang chờ iPod",
+   "sending": "Đang gửi lượt phát lên Last.fm…",
+   "sent": "{n, plural, other {Đã gửi # lượt phát, {when}}}",
+   "nothing": "Không có gì mới để gửi, {when}",
+   "allSent": "Không có lượt phát mới: mọi thứ đã được gửi (kiểm tra {when})",
+   "when": "{day, select, today {hôm nay lúc {time}} yesterday {hôm qua lúc {time}} other {{date} lúc {time}}}",
+   "notSignedIn": "Đăng nhập Last.fm trong RockWheel",
+   "signInAgain": "Last.fm yêu cầu đăng nhập lại",
+   "network": "Không kết nối được Last.fm: sẽ thử lại sau",
+   "dailyLimit": "Đã đạt giới hạn hằng ngày của Last.fm: phần còn lại gửi ngày mai",
+   "noApi": "Bản dựng này không gửi được lên Last.fm",
+   "failed": "Không gửi được: xem RockWheel",
+   "sendNow": "Gửi ngay",
+   "open": "Mở RockWheel…",
+   "atLogin": "Khởi động khi đăng nhập",
+   "quit": "Thoát",
+   "notifySent": "{n, plural, other {Đã gửi # lượt phát lên Last.fm}}",
+   "notifySignIn": "Last.fm yêu cầu đăng nhập lại: mở RockWheel",
+   "notifyAllSent": "Không có lượt phát mới: mọi thứ đã được gửi lên Last.fm",
+   "busy": "RockWheel đang làm việc với iPod: hãy thử lại sau một phút",
+   "noIpod": "Không có iPod nào có RockWheel được kết nối",
+   "unreadable": "Không đọc được nhật ký của iPod: hãy thử lại sau giây lát",
+   "notAllowed": "macOS không cho RockWheel Last.fm đọc iPod: hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Tệp và thư mục › RockWheel Last.fm › Ổ đĩa di động",
+   "notAllowedOld": "macOS không cho RockWheel Last.fm đọc iPod: hãy cho phép trong Tùy chọn Hệ thống › Bảo mật & Quyền riêng tư › Quyền riêng tư › Tệp và thư mục › RockWheel Last.fm › Ổ đĩa di động"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Phiên bản ứng dụng {version}",
+  "line": "{version} · {system}",
+  "licence": "Phần mềm tự do: bạn có thể chia sẻ và sửa đổi theo Giấy phép Công cộng GNU, phiên bản 3 hoặc mới hơn. Mã nguồn của nó theo GPL phiên bản 2 hoặc mới hơn; ứng dụng được xây dựng với thư viện cửa sổ của Tauri, vốn theo Giấy phép Apache 2.0, nên toàn bộ ứng dụng theo phiên bản 3 hoặc mới hơn.",
+  "network": "Khi mở, nó hỏi GitHub một lần về phiên bản RockWheel mới nhất, và chỉ tải về các tệp của phiên bản đó. Không gửi đi thông tin gì về bạn, máy tính này hay iPod của bạn. Khi bật “Gửi các bài tôi đã nghe lên Last.fm”, các bài iPod của bạn đã phát sẽ được gửi vào tài khoản Last.fm của bạn.",
+  "close": "Đóng"
+ },
+ "system": {
+  "prompt_check": "RockWheel muốn đọc ổ đĩa của iPod để xem nó khởi động firmware nào.",
+  "prompt_install": "RockWheel muốn kiểm tra ổ đĩa của iPod và chuẩn bị để nó khởi động RockWheel.",
+  "prompt_prepare": "RockWheel muốn chuẩn bị ổ đĩa của iPod để khởi động RockWheel.",
+  "prompt_admin_read": "RockWheel muốn đọc trực tiếp ổ đĩa của iPod.",
+  "prompt_admin_prepare": "RockWheel muốn chuẩn bị ổ đĩa của iPod để khởi động RockWheel.",
+  "picker_title": "Chọn thư mục phiên bản RockWheel, hoặc thư mục bản dựng có rockbox.zip",
+  "plist_apple_events": "RockWheel đọc thư mục danh sách phát của bạn từ Nhạc để hiển thị chúng trên iPod.",
+  "plist_removable_volumes": "RockWheel đọc phiên bản firmware của nó đang có trên iPod của bạn.",
+  "menu_about": "Giới thiệu về RockWheel",
+  "menu_services": "Dịch vụ",
+  "menu_hide": "Ẩn RockWheel",
+  "menu_hide_others": "Ẩn ứng dụng khác",
+  "menu_show_all": "Hiển thị tất cả",
+  "menu_quit": "Thoát RockWheel",
+  "menu_file": "Tệp",
+  "menu_close_window": "Đóng cửa sổ",
+  "menu_edit": "Sửa",
+  "menu_undo": "Hoàn tác",
+  "menu_redo": "Làm lại",
+  "menu_cut": "Cắt",
+  "menu_copy": "Sao chép",
+  "menu_paste": "Dán",
+  "menu_select_all": "Chọn tất cả",
+  "menu_view": "Xem",
+  "menu_fullscreen": "Vào chế độ toàn màn hình",
+  "menu_window": "Cửa sổ",
+  "menu_minimize": "Thu nhỏ",
+  "menu_zoom": "Phóng to/Thu nhỏ",
+  "menu_help": "Trợ giúp"
+ }
+});

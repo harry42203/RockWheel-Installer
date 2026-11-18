@@ -4,6 +4,11 @@
     "beforeBuildCommand": "cargo xtask prepare"
   },
   "bundle": {
-    "externalBin": ["binaries/rw-helper", "binaries/ipodpatcher"]
+    "externalBin": ["binaries/rw-helper", "binaries/ipodpatcher"],
+    "macOS": {
+      "files": {
+        "Library/LoginItems/RockWheel Last.fm.app": "binaries/RockWheel Last.fm.app"
+      }
+    }
   }
 }

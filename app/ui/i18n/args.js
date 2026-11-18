@@ -1,0 +1,184 @@
+// The arguments of the messages app.js calls as functions, in their order;
+// ["@"]: one object whose fields are the arguments (i18n.js)
+"use strict";
+I18N.args({
+ "download": [
+  "mb"
+ ],
+ "moreText": [
+  "n"
+ ],
+ "deviceMeta": [
+  "size",
+  "free"
+ ],
+ "gb": [
+  "n"
+ ],
+ "kindOther": [
+  "target"
+ ],
+ "offers.install": [
+  "to"
+ ],
+ "offers.update": [
+  "from",
+  "to"
+ ],
+ "offers.up_to_date": [
+  "version"
+ ],
+ "offers.newer": [
+  "version",
+  "latest"
+ ],
+ "offers.finish": [
+  "to"
+ ],
+ "go.install": [
+  "to"
+ ],
+ "go.update": [
+  "to"
+ ],
+ "go.reinstall": [
+  "version"
+ ],
+ "go.finish": [
+  "to"
+ ],
+ "failed": [
+  "error"
+ ],
+ "modelOther": [
+  "number"
+ ],
+ "bootloaderYes": [
+  "n",
+  "name"
+ ],
+ "bytes": [
+  "n"
+ ],
+ "osos": [
+  "offset",
+  "length",
+  "entry"
+ ],
+ "run.headUpdate": [
+  "version"
+ ],
+ "run.headFinish": [
+  "version"
+ ],
+ "run.files.now": [
+  "version"
+ ],
+ "run.copy": [
+  "version"
+ ],
+ "run.filesOf": [
+  "done",
+  "total"
+ ],
+ "run.mbOf": [
+  "done",
+  "total"
+ ],
+ "done.head": [
+  "version"
+ ],
+ "done.busy": [
+  "by"
+ ],
+ "done.next": [
+  "version"
+ ],
+ "done.rewritten": [
+  "n"
+ ],
+ "errors.no_room.head": [
+  "@"
+ ],
+ "errors.unmount.text": [
+  "@"
+ ],
+ "errors.remount.text": [
+  "@"
+ ],
+ "options.folders.done": [
+  "folders",
+  "playlists"
+ ],
+ "options.extcovers.readingCount": [
+  "@"
+ ],
+ "options.extcovers.making": [
+  "@"
+ ],
+ "options.extcovers.done": [
+  "n"
+ ],
+ "options.extcovers.leftOut": [
+  "n"
+ ],
+ "options.extcovers.clashing": [
+  "n"
+ ],
+ "options.extcovers.undecodable": [
+  "n"
+ ],
+ "options.language.automatic": [
+  "language"
+ ],
+ "aboutText.version": [
+  "version"
+ ],
+ "aboutText.line": [
+  "version",
+  "system"
+ ],
+ "lastfm.signInFailed": [
+  "error"
+ ],
+ "lastfm.failed": [
+  "error"
+ ],
+ "lastfm.signedIn": [
+  "name"
+ ],
+ "lastfm.waitingPlays": [
+  "n"
+ ],
+ "lastfm.tooOld": [
+  "n"
+ ],
+ "lastfm.ahead": [
+  "n"
+ ],
+ "lastfm.aheadSheet.text": [
+  "now",
+  "zone"
+ ],
+ "lastfm.agent.sent": [
+  "@"
+ ],
+ "lastfm.agent.nothing": [
+  "@"
+ ],
+ "lastfm.agent.when": [
+  "@"
+ ],
+ "lastfm.agent.notifySent": [
+  "n"
+ ],
+ "lastfm.agent.allSent": [
+  "@"
+ ],
+ "lastfm.loginFailed": [
+  "error"
+ ],
+ "lastfm.moveFailed": [
+  "error"
+ ]
+});

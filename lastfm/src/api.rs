@@ -367,6 +367,17 @@ pub enum Outcome {
 /// Ignored code 5: the account's daily limit. The play itself is fine.
 pub const IGNORED_DAILY_LIMIT: u32 = 5;
 
+/// A history lookup's pages
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Pages {
+    /// Every page was read: the start times found
+    All(HashSet<i64>),
+    /// More pages than the lookup reads
+    TooMany,
+    /// The run's time for lookups ran out between pages
+    OutOfTime,
+}
+
 pub struct Client<'a> {
     pub cfg: &'a ApiConfig,
     pub transport: &'a dyn Transport,
@@ -485,9 +496,10 @@ impl<'a> Client<'a> {
     }
 
     /// The start times of the account's scrobbles from `from` to `to`
-    /// (inclusive, UTC seconds). `None` when there are more than `max_pages`
-    /// pages of them. With `sk` the call is signed with the session, which
-    /// should also show a history its owner has hidden from others.
+    /// (inclusive, UTC seconds), or why they weren't all read: more than
+    /// `max_pages` pages, or `more_time` said no before a page after the
+    /// first. With `sk` the call is signed with the session, which should
+    /// also show a history its owner has hidden from others.
     pub fn recent_timestamps(
         &self,
         user: &str,
@@ -495,7 +507,8 @@ impl<'a> Client<'a> {
         to: i64,
         max_pages: u32,
         sk: Option<&str>,
-    ) -> Result<Option<HashSet<i64>>, CallError> {
+        more_time: &dyn Fn() -> bool,
+    ) -> Result<Pages, CallError> {
         let mut found = HashSet::new();
         let mut page = 1u32;
         loop {
@@ -519,10 +532,13 @@ impl<'a> Client<'a> {
             }
             let pages = rt.get("@attr").and_then(|a| a.get("totalPages")).and_then(as_u32).unwrap_or(1);
             if page >= pages {
-                return Ok(Some(found));
+                return Ok(Pages::All(found));
             }
             if page >= max_pages {
-                return Ok(None);
+                return Ok(Pages::TooMany);
+            }
+            if !more_time() {
+                return Ok(Pages::OutOfTime);
             }
             page += 1;
         }

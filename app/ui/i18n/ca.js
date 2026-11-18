@@ -1,0 +1,580 @@
+// RockWheel's window in ca: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("ca", {
+ "checkButton": "Comprova l’iPod",
+ "checking": "S’està comprovant…",
+ "fromFolder": "Instal·la des d’una carpeta…",
+ "optionsLink": "Opcions…",
+ "footChecks": "Busca versions noves en obrir-se",
+ "about": "Quant a",
+ "download": "Baixada de {mb} MB",
+ "searching": "S’està buscant l’iPod…",
+ "connectHead": "Connecteu l’iPod",
+ "connectText": {
+  "mac": "Connecteu-lo amb el cable. Amb el microprogramari original hauria d’aparèixer al Finder; si no hi és, activeu primer l’ús com a disc al Finder.",
+  "windows": "Connecteu-lo amb el cable. Amb el microprogramari original hauria d’aparèixer a l’Explorador de fitxers; si no hi és, activeu primer «Activa l’ús com a disc» a l’iTunes."
+ },
+ "moreHead": "Hi ha més d’un iPod connectat",
+ "moreText": "{n, plural, one {Hi ha # iPod connectat. Deixeu connectat només aquell on voleu instal·lar.} many {Hi ha # d’iPods connectats. Deixeu connectat només aquell on voleu instal·lar.} other {Hi ha # iPods connectats. Deixeu connectat només aquell on voleu instal·lar.}}",
+ "macHead": {
+  "mac": "Aquest iPod té format per a Mac",
+  "windows": "Aquest iPod no té format per a Windows"
+ },
+ "macText": {
+  "mac": "RockWheel necessita el format de Windows (FAT32). Per canviar el format cal esborrar l’iPod: sincronitzeu-lo primer; el README explica la resta.",
+  "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. Sincronitzeu-lo primer i després instal·leu RockWheel."
+ },
+ "macLink": "Com canviar el format",
+ "noVolumeHead": "No hi ha el volum de música de l’iPod",
+ "noVolumeText": {
+  "mac": "El Mac veu l’iPod, però no n’ha muntat el volum de música. Espereu un moment, o desconnecteu-lo i torneu-lo a connectar.",
+  "windows": "El Windows veu l’iPod, però no li ha donat cap lletra d’unitat. Potser té format per a Mac: «Comprova l’iPod» ho dirà."
+ },
+ "cantReadText": {
+  "mac": "RockWheel no té permís per llegir l’iPod. Permeteu-ho a Configuració del Sistema › Privadesa i seguretat › Fitxers i carpetes › Volums extraïbles.",
+  "windows": "RockWheel no ha pogut llegir la unitat de l’iPod."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} lliures}}",
+ "gb": "{n} GB",
+ "noDevice": "Cap iPod",
+ "onYourIpod": "A l’iPod",
+ "latest": "La més recent",
+ "available": "Disponible",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Només el microprogramari original",
+ "kindDev": "Versió de desenvolupament",
+ "kindUnfinished": "Actualització sense acabar",
+ "kindOther": "Microprogramari per a un altre reproductor ({target})",
+ "noRockWheel": "Cap",
+ "versionUnknown": "Desconeguda",
+ "latestUnknown": "—",
+ "latestOffline": "No s’ha pogut comprovar",
+ "latestChecking": "S’està comprovant…",
+ "offers": {
+  "install": "Es pot instal·lar RockWheel {to}. La música es queda a l’iPod, i el microprogramari original també.",
+  "rockbox": "Rockbox. La seva configuració es guardaria en una carpeta anomenada .rockbox-old.",
+  "update": "Actualització {from} → {to} disponible. La configuració, la biblioteca i els recomptes de reproduccions es queden tal com estan.",
+  "up_to_date": "Al dia: {version} és la versió més recent.",
+  "newer": "{version} és més recent que la darrera versió publicada, {latest}.",
+  "development_build": "Una versió de desenvolupament: no se li ofereix cap versió per si sola.",
+  "unknown_version": "RockWheel, però no se’n pot llegir la versió.",
+  "no_release": "",
+  "not_supported": "Aquest iPod no és compatible: RockWheel només funciona a l’iPod Video (5a i 5,5a generació).",
+  "finish": "L’actualització a {to} no s’ha acabat. Fins que s’acabi, l’iPod arrenca la versió anterior."
+ },
+ "go": {
+  "install": "Instal·la RockWheel {to}",
+  "update": "Actualitza a {to}",
+  "reinstall": "Reinstal·la {version}",
+  "finish": "Acaba l’actualització a {to}"
+ },
+ "passwordNote": {
+  "mac": "El macOS demana la contrasenya per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res.",
+  "windows": "El Windows demana permís per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res."
+ },
+ "goNote": {
+  "mac": "El macOS demana la contrasenya una vegada, per comprovar el disc de l’iPod.",
+  "windows": "El Windows demana permís una vegada, per comprovar el disc de l’iPod."
+ },
+ "cancelledNote": "Cancel·lat. No s’ha canviat res.",
+ "resultHead": "Resultats de la comprovació",
+ "resultRaw": "L’informe complet",
+ "cancelled": "S’ha cancel·lat la comprovació. No s’ha llegit res.",
+ "failed": "La comprovació ha fallat: {error}",
+ "rows": {
+  "model": "Model",
+  "format": "Format",
+  "bootloader": "Carregador d’arrencada",
+  "partition": "Partició del microprogramari",
+  "sector": "Mida del sector",
+  "osos": "Imatge principal del microprogramari",
+  "next": "Imatge següent",
+  "gap": "Espai després del carregador",
+  "maxBoot": "Carregador més gran al seu lloc",
+  "method": "Llegit amb",
+  "patcherError": "ipodpatcher",
+  "directError": "Lectura directa",
+  "refused": "Rebutjat"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Un altre iPod (model {number})",
+ "formatWin": "Windows (FAT32), «winpod»",
+ "formatMac": "Mac (HFS+), «macpod»",
+ "bootloaderYes": "{name, select, none {Instal·lat, {n, plural, one {# byte} many {# de bytes} other {# bytes}}} other {Instal·lat, {n, plural, one {# byte} many {# de bytes} other {# bytes}} ({name})}}",
+ "bootloaderNo": "No instal·lat",
+ "bootloaderUnknown": "Desconegut: no s’ha pogut llegir el disc",
+ "bytes": "{n, plural, one {# byte} many {# de bytes} other {# bytes}}",
+ "osos": "a {offset}, de {length}, carregador a +{entry}",
+ "methods": {
+  "authopen": "l’authopen del macOS",
+  "direct": "una lectura directa",
+  "helper": "l’assistent"
+ },
+ "run": {
+  "headUpdate": "S’està actualitzant a {version}",
+  "headFinish": "S’està acabant l’actualització a {version}",
+  "headFolder": "S’està instal·lant des d’una carpeta",
+  "sub": "Mantingueu l’iPod connectat.",
+  "files": {
+   "now": "S’està baixant {version}",
+   "nowFolder": "S’estan comprovant els fitxers",
+   "done": "Baixat i comprovat",
+   "doneFolder": "Fitxers comprovats"
+  },
+  "ipod": {
+   "now": "S’està comprovant l’iPod",
+   "nowNote": {
+    "mac": "El macOS demana la contrasenya",
+    "windows": "El Windows demana permís"
+   },
+   "done": "iPod comprovat",
+   "doneNote": "iPod Video, a punt per a l’actualització",
+   "doneNoteFirst": "iPod Video, a punt per a RockWheel"
+  },
+  "prepare": {
+   "now": "S’està preparant l’iPod per arrencar RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "El Windows torna a demanar permís"
+   },
+   "done": "iPod a punt per arrencar RockWheel",
+   "doneNote": "El microprogramari propi de l’iPod també es queda"
+  },
+  "copy": "S’està copiant RockWheel {version}",
+  "check": "S’està comprovant la còpia",
+  "eject": {
+   "mac": "S’està expulsant",
+   "windows": "S’està traient amb seguretat"
+  },
+  "filesOf": "{total, plural, one {{done} de # fitxer} many {{done} de # de fitxers} other {{done} de # fitxers}}",
+  "mbOf": "{done} de {total} MB",
+  "stop": "Atura",
+  "stopping": "S’aturarà després d’aquest fitxer…"
+ },
+ "done": {
+  "head": "RockWheel {version} és a l’iPod",
+  "ejected": {
+   "mac": "L’iPod s’ha expulsat.",
+   "windows": "L’iPod s’ha tret amb seguretat."
+  },
+  "busy": {
+   "mac": "{by, select, none {No s’ha pogut expulsar l’iPod. Expulseu-lo al Finder abans de desconnectar-lo.} other {No s’ha pogut expulsar l’iPod: l’està fent servir {by}. Expulseu-lo al Finder abans de desconnectar-lo.}}",
+   "windows": "{by, select, none {No s’ha pogut treure l’iPod amb seguretat. Traieu-lo des de l’Explorador de fitxers abans de desconnectar-lo.} other {No s’ha pogut treure l’iPod amb seguretat: l’està fent servir {by}. Traieu-lo des de l’Explorador de fitxers abans de desconnectar-lo.}}"
+  },
+  "notEjected": {
+   "mac": "Expulseu l’iPod al Finder abans de desconnectar-lo.",
+   "windows": "Traieu l’iPod amb seguretat a l’Explorador de fitxers abans de desconnectar-lo."
+  },
+  "next": "Desconnecteu l’iPod. Es reiniciarà sol amb {version}.",
+  "firstSteps": {
+   "mac": [
+    "Desconnecteu l’iPod. Si no es reinicia sol, mantingueu premuts Menu i el botó central fins que ho faci.",
+    "Torneu-lo a connectar. Apareix al Finder com un iPod: sincronitzeu-hi la música des d’allà. No trieu Restaura al Finder: esborra l’iPod i treu RockWheel.",
+    "Desconnecteu-lo. La biblioteca es carrega mentre avança la barra de progrés."
+   ],
+   "windows": [
+    "Desconnecteu l’iPod. Si no es reinicia sol, mantingueu premuts Menu i el botó central fins que ho faci.",
+    "Torneu-lo a connectar. Apareix a l’iTunes com un iPod: sincronitzeu-hi la música des d’allà. No trieu Restaura a l’iTunes: esborra l’iPod i treu RockWheel.",
+    "Desconnecteu-lo. La biblioteca es carrega mentre avança la barra de progrés."
+   ]
+  },
+  "firstNote": "Per arrencar el microprogramari original, per exemple per al vídeo, activeu l’interruptor Hold mentre arrenca.",
+  "rewritten": "{n, plural, one {S’ha escrit # fitxer dues vegades: la primera còpia no es llegia igual.} many {S’han escrit # de fitxers dues vegades: la primera còpia no es llegia igual.} other {S’han escrit # fitxers dues vegades: la primera còpia no es llegia igual.}}",
+  "gamesMissing": "Aquests fitxers no porten els jocs addicionals, així que els jocs s’han deixat com estaven.",
+  "button": "Fet"
+ },
+ "errors": {
+  "no_room": {
+   "head": "L’iPod necessita {short_mb} MB més d’espai lliure",
+   "text": {
+    "mac": "Allibereu una mica d’espai (traieu uns quants àlbums al Finder) i torneu-ho a provar. No s’ha canviat res a l’iPod.",
+    "windows": "Allibereu una mica d’espai (traieu uns quants àlbums a l’iTunes) i torneu-ho a provar. No s’ha canviat res a l’iPod."
+   }
+  },
+  "download": {
+   "head": "No s’ha pogut baixar RockWheel",
+   "text": "Comproveu la connexió a internet i premeu Continua."
+  },
+  "damaged": {
+   "head": "La baixada està malmesa",
+   "text": "Les sumes de verificació no coincideixen, així que no s’ha copiat res. Torneu-ho a provar més tard."
+  },
+  "unknown_bootloader": {
+   "head": "El carregador d’arrencada no és l’esperat",
+   "text": "El carregador d’arrencada d’aquesta versió no és cap dels que coneix l’app. No s’ha copiat res."
+  },
+  "missing": {
+   "head": "rockbox.zip no és en aquesta carpeta",
+   "text": "Trieu la carpeta d’una versió de RockWheel, o una carpeta de compilació amb rockbox.zip."
+  },
+  "archive": {
+   "head": "No es poden llegir els fitxers",
+   "text": "rockbox.zip està malmès o no és RockWheel per a l’iPod Video. No s’ha copiat res."
+  },
+  "files": {
+   "head": "No es poden llegir els fitxers",
+   "text": "Copieu l’informe per obrir una incidència."
+  },
+  "no_ipod": {
+   "head": "L’iPod no està connectat",
+   "text": "Connecteu-lo i premeu Continua."
+  },
+  "no_volume": {
+   "head": "No hi ha el volum de música de l’iPod",
+   "text": "Espereu un moment, o desconnecteu l’iPod i torneu-lo a connectar; després premeu Continua."
+  },
+  "more_than_one": {
+   "head": "Hi ha més d’un iPod connectat",
+   "text": "Deixeu connectat només aquell on voleu instal·lar."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Aquest iPod té format per a Mac",
+    "windows": "Aquest iPod no té format per a Windows"
+   },
+   "text": {
+    "mac": "RockWheel necessita el format de Windows (FAT32). Canviar-lo esborra l’iPod: el README explica com. No s’ha canviat res.",
+    "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. No s’ha canviat res."
+   }
+  },
+  "other_model": {
+   "head": "Aquest iPod té microprogramari per a un altre reproductor",
+   "text": "RockWheel només funciona a l’iPod Video (5a i 5,5a generació)."
+  },
+  "not_video": {
+   "head": "Això no és un iPod Video",
+   "text": "RockWheel només funciona a l’iPod Video (5a i 5,5a generació). No s’ha canviat res."
+  },
+  "unreadable": {
+   "head": "No es pot llegir l’iPod",
+   "text": "Torneu-lo a connectar i premeu Continua."
+  },
+  "not_allowed": {
+   "head": "No s’ha acceptat la contrasenya",
+   "text": "Cal la contrasenya d’un administrador per llegir i preparar el disc de l’iPod. No s’ha canviat res."
+  },
+  "no_bootloader_file": {
+   "head": "Aquests fitxers no poden preparar un iPod nou",
+   "text": "Una primera instal·lació necessita el bootloader-ipodvideo.ipod de la versió. Trieu la carpeta d’una versió, o instal·leu la versió més recent. No s’ha canviat res."
+  },
+  "no_room_bootloader": {
+   "head": "El microprogramari de l’iPod no té espai per a l’arrencada de RockWheel",
+   "text": "La partició del microprogramari està organitzada d’una manera poc habitual. Copieu l’informe per obrir una incidència. No s’ha canviat res."
+  },
+  "prepare_refused": {
+   "head": "No es pot preparar l’iPod",
+   "text": "El microprogramari no està organitzat com s’esperava. Copieu l’informe per obrir una incidència. No s’ha canviat res."
+  },
+  "backup": {
+   "head": "RockWheel no ha pogut guardar una còpia de seguretat",
+   "text": "Primer guarda en aquest ordinador una còpia del que canvia, i no ho ha pogut fer. No s’ha canviat res."
+  },
+  "unmount": {
+   "head": "L’iPod s’està fent servir",
+   "text": "{by, select, none {Tanqueu qualsevol finestra oberta a l’iPod i premeu Continua. No s’ha canviat res.} other {{by} està fent servir l’iPod. Tanqueu-lo i premeu Continua. No s’ha canviat res.}}"
+  },
+  "rolled_back": {
+   "head": "No s’ha pogut preparar l’iPod",
+   "text": "El que s’ha escrit no es llegia igual, així que RockWheel ha deixat l’iPod com estava. Torneu-lo a connectar i premeu Continua per tornar-ho a provar."
+  },
+  "restore_failed": {
+   "head": "L’iPod ha quedat mig preparat",
+   "text": {
+    "mac": "RockWheel ha guardat en aquest ordinador el que ha canviat. Torneu a connectar l’iPod i premeu Continua: primer acaba o desfà el canvi. Si mentrestant l’iPod no arrenca, el mode disc encara funciona: mantingueu premuts el botó central i Play mentre es reinicia.",
+    "windows": "Torneu a connectar l’iPod i premeu Continua: RockWheel el torna a preparar des del principi. Si mentrestant l’iPod no arrenca, el mode disc encara funciona: mantingueu premuts el botó central i Play mentre es reinicia."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel no ha pogut guardar la còpia de seguretat",
+   "text": "La còpia de seguretat de l’iPod no s’ha pogut copiar a la carpeta pròpia de l’app, així que s’ha quedat on diu l’informe. Copieu l’informe per obrir una incidència."
+  },
+  "fda_refused": {
+   "head": "El macOS continua rebutjant el disc de l’iPod",
+   "text": "L’accés total al disc està activat, i tot i així el macOS no ha deixat que RockWheel arribi al disc de l’iPod. Copieu l’informe per obrir una incidència. No s’ha canviat res."
+  },
+  "prepare_failed": {
+   "head": "No s’ha pogut preparar l’iPod",
+   "text": "No s’ha canviat res a l’iPod. Els detalls diuen per què; premeu Continua per tornar-ho a provar, i copieu l’informe si torna a passar."
+  },
+  "check_unknown": {
+   "head": "No s’ha pogut llegir el disc de l’iPod",
+   "text": "Torneu a connectar l’iPod i premeu Continua. No s’ha canviat res."
+  },
+  "check_failed": {
+   "head": "No s’ha pogut comprovar l’iPod",
+   "text": "Torneu a connectar l’iPod i premeu Continua. No s’ha canviat res."
+  },
+  "ipod_changed": {
+   "head": "L’iPod ha canviat",
+   "text": "Connecteu només l’iPod amb què heu començat i premeu Continua."
+  },
+  "write": {
+   "head": "La còpia s’ha aturat",
+   "text": "Torneu a connectar l’iPod i premeu Continua: l’actualització continua des d’aquí. Fins aleshores l’iPod arrenca la versió anterior."
+  },
+  "full": {
+   "head": "L’iPod és ple",
+   "text": "Allibereu una mica d’espai i premeu Continua. Fins aleshores l’iPod arrenca la versió anterior."
+  },
+  "read": {
+   "head": "No s’ha pogut tornar a llegir la còpia",
+   "text": "Torneu a connectar l’iPod i premeu Continua per tornar-la a comprovar."
+  },
+  "remount": {
+   "head": "No s’ha pogut comprovar la còpia",
+   "text": "{by, select, none {Tanqueu qualsevol finestra del Finder oberta a l’iPod i premeu Continua.} other {{by} està fent servir l’iPod. Tanqueu-lo i premeu Continua.}}"
+  },
+  "mismatch": {
+   "head": "La còpia no ha coincidit, dues vegades",
+   "text": "Un fitxer es llegia diferent després de tornar-lo a escriure. Potser l’iPod té un problema de disc: copieu l’informe per obrir una incidència, i després premeu Continua per provar-ho un cop més."
+  },
+  "generic": {
+   "head": "Alguna cosa ha anat malament",
+   "text": "Copieu l’informe per obrir una incidència."
+  }
+ },
+ "stopped": {
+  "head": "Aturat",
+  "text": "L’actualització no s’ha acabat. Fins que s’acabi, l’iPod arrenca la versió anterior. L’app us oferirà acabar-la la propera vegada.",
+  "textEarly": "No s’ha canviat res a l’iPod."
+ },
+ "copyReport": "Copia l’informe",
+ "copied": "Copiat",
+ "continueButton": "Continua",
+ "finishButton": "Acaba l’actualització",
+ "back": "Enrere",
+ "details": "Detalls",
+ "fda": {
+  "head": "Permeteu que RockWheel arribi al disc de l’iPod",
+  "text": "El macOS no ha deixat que RockWheel llegeixi ni prepari el disc de l’iPod, ni tan sols amb la contrasenya. Necessita l’accés total al disc una vegada:",
+  "steps": [
+   "Obriu Configuració del Sistema › Privadesa i seguretat › Accés total al disc.",
+   "Activeu RockWheel. Si no és a la llista, afegiu-lo amb +: és a Aplicacions.",
+   "Si el macOS us demana sortir de RockWheel, accepteu i torneu-lo a obrir.",
+   "Premeu Torna-ho a provar."
+  ],
+  "open": "Obre Privadesa i seguretat",
+  "again": "Torna-ho a provar",
+  "note": "RockWheel només el fa servir per al disc de l’iPod. Després podeu tornar a desactivar l’accés."
+ },
+ "options": {
+  "head": "Opcions",
+  "done": "Fet",
+  "games": {
+   "title": "Jocs addicionals",
+   "text": "Vuit jocs de Rockbox a Extres › Jocs, al dia amb cada actualització.",
+   "pendingOn": "Els jocs addicionals s’afegeixen en instal·lar o actualitzar.",
+   "pendingOff": "Els jocs addicionals es treuen en instal·lar o actualitzar.",
+   "noIpod": "Connecteu l’iPod per triar."
+  },
+  "folders": {
+   "title": "Carpetes de llistes",
+   "text": {
+    "mac": "El Finder no sincronitza les carpetes de llistes amb aquest iPod. Porteu-les des de Música i apareixeran després de la propera sincronització.",
+    "windows": "L’iTunes no sincronitza les carpetes de llistes amb aquest iPod. Porteu-les des de l’iTunes i apareixeran després de la propera sincronització."
+   },
+   "more": {
+    "mac": "Heu canviat les carpetes? Torneu-les a portar. A l’iPod només hi van els noms de les carpetes i quines llistes contenen, i res no surt d’aquest Mac.",
+    "windows": "Heu canviat les carpetes? Torneu-les a portar. A l’iPod només hi van els noms de les carpetes i quines llistes contenen, i res no surt d’aquest PC."
+   },
+   "hint": {
+    "mac": "El macOS pregunta una vegada si RockWheel pot llegir les llistes de Música.",
+    "windows": "Cal l’iTunes del web d’Apple: el de Microsoft Store no es pot llegir."
+   },
+   "go": {
+    "mac": "Porta-les des de Música",
+    "windows": "Porta-les des de l’iTunes"
+   },
+   "reading": {
+    "mac": "S’estan llegint les llistes de Música…",
+    "windows": "S’estan llegint les llistes de l’iTunes…"
+   },
+   "done": "{folders, plural, one {S’ha portat a l’iPod # carpeta amb {playlists, plural, one {# llista} many {# de llistes} other {# llistes}}. Apareixerà després de la propera sincronització.} many {S’han portat a l’iPod # de carpetes amb {playlists, plural, one {# llista} many {# de llistes} other {# llistes}}. Apareixeran després de la propera sincronització.} other {S’han portat a l’iPod # carpetes amb {playlists, plural, one {# llista} many {# de llistes} other {# llistes}}. Apareixeran després de la propera sincronització.}}",
+   "none": {
+    "mac": "Música no té carpetes de llistes, així que no s’ha escrit res: l’iPod conserva les carpetes que té. Si Música s’acaba d’obrir, espereu que es carregui la biblioteca i torneu-ho a provar.",
+    "windows": "L’iTunes no té carpetes de llistes, així que no s’ha escrit res: l’iPod conserva les carpetes que té. Si l’iTunes s’acaba d’obrir, espereu que es carregui la biblioteca i torneu-ho a provar."
+   },
+   "needsRockWheel": "Instal·leu RockWheel primer: les carpetes van a la seva pròpia carpeta de l’iPod.",
+   "openAutomation": "Obre Privadesa i seguretat",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel no té permís per llegir Música. A Configuració del Sistema › Privadesa i seguretat › Automatització, activeu Música sota RockWheel i torneu-ho a provar. No s’ha escrit res.",
+     "windows": "L’iTunes ho ha rebutjat. No s’ha escrit res."
+    },
+    "no_answer": {
+     "mac": "Música no ha respost. Obriu Música, tanqueu qualsevol finestra que mostri i torneu-ho a provar. No s’ha escrit res.",
+     "windows": "L’iTunes no ha respost. Obriu l’iTunes, tanqueu qualsevol finestra que mostri i torneu-ho a provar. No s’ha escrit res."
+    },
+    "no_itunes": "No s’ha pogut contactar amb l’iTunes. Instal·leu l’iTunes del web d’Apple (el de Microsoft Store no es pot llegir), obriu-lo una vegada i torneu-ho a provar. No s’ha escrit res.",
+    "unreadable": {
+     "mac": "No s’ha pogut llegir la resposta de Música. No s’ha escrit res.",
+     "windows": "No s’ha pogut llegir la resposta de l’iTunes. No s’ha escrit res."
+    },
+    "failed": {
+     "mac": "Ha fallat la lectura de les llistes de Música. No s’ha escrit res.",
+     "windows": "Ha fallat la lectura de les llistes de l’iTunes. No s’ha escrit res."
+    },
+    "no_rockwheel": "Instal·leu RockWheel primer: les carpetes van a la seva pròpia carpeta de l’iPod. No s’ha escrit res.",
+    "no_ipod": "Connecteu l’iPod i torneu-ho a provar. No s’ha escrit res.",
+    "more_than_one": "Hi ha més d’un iPod connectat. Deixeu-ne només un i torneu-ho a provar. No s’ha escrit res.",
+    "mac_formatted": "Aquest iPod necessita primer el format de Windows (FAT32). No s’ha escrit res.",
+    "no_volume": "No hi ha el volum de música de l’iPod. Espereu un moment i torneu-ho a provar. No s’ha escrit res.",
+    "ipod_changed": "L’iPod ha canviat mentre es llegien les llistes. Torneu-lo a connectar i torneu-ho a provar. No s’ha escrit res.",
+    "write": "No s’han pogut escriure les carpetes a l’iPod. Torneu-lo a connectar i torneu-les a portar.",
+    "generic": "Alguna cosa ha anat malament. No s’ha escrit res."
+   }
+  },
+  "covers": {
+   "title": "Refés les caràtules sincronitzades",
+   "text": "A la propera sincronització, l’ordinador torna a crear totes les caràtules, nítides per al menú principal.",
+   "hint": "A l’iPod: Configuració › Refés les caràtules sincronitzades, i després sincronitzeu."
+  },
+  "extcovers": {
+   "title": "Caràtules per a cançons afegides sense sincronitzar",
+   "text": {
+    "mac": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest Mac en fa les caràtules molt més de pressa que l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
+    "windows": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules molt més de pressa que l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte."
+   },
+   "hint": "Les imatges surten de les mateixes cançons, o de cover.jpg o folder.jpg al seu costat.",
+   "go": "Fes les caràtules",
+   "stop": "Atura",
+   "stopping": "S’està aturant…",
+   "reading": "S’estan llegint les cançons de l’iPod…",
+   "readingCount": "S’estan llegint les cançons de l’iPod… {done} de {total}",
+   "making": "S’estan fent les caràtules… {done} de {total}",
+   "writing": "S’estan escrivint les caràtules a l’iPod…",
+   "done": "{n, plural, one {# caràtula ha anat a l’iPod.} many {# caràtules han anat a l’iPod.} other {# caràtules han anat a l’iPod.}}",
+   "leftOut": "{n, plural, one {# no hi cabia: l’iPod la fa ell mateix si pot.} many {# no hi cabien: l’iPod fa ell mateix les que pot.} other {# no hi cabien: l’iPod fa ell mateix les que pot.}}",
+   "clashing": "{n, plural, one {# imatge s’ha deixat perquè la faci l’iPod: comença i acaba com una altra, i l’iPod les confondria.} many {# imatges s’han deixat perquè les faci l’iPod: cadascuna comença i acaba com una altra, i l’iPod les confondria.} other {# imatges s’han deixat perquè les faci l’iPod: cadascuna comença i acaba com una altra, i l’iPod les confondria.}}",
+   "undecodable": "{n, plural, one {No s’ha pogut llegir # imatge.} many {No s’han pogut llegir # imatges.} other {No s’han pogut llegir # imatges.}}",
+   "eject": "Expulseu-lo i apareixeran quan hagi actualitzat la biblioteca.",
+   "noSongs": "Aquest iPod no té cançons afegides sense sincronitzar.",
+   "noPictures": "Cap de les cançons afegides sense sincronitzar no té imatge, ni dins la cançó ni al costat.",
+   "allKnown": "L’iPod ja té les caràtules de totes les cançons afegides sense sincronitzar.",
+   "knownRest": "La resta, l’iPod ja les té.",
+   "unreadable": "No s’han pogut llegir les imatges d’aquestes cançons. No s’ha escrit res.",
+   "noRoom": "No hi ha espai a l’iPod per a les caràtules. Allibereu espai i torneu-ho a provar. No s’ha escrit res.",
+   "stopped": "S’ha aturat. No s’ha escrit res.",
+   "needsRockWheel": "Instal·leu RockWheel primer: les caràtules van a la seva pròpia carpeta de l’iPod.",
+   "errors": {
+    "older": "Actualitzeu RockWheel primer: la versió d’aquest iPod no accepta caràtules de l’ordinador. No s’ha escrit res.",
+    "read": "No s’han pogut llegir les cançons de l’iPod. Torneu-lo a connectar i torneu-ho a provar. No s’ha escrit res.",
+    "not_allowed": "El macOS no deixa que RockWheel llegeixi l’iPod: permeteu-ho a Configuració del Sistema › Privadesa i seguretat › Fitxers i carpetes › RockWheel › Volums extraïbles. No s’ha escrit res.",
+    "not_allowed_old": "El macOS no deixa que RockWheel llegeixi l’iPod: permeteu-ho a Preferències del Sistema › Seguretat i privacitat › Privacitat › Fitxers i carpetes › RockWheel › Volums extraïbles. No s’ha escrit res.",
+    "write": "No s’han pogut escriure les caràtules a l’iPod. Torneu-lo a connectar i torneu-ho a provar."
+   }
+  },
+  "language": {
+   "title": "Idioma",
+   "automatic": "Automàtic: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Envia les meves reproduccions a Last.fm",
+  "text": {
+   "mac": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de Last.fm. Mentre estigui activat, ho mostra una icona a la barra de menús.",
+   "windows": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de Last.fm. Mentre estigui activat, ho mostra una icona a l’àrea de notificació."
+  },
+  "signingIn": "Permeteu RockWheel a la pàgina de Last.fm al navegador i després torneu aquí.",
+  "openPage": "Torna a obrir la pàgina",
+  "cancel": "Cancel·la",
+  "signInFailed": "No s’ha pogut iniciar la sessió: {error}",
+  "failed": "No s’ha pogut enviar: {error}",
+  "loginFailed": "No s’ha pogut canviar l’inici en iniciar la sessió: {error}",
+  "moveFirst": "Moveu primer RockWheel a la carpeta Aplicacions: l’ajudant de Last.fm s’inicia en iniciar la sessió des d’on és RockWheel.",
+  "move": "Mou a Aplicacions",
+  "moveFailed": "No s’ha pogut moure RockWheel: {error}",
+  "moveDenied": "El macOS no ha deixat que RockWheel canviï la còpia de la carpeta Aplicacions. Arrossegueu-hi RockWheel vosaltres mateixos, o permeteu-lo a Configuració del Sistema › Privadesa i seguretat › Gestió d’apps, i torneu-ho a provar.",
+  "moveNotYours": "La còpia de RockWheel de la carpeta Aplicacions és d’un altre usuari o del macOS, i aquesta no la pot substituir. Arrossegueu-hi RockWheel vosaltres mateixos: el Finder us demanarà la contrasenya.",
+  "logKept": "No s’ha pogut buidar el registre de l’iPod, i per això les seves reproduccions es tornaran a comprovar la pròxima vegada; cap no s’envia dues vegades.",
+  "signedIn": "Sessió iniciada com a {name}",
+  "signOut": "Tanca la sessió de Last.fm",
+  "atLogin": "Inicia en iniciar la sessió",
+  "notify": "Avisa’m després de cada enviament",
+  "stopped": "L’enviament està aturat: no s’envia res fins que l’engegueu aquí o torneu a iniciar la sessió.",
+  "start": "Inicia",
+  "signInAgain": "Torna a iniciar la sessió",
+  "waitingPlays": "{n, plural, one {# reproducció espera el pròxim enviament.} many {# de reproduccions esperen el pròxim enviament.} other {# reproduccions esperen el pròxim enviament.}}",
+  "tooOld": "{n, plural, one {# reproducció tenia més de dues setmanes, i Last.fm no l’accepta.} many {# de reproduccions tenien més de dues setmanes, i Last.fm no les accepta.} other {# reproduccions tenien més de dues setmanes, i Last.fm no les accepta.}}",
+  "ahead": "{n, plural, one {# reproducció té una data més d’un dia per davant del rellotge d’aquest ordinador: segurament el rellotge de l’iPod anava malament.} many {# de reproduccions tenen una data més d’un dia per davant del rellotge d’aquest ordinador: segurament el rellotge de l’iPod anava malament.} other {# reproduccions tenen una data més d’un dia per davant del rellotge d’aquest ordinador: segurament el rellotge de l’iPod anava malament.}}",
+  "review": "Revisa…",
+  "aheadSheet": {
+   "head": "Reproduccions amb data futura",
+   "text": "El rellotge d’aquest ordinador diu {now} ({zone}). L’iPod va registrar aquestes reproduccions més d’un dia després, i per això Last.fm no les acceptaria: esperen al registre de l’iPod.",
+   "logged": "Registrada",
+   "song": "Cançó",
+   "setAside": "Deixa-les de banda",
+   "keep": "Continua esperant",
+   "note": "Les que deixeu de banda no s’envien, i se’n queda una còpia en aquest ordinador. Després, poseu en hora el rellotge de l’iPod.",
+   "needsIpod": "Connecteu l’iPod per deixar-les de banda."
+  },
+  "agent": {
+   "waiting": "S’està esperant un iPod",
+   "sending": "S’estan enviant reproduccions a Last.fm…",
+   "sent": "{n, plural, one {S’ha enviat # reproducció, {when}} many {S’han enviat # de reproduccions, {when}} other {S’han enviat # reproduccions, {when}}}",
+   "nothing": "Res de nou per enviar, {when}",
+   "allSent": "No hi ha reproduccions noves: ja s’ha enviat tot (comprovat {when})",
+   "when": "{day, select, today {avui a les {time}} yesterday {ahir a les {time}} other {{date} a les {time}}}",
+   "notSignedIn": "Inicieu la sessió a Last.fm des de RockWheel",
+   "signInAgain": "Last.fm demana que torneu a iniciar la sessió",
+   "network": "No s’ha pogut connectar amb Last.fm: es tornarà a provar més tard",
+   "dailyLimit": "S’ha arribat al límit diari de Last.fm: la resta, demà",
+   "noApi": "Aquesta versió no pot enviar a Last.fm",
+   "failed": "No s’ha pogut enviar: consulteu RockWheel",
+   "sendNow": "Envia ara",
+   "open": "Obre RockWheel…",
+   "atLogin": "Inicia en iniciar la sessió",
+   "quit": "Surt",
+   "notifySent": "{n, plural, one {S’ha enviat # reproducció a Last.fm} many {S’han enviat # de reproduccions a Last.fm} other {S’han enviat # reproduccions a Last.fm}}",
+   "notifySignIn": "Last.fm demana que torneu a iniciar la sessió: obriu RockWheel",
+   "notifyAllSent": "No hi ha reproduccions noves: ja s’ha enviat tot a Last.fm",
+   "busy": "RockWheel està ocupat amb l’iPod: torneu-ho a provar d’aquí a un minut",
+   "noIpod": "No hi ha cap iPod amb RockWheel connectat",
+   "unreadable": "No s’ha pogut llegir el registre de l’iPod: torneu-ho a provar d’aquí a un moment",
+   "notAllowed": "El macOS no deixa que RockWheel Last.fm llegeixi l’iPod: permeteu-ho a Configuració del Sistema › Privadesa i seguretat › Fitxers i carpetes › RockWheel Last.fm › Volums extraïbles",
+   "notAllowedOld": "El macOS no deixa que RockWheel Last.fm llegeixi l’iPod: permeteu-ho a Preferències del Sistema › Seguretat i privacitat › Privacitat › Fitxers i carpetes › RockWheel Last.fm › Volums extraïbles"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Versió de l’app {version}",
+  "line": "{version} · {system}",
+  "licence": "Programari lliure: podeu compartir-lo i modificar-lo sota la Llicència Pública General de GNU, versió 3 o posterior. El seu codi font està sota la GPL versió 2 o posterior; l’app es compila amb la biblioteca de finestres de Tauri, que està sota la Llicència Apache 2.0, així que l’app en conjunt està sota la versió 3 o posterior.",
+  "network": "En obrir-se, pregunta una vegada a GitHub quina és la versió més recent de RockWheel, i només en baixa els fitxers d’aquesta versió. No s’envia res sobre vós, aquest ordinador o l’iPod. Amb «Envia les meves reproduccions a Last.fm» activat, les cançons que ha reproduït el vostre iPod van al vostre compte de Last.fm.",
+  "close": "Tanca"
+ },
+ "system": {
+  "prompt_check": "RockWheel vol llegir el disc de l’iPod per veure quin microprogramari arrenca.",
+  "prompt_install": "RockWheel vol comprovar el disc de l’iPod i preparar-lo per arrencar RockWheel.",
+  "prompt_prepare": "RockWheel vol preparar el disc de l’iPod per arrencar RockWheel.",
+  "prompt_admin_read": "RockWheel vol llegir directament el disc de l’iPod.",
+  "prompt_admin_prepare": "RockWheel vol preparar el disc de l’iPod per arrencar RockWheel.",
+  "picker_title": "Trieu la carpeta d’una versió de RockWheel, o una carpeta de compilació amb rockbox.zip",
+  "plist_apple_events": "RockWheel llegeix les carpetes de llistes de Música per mostrar-les a l’iPod.",
+  "plist_removable_volumes": "RockWheel llegeix quina versió del seu microprogramari hi ha a l’iPod.",
+  "menu_about": "Quant a RockWheel",
+  "menu_services": "Serveis",
+  "menu_hide": "Amaga RockWheel",
+  "menu_hide_others": "Amaga els altres",
+  "menu_show_all": "Mostra-ho tot",
+  "menu_quit": "Surt de RockWheel",
+  "menu_file": "Arxiu",
+  "menu_close_window": "Tanca la finestra",
+  "menu_edit": "Edició",
+  "menu_undo": "Desfés",
+  "menu_redo": "Refés",
+  "menu_cut": "Retalla",
+  "menu_copy": "Copia",
+  "menu_paste": "Enganxa",
+  "menu_select_all": "Selecciona-ho tot",
+  "menu_view": "Visualització",
+  "menu_fullscreen": "Activa la pantalla completa",
+  "menu_window": "Finestra",
+  "menu_minimize": "Minimitza",
+  "menu_zoom": "Zoom",
+  "menu_help": "Ajuda"
+ }
+});

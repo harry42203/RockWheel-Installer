@@ -7,6 +7,11 @@ license.workspace = true
 publish.workspace = true
 rust-version.workspace = true
 
+[features]
+# Test builds only: the releases come from a local folder served over http
+# (README, "A test build with a local release"); never in a release
+test-release-source = ["rw-core/test-release-source"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
@@ -17,10 +22,21 @@ tauri-plugin-dialog = "2"
 serde.workspace = true
 serde_json.workspace = true
 rw-core = { path = "../core" }
+# The files the window shares with the Last.fm helper (agent/)
+rw-lastfm-agent = { path = "../agent" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# CFLocaleCopyPreferredLanguages: the system's languages for the window
+core-foundation = "0.10"
+core-foundation-sys = "0.8"
+# Move to Applications: older copies go to the Trash as Finder puts them
+# there (Put Back, the right volume's Trash)
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSError", "NSString"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.60", features = [
     "Win32_Foundation",
+    "Win32_Globalization",
     "Win32_System_Com",
     "Win32_System_Registry",
     "Win32_System_Threading",

@@ -10,8 +10,11 @@
 //!   one of its model codes, as libgpod's tables give them. Neither has been
 //!   seen on a classic here yet.
 //!
-//! A missing, oversized or malformed file says nothing. The plist reader
-//! expands no entities beyond XML's own.
+//! A missing, oversized, malformed or too deeply nested file says nothing.
+//! The plist reader expands no entities beyond XML's own. The file is read
+//! as a stream of events, not built into a tree: dropping a deeply nested
+//! `plist::Value` recurses, and a crafted file of nested arrays under the
+//! size cap overflowed the stack and aborted the app.
 
 use serde::Serialize;
 use std::io::Read;
@@ -20,6 +23,9 @@ use std::path::Path;
 pub const SYSINFO_EXTENDED: &str = "iPod_Control/Device/SysInfoExtended";
 /// A real one is 10 to 40 KB
 pub const MAX_BYTES: u64 = 1 << 20;
+/// Arrays and dictionaries within each other: a 5G's description goes 5
+/// deep, a Photo's 4
+pub const MAX_DEPTH: usize = 16;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -34,35 +40,142 @@ pub enum Family {
 /// silver and in black
 const CLASSIC_SERIAL_ENDINGS: &[&str] = &["Y5N", "YMV", "YMU", "YMX", "2C5", "2C7", "9ZS", "9ZU"];
 
-/// The family a description names, if it names one of the three
+/// The family a description names, if it names one of the three. The whole
+/// file must be a well-formed plist whose root is a dictionary; only that
+/// dictionary's own `FamilyID` and `SerialNumber` are taken (the last of
+/// each, as a dictionary keeps a repeated key's last value).
 pub fn family_from(bytes: &[u8]) -> Option<Family> {
-    let v = plist::Value::from_reader_xml(std::io::Cursor::new(bytes)).ok()?;
-    let d = v.as_dictionary()?;
-    let family = d.get("FamilyID").and_then(plist::Value::as_unsigned_integer);
+    let (family, serial) = top_level(bytes)?;
     match family {
         Some(5) => return Some(Family::Photo),
         Some(6) => return Some(Family::Video),
         Some(11) => return Some(Family::Classic),
         _ => {}
     }
-    let serial = d.get("SerialNumber").and_then(plist::Value::as_string)?;
+    let serial = serial?;
     let tail = serial.get(serial.len().checked_sub(3)?..)?;
     CLASSIC_SERIAL_ENDINGS.contains(&tail.to_ascii_uppercase().as_str()).then_some(Family::Classic)
 }
 
-/// The family of the iPod whose music volume is mounted at `root`
-pub fn read_family(root: &Path) -> Option<Family> {
-    let path = root.join(SYSINFO_EXTENDED);
-    let meta = std::fs::symlink_metadata(&path).ok()?;
-    if !meta.is_file() || meta.len() > MAX_BYTES {
+/// An open array, or a dictionary with whether its next event is a key
+enum Open {
+    Array,
+    Dict { want_key: bool },
+}
+
+/// The root dictionary's `FamilyID` (if an unsigned integer) and
+/// `SerialNumber` (if a string), read event by event with the nesting
+/// counted; None for anything that isn't one plist with a dictionary at its
+/// root, nested at most MAX_DEPTH deep
+fn top_level(bytes: &[u8]) -> Option<(Option<u64>, Option<String>)> {
+    use plist::stream::{Event, XmlReader};
+    enum Key {
+        Family,
+        Serial,
+        Other,
+    }
+    let mut stack: Vec<Open> = Vec::with_capacity(MAX_DEPTH);
+    let mut rooted = false;
+    let mut key = Key::Other;
+    let (mut family, mut serial) = (None, None);
+    for event in XmlReader::new(bytes) {
+        let event = event.ok()?;
+        if let Event::EndCollection = event {
+            // a dictionary can't end between a key and its value
+            if let Open::Dict { want_key: false } = stack.pop()? {
+                return None;
+            }
+            continue;
+        }
+        let depth = stack.len();
+        match stack.last_mut() {
+            None if rooted => return None, // a second root
+            None => {
+                if !matches!(event, Event::StartDictionary(_)) {
+                    return None;
+                }
+                rooted = true;
+            }
+            Some(Open::Dict { want_key: want @ true }) => {
+                let Event::String(k) = &event else { return None };
+                *want = false;
+                if depth == 1 {
+                    key = match k.as_ref() {
+                        "FamilyID" => Key::Family,
+                        "SerialNumber" => Key::Serial,
+                        _ => Key::Other,
+                    };
+                }
+                continue;
+            }
+            Some(Open::Dict { want_key }) => {
+                *want_key = true;
+                if depth == 1 {
+                    match key {
+                        Key::Family => family = if let Event::Integer(i) = &event { i.as_unsigned() } else { None },
+                        Key::Serial => serial = if let Event::String(s) = &event { Some(s.to_string()) } else { None },
+                        Key::Other => {}
+                    }
+                }
+            }
+            Some(Open::Array) => {}
+        }
+        match event {
+            Event::StartArray(_) => stack.push(Open::Array),
+            Event::StartDictionary(_) => stack.push(Open::Dict { want_key: true }),
+            _ => {}
+        }
+        if stack.len() > MAX_DEPTH {
+            return None;
+        }
+    }
+    (rooted && stack.is_empty()).then_some((family, serial))
+}
+
+/// The file at `path` if it is a plain file of at most `max` bytes, opened
+/// without following a link in its last part and without waiting on a FIFO
+/// put in its place: its descriptor is what's checked, so nothing can be
+/// swapped in between the check and the read
+pub(crate) fn read_plain(path: &Path, max: u64) -> Option<Vec<u8>> {
+    let f = open_plain(path)?;
+    if f.metadata().ok()?.len() > max {
         return None;
     }
     let mut bytes = Vec::new();
-    std::fs::File::open(&path).ok()?.take(MAX_BYTES + 1).read_to_end(&mut bytes).ok()?;
-    if bytes.len() as u64 > MAX_BYTES {
-        return None;
+    f.take(max + 1).read_to_end(&mut bytes).ok()?;
+    (bytes.len() as u64 <= max).then_some(bytes)
+}
+
+/// `path` opened for reading if it is a plain file (see read_plain)
+pub(crate) fn open_plain(path: &Path) -> Option<std::fs::File> {
+    let mut o = std::fs::OpenOptions::new();
+    o.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        o.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
     }
-    family_from(&bytes)
+    let f = o.open(path).ok()?;
+    f.metadata().ok()?.is_file().then_some(f)
+}
+
+/// The family of the iPod whose music volume is mounted at `root`
+pub fn read_family(root: &Path) -> Option<Family> {
+    family_from(&read_plain(&root.join(SYSINFO_EXTENDED), MAX_BYTES)?)
+}
+
+/// The iPod's serial number from its description (the root dictionary's
+/// own `SerialNumber`), when it has a plain one: letters and digits, at
+/// most 32. The Last.fm helper names the iPod's archive folder by it.
+pub fn serial_from(bytes: &[u8]) -> Option<String> {
+    let serial = top_level(bytes)?.1?;
+    let plain = !serial.is_empty() && serial.len() <= 32 && serial.bytes().all(|b| b.is_ascii_alphanumeric());
+    plain.then_some(serial)
+}
+
+/// The serial number of the iPod whose music volume is mounted at `root`
+pub fn read_serial(root: &Path) -> Option<String> {
+    serial_from(&read_plain(&root.join(SYSINFO_EXTENDED), MAX_BYTES)?)
 }
 
 #[cfg(test)]
@@ -75,6 +188,18 @@ mod tests {
              \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n{body}\n</dict>\n</plist>\n"
         )
         .into_bytes()
+    }
+
+    #[test]
+    fn serials() {
+        let p = |s: &str| plist(&format!("<key>FamilyID</key><integer>6</integer><key>SerialNumber</key><string>{s}</string>"));
+        assert_eq!(serial_from(&p("8K6290ABCDE")).as_deref(), Some("8K6290ABCDE"));
+        // nothing that couldn't be a folder's name, nor an empty or overlong one
+        for bad in ["../x", "a b", "", &"A".repeat(33), "8K6\\x"] {
+            assert_eq!(serial_from(&p(bad)), None, "{bad}");
+        }
+        assert_eq!(serial_from(&plist("<key>FamilyID</key><integer>6</integer>")), None);
+        assert_eq!(serial_from(b"not a plist"), None);
     }
 
     #[test]
@@ -111,6 +236,96 @@ mod tests {
         assert_eq!(family_from(b"bplist00\xd1\x01\x02"), None);
     }
 
+    /// `<array>` nested `depth` deep, as the review's probe made it
+    fn nested(depth: usize) -> Vec<u8> {
+        let mut s = String::from("<plist version=\"1.0\">");
+        s.push_str(&"<array>".repeat(depth));
+        s.push_str(&"</array>".repeat(depth));
+        s.push_str("</plist>");
+        s.into_bytes()
+    }
+
+    #[test]
+    fn deep_nesting_is_refused_on_a_small_stack() {
+        // the review's probe: arrays nested to fill the cap, on a thread with
+        // the 2 MiB stack of tokio's blocking pool. Building and dropping a
+        // plist::Value aborted the whole process here.
+        let depth = (MAX_BYTES as usize - 40) / 15;
+        let bytes = nested(depth);
+        assert!(bytes.len() as u64 <= MAX_BYTES);
+        let mut dict = String::from("<plist version=\"1.0\"><dict><key>FamilyID</key><integer>6</integer><key>x</key>");
+        let deep = (MAX_BYTES as usize - 200) / 30;
+        dict.push_str(&"<dict><key>k</key>".repeat(deep));
+        dict.push_str("<true/>");
+        dict.push_str(&"</dict>".repeat(deep));
+        dict.push_str("</dict></plist>");
+        assert!(dict.len() as u64 <= MAX_BYTES);
+        let h = std::thread::Builder::new()
+            .stack_size(2 << 20)
+            .spawn(move || (family_from(&bytes), family_from(dict.as_bytes())))
+            .unwrap();
+        assert_eq!(h.join().unwrap(), (None, None));
+    }
+
+    #[test]
+    fn nesting_up_to_the_limit_is_read() {
+        let at = |levels: usize| {
+            // the root dictionary is the first level
+            let inner = levels - 1;
+            plist(&format!(
+                "<key>Deep</key>{}<true/>{}<key>FamilyID</key><integer>6</integer>",
+                "<array>".repeat(inner),
+                "</array>".repeat(inner)
+            ))
+        };
+        assert_eq!(family_from(&at(MAX_DEPTH)), Some(Family::Video));
+        assert_eq!(family_from(&at(MAX_DEPTH + 1)), None);
+    }
+
+    #[test]
+    fn only_the_root_dictionary_counts() {
+        // a FamilyID or a serial inside another dictionary or a list is not the iPod's
+        let inner = plist("<key>Inner</key><dict><key>FamilyID</key><integer>6</integer></dict>");
+        assert_eq!(family_from(&inner), None);
+        let listed = plist("<key>List</key><array><string>SerialNumber</string><string>X2C7</string></array>");
+        assert_eq!(family_from(&listed), None);
+        // a key repeated: its last value, as a dictionary keeps it
+        let twice = plist("<key>FamilyID</key><integer>6</integer><key>FamilyID</key><integer>5</integer>");
+        assert_eq!(family_from(&twice), Some(Family::Photo));
+        let then_text = plist("<key>FamilyID</key><integer>6</integer><key>FamilyID</key><string>6</string>");
+        assert_eq!(family_from(&then_text), None);
+        // a collection as the value
+        assert_eq!(family_from(&plist("<key>FamilyID</key><array><integer>6</integer></array>")), None);
+    }
+
+    #[test]
+    fn a_malformed_plist_says_nothing() {
+        let good = "<key>FamilyID</key><integer>6</integer>";
+        assert_eq!(family_from(&plist(good)), Some(Family::Video));
+        for bad in [
+            // a key without its value
+            format!("{good}<key>Lonely</key>"),
+            // a value where a key goes
+            format!("{good}<integer>1</integer>"),
+            // unbalanced
+            format!("{good}<array>"),
+            format!("{good}</array>"),
+            // an element the plist format doesn't have
+            format!("{good}<key>x</key><blob>1</blob>"),
+            // a broken value further on
+            format!("{good}<key>x</key><integer>one</integer>"),
+        ] {
+            assert_eq!(family_from(&plist(&bad)), None, "{bad}");
+        }
+        // two roots
+        let mut two = plist(good);
+        two.extend_from_slice(b"<plist version=\"1.0\"><dict></dict></plist>");
+        assert_eq!(family_from(&two), None);
+        // a document cut short
+        let whole = plist(good);
+        assert_eq!(family_from(&whole[..whole.len() - 20]), None);
+    }
+
     #[test]
     fn reads_the_volume() {
         let root = std::env::temp_dir().join(format!("rw-core-sysinfo-{}", std::process::id()));
@@ -129,6 +344,21 @@ mod tests {
         std::fs::remove_file(&file).unwrap();
         std::fs::create_dir(&file).unwrap();
         assert_eq!(read_family(&root), None);
+        std::fs::remove_dir(&file).unwrap();
+        #[cfg(unix)]
+        {
+            // a link to a real description isn't followed
+            let real = root.join("real.plist");
+            std::fs::write(&real, plist("<key>FamilyID</key><integer>11</integer>")).unwrap();
+            std::os::unix::fs::symlink(&real, &file).unwrap();
+            assert_eq!(read_family(&root), None, "a link");
+            std::fs::remove_file(&file).unwrap();
+            // a FIFO is neither waited on nor read
+            let c = std::ffi::CString::new(file.as_os_str().as_encoded_bytes()).unwrap();
+            // SAFETY: a NUL-terminated path
+            assert_eq!(unsafe { libc::mkfifo(c.as_ptr(), 0o600) }, 0);
+            assert_eq!(read_family(&root), None, "a FIFO");
+        }
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

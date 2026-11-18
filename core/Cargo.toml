@@ -14,30 +14,46 @@ path = "src/lib.rs"
 [[bin]]
 name = "rw-core-cli"
 path = "src/bin/rw-core-cli.rs"
-required-features = ["net"]
+required-features = ["net", "covers"]
 
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
-plist = "1"
+# SysInfoExtended is read as a stream of events (sysinfo.rs): that reader is
+# behind this feature, which may change in a minor version, hence ~1.10
+plist = { version = "~1.10.3", features = ["enable_unstable_features_that_may_break_with_minor_version_bumps"] }
 # rockbox.zip and rockbox-games.zip: the central directory and deflate, nothing
 # else (no encryption, no other compressors)
 zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 # deflate in Rust (miniz_oxide), no C library
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 crc32fast = "1"
+# Covers for the songs outside Finder (covers/, the `covers` feature):
+# pictures decoded on the computer, JPEG (baseline and progressive,
+# zune-jpeg) and PNG, and BMP for folder images, no C library and nothing
+# else of image's
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp"], optional = true }
+# the image crate's own JPEG decoder, for its luma and chroma
+zune-jpeg = { version = "0.5.15", optional = true }
+zune-core = { version = "0.5.1", optional = true }
 sha2 = "0.10"
 # The system's TLS and trust store (Security.framework, SChannel): no OpenSSL,
 # no Apache-2.0-only crypto crates, no bundled root certificates
 ureq = { version = "3", default-features = false, features = ["native-tls-no-default"], optional = true }
 
 [features]
-default = ["net", "authopen"]
+default = ["net", "authopen", "covers"]
+# Covers for the songs added without syncing (covers/): the pictures'
+# decoders, which the privileged helper and the Last.fm helper go without
+covers = ["dep:image", "dep:zune-jpeg", "dep:zune-core"]
 # The latest-release request and the downloads; the privileged helper is built without it
 net = ["dep:ureq"]
 # macOS: the disk opened through /usr/libexec/authopen, with the system's
 # password dialog; the privileged helper is built without it
 authopen = ["dep:security-framework"]
+# Test builds only: releases from a local folder served over http
+# (release::Origin::Local); never in a release
+test-release-source = []
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

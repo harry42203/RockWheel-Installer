@@ -16,8 +16,41 @@ use std::time::{SystemTime, UNIX_EPOCH};
 pub const FIRMWARE_REPO: &str = "ssarkisy/RockWheel";
 pub const CACHE_SECONDS: u64 = 3600;
 
-pub fn latest_url(repo: &str) -> String {
-    format!("https://api.github.com/repos/{repo}/releases/latest")
+/// Where the releases are asked for and downloaded from
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Origin {
+    /// A GitHub repository, `owner/name`
+    GitHub(&'static str),
+    /// Test builds only (the `test-release-source` feature, never in a
+    /// release): a folder served over http and laid out as GitHub serves a
+    /// release, `<base>/releases/latest` for the API's answer and
+    /// `<base>/releases/download/<tag>/<file>` for the files
+    /// (scripts/make-test-release.py makes one)
+    #[cfg(feature = "test-release-source")]
+    Local(String),
+}
+
+/// RockWheel's own releases
+pub const GITHUB: Origin = Origin::GitHub(FIRMWARE_REPO);
+
+impl Origin {
+    /// The latest release's description
+    pub fn latest_url(&self) -> String {
+        match self {
+            Origin::GitHub(repo) => format!("https://api.github.com/repos/{repo}/releases/latest"),
+            #[cfg(feature = "test-release-source")]
+            Origin::Local(base) => format!("{base}/releases/latest"),
+        }
+    }
+
+    /// One file of the release `tag`
+    pub fn download_url(&self, tag: &str, name: &str) -> String {
+        match self {
+            Origin::GitHub(repo) => format!("https://github.com/{repo}/releases/download/{tag}/{name}"),
+            #[cfg(feature = "test-release-source")]
+            Origin::Local(base) => format!("{base}/releases/download/{tag}/{name}"),
+        }
+    }
 }
 
 pub fn user_agent() -> String {
@@ -204,7 +237,7 @@ fn store(cache: &Path, c: &Cached) {
 }
 
 /// The latest release, from the cache when it is under an hour old
-pub fn latest(repo: &str, cache: &Path, now: u64, net: &impl Fetch) -> Result<Latest, String> {
+pub fn latest(origin: &Origin, cache: &Path, now: u64, net: &impl Fetch) -> Result<Latest, String> {
     let kept = load(cache).filter(|c| parse_release(&c.body).is_ok());
     if let Some(c) = &kept {
         // a clock set back makes the cache look new; it is asked again then
@@ -218,7 +251,7 @@ pub fn latest(repo: &str, cache: &Path, now: u64, net: &impl Fetch) -> Result<La
         }
     }
     let etag = kept.as_ref().and_then(|c| c.etag.as_deref());
-    let failed = match net.get(&latest_url(repo), etag) {
+    let failed = match net.get(&origin.latest_url(), etag) {
         Ok(r) if r.status == 200 => {
             let release = parse_release(&r.body)?;
             store(cache, &Cached { fetched_at: now, etag: r.etag, body: r.body });
@@ -256,6 +289,23 @@ pub fn latest(repo: &str, cache: &Path, now: u64, net: &impl Fetch) -> Result<La
 mod tests {
     use super::*;
     use std::cell::RefCell;
+
+    const O: Origin = Origin::GitHub("o/r");
+
+    #[test]
+    fn origins() {
+        assert_eq!(GITHUB.latest_url(), "https://api.github.com/repos/ssarkisy/RockWheel/releases/latest");
+        assert_eq!(
+            GITHUB.download_url("v1.4.1", "rockbox.zip"),
+            "https://github.com/ssarkisy/RockWheel/releases/download/v1.4.1/rockbox.zip"
+        );
+        #[cfg(feature = "test-release-source")]
+        {
+            let o = Origin::Local("http://127.0.0.1:8765".into());
+            assert_eq!(o.latest_url(), "http://127.0.0.1:8765/releases/latest");
+            assert_eq!(o.download_url("v1.4.2", "SHA256SUMS"), "http://127.0.0.1:8765/releases/download/v1.4.2/SHA256SUMS");
+        }
+    }
 
     const BODY: &str = r#"{
         "tag_name": "v1.4.1", "name": "RockWheel 1.4.1",
@@ -315,19 +365,19 @@ mod tests {
             Ok(Reply { status: 304, etag: None, body: String::new() }),
         ]);
         let t0 = 1_800_000_000;
-        let first = latest("o/r", &cache, t0, &net).unwrap();
+        let first = latest(&O, &cache, t0, &net).unwrap();
         assert_eq!(first.source, Source::Network);
         // within the hour: no request
-        let second = latest("o/r", &cache, t0 + 3599, &net).unwrap();
+        let second = latest(&O, &cache, t0 + 3599, &net).unwrap();
         assert_eq!(second.source, Source::Cache);
         assert_eq!(net.seen.borrow().len(), 1);
         // after it: a conditional request, and 304 keeps the answer
-        let third = latest("o/r", &cache, t0 + 3600, &net).unwrap();
+        let third = latest(&O, &cache, t0 + 3600, &net).unwrap();
         assert_eq!(third.source, Source::NotModified);
         assert_eq!(third.release.version.as_deref(), Some("1.4.1"));
         assert_eq!(*net.seen.borrow(), vec![None, Some("\"abc\"".to_string())]);
         // and the hour starts again from the 304
-        assert_eq!(latest("o/r", &cache, t0 + 3600 + 10, &net).unwrap().source, Source::Cache);
+        assert_eq!(latest(&O, &cache, t0 + 3600 + 10, &net).unwrap().source, Source::Cache);
         let _ = fs::remove_dir_all(cache.parent().unwrap());
     }
 
@@ -335,8 +385,8 @@ mod tests {
     fn a_failure_falls_back_to_what_was_kept() {
         let cache = cache_path("stale");
         let net = Fake::new(vec![ok(BODY, "\"abc\""), Err("offline".into())]);
-        latest("o/r", &cache, 100, &net).unwrap();
-        let stale = latest("o/r", &cache, 100 + 7200, &net).unwrap();
+        latest(&O, &cache, 100, &net).unwrap();
+        let stale = latest(&O, &cache, 100 + 7200, &net).unwrap();
         assert_eq!(stale.source, Source::StaleCache);
         assert_eq!(stale.checked_at, 100);
         assert_eq!(stale.error.as_deref(), Some("offline"));
@@ -347,15 +397,15 @@ mod tests {
     fn no_cache_and_no_network_is_an_error() {
         let cache = cache_path("none");
         let net = Fake::new(vec![Ok(Reply { status: 403, etag: None, body: String::new() })]);
-        assert_eq!(latest("o/r", &cache, 100, &net), Err("GitHub answered 403".to_string()));
+        assert_eq!(latest(&O, &cache, 100, &net), Err("GitHub answered 403".to_string()));
     }
 
     #[test]
     fn a_clock_set_back_asks_again() {
         let cache = cache_path("clock");
         let net = Fake::new(vec![ok(BODY, "\"a\""), ok(BODY, "\"b\"")]);
-        latest("o/r", &cache, 5000, &net).unwrap();
-        assert_eq!(latest("o/r", &cache, 4000, &net).unwrap().source, Source::Network);
+        latest(&O, &cache, 5000, &net).unwrap();
+        assert_eq!(latest(&O, &cache, 4000, &net).unwrap().source, Source::Network);
         let _ = fs::remove_dir_all(cache.parent().unwrap());
     }
 }

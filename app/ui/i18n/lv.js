@@ -1,0 +1,580 @@
+// RockWheel's window in lv: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("lv", {
+ "checkButton": "Pārbaudīt iPod",
+ "checking": "Pārbauda…",
+ "fromFolder": "Instalēt no mapes…",
+ "optionsLink": "Opcijas…",
+ "footChecks": "Atverot meklē jaunas versijas",
+ "about": "Par",
+ "download": "Lejupielāde {mb} MB",
+ "searching": "Meklē jūsu iPod…",
+ "connectHead": "Pievienojiet savu iPod",
+ "connectText": {
+  "mac": "Pievienojiet to ar tā kabeli. Ar oriģinālo programmaparatūru tam jāparādās programmā Finder; ja tas neparādās, vispirms programmā Finder ieslēdziet tā lietošanu kā disku.",
+  "windows": "Pievienojiet to ar tā kabeli. Ar oriģinālo programmaparatūru tam jāparādās failu pārlūkā; ja tas neparādās, vispirms programmā iTunes ieslēdziet tam opciju “Iespējot diska lietošanu”."
+ },
+ "moreHead": "Pievienots vairāk nekā viens iPod",
+ "moreText": "{n, plural, zero {Pievienoti # iPod. Atstājiet pievienotu tikai to, kurā instalējat.} one {Pievienots # iPod. Atstājiet pievienotu tikai to, kurā instalējat.} other {Pievienoti # iPod. Atstājiet pievienotu tikai to, kurā instalējat.}}",
+ "macHead": {
+  "mac": "Šis iPod ir formatēts Mac datoram",
+  "windows": "Šis iPod nav formatēts sistēmai Windows"
+ },
+ "macText": {
+  "mac": "RockWheel ir vajadzīgs Windows formāts (FAT32). Lai mainītu formātu, iPod ir jāizdzēš: vispirms to sinhronizējiet, pārējo izskaidro README.",
+  "windows": "RockWheel ir vajadzīgs Windows formāts (FAT32). Atjaunojiet iPod programmā iTunes šajā datorā: tā tas iegūst FAT32 un tiek izdzēsts. Vispirms to sinhronizējiet, tad instalējiet RockWheel."
+ },
+ "macLink": "Kā mainīt formātu",
+ "noVolumeHead": "Nav iPod mūzikas sējuma",
+ "noVolumeText": {
+  "mac": "Mac redz iPod, bet nav pievienojis tā mūzikas sējumu. Pagaidiet mirkli vai atvienojiet to un pievienojiet vēlreiz.",
+  "windows": "Windows redz iPod, bet nav piešķīris tam diska burtu. Varbūt tas ir formatēts Mac datoram: “Pārbaudīt iPod” to parādīs."
+ },
+ "cantReadText": {
+  "mac": "RockWheel nav atļauts lasīt iPod. Atļaujiet to sadaļā Sistēmas iestatījumi › Privātums un drošība › Faili un mapes › Noņemamie sējumi.",
+  "windows": "RockWheel nevarēja nolasīt iPod disku."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · brīvi {free}}}",
+ "gb": "{n} GB",
+ "noDevice": "Nav iPod",
+ "onYourIpod": "Jūsu iPod",
+ "latest": "Jaunākā",
+ "available": "Pieejamā",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Tikai oriģinālā programmaparatūra",
+ "kindDev": "Izstrādes versija",
+ "kindUnfinished": "Atjaunināšana nav pabeigta",
+ "kindOther": "Programmaparatūra citam atskaņotājam ({target})",
+ "noRockWheel": "Nav",
+ "versionUnknown": "Nezināma",
+ "latestUnknown": "—",
+ "latestOffline": "Neizdevās pārbaudīt",
+ "latestChecking": "Pārbauda…",
+ "offers": {
+  "install": "Var instalēt RockWheel {to}. Jūsu mūzika paliek iPod, oriģinālā programmaparatūra arī.",
+  "rockbox": "Rockbox. Tā iestatījumi tiktu saglabāti mapē ar nosaukumu .rockbox-old.",
+  "update": "Pieejams atjauninājums {from} → {to}. Jūsu iestatījumi, bibliotēka un atskaņojumu skaits paliek, kā ir.",
+  "up_to_date": "Atjaunināts: {version} ir jaunākā versija.",
+  "newer": "{version} ir jaunāka par jaunāko izdoto versiju {latest}.",
+  "development_build": "Izstrādes versija: tai pašai par sevi netiek piedāvāta neviena versija.",
+  "unknown_version": "RockWheel, bet tā versiju nevar nolasīt.",
+  "no_release": "",
+  "not_supported": "Šis iPod netiek atbalstīts: RockWheel darbojas tikai iPod Video (5. un 5,5. paaudze).",
+  "finish": "Atjaunināšana uz {to} netika pabeigta. Līdz tam iPod palaiž savu iepriekšējo versiju."
+ },
+ "go": {
+  "install": "Instalēt RockWheel {to}",
+  "update": "Atjaunināt uz {to}",
+  "reinstall": "Instalēt {version} vēlreiz",
+  "finish": "Pabeigt atjaunināšanu uz {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS prasa jūsu paroli, lai nolasītu iPod disku. “Pārbaudīt iPod” neko neraksta.",
+  "windows": "Windows prasa jūsu atļauju, lai nolasītu iPod disku. “Pārbaudīt iPod” neko neraksta."
+ },
+ "goNote": {
+  "mac": "macOS vienreiz prasa jūsu paroli, lai pārbaudītu iPod disku.",
+  "windows": "Windows vienreiz prasa jūsu atļauju, lai pārbaudītu iPod disku."
+ },
+ "cancelledNote": "Atcelts. Nekas netika mainīts.",
+ "resultHead": "Pārbaudes rezultāti",
+ "resultRaw": "Pilnais pārskats",
+ "cancelled": "Pārbaude tika atcelta. Nekas netika nolasīts.",
+ "failed": "Pārbaude neizdevās: {error}",
+ "rows": {
+  "model": "Modelis",
+  "format": "Formāts",
+  "bootloader": "Sāknēšanas ielādētājs",
+  "partition": "Programmaparatūras nodalījums",
+  "sector": "Sektora lielums",
+  "osos": "Programmaparatūras galvenais attēls",
+  "next": "Nākamais attēls",
+  "gap": "Vieta aiz ielādētāja",
+  "maxBoot": "Lielākais ielādētājs, kas ietilpst",
+  "method": "Nolasīts ar",
+  "patcherError": "ipodpatcher",
+  "directError": "Tieša lasīšana",
+  "refused": "Atteikts"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Cits iPod (modelis {number})",
+ "formatWin": "Windows (FAT32), “winpod”",
+ "formatMac": "Mac (HFS+), “macpod”",
+ "bootloaderYes": "{name, select, none {Instalēts, {n, plural, zero {# baiti} one {# baits} other {# baiti}}} other {Instalēts, {n, plural, zero {# baiti} one {# baits} other {# baiti}} ({name})}}",
+ "bootloaderNo": "Nav instalēts",
+ "bootloaderUnknown": "Nezināms: disku neizdevās nolasīt",
+ "bytes": "{n, plural, zero {# baiti} one {# baits} other {# baiti}}",
+ "osos": "pie {offset}, garums {length}, ielādētājs pie +{entry}",
+ "methods": {
+  "authopen": "macOS authopen",
+  "direct": "tieša lasīšana",
+  "helper": "palīgprogramma"
+ },
+ "run": {
+  "headUpdate": "Atjaunina uz {version}",
+  "headFinish": "Pabeidz atjaunināšanu uz {version}",
+  "headFolder": "Instalē no mapes",
+  "sub": "Neatvienojiet iPod.",
+  "files": {
+   "now": "Lejupielādē {version}",
+   "nowFolder": "Pārbauda failus",
+   "done": "Lejupielādēts un pārbaudīts",
+   "doneFolder": "Faili pārbaudīti"
+  },
+  "ipod": {
+   "now": "Pārbauda iPod",
+   "nowNote": {
+    "mac": "macOS prasa jūsu paroli",
+    "windows": "Windows prasa atļauju"
+   },
+   "done": "iPod pārbaudīts",
+   "doneNote": "iPod Video, gatavs atjaunināšanai",
+   "doneNoteFirst": "iPod Video, gatavs RockWheel"
+  },
+  "prepare": {
+   "now": "Sagatavo iPod RockWheel palaišanai",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows vēlreiz prasa atļauju"
+   },
+   "done": "iPod gatavs palaist RockWheel",
+   "doneNote": "Arī iPod paša programmaparatūra paliek"
+  },
+  "copy": "Kopē RockWheel {version}",
+  "check": "Pārbauda kopiju",
+  "eject": {
+   "mac": "Izgrūž",
+   "windows": "Droši noņem"
+  },
+  "filesOf": "{total, plural, zero {{done} no # failiem} one {{done} no # faila} other {{done} no # failiem}}",
+  "mbOf": "{done} no {total} MB",
+  "stop": "Apturēt",
+  "stopping": "Apturēs pēc šī faila…"
+ },
+ "done": {
+  "head": "RockWheel {version} ir jūsu iPod",
+  "ejected": {
+   "mac": "iPod ir izgrūsts.",
+   "windows": "iPod ir droši noņemts."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPod neizdevās izgrūst. Izgrūdiet to programmā Finder, pirms atvienojat.} other {iPod neizdevās izgrūst: to izmanto {by}. Izgrūdiet to programmā Finder, pirms atvienojat.}}",
+   "windows": "{by, select, none {iPod neizdevās droši noņemt. Noņemiet to failu pārlūkā, pirms atvienojat.} other {iPod neizdevās droši noņemt: to izmanto {by}. Noņemiet to failu pārlūkā, pirms atvienojat.}}"
+  },
+  "notEjected": {
+   "mac": "Izgrūdiet iPod programmā Finder, pirms atvienojat.",
+   "windows": "Droši noņemiet iPod failu pārlūkā, pirms atvienojat."
+  },
+  "next": "Atvienojiet iPod. Tas pats restartēsies ar {version}.",
+  "firstSteps": {
+   "mac": [
+    "Atvienojiet iPod. Ja tas pats nerestartējas, turiet nospiestu Menu un vidējo pogu, līdz tas restartējas.",
+    "Pievienojiet to vēlreiz. Programmā Finder tas parādās kā iPod: sinhronizējiet mūziku no turienes. Neizvēlieties programmā Finder Atjaunot: tas izdzēš iPod un noņem RockWheel.",
+    "Atvienojiet to. Bibliotēka ielādējas, kamēr virzās progresa josla."
+   ],
+   "windows": [
+    "Atvienojiet iPod. Ja tas pats nerestartējas, turiet nospiestu Menu un vidējo pogu, līdz tas restartējas.",
+    "Pievienojiet to vēlreiz. Programmā iTunes tas parādās kā iPod: sinhronizējiet mūziku no turienes. Neizvēlieties programmā iTunes Atjaunot: tas izdzēš iPod un noņem RockWheel.",
+    "Atvienojiet to. Bibliotēka ielādējas, kamēr virzās progresa josla."
+   ]
+  },
+  "firstNote": "Lai tā vietā palaistu oriģinālo programmaparatūru, piemēram, video skatīšanai, palaišanas laikā ieslēdziet slēdzi Hold.",
+  "rewritten": "{n, plural, zero {# faili tika ierakstīti divreiz: pirmā kopija netika nolasīta tāpat.} one {# fails tika ierakstīts divreiz: pirmā kopija netika nolasīta tāpat.} other {# faili tika ierakstīti divreiz: pirmā kopija netika nolasīta tāpat.}}",
+  "gamesMissing": "Šajos failos nav papildu spēļu, tāpēc spēles palika, kā bija.",
+  "button": "Gatavs"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod vajag vēl {short_mb} MB brīvas vietas",
+   "text": {
+    "mac": "Atbrīvojiet nedaudz vietas (noņemiet dažus albumus programmā Finder) un mēģiniet vēlreiz. iPod nekas netika mainīts.",
+    "windows": "Atbrīvojiet nedaudz vietas (noņemiet dažus albumus programmā iTunes) un mēģiniet vēlreiz. iPod nekas netika mainīts."
+   }
+  },
+  "download": {
+   "head": "RockWheel neizdevās lejupielādēt",
+   "text": "Pārbaudiet interneta savienojumu un nospiediet Turpināt."
+  },
+  "damaged": {
+   "head": "Lejupielāde ir bojāta",
+   "text": "Tās kontrolsummas nesakrīt, tāpēc nekas netika nokopēts. Mēģiniet vēlreiz vēlāk."
+  },
+  "unknown_bootloader": {
+   "head": "Sāknēšanas ielādētājs nav gaidītais",
+   "text": "Versijas sāknēšanas ielādētājs nav neviens no tiem, ko šī lietotne zina. Nekas netika nokopēts."
+  },
+  "missing": {
+   "head": "rockbox.zip nav šajā mapē",
+   "text": "Izvēlieties RockWheel versijas mapi vai būvējuma mapi, kurā ir rockbox.zip."
+  },
+  "archive": {
+   "head": "Failus nevar nolasīt",
+   "text": "rockbox.zip ir bojāts vai nav RockWheel ierīcei iPod Video. Nekas netika nokopēts."
+  },
+  "files": {
+   "head": "Failus nevar nolasīt",
+   "text": "Nokopējiet pārskatu, lai ziņotu par problēmu."
+  },
+  "no_ipod": {
+   "head": "iPod nav pievienots",
+   "text": "Pievienojiet to un nospiediet Turpināt."
+  },
+  "no_volume": {
+   "head": "Nav iPod mūzikas sējuma",
+   "text": "Pagaidiet mirkli vai atvienojiet iPod un pievienojiet vēlreiz, tad nospiediet Turpināt."
+  },
+  "more_than_one": {
+   "head": "Pievienots vairāk nekā viens iPod",
+   "text": "Atstājiet pievienotu tikai to, kurā instalējat."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Šis iPod ir formatēts Mac datoram",
+    "windows": "Šis iPod nav formatēts sistēmai Windows"
+   },
+   "text": {
+    "mac": "RockWheel ir vajadzīgs Windows formāts (FAT32). Tā maiņa izdzēš iPod: README izskaidro, kā. Nekas netika mainīts.",
+    "windows": "RockWheel ir vajadzīgs Windows formāts (FAT32). Atjaunojiet iPod programmā iTunes šajā datorā: tā tas iegūst FAT32 un tiek izdzēsts. Nekas netika mainīts."
+   }
+  },
+  "other_model": {
+   "head": "Šajā iPod ir programmaparatūra citam atskaņotājam",
+   "text": "RockWheel darbojas tikai iPod Video (5. un 5,5. paaudze)."
+  },
+  "not_video": {
+   "head": "Šis nav iPod Video",
+   "text": "RockWheel darbojas tikai iPod Video (5. un 5,5. paaudze). Nekas netika mainīts."
+  },
+  "unreadable": {
+   "head": "iPod nevar nolasīt",
+   "text": "Pievienojiet to vēlreiz un nospiediet Turpināt."
+  },
+  "not_allowed": {
+   "head": "Parole netika pieņemta",
+   "text": "Lai nolasītu un sagatavotu iPod disku, vajadzīga administratora parole. Nekas netika mainīts."
+  },
+  "no_bootloader_file": {
+   "head": "Ar šiem failiem nevar sagatavot jaunu iPod",
+   "text": "Pirmajai instalēšanai vajadzīgs versijas fails bootloader-ipodvideo.ipod. Izvēlieties versijas mapi vai instalējiet jaunāko versiju. Nekas netika mainīts."
+  },
+  "no_room_bootloader": {
+   "head": "iPod programmaparatūrā nav vietas RockWheel startam",
+   "text": "Tās programmaparatūras nodalījums ir neparasti sakārtots. Nokopējiet pārskatu, lai ziņotu par problēmu. Nekas netika mainīts."
+  },
+  "prepare_refused": {
+   "head": "iPod nevar sagatavot",
+   "text": "Tā programmaparatūra nav sakārtota, kā gaidīts. Nokopējiet pārskatu, lai ziņotu par problēmu. Nekas netika mainīts."
+  },
+  "backup": {
+   "head": "RockWheel nevarēja saglabāt rezerves kopiju",
+   "text": "Tas vispirms saglabā šajā datorā kopiju tam, ko maina, un tas neizdevās. Nekas netika mainīts."
+  },
+  "unmount": {
+   "head": "iPod tiek izmantots",
+   "text": "{by, select, none {Aizveriet visus iPod atvērtos logus un nospiediet Turpināt. Nekas netika mainīts.} other {iPod izmanto {by}. Aizveriet to un nospiediet Turpināt. Nekas netika mainīts.}}"
+  },
+  "rolled_back": {
+   "head": "iPod neizdevās sagatavot",
+   "text": "Ierakstītais netika nolasīts tāpat, tāpēc RockWheel atjaunoja iPod iepriekšējo stāvokli. Pievienojiet to vēlreiz un nospiediet Turpināt, lai mēģinātu vēlreiz."
+  },
+  "restore_failed": {
+   "head": "iPod palika pussagatavots",
+   "text": {
+    "mac": "RockWheel saglabāja šajā datorā to, ko mainīja. Pievienojiet iPod vēlreiz un nospiediet Turpināt: vispirms tas pabeidz vai atsauc izmaiņu. Ja iPod pa to laiku nestartējas, tā diska režīms joprojām darbojas: restartēšanas laikā turiet nospiestu vidējo pogu un Play.",
+    "windows": "Pievienojiet iPod vēlreiz un nospiediet Turpināt: RockWheel to sagatavo no jauna no sākuma. Ja iPod pa to laiku nestartējas, tā diska režīms joprojām darbojas: restartēšanas laikā turiet nospiestu vidējo pogu un Play."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel nevarēja saglabāt savu rezerves kopiju",
+   "text": "iPod rezerves kopiju neizdevās nokopēt lietotnes mapē, tāpēc tā palika tur, kur norāda pārskats. Nokopējiet pārskatu, lai ziņotu par problēmu."
+  },
+  "fda_refused": {
+   "head": "macOS joprojām atsaka iPod disku",
+   "text": "Pilna piekļuve diskam ir ieslēgta, tomēr macOS neļāva RockWheel piekļūt iPod diskam. Nokopējiet pārskatu, lai ziņotu par problēmu. Nekas netika mainīts."
+  },
+  "prepare_failed": {
+   "head": "iPod neizdevās sagatavot",
+   "text": "iPod nekas netika mainīts. Detaļas norāda iemeslu; nospiediet Turpināt, lai mēģinātu vēlreiz, un nokopējiet pārskatu, ja tas atkārtojas."
+  },
+  "check_unknown": {
+   "head": "iPod disku neizdevās nolasīt",
+   "text": "Pievienojiet iPod vēlreiz un nospiediet Turpināt. Nekas netika mainīts."
+  },
+  "check_failed": {
+   "head": "iPod neizdevās pārbaudīt",
+   "text": "Pievienojiet iPod vēlreiz un nospiediet Turpināt. Nekas netika mainīts."
+  },
+  "ipod_changed": {
+   "head": "iPod ir mainījies",
+   "text": "Pievienojiet tikai to iPod, ar kuru sākāt, un nospiediet Turpināt."
+  },
+  "write": {
+   "head": "Kopēšana apstājās",
+   "text": "Pievienojiet iPod vēlreiz un nospiediet Turpināt: atjaunināšana turpinās no šīs vietas. Līdz tam iPod palaiž savu iepriekšējo versiju."
+  },
+  "full": {
+   "head": "iPod ir pilns",
+   "text": "Atbrīvojiet nedaudz vietas un nospiediet Turpināt. Līdz tam iPod palaiž savu iepriekšējo versiju."
+  },
+  "read": {
+   "head": "Kopiju neizdevās nolasīt atpakaļ",
+   "text": "Pievienojiet iPod vēlreiz un nospiediet Turpināt, lai to pārbaudītu vēlreiz."
+  },
+  "remount": {
+   "head": "Kopiju neizdevās pārbaudīt",
+   "text": "{by, select, none {Aizveriet visus iPod atvērtos Finder logus un nospiediet Turpināt.} other {iPod izmanto {by}. Aizveriet to un nospiediet Turpināt.}}"
+  },
+  "mismatch": {
+   "head": "Kopija divreiz nesakrita",
+   "text": "Fails pēc atkārtotas ierakstīšanas tika nolasīts citādi. iPod diskam var būt problēma: nokopējiet pārskatu, lai ziņotu par problēmu, tad nospiediet Turpināt, lai mēģinātu vēl vienu reizi."
+  },
+  "generic": {
+   "head": "Kaut kas nogāja greizi",
+   "text": "Nokopējiet pārskatu, lai ziņotu par problēmu."
+  }
+ },
+ "stopped": {
+  "head": "Apturēts",
+  "text": "Atjaunināšana nav pabeigta. Līdz tam iPod palaiž savu iepriekšējo versiju. Lietotne nākamreiz piedāvās to pabeigt.",
+  "textEarly": "iPod nekas netika mainīts."
+ },
+ "copyReport": "Kopēt pārskatu",
+ "copied": "Nokopēts",
+ "continueButton": "Turpināt",
+ "finishButton": "Pabeigt atjaunināšanu",
+ "back": "Atpakaļ",
+ "details": "Detaļas",
+ "fda": {
+  "head": "Ļaujiet RockWheel piekļūt iPod diskam",
+  "text": "macOS neļāva RockWheel nolasīt vai sagatavot iPod disku pat ar jūsu paroli. Tam vienreiz vajadzīga pilna piekļuve diskam:",
+  "steps": [
+   "Atveriet Sistēmas iestatījumi › Privātums un drošība › Pilna piekļuve diskam.",
+   "Ieslēdziet RockWheel. Ja tā nav sarakstā, pievienojiet to ar +: tā ir mapē Lietotnes.",
+   "Ja macOS prasa aizvērt RockWheel, atļaujiet to un atveriet to vēlreiz.",
+   "Nospiediet Mēģināt vēlreiz."
+  ],
+  "open": "Atvērt iestatījumus",
+  "again": "Mēģināt vēlreiz",
+  "note": "RockWheel to izmanto tikai iPod diskam. Pēc tam piekļuvi varat atkal izslēgt."
+ },
+ "options": {
+  "head": "Opcijas",
+  "done": "Gatavs",
+  "games": {
+   "title": "Papildu spēles",
+   "text": "Astoņas Rockbox spēles sadaļā Papildiespējas › Spēles, atjauninātas ar katru atjauninājumu.",
+   "pendingOn": "Papildu spēles tiek pievienotas, kad instalējat vai atjauninājat.",
+   "pendingOff": "Papildu spēles tiek noņemtas, kad instalējat vai atjauninājat.",
+   "noIpod": "Lai izvēlētos, pievienojiet iPod."
+  },
+  "folders": {
+   "title": "Atskaņošanas sarakstu mapes",
+   "text": {
+    "mac": "Finder nesinhronizē atskaņošanas sarakstu mapes ar šo iPod. Pārnesiet tās no Music, un tās parādīsies pēc nākamās sinhronizācijas.",
+    "windows": "iTunes nesinhronizē atskaņošanas sarakstu mapes ar šo iPod. Pārnesiet tās no iTunes, un tās parādīsies pēc nākamās sinhronizācijas."
+   },
+   "more": {
+    "mac": "Mainījāt mapes? Pārnesiet tās vēlreiz. Uz iPod tiek pārnesti tikai mapju nosaukumi un tas, kuri saraksti tajās ir, un nekas neatstāj šo Mac datoru.",
+    "windows": "Mainījāt mapes? Pārnesiet tās vēlreiz. Uz iPod tiek pārnesti tikai mapju nosaukumi un tas, kuri saraksti tajās ir, un nekas neatstāj šo datoru."
+   },
+   "hint": {
+    "mac": "macOS vienreiz jautā, vai RockWheel drīkst lasīt jūsu atskaņošanas sarakstus programmā Music.",
+    "windows": "Vajadzīga iTunes no Apple vietnes: Microsoft Store versiju nevar nolasīt."
+   },
+   "go": {
+    "mac": "Pārnest no Music",
+    "windows": "Pārnest no iTunes"
+   },
+   "reading": {
+    "mac": "Lasa jūsu sarakstus programmā Music…",
+    "windows": "Lasa jūsu sarakstus programmā iTunes…"
+   },
+   "done": "{folders, plural, zero {# mapes ar {playlists, plural, zero {# sarakstiem} one {# sarakstu} other {# sarakstiem}} tika pārnestas uz iPod. Tās parādīsies pēc nākamās sinhronizācijas.} one {# mape ar {playlists, plural, zero {# sarakstiem} one {# sarakstu} other {# sarakstiem}} tika pārnesta uz iPod. Tā parādīsies pēc nākamās sinhronizācijas.} other {# mapes ar {playlists, plural, zero {# sarakstiem} one {# sarakstu} other {# sarakstiem}} tika pārnestas uz iPod. Tās parādīsies pēc nākamās sinhronizācijas.}}",
+   "none": {
+    "mac": "Programmā Music nav atskaņošanas sarakstu mapju, tāpēc nekas netika ierakstīts: iPod patur esošās mapes. Ja Music tikko atvērta, pagaidiet, līdz bibliotēka ielādējas, un mēģiniet vēlreiz.",
+    "windows": "Programmā iTunes nav atskaņošanas sarakstu mapju, tāpēc nekas netika ierakstīts: iPod patur esošās mapes. Ja iTunes tikko atvērta, pagaidiet, līdz bibliotēka ielādējas, un mēģiniet vēlreiz."
+   },
+   "needsRockWheel": "Vispirms instalējiet RockWheel: mapes tiek ievietotas tā paša mapē iPod.",
+   "openAutomation": "Atvērt iestatījumus",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel nav atļauts lasīt Music. Sadaļā Sistēmas iestatījumi › Privātums un drošība › Automatizācija ieslēdziet Music zem RockWheel un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+     "windows": "iTunes atteica. Nekas netika ierakstīts."
+    },
+    "no_answer": {
+     "mac": "Music neatbildēja. Atveriet Music, aizveriet visus tās rādītos logus un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+     "windows": "iTunes neatbildēja. Atveriet iTunes, aizveriet visus tās rādītos logus un mēģiniet vēlreiz. Nekas netika ierakstīts."
+    },
+    "no_itunes": "iTunes nebija sasniedzama. Instalējiet iTunes no Apple vietnes (Microsoft Store versiju nevar nolasīt), vienreiz to atveriet un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+    "unreadable": {
+     "mac": "Music atbildi neizdevās nolasīt. Nekas netika ierakstīts.",
+     "windows": "iTunes atbildi neizdevās nolasīt. Nekas netika ierakstīts."
+    },
+    "failed": {
+     "mac": "Sarakstu nolasīšana programmā Music neizdevās. Nekas netika ierakstīts.",
+     "windows": "Sarakstu nolasīšana programmā iTunes neizdevās. Nekas netika ierakstīts."
+    },
+    "no_rockwheel": "Vispirms instalējiet RockWheel: mapes tiek ievietotas tā paša mapē iPod. Nekas netika ierakstīts.",
+    "no_ipod": "Pievienojiet iPod un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+    "more_than_one": "Pievienots vairāk nekā viens iPod. Atstājiet tikai vienu un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+    "mac_formatted": "Šim iPod vispirms vajadzīgs Windows formāts (FAT32). Nekas netika ierakstīts.",
+    "no_volume": "Nav iPod mūzikas sējuma. Pagaidiet mirkli un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+    "ipod_changed": "iPod mainījās, kamēr tika lasīti saraksti. Pievienojiet to vēlreiz un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+    "write": "Mapes neizdevās ierakstīt iPod. Pievienojiet to vēlreiz un pārnesiet tās vēlreiz.",
+    "generic": "Kaut kas nogāja greizi. Nekas netika ierakstīts."
+   }
+  },
+  "covers": {
+   "title": "Izveidot sinhronizētos vākus no jauna",
+   "text": "Nākamajā sinhronizācijā dators visus vākus izveido no jauna, ar asiem galvenajai izvēlnei.",
+   "hint": "iPod: Iestatījumi › Izveidot sinhronizētos vākus no jauna, pēc tam sinhronizējiet."
+  },
+  "extcovers": {
+   "title": "Vāki dziesmām, kas pievienotas bez sinhronizācijas",
+   "text": {
+    "mac": "Dziesmām, ko pats nokopējāt uz iPod. Šis Mac dators izveido to vākus daudz ātrāk nekā iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
+    "windows": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus daudz ātrāk nekā iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda."
+   },
+   "hint": "Attēli tiek ņemti no pašām dziesmām vai no blakus esošajiem cover.jpg vai folder.jpg.",
+   "go": "Izveidot vākus",
+   "stop": "Apturēt",
+   "stopping": "Aptur…",
+   "reading": "Lasa dziesmas iPod…",
+   "readingCount": "Lasa dziesmas iPod… {done} no {total}",
+   "making": "Veido vākus… {done} no {total}",
+   "writing": "Ieraksta vākus iPod…",
+   "done": "{n, plural, zero {# vāki nonāca iPod.} one {# vāks nonāca iPod.} other {# vāki nonāca iPod.}}",
+   "leftOut": "{n, plural, zero {# neietilpa: iPod pats izveido tos, ko var.} one {# neietilpa: iPod to izveido pats, ja var.} other {# neietilpa: iPod pats izveido tos, ko var.}}",
+   "clashing": "{n, plural, zero {# attēli atstāti iPod: katrs sākas un beidzas kā cits, un iPod tos sajauktu.} one {# attēls atstāts iPod: tas sākas un beidzas kā cits, un iPod tos sajauktu.} other {# attēli atstāti iPod: katrs sākas un beidzas kā cits, un iPod tos sajauktu.}}",
+   "undecodable": "{n, plural, zero {# attēlus neizdevās nolasīt.} one {# attēlu neizdevās nolasīt.} other {# attēlus neizdevās nolasīt.}}",
+   "eject": "Izņemiet to, un vāki parādīsies, kad tas būs atjauninājis savu bibliotēku.",
+   "noSongs": "Šajā iPod nav dziesmu, kas pievienotas bez sinhronizācijas.",
+   "noPictures": "Nevienai no dziesmām, kas pievienotas bez sinhronizācijas, nav attēla – ne dziesmā, ne blakus.",
+   "allKnown": "iPod jau ir visu bez sinhronizācijas pievienoto dziesmu vāki.",
+   "knownRest": "Pārējie iPod jau ir.",
+   "unreadable": "Šo dziesmu attēlus neizdevās nolasīt. Nekas netika ierakstīts.",
+   "noRoom": "iPod nav vietas vākiem. Atbrīvojiet vietu un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+   "stopped": "Apturēts. Nekas netika ierakstīts.",
+   "needsRockWheel": "Vispirms instalējiet RockWheel: vāki tiek ievietoti tā paša mapē iPod.",
+   "errors": {
+    "older": "Vispirms atjauniniet RockWheel: šī iPod versija nepieņem vākus no datora. Nekas netika ierakstīts.",
+    "read": "Dziesmas iPod neizdevās nolasīt. Pievienojiet to vēlreiz un mēģiniet vēlreiz. Nekas netika ierakstīts.",
+    "not_allowed": "macOS neļauj RockWheel lasīt iPod: atļaujiet to Sistēmas iestatījumi › Privātums un drošība › Faili un mapes › RockWheel › Noņemamie sējumi. Nekas netika ierakstīts.",
+    "not_allowed_old": "macOS neļauj RockWheel lasīt iPod: atļaujiet to Sistēmas preferences › Drošība un privātums › Privātums › Faili un mapes › RockWheel › Noņemamie sējumi. Nekas netika ierakstīts.",
+    "write": "Vākus neizdevās ierakstīt iPod. Pievienojiet to vēlreiz un mēģiniet vēlreiz."
+   }
+  },
+  "language": {
+   "title": "Valoda",
+   "automatic": "Automātiski: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Sūtīt manas klausīšanās uz Last.fm",
+  "text": {
+   "mac": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona izvēļņu joslā.",
+   "windows": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona paziņojumu apgabalā."
+  },
+  "signingIn": "Atļaujiet RockWheel Last.fm lapā pārlūkā un tad atgriezieties šeit.",
+  "openPage": "Atvērt lapu vēlreiz",
+  "cancel": "Atcelt",
+  "signInFailed": "Pieteikties neizdevās: {error}",
+  "failed": "Nosūtīt neizdevās: {error}",
+  "loginFailed": "Palaišanu, piesakoties, neizdevās mainīt: {error}",
+  "moveFirst": "Vispirms pārvietojiet RockWheel uz mapi Programmas: Last.fm palīgs piesakoties startē no vietas, kur ir RockWheel.",
+  "move": "Pārvietot uz Programmas",
+  "moveFailed": "RockWheel neizdevās pārvietot: {error}",
+  "moveDenied": "macOS neļāva RockWheel mainīt kopiju mapē Programmas. Ievelciet RockWheel tur paši vai atļaujiet to Sistēmas iestatījumi › Privātums un drošība › Lietotņu pārvaldība, tad mēģiniet vēlreiz.",
+  "moveNotYours": "RockWheel kopija mapē Programmas pieder citam lietotājam vai macOS, tāpēc šī to nevar aizstāt. Ievelciet RockWheel tur paši: Finder prasīs jūsu paroli.",
+  "logKept": "iPod žurnālu neizdevās iztukšot, tāpēc tā klausīšanās nākamreiz tiks pārbaudītas vēlreiz; nekas netiek sūtīts divreiz.",
+  "signedIn": "Pieteicies kā {name}",
+  "signOut": "Atteikties no Last.fm",
+  "atLogin": "Palaist, piesakoties",
+  "notify": "Ziņot pēc katras sūtīšanas",
+  "stopped": "Sūtīšana ir apturēta: nekas netiek sūtīts, līdz to palaižat šeit vai piesakāties vēlreiz.",
+  "start": "Palaist",
+  "signInAgain": "Pieteikties vēlreiz",
+  "waitingPlays": "{n, plural, zero {# klausīšanās gaida nākamo sūtīšanu.} one {# klausīšanās gaida nākamo sūtīšanu.} other {# klausīšanās gaida nākamo sūtīšanu.}}",
+  "tooOld": "{n, plural, zero {# klausīšanās bija vecākas par divām nedēļām, un tās Last.fm nepieņem.} one {# klausīšanās bija vecāka par divām nedēļām, un to Last.fm nepieņem.} other {# klausīšanās bija vecākas par divām nedēļām, un tās Last.fm nepieņem.}}",
+  "ahead": "{n, plural, zero {# klausīšanās datums ir vairāk nekā dienu priekšā šī datora pulkstenim: iPod pulkstenis droši vien rādīja nepareizi.} one {# klausīšanās datums ir vairāk nekā dienu priekšā šī datora pulkstenim: iPod pulkstenis droši vien rādīja nepareizi.} other {# klausīšanās datums ir vairāk nekā dienu priekšā šī datora pulkstenim: iPod pulkstenis droši vien rādīja nepareizi.}}",
+  "review": "Skatīt…",
+  "aheadSheet": {
+   "head": "Klausīšanās ar nākotnes datumu",
+   "text": "Šī datora pulkstenis rāda {now} ({zone}). iPod šīs klausīšanās reģistrēja vairāk nekā dienu vēlāk, tāpēc Last.fm tās nepieņemtu: tās gaida iPod žurnālā.",
+   "logged": "Reģistrēts",
+   "song": "Dziesma",
+   "setAside": "Nolikt malā",
+   "keep": "Gaidīt tālāk",
+   "note": "Malā noliktās netiek sūtītas, un kopija paliek šajā datorā. Pēc tam iestatiet iPod pulksteni.",
+   "needsIpod": "Pievienojiet iPod, lai tās noliktu malā."
+  },
+  "agent": {
+   "waiting": "Gaida iPod",
+   "sending": "Sūta klausīšanās uz Last.fm…",
+   "sent": "{n, plural, zero {Nosūtītas # klausīšanās, {when}} one {Nosūtīta # klausīšanās, {when}} other {Nosūtītas # klausīšanās, {when}}}",
+   "nothing": "Nav nekā jauna, ko sūtīt, {when}",
+   "allSent": "Jaunu klausīšanos nav: viss jau ir nosūtīts (pārbaudīts {when})",
+   "when": "{day, select, today {šodien plkst. {time}} yesterday {vakar plkst. {time}} other {{date} plkst. {time}}}",
+   "notSignedIn": "Piesakieties Last.fm no RockWheel",
+   "signInAgain": "Last.fm lūdz pieteikties vēlreiz",
+   "network": "Last.fm nav sasniedzams: mēģinās vēlāk",
+   "dailyLimit": "Sasniegts Last.fm dienas limits: pārējais rīt",
+   "noApi": "Šī versija nevar sūtīt uz Last.fm",
+   "failed": "Nosūtīt neizdevās: skatiet RockWheel",
+   "sendNow": "Sūtīt tagad",
+   "open": "Atvērt RockWheel…",
+   "atLogin": "Palaist, piesakoties",
+   "quit": "Iziet",
+   "notifySent": "{n, plural, zero {Uz Last.fm nosūtītas # klausīšanās} one {Uz Last.fm nosūtīta # klausīšanās} other {Uz Last.fm nosūtītas # klausīšanās}}",
+   "notifySignIn": "Last.fm lūdz pieteikties vēlreiz: atveriet RockWheel",
+   "notifyAllSent": "Jaunu klausīšanos nav: viss jau ir nosūtīts uz Last.fm",
+   "busy": "RockWheel strādā ar iPod: mēģiniet vēlreiz pēc minūtes",
+   "noIpod": "Nav pievienots neviens iPod ar RockWheel",
+   "unreadable": "iPod žurnālu neizdevās nolasīt: mēģiniet vēlreiz pēc brīža",
+   "notAllowed": "macOS neļauj RockWheel Last.fm lasīt iPod: atļaujiet to Sistēmas iestatījumi › Privātums un drošība › Faili un mapes › RockWheel Last.fm › Noņemamie sējumi",
+   "notAllowedOld": "macOS neļauj RockWheel Last.fm lasīt iPod: atļaujiet to Sistēmas preferences › Drošība un privātums › Privātums › Faili un mapes › RockWheel Last.fm › Noņemamie sējumi"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Lietotnes versija {version}",
+  "line": "{version} · {system}",
+  "licence": "Brīva programmatūra: jūs varat to izplatīt un mainīt saskaņā ar GNU General Public License versiju 3 vai jaunāku. Tās pirmkods ir zem GPL versijas 2 vai jaunākas; lietotne ir būvēta ar Tauri logu bibliotēku, kas ir zem Apache License 2.0, tāpēc lietotne kopumā ir zem versijas 3 vai jaunākas.",
+  "network": "Atverot tā vienreiz jautā GitHub par jaunāko RockWheel versiju un lejupielādē tikai šīs versijas failus. Nekas par jums, šo datoru vai jūsu iPod netiek nosūtīts. Kad ir ieslēgts “Sūtīt manas klausīšanās uz Last.fm”, jūsu iPod atskaņotās dziesmas nonāk jūsu Last.fm kontā.",
+  "close": "Aizvērt"
+ },
+ "system": {
+  "prompt_check": "RockWheel vēlas nolasīt jūsu iPod disku, lai redzētu, kuru programmaparatūru tas palaiž.",
+  "prompt_install": "RockWheel vēlas pārbaudīt jūsu iPod disku un sagatavot to RockWheel palaišanai.",
+  "prompt_prepare": "RockWheel vēlas sagatavot jūsu iPod disku RockWheel palaišanai.",
+  "prompt_admin_read": "RockWheel vēlas tieši nolasīt jūsu iPod disku.",
+  "prompt_admin_prepare": "RockWheel vēlas sagatavot jūsu iPod disku RockWheel palaišanai.",
+  "picker_title": "Izvēlieties RockWheel versijas mapi vai būvējuma mapi ar rockbox.zip",
+  "plist_apple_events": "RockWheel nolasa jūsu atskaņošanas sarakstu mapes no Music, lai parādītu tās jūsu iPod.",
+  "plist_removable_volumes": "RockWheel nolasa, kura tā programmaparatūras versija ir jūsu iPod.",
+  "menu_about": "Par RockWheel",
+  "menu_services": "Pakalpojumi",
+  "menu_hide": "Paslēpt RockWheel",
+  "menu_hide_others": "Paslēpt citus",
+  "menu_show_all": "Rādīt visu",
+  "menu_quit": "Iziet no RockWheel",
+  "menu_file": "Fails",
+  "menu_close_window": "Aizvērt logu",
+  "menu_edit": "Rediģēt",
+  "menu_undo": "Atsaukt",
+  "menu_redo": "Atcelt atsaukšanu",
+  "menu_cut": "Izgriezt",
+  "menu_copy": "Kopēt",
+  "menu_paste": "Ielīmēt",
+  "menu_select_all": "Atlasīt visu",
+  "menu_view": "Skats",
+  "menu_fullscreen": "Pilnekrāna režīms",
+  "menu_window": "Logs",
+  "menu_minimize": "Minimizēt",
+  "menu_zoom": "Tālummaiņa",
+  "menu_help": "Palīdzība"
+ }
+});

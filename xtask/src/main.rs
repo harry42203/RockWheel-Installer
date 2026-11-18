@@ -17,6 +17,11 @@
 //!       the helper. The triple defaults to TAURI_ENV_TARGET_TRIPLE (set by
 //!       `cargo tauri build`), then to the host. For universal-apple-darwin
 //!       both Mac architectures are built and joined.
+//!       It also builds the Last.fm helper: on a Mac its own app,
+//!       app/binaries/RockWheel Last.fm.app (tauri.bundle.json puts it in
+//!       Contents/Library/LoginItems), on Windows
+//!       app/binaries/agent/rw-lastfm-agent.exe. RW_LASTFM_CONFIG, the path of
+//!       a cargo config file, gives that build the Last.fm API account.
 //!
 //!   cargo xtask dmg [<path to .app>]
 //!       Makes a compressed .dmg of a built .app with `hdiutil makehybrid` and
@@ -154,6 +159,65 @@ fn build_helper(triple: &str) -> PathBuf {
     target_dir.join(triple).join("release").join(exe)
 }
 
+/// The Last.fm helper in release for `triple`. With RW_LASTFM_CONFIG set to
+/// a cargo config file (the owner's `.cargo/lastfm-secrets.toml`), it is
+/// passed to cargo, which gives the build the Last.fm API account; this
+/// program never reads that file.
+fn build_agent(triple: &str) -> PathBuf {
+    let target_dir = root().join("target/agent");
+    let mut cmd = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
+    cmd.current_dir(root());
+    if let Some(cfg) = std::env::var_os("RW_LASTFM_CONFIG") {
+        cmd.arg("--config").arg(cfg);
+    }
+    run(cmd.args(["build", "--release", "-p", "rw-lastfm-agent", "--target", triple, "--target-dir"]).arg(&target_dir));
+    let exe = if triple.contains("windows") { "rw-lastfm-agent.exe" } else { "rw-lastfm-agent" };
+    target_dir.join(triple).join("release").join(exe)
+}
+
+/// The helper's own app, which RockWheel.app carries in
+/// Contents/Library/LoginItems: an agent (LSUIElement) with its own
+/// identifier, signed ad hoc here like the rest of a local build
+fn agent_app(bin: &Path, exe: &Path) {
+    let app = bin.join(AGENT_APP);
+    let _ = fs::remove_dir_all(&app);
+    let contents = app.join("Contents");
+    for d in ["MacOS", "Resources"] {
+        fs::create_dir_all(contents.join(d)).unwrap_or_else(|e| die(&e.to_string()));
+    }
+    copy_exec(exe, &contents.join("MacOS/rw-lastfm-agent"));
+    fs::copy(root().join("app/icons/icon.icns"), contents.join("Resources/icon.icns")).unwrap_or_else(|e| die(&e.to_string()));
+    let version = env!("CARGO_PKG_VERSION");
+    let plist = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>RockWheel Last.fm</string>
+	<key>CFBundleExecutable</key><string>rw-lastfm-agent</string>
+	<key>CFBundleIconFile</key><string>icon.icns</string>
+	<key>CFBundleIdentifier</key><string>io.github.ssarkisy.rockwheel-installer.lastfm</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>RockWheel Last.fm</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>{version}</string>
+	<key>CFBundleVersion</key><string>{version}</string>
+	<key>LSMinimumSystemVersion</key><string>11.0</string>
+	<key>LSUIElement</key><true/>
+	<key>NSHumanReadableCopyright</key><string>GPL-3.0-or-later</string>
+</dict>
+</plist>
+"#
+    );
+    fs::write(contents.join("Info.plist"), plist).unwrap_or_else(|e| die(&e.to_string()));
+    fs::write(contents.join("PkgInfo"), "APPL????").unwrap_or_else(|e| die(&e.to_string()));
+    run(Command::new("codesign").args(["--force", "--sign", "-"]).arg(&app));
+}
+
+/// The helper app's folder name in app/binaries and in the bundle
+const AGENT_APP: &str = "RockWheel Last.fm.app";
+
 fn prepare(triple: &str) {
     check_bootloader();
     let bin = root().join("app/binaries");
@@ -180,11 +244,24 @@ fn prepare(triple: &str) {
         let h = unsigned_sha256(&bundled);
         fs::write(bin.join("rw-helper.sha256"), format!("{h}\n")).unwrap_or_else(|e| die(&e.to_string()));
         eprintln!("xtask: rw-helper without its signature: {h}");
+        let agents: Vec<PathBuf> = archs.iter().map(|a| build_agent(a)).collect();
+        let agent = if triple == UNIVERSAL {
+            let out = root().join("target/agent/rw-lastfm-agent-universal");
+            run(Command::new("lipo").arg("-create").arg("-output").arg(&out).args(&agents));
+            out
+        } else {
+            agents[0].clone()
+        };
+        agent_app(&bin, &agent);
     } else if triple.contains("windows") {
         let patcher = checked_patcher("ipodpatcher.exe");
         let h = build_helper(triple);
         copy_exec(&h, &bin.join(format!("rw-helper-{triple}.exe")));
         copy_exec(&patcher, &bin.join(format!("ipodpatcher-{triple}.exe")));
+        // installed beside RockWheel.exe (tauri.windows.conf.json's resources)
+        let agent = build_agent(triple);
+        fs::create_dir_all(bin.join("agent")).unwrap_or_else(|e| die(&e.to_string()));
+        copy_exec(&agent, &bin.join("agent/rw-lastfm-agent.exe"));
     } else {
         die(&format!("no bundle for {triple}"));
     }

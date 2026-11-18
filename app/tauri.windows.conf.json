@@ -4,7 +4,13 @@
     "resources": {
       "../LICENSE-GPL-3.0": "LICENSE-GPL-3.0.txt",
       "../LICENSE": "LICENSE-GPL-2.0.txt",
-      "../core/src/folders/read-folders.ps1": "read-folders.ps1"
+      "../core/src/folders/read-folders.ps1": "read-folders.ps1",
+      "binaries/agent/rw-lastfm-agent.exe": "rw-lastfm-agent.exe"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "nsis/hooks.nsh"
+      }
     }
   }
 }

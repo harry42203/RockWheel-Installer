@@ -1,0 +1,580 @@
+// RockWheel's window in ko: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("ko", {
+ "checkButton": "iPod 확인",
+ "checking": "확인 중…",
+ "fromFolder": "폴더에서 설치…",
+ "optionsLink": "옵션…",
+ "footChecks": "열 때 새 버전을 확인합니다",
+ "about": "정보",
+ "download": "{mb}MB 다운로드",
+ "searching": "iPod을 찾는 중…",
+ "connectHead": "iPod을 연결하세요",
+ "connectText": {
+  "mac": "케이블로 연결하세요. 기본 펌웨어에서는 Finder에 나타나야 합니다. 나타나지 않으면 먼저 Finder에서 디스크로 사용을 켜세요.",
+  "windows": "케이블로 연결하세요. 기본 펌웨어에서는 파일 탐색기에 나타나야 합니다. 나타나지 않으면 먼저 iTunes에서 이 iPod의 ‘디스크 사용 활성화’를 켜세요."
+ },
+ "moreHead": "iPod이 두 대 이상 연결되어 있습니다",
+ "moreText": "{n, plural, other {iPod #대가 연결되어 있습니다. 설치할 iPod만 연결해 두세요.}}",
+ "macHead": {
+  "mac": "이 iPod은 Mac용으로 포맷되어 있습니다",
+  "windows": "이 iPod은 Windows용으로 포맷되어 있지 않습니다"
+ },
+ "macText": {
+  "mac": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 포맷을 바꾸려면 iPod을 지워야 합니다. 먼저 동기화하세요. 나머지는 README에서 설명합니다.",
+  "windows": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 이 PC의 iTunes에서 iPod을 복원하세요. 그러면 FAT32로 포맷되고 지워집니다. 먼저 동기화한 다음 RockWheel을 설치하세요."
+ },
+ "macLink": "포맷을 바꾸는 방법",
+ "noVolumeHead": "iPod의 음악 볼륨이 없습니다",
+ "noVolumeText": {
+  "mac": "Mac이 iPod을 인식했지만 음악 볼륨을 마운트하지 않았습니다. 잠시 기다리거나, 분리했다가 다시 연결하세요.",
+  "windows": "Windows가 iPod을 인식했지만 드라이브 문자를 지정하지 않았습니다. Mac용으로 포맷되어 있을 수 있습니다. ‘iPod 확인’으로 알 수 있습니다."
+ },
+ "cantReadText": {
+  "mac": "RockWheel에 iPod을 읽을 권한이 없습니다. 시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더 › 이동식 볼륨에서 허용하세요.",
+  "windows": "RockWheel이 iPod의 드라이브를 읽지 못했습니다."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} 사용 가능}}",
+ "gb": "{n}GB",
+ "noDevice": "iPod 없음",
+ "onYourIpod": "내 iPod",
+ "latest": "최신",
+ "available": "사용 가능",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "기본 펌웨어만",
+ "kindDev": "개발 빌드",
+ "kindUnfinished": "업데이트 미완료",
+ "kindOther": "다른 플레이어용 펌웨어({target})",
+ "noRockWheel": "없음",
+ "versionUnknown": "알 수 없음",
+ "latestUnknown": "—",
+ "latestOffline": "확인할 수 없음",
+ "latestChecking": "확인 중…",
+ "offers": {
+  "install": "RockWheel {to}을(를) 설치할 수 있습니다. 음악은 iPod에 그대로 남고, 기본 펌웨어도 남습니다.",
+  "rockbox": "Rockbox입니다. 설정은 .rockbox-old라는 폴더에 보관됩니다.",
+  "update": "{from} → {to} 업데이트를 사용할 수 있습니다. 설정, 보관함, 재생 횟수는 그대로 유지됩니다.",
+  "up_to_date": "최신 상태입니다. {version}이(가) 최신 릴리스입니다.",
+  "newer": "{version}은(는) 최신 릴리스 {latest}보다 새로운 버전입니다.",
+  "development_build": "개발 빌드입니다. 이 빌드에는 릴리스가 따로 제안되지 않습니다.",
+  "unknown_version": "RockWheel이지만 버전을 읽을 수 없습니다.",
+  "no_release": "",
+  "not_supported": "이 iPod은 지원되지 않습니다. RockWheel은 iPod Video(5세대, 5.5세대)에서만 실행됩니다.",
+  "finish": "{to}(으)로의 업데이트가 완료되지 않았습니다. 완료될 때까지 iPod은 이전 버전으로 시작합니다."
+ },
+ "go": {
+  "install": "RockWheel {to} 설치",
+  "update": "{to}(으)로 업데이트",
+  "reinstall": "{version} 다시 설치",
+  "finish": "{to}(으)로의 업데이트 완료"
+ },
+ "passwordNote": {
+  "mac": "iPod의 디스크를 읽기 위해 macOS가 암호를 묻습니다. ‘iPod 확인’은 아무것도 쓰지 않습니다.",
+  "windows": "iPod의 디스크를 읽기 위해 Windows가 권한을 묻습니다. ‘iPod 확인’은 아무것도 쓰지 않습니다."
+ },
+ "goNote": {
+  "mac": "iPod의 디스크를 확인하기 위해 macOS가 암호를 한 번 묻습니다.",
+  "windows": "iPod의 디스크를 확인하기 위해 Windows가 권한을 한 번 묻습니다."
+ },
+ "cancelledNote": "취소되었습니다. 아무것도 변경되지 않았습니다.",
+ "resultHead": "확인 결과",
+ "resultRaw": "전체 보고서",
+ "cancelled": "확인이 취소되었습니다. 아무것도 읽지 않았습니다.",
+ "failed": "확인하지 못했습니다: {error}",
+ "rows": {
+  "model": "모델",
+  "format": "포맷",
+  "bootloader": "부트로더",
+  "partition": "펌웨어 파티션",
+  "sector": "섹터 크기",
+  "osos": "기본 펌웨어 이미지",
+  "next": "다음 이미지",
+  "gap": "부트로더 뒤의 공간",
+  "maxBoot": "그 자리에 들어가는 최대 부트로더",
+  "method": "읽은 방법",
+  "patcherError": "ipodpatcher",
+  "directError": "직접 읽기",
+  "refused": "거부됨"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "다른 iPod(모델 {number})",
+ "formatWin": "Windows(FAT32), ‘winpod’",
+ "formatMac": "Mac(HFS+), ‘macpod’",
+ "bootloaderYes": "{name, select, none {설치됨, {n, plural, other {#바이트}}} other {설치됨, {n, plural, other {#바이트}}({name})}}",
+ "bootloaderNo": "설치되지 않음",
+ "bootloaderUnknown": "알 수 없음: 디스크를 읽지 못했습니다",
+ "bytes": "{n, plural, other {#바이트}}",
+ "osos": "{offset}에서 시작, 길이 {length}, 부트로더는 +{entry}",
+ "methods": {
+  "authopen": "macOS의 authopen",
+  "direct": "직접 읽기",
+  "helper": "도우미"
+ },
+ "run": {
+  "headUpdate": "{version}(으)로 업데이트하는 중",
+  "headFinish": "{version}(으)로의 업데이트를 완료하는 중",
+  "headFolder": "폴더에서 설치하는 중",
+  "sub": "iPod을 연결해 두세요.",
+  "files": {
+   "now": "{version} 다운로드 중",
+   "nowFolder": "파일 확인 중",
+   "done": "다운로드 및 확인 완료",
+   "doneFolder": "파일 확인 완료"
+  },
+  "ipod": {
+   "now": "iPod 확인 중",
+   "nowNote": {
+    "mac": "macOS가 암호를 묻습니다",
+    "windows": "Windows가 권한을 묻습니다"
+   },
+   "done": "iPod 확인 완료",
+   "doneNote": "iPod Video, 업데이트 준비 완료",
+   "doneNoteFirst": "iPod Video, RockWheel 준비 완료"
+  },
+  "prepare": {
+   "now": "RockWheel을 시작하도록 iPod 준비 중",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows가 다시 권한을 묻습니다"
+   },
+   "done": "RockWheel을 시작할 준비가 된 iPod",
+   "doneNote": "iPod 자체 펌웨어도 남습니다"
+  },
+  "copy": "RockWheel {version} 복사 중",
+  "check": "복사본 확인 중",
+  "eject": {
+   "mac": "추출 중",
+   "windows": "안전하게 제거하는 중"
+  },
+  "filesOf": "{total, plural, other {파일 #개 중 {done}개}}",
+  "mbOf": "{total}MB 중 {done}MB",
+  "stop": "중단",
+  "stopping": "이 파일 다음에 중단합니다…"
+ },
+ "done": {
+  "head": "RockWheel {version}이(가) iPod에 설치되었습니다",
+  "ejected": {
+   "mac": "iPod이 추출되었습니다.",
+   "windows": "iPod을 안전하게 제거했습니다."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPod을 추출하지 못했습니다. 분리하기 전에 Finder에서 추출하세요.} other {iPod을 추출하지 못했습니다. {by}에서 사용 중입니다. 분리하기 전에 Finder에서 추출하세요.}}",
+   "windows": "{by, select, none {iPod을 안전하게 제거하지 못했습니다. 분리하기 전에 파일 탐색기에서 제거하세요.} other {iPod을 안전하게 제거하지 못했습니다. {by}에서 사용 중입니다. 분리하기 전에 파일 탐색기에서 제거하세요.}}"
+  },
+  "notEjected": {
+   "mac": "분리하기 전에 Finder에서 iPod을 추출하세요.",
+   "windows": "분리하기 전에 파일 탐색기에서 iPod을 안전하게 제거하세요."
+  },
+  "next": "iPod을 분리하세요. 자동으로 {version}(으)로 다시 시작됩니다.",
+  "firstSteps": {
+   "mac": [
+    "iPod을 분리하세요. 자동으로 다시 시작되지 않으면 다시 시작될 때까지 Menu와 가운데 버튼을 길게 누르세요.",
+    "다시 연결하세요. Finder에 iPod으로 나타납니다. 거기서 음악을 동기화하세요. Finder에서 복원을 선택하지 마세요. iPod이 지워지고 RockWheel이 제거됩니다.",
+    "분리하세요. 진행 막대가 움직이는 동안 보관함을 불러옵니다."
+   ],
+   "windows": [
+    "iPod을 분리하세요. 자동으로 다시 시작되지 않으면 다시 시작될 때까지 Menu와 가운데 버튼을 길게 누르세요.",
+    "다시 연결하세요. iTunes에 iPod으로 나타납니다. 거기서 음악을 동기화하세요. iTunes에서 복원을 선택하지 마세요. iPod이 지워지고 RockWheel이 제거됩니다.",
+    "분리하세요. 진행 막대가 움직이는 동안 보관함을 불러옵니다."
+   ]
+  },
+  "firstNote": "대신 기본 펌웨어를 시작하려면(예: 동영상) 시작하는 동안 Hold 스위치를 켜세요.",
+  "rewritten": "{n, plural, other {파일 #개를 두 번 썼습니다. 첫 번째 복사본을 다시 읽었을 때 같지 않았습니다.}}",
+  "gamesMissing": "이 파일에는 추가 게임이 없어서 게임은 그대로 두었습니다.",
+  "button": "완료"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod에 여유 공간이 {short_mb}MB 더 필요합니다",
+   "text": {
+    "mac": "공간을 확보한 다음(Finder에서 앨범 몇 개를 제거) 다시 시도하세요. iPod에서 변경된 것은 없습니다.",
+    "windows": "공간을 확보한 다음(iTunes에서 앨범 몇 개를 제거) 다시 시도하세요. iPod에서 변경된 것은 없습니다."
+   }
+  },
+  "download": {
+   "head": "RockWheel을 다운로드하지 못했습니다",
+   "text": "인터넷 연결을 확인하고 계속을 누르세요."
+  },
+  "damaged": {
+   "head": "다운로드한 파일이 손상되었습니다",
+   "text": "체크섬이 일치하지 않아 아무것도 복사하지 않았습니다. 나중에 다시 시도하세요."
+  },
+  "unknown_bootloader": {
+   "head": "부트로더가 예상한 것과 다릅니다",
+   "text": "이 릴리스의 부트로더는 이 앱이 아는 것이 아닙니다. 아무것도 복사하지 않았습니다."
+  },
+  "missing": {
+   "head": "그 폴더에 rockbox.zip이 없습니다",
+   "text": "RockWheel 릴리스 폴더나 rockbox.zip이 들어 있는 빌드 폴더를 선택하세요."
+  },
+  "archive": {
+   "head": "파일을 읽을 수 없습니다",
+   "text": "rockbox.zip이 손상되었거나 iPod Video용 RockWheel이 아닙니다. 아무것도 복사하지 않았습니다."
+  },
+  "files": {
+   "head": "파일을 읽을 수 없습니다",
+   "text": "문제를 알리려면 보고서를 복사하세요."
+  },
+  "no_ipod": {
+   "head": "iPod이 연결되어 있지 않습니다",
+   "text": "연결하고 계속을 누르세요."
+  },
+  "no_volume": {
+   "head": "iPod의 음악 볼륨이 없습니다",
+   "text": "잠시 기다리거나 iPod을 분리했다가 다시 연결한 다음 계속을 누르세요."
+  },
+  "more_than_one": {
+   "head": "iPod이 두 대 이상 연결되어 있습니다",
+   "text": "설치할 iPod만 연결해 두세요."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "이 iPod은 Mac용으로 포맷되어 있습니다",
+    "windows": "이 iPod은 Windows용으로 포맷되어 있지 않습니다"
+   },
+   "text": {
+    "mac": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 포맷을 바꾸면 iPod이 지워집니다. 방법은 README에 있습니다. 아무것도 변경되지 않았습니다.",
+    "windows": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 이 PC의 iTunes에서 iPod을 복원하세요. 그러면 FAT32로 포맷되고 지워집니다. 아무것도 변경되지 않았습니다."
+   }
+  },
+  "other_model": {
+   "head": "이 iPod에는 다른 플레이어용 펌웨어가 있습니다",
+   "text": "RockWheel은 iPod Video(5세대, 5.5세대)에서만 실행됩니다."
+  },
+  "not_video": {
+   "head": "iPod Video가 아닙니다",
+   "text": "RockWheel은 iPod Video(5세대, 5.5세대)에서만 실행됩니다. 아무것도 변경되지 않았습니다."
+  },
+  "unreadable": {
+   "head": "iPod을 읽을 수 없습니다",
+   "text": "다시 연결하고 계속을 누르세요."
+  },
+  "not_allowed": {
+   "head": "암호가 받아들여지지 않았습니다",
+   "text": "iPod의 디스크를 읽고 준비하려면 관리자 암호가 필요합니다. 아무것도 변경되지 않았습니다."
+  },
+  "no_bootloader_file": {
+   "head": "이 파일로는 새 iPod을 준비할 수 없습니다",
+   "text": "처음 설치하려면 릴리스의 bootloader-ipodvideo.ipod이 필요합니다. 릴리스 폴더를 선택하거나 최신 릴리스를 설치하세요. 아무것도 변경되지 않았습니다."
+  },
+  "no_room_bootloader": {
+   "head": "iPod 펌웨어에 RockWheel 시작 부분을 넣을 공간이 없습니다",
+   "text": "펌웨어 파티션의 배치가 특이합니다. 문제를 알리려면 보고서를 복사하세요. 아무것도 변경되지 않았습니다."
+  },
+  "prepare_refused": {
+   "head": "iPod을 준비할 수 없습니다",
+   "text": "펌웨어 배치가 예상과 다릅니다. 문제를 알리려면 보고서를 복사하세요. 아무것도 변경되지 않았습니다."
+  },
+  "backup": {
+   "head": "RockWheel이 백업을 보관하지 못했습니다",
+   "text": "변경하는 내용의 사본을 먼저 이 컴퓨터에 보관하는데, 그러지 못했습니다. 아무것도 변경되지 않았습니다."
+  },
+  "unmount": {
+   "head": "iPod을 사용 중입니다",
+   "text": "{by, select, none {iPod에서 열려 있는 윈도우를 모두 닫고 계속을 누르세요. 아무것도 변경되지 않았습니다.} other {{by}에서 iPod을 사용 중입니다. 종료하고 계속을 누르세요. 아무것도 변경되지 않았습니다.}}"
+  },
+  "rolled_back": {
+   "head": "iPod을 준비하지 못했습니다",
+   "text": "쓴 내용을 다시 읽었을 때 같지 않아서 RockWheel이 iPod을 원래대로 되돌렸습니다. 다시 연결하고 계속을 눌러 다시 시도하세요."
+  },
+  "restore_failed": {
+   "head": "iPod이 절반만 준비된 상태로 남았습니다",
+   "text": {
+    "mac": "RockWheel이 변경한 내용을 이 컴퓨터에 보관했습니다. iPod을 다시 연결하고 계속을 누르세요. 먼저 변경을 마치거나 되돌립니다. 그동안 iPod이 시작되지 않아도 디스크 모드는 작동합니다. 다시 시작되는 동안 가운데 버튼과 Play를 길게 누르세요.",
+    "windows": "iPod을 다시 연결하고 계속을 누르세요. RockWheel이 처음부터 다시 준비합니다. 그동안 iPod이 시작되지 않아도 디스크 모드는 작동합니다. 다시 시작되는 동안 가운데 버튼과 Play를 길게 누르세요."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel이 백업을 보관하지 못했습니다",
+   "text": "iPod의 백업을 앱 폴더로 복사하지 못해서 보고서에 적힌 위치에 그대로 두었습니다. 문제를 알리려면 보고서를 복사하세요."
+  },
+  "fda_refused": {
+   "head": "macOS가 여전히 iPod의 디스크를 거부합니다",
+   "text": "전체 디스크 접근 권한이 켜져 있지만 macOS가 여전히 RockWheel이 iPod의 디스크에 접근하도록 허용하지 않았습니다. 문제를 알리려면 보고서를 복사하세요. 아무것도 변경되지 않았습니다."
+  },
+  "prepare_failed": {
+   "head": "iPod을 준비하지 못했습니다",
+   "text": "iPod에서 변경된 것은 없습니다. 이유는 세부사항에 있습니다. 계속을 눌러 다시 시도하고, 다시 일어나면 보고서를 복사하세요."
+  },
+  "check_unknown": {
+   "head": "iPod의 디스크를 읽지 못했습니다",
+   "text": "iPod을 다시 연결하고 계속을 누르세요. 아무것도 변경되지 않았습니다."
+  },
+  "check_failed": {
+   "head": "iPod을 확인하지 못했습니다",
+   "text": "iPod을 다시 연결하고 계속을 누르세요. 아무것도 변경되지 않았습니다."
+  },
+  "ipod_changed": {
+   "head": "iPod이 바뀌었습니다",
+   "text": "처음에 사용한 iPod만 연결하고 계속을 누르세요."
+  },
+  "write": {
+   "head": "복사가 중단되었습니다",
+   "text": "iPod을 다시 연결하고 계속을 누르세요. 업데이트가 여기서부터 이어집니다. 그때까지 iPod은 이전 버전으로 시작합니다."
+  },
+  "full": {
+   "head": "iPod이 가득 찼습니다",
+   "text": "공간을 확보하고 계속을 누르세요. 그때까지 iPod은 이전 버전으로 시작합니다."
+  },
+  "read": {
+   "head": "복사본을 다시 읽지 못했습니다",
+   "text": "iPod을 다시 연결하고 계속을 눌러 다시 확인하세요."
+  },
+  "remount": {
+   "head": "복사본을 확인하지 못했습니다",
+   "text": "{by, select, none {iPod에서 열려 있는 Finder 윈도우를 모두 닫고 계속을 누르세요.} other {{by}에서 iPod을 사용 중입니다. 종료하고 계속을 누르세요.}}"
+  },
+  "mismatch": {
+   "head": "복사본이 두 번 모두 일치하지 않았습니다",
+   "text": "파일을 다시 쓴 뒤에도 다르게 읽혔습니다. iPod의 디스크에 문제가 있을 수 있습니다. 문제를 알리려면 보고서를 복사한 다음 계속을 눌러 한 번 더 시도하세요."
+  },
+  "generic": {
+   "head": "문제가 발생했습니다",
+   "text": "문제를 알리려면 보고서를 복사하세요."
+  }
+ },
+ "stopped": {
+  "head": "중단됨",
+  "text": "업데이트가 완료되지 않았습니다. 완료될 때까지 iPod은 이전 버전으로 시작합니다. 다음에 앱에서 완료하도록 제안합니다.",
+  "textEarly": "iPod에서 변경된 것은 없습니다."
+ },
+ "copyReport": "보고서 복사",
+ "copied": "복사됨",
+ "continueButton": "계속",
+ "finishButton": "업데이트 완료",
+ "back": "뒤로",
+ "details": "세부사항",
+ "fda": {
+  "head": "RockWheel이 iPod의 디스크에 접근하도록 허용하세요",
+  "text": "암호를 입력해도 macOS가 RockWheel이 iPod의 디스크를 읽거나 준비하도록 허용하지 않았습니다. 전체 디스크 접근 권한이 한 번 필요합니다.",
+  "steps": [
+   "시스템 설정 › 개인정보 보호 및 보안 › 전체 디스크 접근 권한을 여세요.",
+   "RockWheel을 켜세요. 목록에 없으면 +로 추가하세요. 응용 프로그램 폴더에 있습니다.",
+   "macOS가 RockWheel을 종료하라고 하면 종료한 다음 다시 여세요.",
+   "다시 시도를 누르세요."
+  ],
+  "open": "시스템 설정 열기",
+  "again": "다시 시도",
+  "note": "RockWheel은 iPod의 디스크에만 이 권한을 사용합니다. 나중에 다시 끌 수 있습니다."
+ },
+ "options": {
+  "head": "옵션",
+  "done": "완료",
+  "games": {
+   "title": "추가 게임",
+   "text": "기타 › 게임에 있는 Rockbox 게임 8개, 업데이트할 때마다 최신으로 유지됩니다.",
+   "pendingOn": "설치하거나 업데이트할 때 추가 게임이 추가됩니다.",
+   "pendingOff": "설치하거나 업데이트할 때 추가 게임이 제거됩니다.",
+   "noIpod": "선택하려면 iPod을 연결하세요."
+  },
+  "folders": {
+   "title": "플레이리스트 폴더",
+   "text": {
+    "mac": "Finder는 플레이리스트 폴더를 이 iPod에 동기화하지 않습니다. 음악 앱에서 가져오면 다음 동기화 후에 나타납니다.",
+    "windows": "iTunes는 플레이리스트 폴더를 이 iPod에 동기화하지 않습니다. iTunes에서 가져오면 다음 동기화 후에 나타납니다."
+   },
+   "more": {
+    "mac": "폴더를 바꾸셨나요? 다시 가져오세요. 폴더 이름과 그 안의 플레이리스트만 iPod으로 가며, 이 Mac 밖으로 나가는 것은 없습니다.",
+    "windows": "폴더를 바꾸셨나요? 다시 가져오세요. 폴더 이름과 그 안의 플레이리스트만 iPod으로 가며, 이 PC 밖으로 나가는 것은 없습니다."
+   },
+   "hint": {
+    "mac": "macOS가 RockWheel이 음악 앱의 플레이리스트를 읽어도 되는지 한 번 묻습니다.",
+    "windows": "Apple 웹사이트의 iTunes가 필요합니다. Microsoft Store의 iTunes는 읽을 수 없습니다."
+   },
+   "go": {
+    "mac": "음악 앱에서 가져오기",
+    "windows": "iTunes에서 가져오기"
+   },
+   "reading": {
+    "mac": "음악 앱의 플레이리스트를 읽는 중…",
+    "windows": "iTunes의 플레이리스트를 읽는 중…"
+   },
+   "done": "{folders, plural, other {폴더 #개(플레이리스트 {playlists, plural, other {#개}})를 iPod으로 보냈습니다. 다음 동기화 후에 나타납니다.}}",
+   "none": {
+    "mac": "음악 앱에 플레이리스트 폴더가 없어서 아무것도 쓰지 않았습니다. iPod은 기존 폴더를 그대로 유지합니다. 음악 앱을 방금 열었다면 보관함을 불러올 때까지 기다린 다음 다시 시도하세요.",
+    "windows": "iTunes에 플레이리스트 폴더가 없어서 아무것도 쓰지 않았습니다. iPod은 기존 폴더를 그대로 유지합니다. iTunes를 방금 열었다면 보관함을 불러올 때까지 기다린 다음 다시 시도하세요."
+   },
+   "needsRockWheel": "먼저 RockWheel을 설치하세요. 폴더는 iPod의 RockWheel 폴더로 들어갑니다.",
+   "openAutomation": "시스템 설정 열기",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel에 음악 앱을 읽을 권한이 없습니다. 시스템 설정 › 개인정보 보호 및 보안 › 자동화에서 RockWheel 아래의 음악을 켜고 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+     "windows": "iTunes가 거부했습니다. 아무것도 쓰지 않았습니다."
+    },
+    "no_answer": {
+     "mac": "음악 앱이 응답하지 않았습니다. 음악 앱을 열고, 표시된 윈도우를 모두 닫은 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+     "windows": "iTunes가 응답하지 않았습니다. iTunes를 열고, 표시된 윈도우를 모두 닫은 다음 다시 시도하세요. 아무것도 쓰지 않았습니다."
+    },
+    "no_itunes": "iTunes에 연결할 수 없습니다. Apple 웹사이트에서 iTunes를 설치하고(Microsoft Store의 iTunes는 읽을 수 없습니다) 한 번 연 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+    "unreadable": {
+     "mac": "음악 앱의 응답을 읽을 수 없습니다. 아무것도 쓰지 않았습니다.",
+     "windows": "iTunes의 응답을 읽을 수 없습니다. 아무것도 쓰지 않았습니다."
+    },
+    "failed": {
+     "mac": "음악 앱의 플레이리스트를 읽지 못했습니다. 아무것도 쓰지 않았습니다.",
+     "windows": "iTunes의 플레이리스트를 읽지 못했습니다. 아무것도 쓰지 않았습니다."
+    },
+    "no_rockwheel": "먼저 RockWheel을 설치하세요. 폴더는 iPod의 RockWheel 폴더로 들어갑니다. 아무것도 쓰지 않았습니다.",
+    "no_ipod": "iPod을 연결한 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+    "more_than_one": "iPod이 두 대 이상 연결되어 있습니다. 한 대만 남기고 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+    "mac_formatted": "이 iPod에는 먼저 Windows 포맷(FAT32)이 필요합니다. 아무것도 쓰지 않았습니다.",
+    "no_volume": "iPod의 음악 볼륨이 없습니다. 잠시 기다린 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+    "ipod_changed": "플레이리스트를 읽는 동안 iPod이 바뀌었습니다. 다시 연결한 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+    "write": "폴더를 iPod에 쓰지 못했습니다. 다시 연결한 다음 다시 가져오세요.",
+    "generic": "문제가 발생했습니다. 아무것도 쓰지 않았습니다."
+   }
+  },
+  "covers": {
+   "title": "동기화된 앨범 표지 다시 만들기",
+   "text": "다음 동기화 때 컴퓨터가 모든 앨범 표지를 다시 만들며, 메인 메뉴용 선명한 표지도 만듭니다.",
+   "hint": "iPod에서: 설정 › 동기화된 앨범 표지 다시 만들기를 선택한 다음 동기화하세요."
+  },
+  "extcovers": {
+   "title": "동기화 없이 추가한 노래의 앨범 표지",
+   "text": {
+    "mac": "직접 iPod에 복사한 노래를 위한 것입니다. 이 Mac은 iPod보다 훨씬 빠르게 앨범 표지를 만들며, iPod이 스스로 보여 주지 못하는 PNG와 프로그레시브 JPEG로도 만듭니다.",
+    "windows": "직접 iPod에 복사한 노래를 위한 것입니다. 이 PC는 iPod보다 훨씬 빠르게 앨범 표지를 만들며, iPod이 스스로 보여 주지 못하는 PNG와 프로그레시브 JPEG로도 만듭니다."
+   },
+   "hint": "그림은 노래 자체나 노래 옆의 cover.jpg 또는 folder.jpg에서 가져옵니다.",
+   "go": "앨범 표지 만들기",
+   "stop": "중단",
+   "stopping": "중단하는 중…",
+   "reading": "iPod의 노래를 읽는 중…",
+   "readingCount": "iPod의 노래를 읽는 중… {done}/{total}",
+   "making": "앨범 표지를 만드는 중… {done}/{total}",
+   "writing": "앨범 표지를 iPod에 쓰는 중…",
+   "done": "{n, plural, other {앨범 표지 #개를 iPod으로 보냈습니다.}}",
+   "leftOut": "{n, plural, other {#개는 공간이 부족했습니다. iPod이 만들 수 있는 것은 직접 만듭니다.}}",
+   "clashing": "{n, plural, other {그림 #개는 iPod에 맡겼습니다. 다른 그림과 시작과 끝이 같아서 iPod이 헷갈리기 때문입니다.}}",
+   "undecodable": "{n, plural, other {그림 #개를 읽지 못했습니다.}}",
+   "eject": "꺼내면 iPod이 보관함을 업데이트한 뒤에 나타납니다.",
+   "noSongs": "이 iPod에는 동기화 없이 추가한 노래가 없습니다.",
+   "noPictures": "동기화 없이 추가한 노래 중 노래 안에도 옆에도 그림이 있는 것이 없습니다.",
+   "allKnown": "iPod에 동기화 없이 추가한 모든 노래의 앨범 표지가 이미 있습니다.",
+   "knownRest": "나머지는 iPod에 이미 있습니다.",
+   "unreadable": "이 노래들의 그림을 읽지 못했습니다. 아무것도 쓰지 않았습니다.",
+   "noRoom": "iPod에 앨범 표지를 넣을 공간이 없습니다. 공간을 확보한 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+   "stopped": "중단했습니다. 아무것도 쓰지 않았습니다.",
+   "needsRockWheel": "먼저 RockWheel을 설치하세요. 앨범 표지는 iPod의 RockWheel 폴더로 들어갑니다.",
+   "errors": {
+    "older": "먼저 RockWheel을 업데이트하세요. 이 iPod의 버전은 컴퓨터에서 앨범 표지를 받지 않습니다. 아무것도 쓰지 않았습니다.",
+    "read": "iPod의 노래를 읽지 못했습니다. 다시 연결한 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
+    "not_allowed": "macOS가 RockWheel의 iPod 읽기를 허용하지 않습니다: 시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더 › RockWheel › 이동식 볼륨에서 허용하세요. 아무것도 쓰지 않았습니다.",
+    "not_allowed_old": "macOS가 RockWheel의 iPod 읽기를 허용하지 않습니다: 시스템 환경설정 › 보안 및 개인 정보 보호 › 개인 정보 보호 › 파일 및 폴더 › RockWheel › 이동식 볼륨에서 허용하세요. 아무것도 쓰지 않았습니다.",
+    "write": "앨범 표지를 iPod에 쓰지 못했습니다. 다시 연결한 다음 다시 시도하세요."
+   }
+  },
+  "language": {
+   "title": "언어",
+   "automatic": "자동: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "내 재생 기록을 Last.fm으로 보내기",
+  "text": {
+   "mac": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 메뉴 막대의 아이콘이 이를 보여 줍니다.",
+   "windows": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 알림 영역의 아이콘이 이를 보여 줍니다."
+  },
+  "signingIn": "브라우저의 Last.fm 페이지에서 RockWheel을 허용한 다음 여기로 돌아오십시오.",
+  "openPage": "페이지 다시 열기",
+  "cancel": "취소",
+  "signInFailed": "로그인하지 못했습니다: {error}",
+  "failed": "보내지 못했습니다: {error}",
+  "loginFailed": "로그인 시 시작을 바꾸지 못했습니다: {error}",
+  "moveFirst": "먼저 RockWheel을 응용 프로그램 폴더로 옮기십시오: Last.fm 도우미는 로그인할 때 RockWheel이 있는 위치에서 시작됩니다.",
+  "move": "응용 프로그램으로 이동",
+  "moveFailed": "RockWheel을 옮기지 못했습니다: {error}",
+  "moveDenied": "macOS가 RockWheel이 응용 프로그램 폴더의 사본을 바꾸도록 허용하지 않았습니다. RockWheel을 직접 그곳으로 드래그하거나 시스템 설정 › 개인정보 보호 및 보안 › 앱 관리에서 허용한 다음 다시 시도하십시오.",
+  "moveNotYours": "응용 프로그램 폴더에 있는 RockWheel 사본은 다른 사용자나 macOS의 것이라 이 사본으로 바꿀 수 없습니다. RockWheel을 직접 그곳으로 드래그하세요. Finder가 암호를 물어봅니다.",
+  "logKept": "iPod의 기록을 비우지 못해 다음에 재생 기록을 다시 확인합니다. 두 번 보내지는 것은 없습니다.",
+  "signedIn": "{name}(으)로 로그인됨",
+  "signOut": "Last.fm에서 로그아웃",
+  "atLogin": "로그인 시 시작",
+  "notify": "보낼 때마다 알려 주기",
+  "stopped": "보내기가 멈췄습니다: 여기서 시작하거나 다시 로그인할 때까지 아무것도 보내지 않습니다.",
+  "start": "시작",
+  "signInAgain": "다시 로그인",
+  "waitingPlays": "{n, plural, other {재생 기록 #개가 다음 보내기를 기다립니다.}}",
+  "tooOld": "{n, plural, other {재생 기록 #개는 2주보다 오래되어 Last.fm이 받지 않습니다.}}",
+  "ahead": "{n, plural, other {재생 기록 #개의 날짜가 이 컴퓨터의 시계보다 하루 넘게 앞서 있습니다: iPod의 시계가 틀렸던 것 같습니다.}}",
+  "review": "보기…",
+  "aheadSheet": {
+   "head": "미래 날짜의 재생 기록",
+   "text": "이 컴퓨터의 시계는 {now}({zone})입니다. iPod이 이 재생 기록을 하루 넘게 나중 날짜로 기록했기 때문에 Last.fm이 받지 않습니다: iPod의 기록에서 기다리고 있습니다.",
+   "logged": "기록된 시각",
+   "song": "노래",
+   "setAside": "따로 두기",
+   "keep": "계속 기다리기",
+   "note": "따로 둔 기록은 보내지 않으며, 사본이 이 컴퓨터에 남습니다. 그런 다음 iPod의 시계를 맞추십시오.",
+   "needsIpod": "따로 두려면 iPod을 연결하십시오."
+  },
+  "agent": {
+   "waiting": "iPod을 기다리는 중",
+   "sending": "Last.fm으로 재생 기록을 보내는 중…",
+   "sent": "{n, plural, other {{when}에 #개 보냄}}",
+   "nothing": "{when}: 새로 보낼 것이 없음",
+   "allSent": "새 재생 기록 없음: 모두 이미 보냈습니다({when} 확인)",
+   "when": "{day, select, today {오늘 {time}} yesterday {어제 {time}} other {{date} {time}}}",
+   "notSignedIn": "RockWheel에서 Last.fm에 로그인하십시오",
+   "signInAgain": "Last.fm이 다시 로그인하라고 요청합니다",
+   "network": "Last.fm에 연결할 수 없음: 나중에 다시 시도",
+   "dailyLimit": "Last.fm 일일 한도에 도달함: 나머지는 내일",
+   "noApi": "이 빌드는 Last.fm으로 보낼 수 없음",
+   "failed": "보내지 못함: RockWheel 참고",
+   "sendNow": "지금 보내기",
+   "open": "RockWheel 열기…",
+   "atLogin": "로그인 시 시작",
+   "quit": "종료",
+   "notifySent": "{n, plural, other {Last.fm으로 재생 기록 #개를 보냈습니다}}",
+   "notifySignIn": "Last.fm이 다시 로그인하라고 요청합니다: RockWheel을 여십시오",
+   "notifyAllSent": "새 재생 기록 없음: 모두 이미 Last.fm으로 보냈습니다",
+   "busy": "RockWheel이 iPod을 사용 중입니다: 1분 후에 다시 시도하십시오",
+   "noIpod": "RockWheel이 있는 iPod이 연결되어 있지 않습니다",
+   "unreadable": "iPod의 기록을 읽지 못했습니다: 잠시 후 다시 시도하십시오",
+   "notAllowed": "macOS가 RockWheel Last.fm의 iPod 읽기를 허용하지 않습니다: 시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더 › RockWheel Last.fm › 이동식 볼륨에서 허용하세요",
+   "notAllowedOld": "macOS가 RockWheel Last.fm의 iPod 읽기를 허용하지 않습니다: 시스템 환경설정 › 보안 및 개인 정보 보호 › 개인 정보 보호 › 파일 및 폴더 › RockWheel Last.fm › 이동식 볼륨에서 허용하세요"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "앱 버전 {version}",
+  "line": "{version} · {system}",
+  "licence": "자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 버전 3 이상에 따라 공유하고 수정할 수 있습니다. 소스 코드는 GPL 버전 2 이상을 따르며, 앱은 Apache License 2.0을 따르는 Tauri의 윈도우 라이브러리로 빌드되므로 앱 전체는 버전 3 이상을 따릅니다.",
+  "network": "열 때 GitHub에 최신 RockWheel 릴리스를 한 번 묻고, 그 릴리스의 파일만 다운로드합니다. 사용자, 이 컴퓨터, iPod에 대한 정보는 전송되지 않습니다. ‘내 재생 기록을 Last.fm으로 보내기’가 켜져 있으면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다.",
+  "close": "닫기"
+ },
+ "system": {
+  "prompt_check": "RockWheel이 iPod이 어떤 펌웨어로 시작하는지 보기 위해 iPod의 디스크를 읽으려고 합니다.",
+  "prompt_install": "RockWheel이 iPod의 디스크를 확인하고 RockWheel을 시작하도록 준비하려고 합니다.",
+  "prompt_prepare": "RockWheel이 RockWheel을 시작하도록 iPod의 디스크를 준비하려고 합니다.",
+  "prompt_admin_read": "RockWheel이 iPod의 디스크를 직접 읽으려고 합니다.",
+  "prompt_admin_prepare": "RockWheel이 RockWheel을 시작하도록 iPod의 디스크를 준비하려고 합니다.",
+  "picker_title": "RockWheel 릴리스 폴더나 rockbox.zip이 있는 빌드 폴더를 선택하세요",
+  "plist_apple_events": "RockWheel이 iPod에 표시하기 위해 음악 앱에서 플레이리스트 폴더를 읽습니다.",
+  "plist_removable_volumes": "RockWheel이 iPod에 있는 펌웨어 버전을 읽습니다.",
+  "menu_about": "RockWheel에 관하여",
+  "menu_services": "서비스",
+  "menu_hide": "RockWheel 가리기",
+  "menu_hide_others": "기타 가리기",
+  "menu_show_all": "모두 보기",
+  "menu_quit": "RockWheel 종료",
+  "menu_file": "파일",
+  "menu_close_window": "윈도우 닫기",
+  "menu_edit": "편집",
+  "menu_undo": "실행 취소",
+  "menu_redo": "실행 복귀",
+  "menu_cut": "오려두기",
+  "menu_copy": "복사하기",
+  "menu_paste": "붙여넣기",
+  "menu_select_all": "전체 선택",
+  "menu_view": "보기",
+  "menu_fullscreen": "전체 화면 시작",
+  "menu_window": "윈도우",
+  "menu_minimize": "최소화",
+  "menu_zoom": "확대/축소",
+  "menu_help": "도움말"
+ }
+});

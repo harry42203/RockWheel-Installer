@@ -1,0 +1,580 @@
+// RockWheel's window in cs: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("cs", {
+ "checkButton": "Zkontrolovat iPod",
+ "checking": "Kontrola…",
+ "fromFolder": "Instalovat ze složky…",
+ "optionsLink": "Volby…",
+ "footChecks": "Při otevření hledá nové verze",
+ "about": "O aplikaci",
+ "download": "Stahování {mb} MB",
+ "searching": "Hledání iPodu…",
+ "connectHead": "Připojte iPod",
+ "connectText": {
+  "mac": "Připojte ho kabelem. S původním firmwarem by se měl objevit ve Finderu; pokud ne, zapněte nejdřív ve Finderu jeho použití jako disku.",
+  "windows": "Připojte ho kabelem. S původním firmwarem by se měl objevit v Průzkumníku souborů; pokud ne, zapněte nejdřív v iTunes volbu „Povolit použití jako disk“."
+ },
+ "moreHead": "Je připojeno více iPodů",
+ "moreText": "{n, plural, one {Je připojen # iPod. Nechte připojený jen ten, na který instalujete.} few {Jsou připojeny # iPody. Nechte připojený jen ten, na který instalujete.} many {Je připojeno # iPodu. Nechte připojený jen ten, na který instalujete.} other {Je připojeno # iPodů. Nechte připojený jen ten, na který instalujete.}}",
+ "macHead": {
+  "mac": "Tento iPod je formátovaný pro Mac",
+  "windows": "Tento iPod není formátovaný pro Windows"
+ },
+ "macText": {
+  "mac": "RockWheel potřebuje formát Windows (FAT32). Změna formátu iPod vymaže: nejdřív ho synchronizujte, zbytek vysvětluje README.",
+  "windows": "RockWheel potřebuje formát Windows (FAT32). Obnovte iPod v iTunes na tomto PC: tím dostane FAT32 a vymaže se. Nejdřív ho synchronizujte, pak nainstalujte RockWheel."
+ },
+ "macLink": "Jak změnit formát",
+ "noVolumeHead": "Hudební svazek iPodu chybí",
+ "noVolumeText": {
+  "mac": "Mac iPod vidí, ale jeho hudební svazek nepřipojil. Chvíli počkejte, nebo ho odpojte a znovu připojte.",
+  "windows": "Windows iPod vidí, ale nepřidělily mu písmeno jednotky. Možná je formátovaný pro Mac: „Zkontrolovat iPod“ to zjistí."
+ },
+ "cantReadText": {
+  "mac": "RockWheel nemá povolení číst iPod. Povolte to v Nastavení systému › Soukromí a zabezpečení › Soubory a složky › Vyměnitelné svazky.",
+  "windows": "RockWheel nemohl přečíst jednotku iPodu."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · volno {free}}}",
+ "gb": "{n} GB",
+ "noDevice": "Žádný iPod",
+ "onYourIpod": "Na vašem iPodu",
+ "latest": "Nejnovější",
+ "available": "K dispozici",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Jen původní firmware",
+ "kindDev": "Vývojová verze",
+ "kindUnfinished": "Nedokončená aktualizace",
+ "kindOther": "Firmware pro jiný přehrávač ({target})",
+ "noRockWheel": "Žádný",
+ "versionUnknown": "Neznámá",
+ "latestUnknown": "—",
+ "latestOffline": "Nepodařilo se zjistit",
+ "latestChecking": "Kontrola…",
+ "offers": {
+  "install": "RockWheel {to} lze nainstalovat. Vaše hudba na iPodu zůstane, původní firmware také.",
+  "rockbox": "Rockbox. Jeho nastavení by se uchovalo ve složce .rockbox-old.",
+  "update": "Je k dispozici aktualizace {from} → {to}. Vaše nastavení, knihovna i počty přehrání zůstanou, jak jsou.",
+  "up_to_date": "Aktuální: {version} je nejnovější verze.",
+  "newer": "{version} je novější než nejnovější vydaná verze, {latest}.",
+  "development_build": "Vývojová verze: sama o sobě nedostává nabídku žádné verze.",
+  "unknown_version": "RockWheel, ale jeho verzi nelze přečíst.",
+  "no_release": "",
+  "not_supported": "Tento iPod není podporovaný: RockWheel běží jen na iPodu Video (5. a 5,5. generace).",
+  "finish": "Aktualizace na {to} nebyla dokončena. Do té doby iPod spouští předchozí verzi."
+ },
+ "go": {
+  "install": "Instalovat RockWheel {to}",
+  "update": "Aktualizovat na {to}",
+  "reinstall": "Přeinstalovat {version}",
+  "finish": "Dokončit aktualizaci na {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS se zeptá na vaše heslo, aby mohl číst disk iPodu. „Zkontrolovat iPod“ nic nezapisuje.",
+  "windows": "Windows se zeptají na povolení, aby mohly číst disk iPodu. „Zkontrolovat iPod“ nic nezapisuje."
+ },
+ "goNote": {
+  "mac": "macOS se jednou zeptá na vaše heslo, aby mohl zkontrolovat disk iPodu.",
+  "windows": "Windows se jednou zeptají na povolení, aby mohly zkontrolovat disk iPodu."
+ },
+ "cancelledNote": "Zrušeno. Nic se nezměnilo.",
+ "resultHead": "Výsledky kontroly",
+ "resultRaw": "Úplná zpráva",
+ "cancelled": "Kontrola byla zrušena. Nic se nečetlo.",
+ "failed": "Kontrola selhala: {error}",
+ "rows": {
+  "model": "Model",
+  "format": "Formát",
+  "bootloader": "Zavaděč",
+  "partition": "Oddíl firmwaru",
+  "sector": "Velikost sektoru",
+  "osos": "Hlavní obraz firmwaru",
+  "next": "Další obraz",
+  "gap": "Místo za zavaděčem",
+  "maxBoot": "Největší zavaděč na místě",
+  "method": "Čteno přes",
+  "patcherError": "ipodpatcher",
+  "directError": "Přímé čtení",
+  "refused": "Odmítnuto"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Jiný iPod (model {number})",
+ "formatWin": "Windows (FAT32), „winpod“",
+ "formatMac": "Mac (HFS+), „macpod“",
+ "bootloaderYes": "{name, select, none {Nainstalován, {n, plural, one {# bajt} few {# bajty} many {# bajtu} other {# bajtů}}} other {Nainstalován, {n, plural, one {# bajt} few {# bajty} many {# bajtu} other {# bajtů}} ({name})}}",
+ "bootloaderNo": "Nenainstalován",
+ "bootloaderUnknown": "Neznámo: disk se nepodařilo přečíst",
+ "bytes": "{n, plural, one {# bajt} few {# bajty} many {# bajtu} other {# bajtů}}",
+ "osos": "na {offset}, délka {length}, zavaděč na +{entry}",
+ "methods": {
+  "authopen": "authopen systému macOS",
+  "direct": "přímé čtení",
+  "helper": "pomocný program"
+ },
+ "run": {
+  "headUpdate": "Aktualizace na {version}",
+  "headFinish": "Dokončování aktualizace na {version}",
+  "headFolder": "Instalace ze složky",
+  "sub": "Nechte iPod připojený.",
+  "files": {
+   "now": "Stahování {version}",
+   "nowFolder": "Kontrola souborů",
+   "done": "Staženo a zkontrolováno",
+   "doneFolder": "Soubory zkontrolovány"
+  },
+  "ipod": {
+   "now": "Kontrola iPodu",
+   "nowNote": {
+    "mac": "macOS se ptá na vaše heslo",
+    "windows": "Windows se ptají na povolení"
+   },
+   "done": "iPod zkontrolován",
+   "doneNote": "iPod Video, připravený na aktualizaci",
+   "doneNoteFirst": "iPod Video, připravený na RockWheel"
+  },
+  "prepare": {
+   "now": "Příprava iPodu ke spuštění RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows se znovu ptají na povolení"
+   },
+   "done": "iPod připraven ke spuštění RockWheel",
+   "doneNote": "Vlastní firmware iPodu také zůstane"
+  },
+  "copy": "Kopírování RockWheel {version}",
+  "check": "Kontrola kopie",
+  "eject": {
+   "mac": "Vysunování",
+   "windows": "Bezpečné odebírání"
+  },
+  "filesOf": "{total, plural, one {{done} z # souboru} few {{done} z # souborů} many {{done} z # souboru} other {{done} z # souborů}}",
+  "mbOf": "{done} z {total} MB",
+  "stop": "Zastavit",
+  "stopping": "Zastaví se po tomto souboru…"
+ },
+ "done": {
+  "head": "RockWheel {version} je na vašem iPodu",
+  "ejected": {
+   "mac": "iPod je vysunutý.",
+   "windows": "iPod je bezpečně odebraný."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPod se nepodařilo vysunout. Před odpojením ho vysuňte ve Finderu.} other {iPod se nepodařilo vysunout: používá ho {by}. Před odpojením ho vysuňte ve Finderu.}}",
+   "windows": "{by, select, none {iPod se nepodařilo bezpečně odebrat. Před odpojením ho odeberte v Průzkumníku souborů.} other {iPod se nepodařilo bezpečně odebrat: používá ho {by}. Před odpojením ho odeberte v Průzkumníku souborů.}}"
+  },
+  "notEjected": {
+   "mac": "Před odpojením iPod vysuňte ve Finderu.",
+   "windows": "Před odpojením iPod bezpečně odeberte v Průzkumníku souborů."
+  },
+  "next": "Odpojte iPod. Sám se restartuje do verze {version}.",
+  "firstSteps": {
+   "mac": [
+    "Odpojte iPod. Pokud se sám nerestartuje, podržte Menu a prostřední tlačítko, dokud se nerestartuje.",
+    "Znovu ho připojte. Ve Finderu se objeví jako iPod: synchronizujte odtud svou hudbu. Ve Finderu nevolte Obnovit: to iPod vymaže a odstraní RockWheel.",
+    "Odpojte ho. Knihovna se načte, zatímco běží ukazatel průběhu."
+   ],
+   "windows": [
+    "Odpojte iPod. Pokud se sám nerestartuje, podržte Menu a prostřední tlačítko, dokud se nerestartuje.",
+    "Znovu ho připojte. V iTunes se objeví jako iPod: synchronizujte odtud svou hudbu. V iTunes nevolte Obnovit: to iPod vymaže a odstraní RockWheel.",
+    "Odpojte ho. Knihovna se načte, zatímco běží ukazatel průběhu."
+   ]
+  },
+  "firstNote": "Chcete-li místo toho spustit původní firmware, třeba kvůli videu, zapněte při startu přepínač Hold.",
+  "rewritten": "{n, plural, one {# soubor byl zapsán dvakrát: první kopie se nepřečetla stejně.} few {# soubory byly zapsány dvakrát: první kopie se nepřečetla stejně.} many {# souboru bylo zapsáno dvakrát: první kopie se nepřečetla stejně.} other {# souborů bylo zapsáno dvakrát: první kopie se nepřečetla stejně.}}",
+  "gamesMissing": "Tyto soubory nemají hry navíc, takže hry zůstaly, jak byly.",
+  "button": "Hotovo"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod potřebuje o {short_mb} MB volného místa víc",
+   "text": {
+    "mac": "Uvolněte trochu místa (odeberte několik alb ve Finderu) a zkuste to znovu. Na iPodu se nic nezměnilo.",
+    "windows": "Uvolněte trochu místa (odeberte několik alb v iTunes) a zkuste to znovu. Na iPodu se nic nezměnilo."
+   }
+  },
+  "download": {
+   "head": "RockWheel se nepodařilo stáhnout",
+   "text": "Zkontrolujte připojení k internetu a stiskněte Pokračovat."
+  },
+  "damaged": {
+   "head": "Stažený soubor je poškozený",
+   "text": "Jeho kontrolní součty nesouhlasí, takže se nic nezkopírovalo. Zkuste to později."
+  },
+  "unknown_bootloader": {
+   "head": "Zavaděč není ten očekávaný",
+   "text": "Zavaděč této verze není žádný z těch, které aplikace zná. Nic se nezkopírovalo."
+  },
+  "missing": {
+   "head": "rockbox.zip v té složce není",
+   "text": "Vyberte složku verze RockWheel, nebo složku sestavení, ve které je rockbox.zip."
+  },
+  "archive": {
+   "head": "Soubory nelze přečíst",
+   "text": "rockbox.zip je poškozený nebo to není RockWheel pro iPod Video. Nic se nezkopírovalo."
+  },
+  "files": {
+   "head": "Soubory nelze přečíst",
+   "text": "Zkopírujte zprávu do hlášení problému."
+  },
+  "no_ipod": {
+   "head": "iPod není připojený",
+   "text": "Připojte ho a stiskněte Pokračovat."
+  },
+  "no_volume": {
+   "head": "Hudební svazek iPodu chybí",
+   "text": "Chvíli počkejte, nebo iPod odpojte a znovu připojte, a pak stiskněte Pokračovat."
+  },
+  "more_than_one": {
+   "head": "Je připojeno více iPodů",
+   "text": "Nechte připojený jen ten, na který instalujete."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Tento iPod je formátovaný pro Mac",
+    "windows": "Tento iPod není formátovaný pro Windows"
+   },
+   "text": {
+    "mac": "RockWheel potřebuje formát Windows (FAT32). Jeho změna iPod vymaže: README vysvětluje jak. Nic se nezměnilo.",
+    "windows": "RockWheel potřebuje formát Windows (FAT32). Obnovte iPod v iTunes na tomto PC: tím dostane FAT32 a vymaže se. Nic se nezměnilo."
+   }
+  },
+  "other_model": {
+   "head": "Tento iPod má firmware pro jiný přehrávač",
+   "text": "RockWheel běží jen na iPodu Video (5. a 5,5. generace)."
+  },
+  "not_video": {
+   "head": "Toto není iPod Video",
+   "text": "RockWheel běží jen na iPodu Video (5. a 5,5. generace). Nic se nezměnilo."
+  },
+  "unreadable": {
+   "head": "iPod nelze přečíst",
+   "text": "Znovu ho připojte a stiskněte Pokračovat."
+  },
+  "not_allowed": {
+   "head": "Heslo nebylo přijato",
+   "text": "Ke čtení a přípravě disku iPodu je potřeba heslo administrátora. Nic se nezměnilo."
+  },
+  "no_bootloader_file": {
+   "head": "Tyto soubory nemohou připravit nový iPod",
+   "text": "První instalace potřebuje soubor bootloader-ipodvideo.ipod z verze. Vyberte složku verze, nebo nainstalujte nejnovější verzi. Nic se nezměnilo."
+  },
+  "no_room_bootloader": {
+   "head": "Firmware iPodu nemá místo pro start RockWheel",
+   "text": "Jeho oddíl firmwaru je uspořádaný neobvykle. Zkopírujte zprávu do hlášení problému. Nic se nezměnilo."
+  },
+  "prepare_refused": {
+   "head": "iPod nelze připravit",
+   "text": "Jeho firmware není uspořádaný podle očekávání. Zkopírujte zprávu do hlášení problému. Nic se nezměnilo."
+  },
+  "backup": {
+   "head": "RockWheel nemohl uložit zálohu",
+   "text": "Nejdřív na tomto počítači uloží kopii toho, co mění, a to se nepodařilo. Nic se nezměnilo."
+  },
+  "unmount": {
+   "head": "iPod se používá",
+   "text": "{by, select, none {Zavřete všechna okna na iPodu a stiskněte Pokračovat. Nic se nezměnilo.} other {iPod používá {by}. Ukončete ho a stiskněte Pokračovat. Nic se nezměnilo.}}"
+  },
+  "rolled_back": {
+   "head": "iPod se nepodařilo připravit",
+   "text": "Zapsaná data se nepřečetla stejně, takže RockWheel vrátil iPod do původního stavu. Znovu ho připojte a stiskněte Pokračovat pro další pokus."
+  },
+  "restore_failed": {
+   "head": "iPod zůstal napůl připravený",
+   "text": {
+    "mac": "RockWheel na tomto počítači uložil, co změnil. Znovu připojte iPod a stiskněte Pokračovat: nejdřív změnu dokončí nebo vrátí. Pokud iPod mezitím nenastartuje, jeho režim disku stále funguje: při restartu podržte prostřední tlačítko a Play.",
+    "windows": "Znovu připojte iPod a stiskněte Pokračovat: RockWheel ho připraví znovu od začátku. Pokud iPod mezitím nenastartuje, jeho režim disku stále funguje: při restartu podržte prostřední tlačítko a Play."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel nemohl uložit svou zálohu",
+   "text": "Zálohu iPodu se nepodařilo zkopírovat do vlastní složky aplikace, takže zůstala tam, kde uvádí zpráva. Zkopírujte zprávu do hlášení problému."
+  },
+  "fda_refused": {
+   "head": "macOS stále odmítá disk iPodu",
+   "text": "Přístup k celému disku je zapnutý, a macOS přesto RockWheel k disku iPodu nepustil. Zkopírujte zprávu do hlášení problému. Nic se nezměnilo."
+  },
+  "prepare_failed": {
+   "head": "iPod se nepodařilo připravit",
+   "text": "Na iPodu se nic nezměnilo. Podrobnosti uvádějí proč; stiskněte Pokračovat pro další pokus, a pokud se to stane znovu, zkopírujte zprávu."
+  },
+  "check_unknown": {
+   "head": "Disk iPodu se nepodařilo přečíst",
+   "text": "Znovu připojte iPod a stiskněte Pokračovat. Nic se nezměnilo."
+  },
+  "check_failed": {
+   "head": "iPod se nepodařilo zkontrolovat",
+   "text": "Znovu připojte iPod a stiskněte Pokračovat. Nic se nezměnilo."
+  },
+  "ipod_changed": {
+   "head": "iPod se změnil",
+   "text": "Připojte jen iPod, se kterým jste začali, a stiskněte Pokračovat."
+  },
+  "write": {
+   "head": "Kopírování se zastavilo",
+   "text": "Znovu připojte iPod a stiskněte Pokračovat: aktualizace odtud pokračuje. Do té doby iPod spouští předchozí verzi."
+  },
+  "full": {
+   "head": "iPod je plný",
+   "text": "Uvolněte trochu místa a stiskněte Pokračovat. Do té doby iPod spouští předchozí verzi."
+  },
+  "read": {
+   "head": "Kopii se nepodařilo znovu přečíst",
+   "text": "Znovu připojte iPod a stiskněte Pokračovat pro další kontrolu."
+  },
+  "remount": {
+   "head": "Kopii se nepodařilo zkontrolovat",
+   "text": "{by, select, none {Zavřete všechna okna Finderu na iPodu a stiskněte Pokračovat.} other {iPod používá {by}. Ukončete ho a stiskněte Pokračovat.}}"
+  },
+  "mismatch": {
+   "head": "Kopie dvakrát nesouhlasila",
+   "text": "Soubor se po novém zápisu přečetl jinak. iPod možná má problém s diskem: zkopírujte zprávu do hlášení problému a pak stiskněte Pokračovat pro ještě jeden pokus."
+  },
+  "generic": {
+   "head": "Něco se pokazilo",
+   "text": "Zkopírujte zprávu do hlášení problému."
+  }
+ },
+ "stopped": {
+  "head": "Zastaveno",
+  "text": "Aktualizace není dokončená. Do té doby iPod spouští předchozí verzi. Aplikace ji příště nabídne dokončit.",
+  "textEarly": "Na iPodu se nic nezměnilo."
+ },
+ "copyReport": "Kopírovat zprávu",
+ "copied": "Zkopírováno",
+ "continueButton": "Pokračovat",
+ "finishButton": "Dokončit aktualizaci",
+ "back": "Zpět",
+ "details": "Podrobnosti",
+ "fda": {
+  "head": "Povolte RockWheel přístup k disku iPodu",
+  "text": "macOS RockWheel nedovolil číst ani připravit disk iPodu, ani s vaším heslem. Jednou potřebuje přístup k celému disku:",
+  "steps": [
+   "Otevřete Nastavení systému › Soukromí a zabezpečení › Přístup k celému disku.",
+   "Zapněte RockWheel. Pokud v seznamu není, přidejte ho tlačítkem +: je ve složce Aplikace.",
+   "Pokud macOS požádá o ukončení RockWheel, povolte to a znovu ho otevřete.",
+   "Stiskněte Zkusit znovu."
+  ],
+  "open": "Otevřít Soukromí a zabezpečení",
+  "again": "Zkusit znovu",
+  "note": "RockWheel ho používá jen pro disk iPodu. Přístup pak můžete zase vypnout."
+ },
+ "options": {
+  "head": "Volby",
+  "done": "Hotovo",
+  "games": {
+   "title": "Hry navíc",
+   "text": "Osm her z Rockboxu v Doplňky › Hry, aktualizovaných s každou aktualizací.",
+   "pendingOn": "Hry navíc se přidají při instalaci nebo aktualizaci.",
+   "pendingOff": "Hry navíc se odeberou při instalaci nebo aktualizaci.",
+   "noIpod": "Pro volbu připojte iPod."
+  },
+  "folders": {
+   "title": "Složky playlistů",
+   "text": {
+    "mac": "Finder do tohoto iPodu nesynchronizuje složky playlistů. Přeneste je z Hudby a objeví se po příští synchronizaci.",
+    "windows": "iTunes do tohoto iPodu nesynchronizuje složky playlistů. Přeneste je z iTunes a objeví se po příští synchronizaci."
+   },
+   "more": {
+    "mac": "Změnili jste složky? Přeneste je znovu. Na iPod jdou jen názvy složek a to, které playlisty v nich jsou, a nic neopouští tento Mac.",
+    "windows": "Změnili jste složky? Přeneste je znovu. Na iPod jdou jen názvy složek a to, které playlisty v nich jsou, a nic neopouští tento PC."
+   },
+   "hint": {
+    "mac": "macOS se jednou zeptá, zda smí RockWheel číst vaše playlisty v Hudbě.",
+    "windows": "Je potřeba iTunes z webu Apple: verzi z Microsoft Storu nelze číst."
+   },
+   "go": {
+    "mac": "Přenést z Hudby",
+    "windows": "Přenést z iTunes"
+   },
+   "reading": {
+    "mac": "Čtení vašich playlistů v Hudbě…",
+    "windows": "Čtení vašich playlistů v iTunes…"
+   },
+   "done": "{folders, plural, one {Na iPod se přenesla # složka s {playlists, plural, one {# playlistem} few {# playlisty} many {# playlistu} other {# playlisty}}. Objeví se po příští synchronizaci.} few {Na iPod se přenesly # složky s {playlists, plural, one {# playlistem} few {# playlisty} many {# playlistu} other {# playlisty}}. Objeví se po příští synchronizaci.} many {Na iPod se přeneslo # složky s {playlists, plural, one {# playlistem} few {# playlisty} many {# playlistu} other {# playlisty}}. Objeví se po příští synchronizaci.} other {Na iPod se přeneslo # složek s {playlists, plural, one {# playlistem} few {# playlisty} many {# playlistu} other {# playlisty}}. Objeví se po příští synchronizaci.}}",
+   "none": {
+    "mac": "Hudba nemá žádné složky playlistů, takže se nic nezapsalo: iPod si nechá složky, které má. Pokud se Hudba právě otevřela, počkejte, až se načte knihovna, a zkuste to znovu.",
+    "windows": "iTunes nemá žádné složky playlistů, takže se nic nezapsalo: iPod si nechá složky, které má. Pokud se iTunes právě otevřel, počkejte, až se načte knihovna, a zkuste to znovu."
+   },
+   "needsRockWheel": "Nejdřív nainstalujte RockWheel: složky jdou do jeho vlastní složky na iPodu.",
+   "openAutomation": "Otevřít Soukromí a zabezpečení",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel nemá povolení číst Hudbu. V Nastavení systému › Soukromí a zabezpečení › Automatizace zapněte Hudbu pod RockWheel a zkuste to znovu. Nic se nezapsalo.",
+     "windows": "iTunes odmítl. Nic se nezapsalo."
+    },
+    "no_answer": {
+     "mac": "Hudba neodpověděla. Otevřete Hudbu, zavřete okna, která zobrazuje, a zkuste to znovu. Nic se nezapsalo.",
+     "windows": "iTunes neodpověděl. Otevřete iTunes, zavřete okna, která zobrazuje, a zkuste to znovu. Nic se nezapsalo."
+    },
+    "no_itunes": "iTunes se nepodařilo zastihnout. Nainstalujte iTunes z webu Apple (verzi z Microsoft Storu nelze číst), jednou ho otevřete a zkuste to znovu. Nic se nezapsalo.",
+    "unreadable": {
+     "mac": "Odpověď Hudby nelze přečíst. Nic se nezapsalo.",
+     "windows": "Odpověď iTunes nelze přečíst. Nic se nezapsalo."
+    },
+    "failed": {
+     "mac": "Čtení playlistů v Hudbě selhalo. Nic se nezapsalo.",
+     "windows": "Čtení playlistů v iTunes selhalo. Nic se nezapsalo."
+    },
+    "no_rockwheel": "Nejdřív nainstalujte RockWheel: složky jdou do jeho vlastní složky na iPodu. Nic se nezapsalo.",
+    "no_ipod": "Připojte iPod a zkuste to znovu. Nic se nezapsalo.",
+    "more_than_one": "Je připojeno více iPodů. Nechte jen jeden a zkuste to znovu. Nic se nezapsalo.",
+    "mac_formatted": "Tento iPod nejdřív potřebuje formát Windows (FAT32). Nic se nezapsalo.",
+    "no_volume": "Hudební svazek iPodu chybí. Chvíli počkejte a zkuste to znovu. Nic se nezapsalo.",
+    "ipod_changed": "iPod se během čtení playlistů změnil. Znovu ho připojte a zkuste to znovu. Nic se nezapsalo.",
+    "write": "Složky se nepodařilo zapsat na iPod. Znovu ho připojte a přeneste je znovu.",
+    "generic": "Něco se pokazilo. Nic se nezapsalo."
+   }
+  },
+  "covers": {
+   "title": "Obnovit synchronizované obaly",
+   "text": "Při příští synchronizaci počítač vytvoří všechny obaly znovu, s ostrými pro hlavní menu.",
+   "hint": "Na iPodu: Nastavení › Obnovit synchronizované obaly, pak synchronizujte."
+  },
+  "extcovers": {
+   "title": "Obaly pro skladby přidané bez synchronizace",
+   "text": {
+    "mac": "Pro skladby, které jste na iPod nakopírovali sami. Tento Mac jim udělá obaly mnohem rychleji než iPod, i z PNG a progresivních JPEG, které iPod sám nezobrazí.",
+    "windows": "Pro skladby, které jste na iPod nakopírovali sami. Tento PC jim udělá obaly mnohem rychleji než iPod, i z PNG a progresivních JPEG, které iPod sám nezobrazí."
+   },
+   "hint": "Obrázky se berou ze samotných skladeb nebo z cover.jpg či folder.jpg vedle nich.",
+   "go": "Udělat obaly",
+   "stop": "Zastavit",
+   "stopping": "Zastavuje se…",
+   "reading": "Čtou se skladby na iPodu…",
+   "readingCount": "Čtou se skladby na iPodu… {done} z {total}",
+   "making": "Dělají se obaly… {done} z {total}",
+   "writing": "Obaly se zapisují na iPod…",
+   "done": "{n, plural, one {# obal šel na iPod.} few {# obaly šly na iPod.} many {# obalu šlo na iPod.} other {# obalů šlo na iPod.}}",
+   "leftOut": "{n, plural, one {# se nevešel: iPod ho udělá sám, pokud to dokáže.} few {# se nevešly: iPod sám udělá ty, které dokáže.} many {# se nevešlo: iPod sám udělá ty, které dokáže.} other {# se nevešlo: iPod sám udělá ty, které dokáže.}}",
+   "clashing": "{n, plural, one {# obrázek zůstal na iPodu: začíná a končí jako jiný a iPod by je spletl.} few {# obrázky zůstaly na iPodu: každý začíná a končí jako jiný a iPod by je spletl.} many {# obrázku zůstalo na iPodu: každý začíná a končí jako jiný a iPod by je spletl.} other {# obrázků zůstalo na iPodu: každý začíná a končí jako jiný a iPod by je spletl.}}",
+   "undecodable": "{n, plural, one {# obrázek se nepodařilo přečíst.} few {# obrázky se nepodařilo přečíst.} many {# obrázku se nepodařilo přečíst.} other {# obrázků se nepodařilo přečíst.}}",
+   "eject": "Vysuňte ho a objeví se, až iPod aktualizuje knihovnu.",
+   "noSongs": "Na tomto iPodu nejsou žádné skladby přidané bez synchronizace.",
+   "noPictures": "Žádná ze skladeb přidaných bez synchronizace nemá obrázek, ve skladbě ani vedle ní.",
+   "allKnown": "iPod už má obaly všech skladeb přidaných bez synchronizace.",
+   "knownRest": "Ostatní už iPod má.",
+   "unreadable": "Obrázky těchto skladeb se nepodařilo přečíst. Nic se nezapsalo.",
+   "noRoom": "Na iPodu není na obaly místo. Uvolněte místo a zkuste to znovu. Nic se nezapsalo.",
+   "stopped": "Zastaveno. Nic se nezapsalo.",
+   "needsRockWheel": "Nejdřív nainstalujte RockWheel: obaly jdou do jeho vlastní složky na iPodu.",
+   "errors": {
+    "older": "Nejdřív aktualizujte RockWheel: verze na tomto iPodu nepřijímá obaly z počítače. Nic se nezapsalo.",
+    "read": "Skladby na iPodu se nepodařilo přečíst. Znovu ho připojte a zkuste to znovu. Nic se nezapsalo.",
+    "not_allowed": "macOS nedovolí RockWheel číst iPod: povolte to v Nastavení systému › Soukromí a zabezpečení › Soubory a složky › RockWheel › Vyměnitelné svazky. Nic se nezapsalo.",
+    "not_allowed_old": "macOS nedovolí RockWheel číst iPod: povolte to v Předvolby systému › Zabezpečení a soukromí › Soukromí › Soubory a složky › RockWheel › Vyměnitelné svazky. Nic se nezapsalo.",
+    "write": "Obaly se nepodařilo zapsat na iPod. Znovu ho připojte a zkuste to znovu."
+   }
+  },
+  "language": {
+   "title": "Jazyk",
+   "automatic": "Automaticky: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Posílat moje přehrávání na Last.fm",
+  "text": {
+   "mac": "Když připojíte iPod s RockWheel, skladby, které přehrál, odejdou do vašeho účtu Last.fm. Dokud je to zapnuté, ukazuje to ikona na řádku nabídek.",
+   "windows": "Když připojíte iPod s RockWheel, skladby, které přehrál, odejdou do vašeho účtu Last.fm. Dokud je to zapnuté, ukazuje to ikona v oznamovací oblasti."
+  },
+  "signingIn": "Povolte RockWheel na stránce Last.fm v prohlížeči a pak se sem vraťte.",
+  "openPage": "Otevřít stránku znovu",
+  "cancel": "Zrušit",
+  "signInFailed": "Přihlášení se nezdařilo: {error}",
+  "failed": "Odeslání se nezdařilo: {error}",
+  "loginFailed": "Spouštění při přihlášení se nepodařilo změnit: {error}",
+  "moveFirst": "Nejdřív přesuňte RockWheel do složky Aplikace: pomocník Last.fm se při přihlášení spouští odtud, kde je RockWheel.",
+  "move": "Přesunout do Aplikací",
+  "moveFailed": "RockWheel se nepodařilo přesunout: {error}",
+  "moveDenied": "macOS nedovolil RockWheel změnit kopii ve složce Aplikace. Přetáhněte tam RockWheel sami, nebo ho povolte v Nastavení systému › Soukromí a zabezpečení › Správa aplikací a zkuste to znovu.",
+  "moveNotYours": "Kopie RockWheel ve složce Aplikace patří jinému uživateli nebo systému macOS, takže ji tato nemůže nahradit. Přetáhněte tam RockWheel sami: Finder se zeptá na heslo.",
+  "logKept": "Záznam iPodu se nepodařilo vyprázdnit, proto se jeho přehrávání příště zkontrolují znovu; nic neodejde dvakrát.",
+  "signedIn": "Přihlášeno jako {name}",
+  "signOut": "Odhlásit se z Last.fm",
+  "atLogin": "Spustit při přihlášení",
+  "notify": "Dát vědět po každém odeslání",
+  "stopped": "Odesílání je zastavené: nic se neodešle, dokud ho tady nespustíte nebo se znovu nepřihlásíte.",
+  "start": "Spustit",
+  "signInAgain": "Přihlásit znovu",
+  "waitingPlays": "{n, plural, one {# přehrání čeká na další odeslání.} few {# přehrání čekají na další odeslání.} many {# přehrání čeká na další odeslání.} other {# přehrání čeká na další odeslání.}}",
+  "tooOld": "{n, plural, one {# přehrání bylo starší než dva týdny, a to Last.fm nepřijímá.} few {# přehrání byla starší než dva týdny, a to Last.fm nepřijímá.} many {# přehrání bylo starší než dva týdny, a to Last.fm nepřijímá.} other {# přehrání bylo starších než dva týdny, a to Last.fm nepřijímá.}}",
+  "ahead": "{n, plural, one {# přehrání má datum o víc než den napřed oproti hodinám tohoto počítače: hodiny iPodu nejspíš šly špatně.} few {# přehrání mají datum o víc než den napřed oproti hodinám tohoto počítače: hodiny iPodu nejspíš šly špatně.} many {# přehrání má datum o víc než den napřed oproti hodinám tohoto počítače: hodiny iPodu nejspíš šly špatně.} other {# přehrání má datum o víc než den napřed oproti hodinám tohoto počítače: hodiny iPodu nejspíš šly špatně.}}",
+  "review": "Zobrazit…",
+  "aheadSheet": {
+   "head": "Přehrávání s datem v budoucnosti",
+   "text": "Hodiny tohoto počítače ukazují {now} ({zone}). iPod zaznamenal tato přehrávání o víc než den později, takže by je Last.fm nepřijal: čekají v záznamu iPodu.",
+   "logged": "Zaznamenáno",
+   "song": "Skladba",
+   "setAside": "Odložit stranou",
+   "keep": "Nechat čekat",
+   "note": "Odložená se neodesílají a jejich kopie zůstane v tomto počítači. Potom nastavte hodiny iPodu.",
+   "needsIpod": "Připojte iPod, abyste je mohli odložit."
+  },
+  "agent": {
+   "waiting": "Čeká se na iPod",
+   "sending": "Odesílá se přehrávání na Last.fm…",
+   "sent": "{n, plural, one {Odesláno # přehrání, {when}} few {Odeslána # přehrání, {when}} many {Odesláno # přehrání, {when}} other {Odesláno # přehrání, {when}}}",
+   "nothing": "Nic nového k odeslání, {when}",
+   "allSent": "Žádná nová přehrání: vše už je odesláno (zkontrolováno {when})",
+   "when": "{day, select, today {dnes v {time}} yesterday {včera v {time}} other {{date} v {time}}}",
+   "notSignedIn": "Přihlaste se k Last.fm v RockWheel",
+   "signInAgain": "Last.fm žádá nové přihlášení",
+   "network": "Last.fm není k dosažení: zkusí se to později",
+   "dailyLimit": "Denní limit Last.fm je vyčerpán: zbytek půjde zítra",
+   "noApi": "Tato verze nemůže posílat na Last.fm",
+   "failed": "Odeslání se nezdařilo: viz RockWheel",
+   "sendNow": "Odeslat teď",
+   "open": "Otevřít RockWheel…",
+   "atLogin": "Spustit při přihlášení",
+   "quit": "Ukončit",
+   "notifySent": "{n, plural, one {Na Last.fm odesláno # přehrání} few {Na Last.fm odeslána # přehrání} many {Na Last.fm odesláno # přehrání} other {Na Last.fm odesláno # přehrání}}",
+   "notifySignIn": "Last.fm žádá nové přihlášení: otevřete RockWheel",
+   "notifyAllSent": "Žádná nová přehrání: vše už je na Last.fm odesláno",
+   "busy": "RockWheel právě pracuje s iPodem: zkuste to za minutu znovu",
+   "noIpod": "Není připojen žádný iPod s RockWheel",
+   "unreadable": "Záznam iPodu se nepodařilo přečíst: zkuste to za chvíli znovu",
+   "notAllowed": "macOS nedovolí RockWheel Last.fm číst iPod: povolte to v Nastavení systému › Soukromí a zabezpečení › Soubory a složky › RockWheel Last.fm › Vyměnitelné svazky",
+   "notAllowedOld": "macOS nedovolí RockWheel Last.fm číst iPod: povolte to v Předvolby systému › Zabezpečení a soukromí › Soukromí › Soubory a složky › RockWheel Last.fm › Vyměnitelné svazky"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Verze aplikace {version}",
+  "line": "{version} · {system}",
+  "licence": "Svobodný software: můžete ho šířit a měnit podle GNU General Public License, verze 3 nebo novější. Jeho zdrojový kód je pod GPL verze 2 nebo novější; aplikace je sestavena s okenní knihovnou Tauri, která je pod licencí Apache 2.0, takže aplikace jako celek je pod verzí 3 nebo novější.",
+  "network": "Při otevření se jednou zeptá GitHubu na nejnovější verzi RockWheel a stahuje jen soubory této verze. Nic o vás, tomto počítači ani vašem iPodu se neodesílá. Se zapnutým „Posílat moje přehrávání na Last.fm“ odcházejí skladby přehrané na vašem iPodu do vašeho účtu Last.fm.",
+  "close": "Zavřít"
+ },
+ "system": {
+  "prompt_check": "RockWheel chce číst disk vašeho iPodu, aby zjistil, jaký firmware spouští.",
+  "prompt_install": "RockWheel chce zkontrolovat disk vašeho iPodu a připravit ho ke spuštění RockWheel.",
+  "prompt_prepare": "RockWheel chce připravit disk vašeho iPodu ke spuštění RockWheel.",
+  "prompt_admin_read": "RockWheel chce přímo číst disk vašeho iPodu.",
+  "prompt_admin_prepare": "RockWheel chce připravit disk vašeho iPodu ke spuštění RockWheel.",
+  "picker_title": "Vyberte složku verze RockWheel, nebo složku sestavení s rockbox.zip",
+  "plist_apple_events": "RockWheel čte vaše složky playlistů z Hudby, aby je ukázal na vašem iPodu.",
+  "plist_removable_volumes": "RockWheel čte, jaká verze jeho firmwaru je na vašem iPodu.",
+  "menu_about": "O aplikaci RockWheel",
+  "menu_services": "Služby",
+  "menu_hide": "Skrýt RockWheel",
+  "menu_hide_others": "Skrýt ostatní",
+  "menu_show_all": "Zobrazit vše",
+  "menu_quit": "Ukončit RockWheel",
+  "menu_file": "Soubor",
+  "menu_close_window": "Zavřít okno",
+  "menu_edit": "Úpravy",
+  "menu_undo": "Odvolat",
+  "menu_redo": "Opakovat",
+  "menu_cut": "Vyjmout",
+  "menu_copy": "Kopírovat",
+  "menu_paste": "Vložit",
+  "menu_select_all": "Vybrat vše",
+  "menu_view": "Zobrazení",
+  "menu_fullscreen": "Přejít na celou obrazovku",
+  "menu_window": "Okno",
+  "menu_minimize": "Minimalizovat",
+  "menu_zoom": "Zvětšit/zmenšit",
+  "menu_help": "Nápověda"
+ }
+});

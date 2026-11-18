@@ -107,12 +107,12 @@ fn applescript_string(s: &str) -> String {
     format!("\"{}\"", s.replace('\\', r"\\").replace('"', "\\\""))
 }
 
-/// The password dialog's words, per action
+/// The password dialog's words, per action, in the window's language
 #[cfg(target_os = "macos")]
-fn prompt(args: &[&str]) -> &'static str {
+fn prompt(args: &[&str]) -> String {
     match args.first() {
-        Some(&"add-bootloader") => "RockWheel wants to prepare your iPod's disk to start RockWheel.",
-        _ => "RockWheel wants to read your iPod's disk directly.",
+        Some(&"add-bootloader") => crate::texts::text("prompt_admin_prepare", "RockWheel wants to prepare your iPod’s disk to start RockWheel."),
+        _ => crate::texts::text("prompt_admin_read", "RockWheel wants to read your iPod’s disk directly."),
     }
 }
 
@@ -167,7 +167,7 @@ pub fn run_elevated(helper: &Path, dir: &Path, args: &[&str], _hwnd: isize) -> O
     let script = format!(
         "do shell script {} with prompt {} with administrator privileges",
         applescript_string(&cmd),
-        applescript_string(prompt(args))
+        applescript_string(&prompt(args))
     );
     let out = match std::process::Command::new("/usr/bin/osascript").arg("-e").arg(&script).output() {
         Ok(o) => o,

@@ -1,0 +1,580 @@
+// RockWheel's window in hu: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("hu", {
+ "checkButton": "iPod ellenőrzése",
+ "checking": "Ellenőrzés…",
+ "fromFolder": "Telepítés mappából…",
+ "optionsLink": "Beállítások…",
+ "footChecks": "Megnyitáskor új verziókat keres",
+ "about": "Névjegy",
+ "download": "{mb} MB letöltés",
+ "searching": "Az iPod keresése…",
+ "connectHead": "Csatlakoztassa az iPodot",
+ "connectText": {
+  "mac": "Csatlakoztassa a kábelével. Az eredeti firmware-rel meg kell jelennie a Finderben; ha nem jelenik meg, előbb engedélyezze a Finderben a lemezként való használatát.",
+  "windows": "Csatlakoztassa a kábelével. Az eredeti firmware-rel meg kell jelennie a Fájlkezelőben; ha nem jelenik meg, előbb kapcsolja be hozzá az iTunesban a „Lemezhasználat engedélyezése” lehetőséget."
+ },
+ "moreHead": "Több iPod is csatlakoztatva van",
+ "moreText": "{n, plural, one {# iPod van csatlakoztatva. Csak azt hagyja csatlakoztatva, amelyre telepít.} other {# iPod van csatlakoztatva. Csak azt hagyja csatlakoztatva, amelyre telepít.}}",
+ "macHead": {
+  "mac": "Ez az iPod Machez van formázva",
+  "windows": "Ez az iPod nincs Windowshoz formázva"
+ },
+ "macText": {
+  "mac": "A RockWheelnek Windows-formátum (FAT32) kell. A formátum megváltoztatásához az iPodot törölni kell: előbb szinkronizálja, a többit a README elmagyarázza.",
+  "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Előbb szinkronizálja, majd telepítse a RockWheelt."
+ },
+ "macLink": "A formátum megváltoztatása",
+ "noVolumeHead": "Az iPod zenei kötete hiányzik",
+ "noVolumeText": {
+  "mac": "A Mac látja az iPodot, de nem csatolta a zenei kötetét. Várjon egy kicsit, vagy húzza ki és csatlakoztassa újra.",
+  "windows": "A Windows látja az iPodot, de nem adott neki meghajtóbetűjelet. Lehet, hogy Machez van formázva: az „iPod ellenőrzése” megmutatja."
+ },
+ "cantReadText": {
+  "mac": "A RockWheel nem kapott engedélyt az iPod olvasására. Engedélyezze itt: Rendszerbeállítások › Adatvédelem és biztonság › Fájlok és mappák › Cserélhető kötetek.",
+  "windows": "A RockWheel nem tudta olvasni az iPod meghajtóját."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} szabad}}",
+ "gb": "{n} GB",
+ "noDevice": "Nincs iPod",
+ "onYourIpod": "Az iPodján",
+ "latest": "Legújabb",
+ "available": "Elérhető",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Csak eredeti firmware",
+ "kindDev": "Fejlesztői verzió",
+ "kindUnfinished": "Befejezetlen frissítés",
+ "kindOther": "Más lejátszó firmware-je ({target})",
+ "noRockWheel": "Nincs",
+ "versionUnknown": "Ismeretlen",
+ "latestUnknown": "—",
+ "latestOffline": "Nem sikerült ellenőrizni",
+ "latestChecking": "Ellenőrzés…",
+ "offers": {
+  "install": "A RockWheel {to} telepíthető. A zenéje az iPodon marad, és az eredeti firmware is.",
+  "rockbox": "Rockbox. A beállításai egy .rockbox-old nevű mappába kerülnének.",
+  "update": "Elérhető frissítés: {from} → {to}. A beállításai, a könyvtára és a lejátszásszámai változatlanok maradnak.",
+  "up_to_date": "Naprakész: a {version} a legújabb kiadás.",
+  "newer": "A {version} újabb a legújabb kiadásnál ({latest}).",
+  "development_build": "Fejlesztői verzió: magától nem kap ajánlatot egyetlen kiadásra sem.",
+  "unknown_version": "RockWheel, de a verziója nem olvasható.",
+  "no_release": "",
+  "not_supported": "Ez az iPod nem támogatott: a RockWheel csak az iPod Video készüléken fut (5. és 5,5. generáció).",
+  "finish": "A frissítés a(z) {to} verzióra nem fejeződött be. Addig az iPod az előző verzióját indítja."
+ },
+ "go": {
+  "install": "RockWheel {to} telepítése",
+  "update": "Frissítés erre: {to}",
+  "reinstall": "{version} újratelepítése",
+  "finish": "A(z) {to} frissítés befejezése"
+ },
+ "passwordNote": {
+  "mac": "A macOS kéri a jelszavát az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír.",
+  "windows": "A Windows engedélyt kér az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír."
+ },
+ "goNote": {
+  "mac": "A macOS egyszer kéri a jelszavát az iPod lemezének ellenőrzéséhez.",
+  "windows": "A Windows egyszer kér engedélyt az iPod lemezének ellenőrzéséhez."
+ },
+ "cancelledNote": "Megszakítva. Semmi sem változott.",
+ "resultHead": "Az ellenőrzés eredménye",
+ "resultRaw": "A teljes jelentés",
+ "cancelled": "Az ellenőrzés megszakadt. Semmit sem olvasott.",
+ "failed": "Az ellenőrzés sikertelen: {error}",
+ "rows": {
+  "model": "Modell",
+  "format": "Formátum",
+  "bootloader": "Rendszerbetöltő",
+  "partition": "Firmware-partíció",
+  "sector": "Szektorméret",
+  "osos": "Fő firmware-kép",
+  "next": "Következő kép",
+  "gap": "Hely a rendszerbetöltő után",
+  "maxBoot": "A helyén elférő legnagyobb rendszerbetöltő",
+  "method": "Olvasás módja",
+  "patcherError": "ipodpatcher",
+  "directError": "Közvetlen olvasás",
+  "refused": "Elutasítva"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Másik iPod ({number} modell)",
+ "formatWin": "Windows (FAT32), „winpod”",
+ "formatMac": "Mac (HFS+), „macpod”",
+ "bootloaderYes": "{name, select, none {Telepítve, {n, plural, one {# bájt} other {# bájt}}} other {Telepítve, {n, plural, one {# bájt} other {# bájt}} ({name})}}",
+ "bootloaderNo": "Nincs telepítve",
+ "bootloaderUnknown": "Ismeretlen: a lemezt nem lehetett olvasni",
+ "bytes": "{n, plural, one {# bájt} other {# bájt}}",
+ "osos": "helye {offset}, hossza {length}, rendszerbetöltő: +{entry}",
+ "methods": {
+  "authopen": "a macOS authopen eszköze",
+  "direct": "közvetlen olvasás",
+  "helper": "a segédprogram"
+ },
+ "run": {
+  "headUpdate": "Frissítés erre: {version}",
+  "headFinish": "A(z) {version} frissítés befejezése",
+  "headFolder": "Telepítés mappából",
+  "sub": "Hagyja csatlakoztatva az iPodot.",
+  "files": {
+   "now": "{version} letöltése",
+   "nowFolder": "A fájlok ellenőrzése",
+   "done": "Letöltve és ellenőrizve",
+   "doneFolder": "Fájlok ellenőrizve"
+  },
+  "ipod": {
+   "now": "Az iPod ellenőrzése",
+   "nowNote": {
+    "mac": "A macOS kéri a jelszavát",
+    "windows": "A Windows engedélyt kér"
+   },
+   "done": "iPod ellenőrizve",
+   "doneNote": "iPod Video, készen áll a frissítésre",
+   "doneNoteFirst": "iPod Video, készen áll a RockWheelre"
+  },
+  "prepare": {
+   "now": "Az iPod előkészítése a RockWheel indítására",
+   "nowNote": {
+    "mac": "",
+    "windows": "A Windows ismét engedélyt kér"
+   },
+   "done": "Az iPod készen áll a RockWheel indítására",
+   "doneNote": "Az iPod saját firmware-je is megmarad"
+  },
+  "copy": "RockWheel {version} másolása",
+  "check": "A másolat ellenőrzése",
+  "eject": {
+   "mac": "Kiadás",
+   "windows": "Biztonságos eltávolítás"
+  },
+  "filesOf": "{total, plural, one {{done} / # fájl} other {{done} / # fájl}}",
+  "mbOf": "{done} / {total} MB",
+  "stop": "Leállítás",
+  "stopping": "Leállás e fájl után…"
+ },
+ "done": {
+  "head": "A RockWheel {version} az iPodján van",
+  "ejected": {
+   "mac": "Az iPod kiadva.",
+   "windows": "Az iPod biztonságosan eltávolítva."
+  },
+  "busy": {
+   "mac": "{by, select, none {Az iPodot nem sikerült kiadni. Adja ki a Finderben, mielőtt kihúzza.} other {Az iPodot nem sikerült kiadni: a(z) {by} használja. Adja ki a Finderben, mielőtt kihúzza.}}",
+   "windows": "{by, select, none {Az iPodot nem sikerült biztonságosan eltávolítani. Távolítsa el a Fájlkezelőben, mielőtt kihúzza.} other {Az iPodot nem sikerült biztonságosan eltávolítani: a(z) {by} használja. Távolítsa el a Fájlkezelőben, mielőtt kihúzza.}}"
+  },
+  "notEjected": {
+   "mac": "Adja ki az iPodot a Finderben, mielőtt kihúzza.",
+   "windows": "Távolítsa el biztonságosan az iPodot a Fájlkezelőben, mielőtt kihúzza."
+  },
+  "next": "Húzza ki az iPodot. Magától újraindul a(z) {version} verzióval.",
+  "firstSteps": {
+   "mac": [
+    "Húzza ki az iPodot. Ha magától nem indul újra, tartsa lenyomva a Menu és a középső gombot, amíg újra nem indul.",
+    "Csatlakoztassa újra. A Finderben iPodként jelenik meg: onnan szinkronizálja a zenéjét. Ne válassza a Finderben a Visszaállítás lehetőséget: az törli az iPodot, és eltávolítja a RockWheelt.",
+    "Húzza ki. A könyvtár betöltődik, amíg a folyamatjelző halad."
+   ],
+   "windows": [
+    "Húzza ki az iPodot. Ha magától nem indul újra, tartsa lenyomva a Menu és a középső gombot, amíg újra nem indul.",
+    "Csatlakoztassa újra. Az iTunesban iPodként jelenik meg: onnan szinkronizálja a zenéjét. Ne válassza az iTunesban a Visszaállítás lehetőséget: az törli az iPodot, és eltávolítja a RockWheelt.",
+    "Húzza ki. A könyvtár betöltődik, amíg a folyamatjelző halad."
+   ]
+  },
+  "firstNote": "Ha inkább az eredeti firmware-t szeretné indítani, például videóhoz, kapcsolja be a Hold kapcsolót indításkor.",
+  "rewritten": "{n, plural, one {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.} other {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.}}",
+  "gamesMissing": "Ezekben a fájlokban nincsenek extra játékok, ezért a játékok változatlanok maradtak.",
+  "button": "Kész"
+ },
+ "errors": {
+  "no_room": {
+   "head": "Az iPodnak még {short_mb} MB szabad hely kell",
+   "text": {
+    "mac": "Szabadítson fel helyet (távolítson el néhány albumot a Finderben), és próbálja újra. Az iPodon semmi sem változott.",
+    "windows": "Szabadítson fel helyet (távolítson el néhány albumot az iTunesban), és próbálja újra. Az iPodon semmi sem változott."
+   }
+  },
+  "download": {
+   "head": "Nem sikerült letölteni a RockWheelt",
+   "text": "Ellenőrizze az internetkapcsolatot, és nyomja meg a Folytatás gombot."
+  },
+  "damaged": {
+   "head": "A letöltés sérült",
+   "text": "Az ellenőrzőösszegek nem egyeznek, ezért semmi sem lett átmásolva. Próbálja újra később."
+  },
+  "unknown_bootloader": {
+   "head": "A rendszerbetöltő nem a várt",
+   "text": "A kiadás rendszerbetöltője nem tartozik azok közé, amelyeket az app ismer. Semmi sem lett átmásolva."
+  },
+  "missing": {
+   "head": "A rockbox.zip nincs abban a mappában",
+   "text": "Válasszon egy RockWheel-kiadásmappát, vagy egy rockbox.zip fájlt tartalmazó buildmappát."
+  },
+  "archive": {
+   "head": "A fájlok nem olvashatók",
+   "text": "A rockbox.zip sérült, vagy nem az iPod Videóhoz készült RockWheel. Semmi sem lett átmásolva."
+  },
+  "files": {
+   "head": "A fájlok nem olvashatók",
+   "text": "Másolja ki a jelentést a hibabejelentéshez."
+  },
+  "no_ipod": {
+   "head": "Az iPod nincs csatlakoztatva",
+   "text": "Csatlakoztassa, és nyomja meg a Folytatás gombot."
+  },
+  "no_volume": {
+   "head": "Az iPod zenei kötete hiányzik",
+   "text": "Várjon egy kicsit, vagy húzza ki az iPodot és csatlakoztassa újra, majd nyomja meg a Folytatás gombot."
+  },
+  "more_than_one": {
+   "head": "Több iPod is csatlakoztatva van",
+   "text": "Csak azt hagyja csatlakoztatva, amelyre telepít."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Ez az iPod Machez van formázva",
+    "windows": "Ez az iPod nincs Windowshoz formázva"
+   },
+   "text": {
+    "mac": "A RockWheelnek Windows-formátum (FAT32) kell. A váltás törli az iPodot: a README elmagyarázza, hogyan. Semmi sem változott.",
+    "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Semmi sem változott."
+   }
+  },
+  "other_model": {
+   "head": "Ezen az iPodon más lejátszó firmware-je van",
+   "text": "A RockWheel csak az iPod Video készüléken fut (5. és 5,5. generáció)."
+  },
+  "not_video": {
+   "head": "Ez nem iPod Video",
+   "text": "A RockWheel csak az iPod Video készüléken fut (5. és 5,5. generáció). Semmi sem változott."
+  },
+  "unreadable": {
+   "head": "Az iPod nem olvasható",
+   "text": "Csatlakoztassa újra, és nyomja meg a Folytatás gombot."
+  },
+  "not_allowed": {
+   "head": "A jelszót nem fogadta el",
+   "text": "Az iPod lemezének olvasásához és előkészítéséhez rendszergazdai jelszó kell. Semmi sem változott."
+  },
+  "no_bootloader_file": {
+   "head": "Ezekkel a fájlokkal nem lehet új iPodot előkészíteni",
+   "text": "Az első telepítéshez a kiadás bootloader-ipodvideo.ipod fájlja kell. Válasszon kiadásmappát, vagy telepítse a legújabb kiadást. Semmi sem változott."
+  },
+  "no_room_bootloader": {
+   "head": "Az iPod firmware-jében nincs hely a RockWheel indításához",
+   "text": "A firmware-partíciója szokatlanul van felosztva. Másolja ki a jelentést a hibabejelentéshez. Semmi sem változott."
+  },
+  "prepare_refused": {
+   "head": "Az iPod nem készíthető elő",
+   "text": "A firmware-je nem a várt módon van felosztva. Másolja ki a jelentést a hibabejelentéshez. Semmi sem változott."
+  },
+  "backup": {
+   "head": "A RockWheel nem tudott biztonsági másolatot őrizni",
+   "text": "Előbb ezen a számítógépen másolatot őriz arról, amit módosít, de ez nem sikerült. Semmi sem változott."
+  },
+  "unmount": {
+   "head": "Az iPod használatban van",
+   "text": "{by, select, none {Zárja be az iPodon megnyitott ablakokat, és nyomja meg a Folytatás gombot. Semmi sem változott.} other {A(z) {by} használja az iPodot. Lépjen ki belőle, és nyomja meg a Folytatás gombot. Semmi sem változott.}}"
+  },
+  "rolled_back": {
+   "head": "Az iPodot nem sikerült előkészíteni",
+   "text": "A beírtak nem ugyanúgy olvasódtak vissza, ezért a RockWheel visszaállította az iPod korábbi állapotát. Csatlakoztassa újra, és nyomja meg a Folytatás gombot az újrapróbáláshoz."
+  },
+  "restore_failed": {
+   "head": "Az iPod félig előkészítve maradt",
+   "text": {
+    "mac": "A RockWheel megőrizte ezen a számítógépen, amit módosított. Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot: előbb befejezi vagy visszavonja a módosítást. Ha közben az iPod nem indul el, a lemezmódja továbbra is működik: tartsa lenyomva a középső gombot és a Play gombot újraindítás közben.",
+    "windows": "Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot: a RockWheel elölről újra előkészíti. Ha közben az iPod nem indul el, a lemezmódja továbbra is működik: tartsa lenyomva a középső gombot és a Play gombot újraindítás közben."
+   }
+  },
+  "backup_copy": {
+   "head": "A RockWheel nem tudta megőrizni a biztonsági másolatát",
+   "text": "Az iPod biztonsági másolatát nem sikerült az app saját mappájába másolni, ezért ott maradt, ahol a jelentés mondja. Másolja ki a jelentést a hibabejelentéshez."
+  },
+  "fda_refused": {
+   "head": "A macOS továbbra is elutasítja az iPod lemezét",
+   "text": "A teljes lemezhozzáférés be van kapcsolva, a macOS mégsem engedte, hogy a RockWheel elérje az iPod lemezét. Másolja ki a jelentést a hibabejelentéshez. Semmi sem változott."
+  },
+  "prepare_failed": {
+   "head": "Az iPodot nem sikerült előkészíteni",
+   "text": "Az iPodon semmi sem változott. A Részletek megmondják, miért; nyomja meg a Folytatás gombot az újrapróbáláshoz, és másolja ki a jelentést, ha újra megtörténik."
+  },
+  "check_unknown": {
+   "head": "Az iPod lemezét nem sikerült olvasni",
+   "text": "Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot. Semmi sem változott."
+  },
+  "check_failed": {
+   "head": "Az iPodot nem sikerült ellenőrizni",
+   "text": "Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot. Semmi sem változott."
+  },
+  "ipod_changed": {
+   "head": "Az iPod megváltozott",
+   "text": "Csak azt az iPodot csatlakoztassa, amellyel kezdte, és nyomja meg a Folytatás gombot."
+  },
+  "write": {
+   "head": "A másolás leállt",
+   "text": "Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot: a frissítés innen folytatódik. Addig az iPod az előző verzióját indítja."
+  },
+  "full": {
+   "head": "Az iPod megtelt",
+   "text": "Szabadítson fel helyet, és nyomja meg a Folytatás gombot. Addig az iPod az előző verzióját indítja."
+  },
+  "read": {
+   "head": "A másolatot nem sikerült visszaolvasni",
+   "text": "Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot az újraellenőrzéshez."
+  },
+  "remount": {
+   "head": "A másolatot nem sikerült ellenőrizni",
+   "text": "{by, select, none {Zárja be az iPodon megnyitott Finder-ablakokat, és nyomja meg a Folytatás gombot.} other {A(z) {by} használja az iPodot. Lépjen ki belőle, és nyomja meg a Folytatás gombot.}}"
+  },
+  "mismatch": {
+   "head": "A másolat kétszer sem egyezett",
+   "text": "Egy fájl újraírás után másképp olvasódott vissza. Lehet, hogy az iPod lemeze hibás: másolja ki a jelentést a hibabejelentéshez, majd nyomja meg a Folytatás gombot egy újabb próbához."
+  },
+  "generic": {
+   "head": "Hiba történt",
+   "text": "Másolja ki a jelentést a hibabejelentéshez."
+  }
+ },
+ "stopped": {
+  "head": "Leállítva",
+  "text": "A frissítés nem fejeződött be. Addig az iPod az előző verzióját indítja. Az app legközelebb felajánlja a befejezését.",
+  "textEarly": "Az iPodon semmi sem változott."
+ },
+ "copyReport": "Jelentés másolása",
+ "copied": "Kimásolva",
+ "continueButton": "Folytatás",
+ "finishButton": "A frissítés befejezése",
+ "back": "Vissza",
+ "details": "Részletek",
+ "fda": {
+  "head": "Engedje, hogy a RockWheel elérje az iPod lemezét",
+  "text": "A macOS még a jelszavával sem engedte, hogy a RockWheel olvassa vagy előkészítse az iPod lemezét. Egyszer teljes lemezhozzáférésre van szüksége:",
+  "steps": [
+   "Nyissa meg: Rendszerbeállítások › Adatvédelem és biztonság › Teljes lemezhozzáférés.",
+   "Kapcsolja be a RockWheelt. Ha nincs a listában, adja hozzá a + gombbal: az Alkalmazások mappában van.",
+   "Ha a macOS kéri a RockWheel bezárását, engedje, majd nyissa meg újra.",
+   "Nyomja meg az Újra gombot."
+  ],
+  "open": "Beállítások megnyitása",
+  "again": "Újra",
+  "note": "A RockWheel csak az iPod lemezéhez használja. Utána újra kikapcsolhatja a hozzáférést."
+ },
+ "options": {
+  "head": "Beállítások",
+  "done": "Kész",
+  "games": {
+   "title": "Extra játékok",
+   "text": "Nyolc játék a Rockboxból az Extrák › Játékok menüben, minden frissítéssel naprakészen.",
+   "pendingOn": "Az extra játékok telepítéskor vagy frissítéskor kerülnek fel.",
+   "pendingOff": "Az extra játékok telepítéskor vagy frissítéskor kerülnek le.",
+   "noIpod": "A választáshoz csatlakoztassa az iPodot."
+  },
+  "folders": {
+   "title": "Lejátszásilista-mappák",
+   "text": {
+    "mac": "A Finder nem szinkronizálja a lejátszásilista-mappákat erre az iPodra. Hozza át őket a Zene alkalmazásból, és a következő szinkronizálás után megjelennek.",
+    "windows": "Az iTunes nem szinkronizálja a lejátszásilista-mappákat erre az iPodra. Hozza át őket az iTunesból, és a következő szinkronizálás után megjelennek."
+   },
+   "more": {
+    "mac": "Módosította a mappáit? Hozza át őket újra. Csak a mappák neve és a bennük lévő lejátszási listák kerülnek az iPodra, és semmi sem hagyja el ezt a Macet.",
+    "windows": "Módosította a mappáit? Hozza át őket újra. Csak a mappák neve és a bennük lévő lejátszási listák kerülnek az iPodra, és semmi sem hagyja el ezt a számítógépet."
+   },
+   "hint": {
+    "mac": "A macOS egyszer megkérdezi, olvashatja-e a RockWheel a lejátszási listáit a Zene alkalmazásban.",
+    "windows": "Ehhez az Apple webhelyéről letöltött iTunes kell: a Microsoft Store-os változat nem olvasható."
+   },
+   "go": {
+    "mac": "Áthozás a Zenéből",
+    "windows": "Áthozás az iTunesból"
+   },
+   "reading": {
+    "mac": "A lejátszási listái olvasása a Zenében…",
+    "windows": "A lejátszási listái olvasása az iTunesban…"
+   },
+   "done": "{folders, plural, one {# mappa {playlists, plural, one {# lejátszási listával} other {# lejátszási listával}} került az iPodra. A következő szinkronizálás után megjelenik.} other {# mappa {playlists, plural, one {# lejátszási listával} other {# lejátszási listával}} került az iPodra. A következő szinkronizálás után megjelennek.}}",
+   "none": {
+    "mac": "A Zenében nincsenek lejátszásilista-mappák, ezért semmi sem íródott: az iPod megtartja a meglévő mappáit. Ha a Zene most nyílt meg, várja meg, amíg a könyvtár betöltődik, és próbálja újra.",
+    "windows": "Az iTunesban nincsenek lejátszásilista-mappák, ezért semmi sem íródott: az iPod megtartja a meglévő mappáit. Ha az iTunes most nyílt meg, várja meg, amíg a könyvtár betöltődik, és próbálja újra."
+   },
+   "needsRockWheel": "Előbb telepítse a RockWheelt: a mappák az iPodon a saját mappájába kerülnek.",
+   "openAutomation": "Beállítások megnyitása",
+   "errors": {
+    "not_allowed": {
+     "mac": "A RockWheel nem olvashatja a Zenét. A Rendszerbeállítások › Adatvédelem és biztonság › Automatizálás alatt kapcsolja be a Zenét a RockWheel alatt, és próbálja újra. Semmi sem íródott.",
+     "windows": "Az iTunes elutasította. Semmi sem íródott."
+    },
+    "no_answer": {
+     "mac": "A Zene nem válaszolt. Nyissa meg a Zenét, zárja be a megjelenített ablakokat, és próbálja újra. Semmi sem íródott.",
+     "windows": "Az iTunes nem válaszolt. Nyissa meg az iTunest, zárja be a megjelenített ablakokat, és próbálja újra. Semmi sem íródott."
+    },
+    "no_itunes": "Az iTunes nem érhető el. Telepítse az iTunest az Apple webhelyéről (a Microsoft Store-os változat nem olvasható), nyissa meg egyszer, és próbálja újra. Semmi sem íródott.",
+    "unreadable": {
+     "mac": "A Zene válasza nem olvasható. Semmi sem íródott.",
+     "windows": "Az iTunes válasza nem olvasható. Semmi sem íródott."
+    },
+    "failed": {
+     "mac": "A lejátszási listák olvasása a Zenében nem sikerült. Semmi sem íródott.",
+     "windows": "A lejátszási listák olvasása az iTunesban nem sikerült. Semmi sem íródott."
+    },
+    "no_rockwheel": "Előbb telepítse a RockWheelt: a mappák az iPodon a saját mappájába kerülnek. Semmi sem íródott.",
+    "no_ipod": "Csatlakoztassa az iPodot, és próbálja újra. Semmi sem íródott.",
+    "more_than_one": "Több iPod is csatlakoztatva van. Csak egyet hagyjon, és próbálja újra. Semmi sem íródott.",
+    "mac_formatted": "Ennek az iPodnak előbb Windows-formátum (FAT32) kell. Semmi sem íródott.",
+    "no_volume": "Az iPod zenei kötete hiányzik. Várjon egy kicsit, és próbálja újra. Semmi sem íródott.",
+    "ipod_changed": "Az iPod megváltozott a lejátszási listák olvasása közben. Csatlakoztassa újra, és próbálja újra. Semmi sem íródott.",
+    "write": "A mappákat nem sikerült az iPodra írni. Csatlakoztassa újra, és hozza át őket újra.",
+    "generic": "Hiba történt. Semmi sem íródott."
+   }
+  },
+  "covers": {
+   "title": "Szinkronizált borítók újraépítése",
+   "text": "A következő szinkronizáláskor a számítógép minden borítót újra elkészít, élesen a főmenühöz.",
+   "hint": "Az iPodon: Beállítások › Szinkronizált borítók újraépítése, majd szinkronizáljon."
+  },
+  "extcovers": {
+   "title": "Borítók a szinkronizálás nélkül hozzáadott dalokhoz",
+   "text": {
+    "mac": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a Mac sokkal gyorsabban elkészíti a borítóikat, mint az iPod, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
+    "windows": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a számítógép sokkal gyorsabban elkészíti a borítóikat, mint az iPod, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg."
+   },
+   "hint": "A képek magukból a dalokból, illetve a mellettük lévő cover.jpg vagy folder.jpg fájlból származnak.",
+   "go": "Borítók készítése",
+   "stop": "Leállítás",
+   "stopping": "Leállítás…",
+   "reading": "Az iPodon lévő dalok olvasása…",
+   "readingCount": "Az iPodon lévő dalok olvasása… {done}/{total}",
+   "making": "Borítók készítése… {done}/{total}",
+   "writing": "A borítók írása az iPodra…",
+   "done": "{n, plural, one {# borító került az iPodra.} other {# borító került az iPodra.}}",
+   "leftOut": "{n, plural, one {# nem fért el: az iPod maga készíti el, ha tudja.} other {# nem fért el: az iPod maga készíti el, amelyiket tudja.}}",
+   "clashing": "{n, plural, one {# kép elkészítése az iPodra marad: úgy kezdődik és végződik, mint egy másik, és az iPod összetévesztené őket.} other {# kép elkészítése az iPodra marad: mindegyik úgy kezdődik és végződik, mint egy másik, és az iPod összetévesztené őket.}}",
+   "undecodable": "{n, plural, one {# képet nem sikerült beolvasni.} other {# képet nem sikerült beolvasni.}}",
+   "eject": "Vegye ki, és a borítók megjelennek, amint frissítette a könyvtárát.",
+   "noSongs": "Ezen az iPodon nincs szinkronizálás nélkül hozzáadott dal.",
+   "noPictures": "A szinkronizálás nélkül hozzáadott dalok közül egyiknek sincs képe, sem a dalban, sem mellette.",
+   "allKnown": "Az iPodon már megvannak a szinkronizálás nélkül hozzáadott összes dal borítói.",
+   "knownRest": "A többi már megvan az iPodon.",
+   "unreadable": "Ezeknek a daloknak a képeit nem sikerült beolvasni. Semmi sem íródott.",
+   "noRoom": "Nincs hely az iPodon a borítóknak. Szabadítson fel helyet, majd próbálja újra. Semmi sem íródott.",
+   "stopped": "Leállítva. Semmi sem íródott.",
+   "needsRockWheel": "Előbb telepítse a RockWheelt: a borítók az iPodon a saját mappájába kerülnek.",
+   "errors": {
+    "older": "Előbb frissítse a RockWheelt: az iPodon lévő verzió nem fogad borítókat a számítógépről. Semmi sem íródott.",
+    "read": "Az iPodon lévő dalokat nem sikerült beolvasni. Csatlakoztassa újra, majd próbálja újra. Semmi sem íródott.",
+    "not_allowed": "A macOS nem engedi, hogy a RockWheel olvassa az iPodot: engedélyezze itt: Rendszerbeállítások › Adatvédelem és biztonság › Fájlok és mappák › RockWheel › Cserélhető kötetek. Semmi sem íródott.",
+    "not_allowed_old": "A macOS nem engedi, hogy a RockWheel olvassa az iPodot: engedélyezze itt: Rendszerbeállítások › Biztonság és adatvédelem › Adatvédelem › Fájlok és mappák › RockWheel › Cserélhető kötetek. Semmi sem íródott.",
+    "write": "A borítókat nem sikerült az iPodra írni. Csatlakoztassa újra, majd próbálja újra."
+   }
+  },
+  "language": {
+   "title": "Nyelv",
+   "automatic": "Automatikus: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Hallgatásaim küldése a Last.fm-re",
+  "text": {
+   "mac": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi a menüsorban.",
+   "windows": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi az értesítési területen."
+  },
+  "signingIn": "Engedélyezze a RockWheelt a Last.fm oldalán a böngészőben, majd jöjjön vissza ide.",
+  "openPage": "Oldal újbóli megnyitása",
+  "cancel": "Mégse",
+  "signInFailed": "A bejelentkezés nem sikerült: {error}",
+  "failed": "A küldés nem sikerült: {error}",
+  "loginFailed": "Az indítás bejelentkezéskor nem módosítható: {error}",
+  "moveFirst": "Előbb helyezze át a RockWheelt az Alkalmazások mappába: a Last.fm-segéd bejelentkezéskor onnan indul, ahol a RockWheel van.",
+  "move": "Áthelyezés az Alkalmazásokba",
+  "moveFailed": "A RockWheelt nem sikerült áthelyezni: {error}",
+  "moveDenied": "A macOS nem engedte, hogy a RockWheel módosítsa az Alkalmazások mappában lévő példányt. Húzza oda saját maga a RockWheelt, vagy engedélyezze itt: Rendszerbeállítások › Adatvédelem és biztonság › Alkalmazáskezelés, majd próbálja újra.",
+  "moveNotYours": "Az Alkalmazások mappában lévő RockWheel-példány egy másik felhasználóé vagy a macOS-é, ezért ez nem cserélheti le. Húzza oda saját maga a RockWheelt: a Finder bekéri a jelszavát.",
+  "logKept": "Az iPod naplóját nem sikerült kiüríteni, ezért a hallgatásait legközelebb újra ellenőrzi; semmi sem megy el kétszer.",
+  "signedIn": "Bejelentkezve: {name}",
+  "signOut": "Kijelentkezés a Last.fm-ről",
+  "atLogin": "Indítás bejelentkezéskor",
+  "notify": "Szóljon minden küldés után",
+  "stopped": "A küldés le van állítva: semmi sem megy el, amíg itt el nem indítja, vagy újra be nem jelentkezik.",
+  "start": "Indítás",
+  "signInAgain": "Újbóli bejelentkezés",
+  "waitingPlays": "{n, plural, one {# hallgatás vár a következő küldésre.} other {# hallgatás vár a következő küldésre.}}",
+  "tooOld": "{n, plural, one {# hallgatás két hétnél régebbi volt, ezt a Last.fm nem fogadja el.} other {# hallgatás két hétnél régebbi volt, ezeket a Last.fm nem fogadja el.}}",
+  "ahead": "{n, plural, one {# hallgatás dátuma több mint egy nappal jár a számítógép órája előtt: az iPod órája valószínűleg rosszul járt.} other {# hallgatás dátuma több mint egy nappal jár a számítógép órája előtt: az iPod órája valószínűleg rosszul járt.}}",
+  "review": "Megtekintés…",
+  "aheadSheet": {
+   "head": "Jövőbeli dátumú hallgatások",
+   "text": "A számítógép órája szerint most {now} ({zone}) van. Az iPod ezeket a hallgatásokat több mint egy nappal későbbre naplózta, ezért a Last.fm nem fogadná el őket: az iPod naplójában várnak.",
+   "logged": "Naplózva",
+   "song": "Dal",
+   "setAside": "Félretétel",
+   "keep": "Várakozás tovább",
+   "note": "A félretetteket nem küldi el, és egy másolat a számítógépen marad. Ezután állítsa be az iPod óráját.",
+   "needsIpod": "A félretételhez csatlakoztassa az iPodot."
+  },
+  "agent": {
+   "waiting": "iPodra vár",
+   "sending": "Hallgatások küldése a Last.fm-re…",
+   "sent": "{n, plural, one {# hallgatás elküldve, {when}} other {# hallgatás elküldve, {when}}}",
+   "nothing": "Nincs új küldenivaló, {when}",
+   "allSent": "Nincs új hallgatás: már minden el van küldve (ellenőrizve: {when})",
+   "when": "{day, select, today {ma {time}-kor} yesterday {tegnap {time}-kor} other {{date} {time}-kor}}",
+   "notSignedIn": "Jelentkezzen be a Last.fm-be a RockWheelben",
+   "signInAgain": "A Last.fm újbóli bejelentkezést kér",
+   "network": "A Last.fm nem érhető el: később újra próbálja",
+   "dailyLimit": "Elérte a Last.fm napi korlátját: a többi holnap megy",
+   "noApi": "Ez a kiadás nem tud küldeni a Last.fm-re",
+   "failed": "A küldés nem sikerült: lásd RockWheel",
+   "sendNow": "Küldés most",
+   "open": "RockWheel megnyitása…",
+   "atLogin": "Indítás bejelentkezéskor",
+   "quit": "Kilépés",
+   "notifySent": "{n, plural, one {# hallgatás elküldve a Last.fm-re} other {# hallgatás elküldve a Last.fm-re}}",
+   "notifySignIn": "A Last.fm újbóli bejelentkezést kér: nyissa meg a RockWheelt",
+   "notifyAllSent": "Nincs új hallgatás: már minden el van küldve a Last.fm-re",
+   "busy": "A RockWheel épp az iPoddal dolgozik: próbálja újra egy perc múlva",
+   "noIpod": "Nincs csatlakoztatva RockWheeles iPod",
+   "unreadable": "Az iPod naplóját nem sikerült beolvasni: próbálja újra egy pillanat múlva",
+   "notAllowed": "A macOS nem engedi, hogy a RockWheel Last.fm olvassa az iPodot: engedélyezze itt: Rendszerbeállítások › Adatvédelem és biztonság › Fájlok és mappák › RockWheel Last.fm › Cserélhető kötetek",
+   "notAllowedOld": "A macOS nem engedi, hogy a RockWheel Last.fm olvassa az iPodot: engedélyezze itt: Rendszerbeállítások › Biztonság és adatvédelem › Adatvédelem › Fájlok és mappák › RockWheel Last.fm › Cserélhető kötetek"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Appverzió: {version}",
+  "line": "{version} · {system}",
+  "licence": "Szabad szoftver: megoszthatja és módosíthatja a GNU General Public License 3-as vagy későbbi változata szerint. A forráskódja a GPL 2-es vagy későbbi változata alá tartozik; az app a Tauri ablakkezelő könyvtárával készül, amely az Apache License 2.0 alá tartozik, így az app egésze a 3-as vagy későbbi változat alá tartozik.",
+  "network": "Megnyitáskor egyszer megkérdezi a GitHubot a legújabb RockWheel-kiadásról, és csak annak a kiadásnak a fájljait tölti le. Önről, erről a számítógépről és az iPodjáról semmit sem küld. Ha a „Hallgatásaim küldése a Last.fm-re” be van kapcsolva, az iPodján lejátszott dalok a Last.fm-fiókjába kerülnek.",
+  "close": "Bezárás"
+ },
+ "system": {
+  "prompt_check": "A RockWheel olvasni szeretné az iPodja lemezét, hogy lássa, melyik firmware-t indítja.",
+  "prompt_install": "A RockWheel ellenőrizni szeretné az iPodja lemezét, és előkészíteni a RockWheel indítására.",
+  "prompt_prepare": "A RockWheel elő szeretné készíteni az iPodja lemezét a RockWheel indítására.",
+  "prompt_admin_read": "A RockWheel közvetlenül olvasni szeretné az iPodja lemezét.",
+  "prompt_admin_prepare": "A RockWheel elő szeretné készíteni az iPodja lemezét a RockWheel indítására.",
+  "picker_title": "Válasszon RockWheel-kiadásmappát, vagy rockbox.zip fájlt tartalmazó buildmappát",
+  "plist_apple_events": "A RockWheel a Zenéből olvassa a lejátszásilista-mappáit, hogy megjelenítse őket az iPodján.",
+  "plist_removable_volumes": "A RockWheel kiolvassa, melyik firmware-verziója van az iPodján.",
+  "menu_about": "A RockWheel névjegye",
+  "menu_services": "Szolgáltatások",
+  "menu_hide": "A RockWheel elrejtése",
+  "menu_hide_others": "A többi elrejtése",
+  "menu_show_all": "Az összes megjelenítése",
+  "menu_quit": "Kilépés a RockWheelből",
+  "menu_file": "Fájl",
+  "menu_close_window": "Ablak bezárása",
+  "menu_edit": "Szerkesztés",
+  "menu_undo": "Visszavonás",
+  "menu_redo": "Ismétlés",
+  "menu_cut": "Kivágás",
+  "menu_copy": "Másolás",
+  "menu_paste": "Beillesztés",
+  "menu_select_all": "Az összes kijelölése",
+  "menu_view": "Nézet",
+  "menu_fullscreen": "Teljes képernyő",
+  "menu_window": "Ablak",
+  "menu_minimize": "Kis méret",
+  "menu_zoom": "Nagyítás",
+  "menu_help": "Súgó"
+ }
+});

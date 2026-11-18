@@ -1,0 +1,580 @@
+// RockWheel's window in ro: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("ro", {
+ "checkButton": "Verifică iPodul",
+ "checking": "Se verifică…",
+ "fromFolder": "Instalează dintr-un dosar…",
+ "optionsLink": "Opțiuni…",
+ "footChecks": "Caută versiuni noi la deschidere",
+ "about": "Despre",
+ "download": "Descărcare de {mb} MB",
+ "searching": "Se caută iPodul…",
+ "connectHead": "Conectează iPodul",
+ "connectText": {
+  "mac": "Conectează-l cu cablul său. Cu firmware-ul original ar trebui să apară în Finder; dacă nu apare, activează mai întâi în Finder folosirea lui ca disc.",
+  "windows": "Conectează-l cu cablul său. Cu firmware-ul original ar trebui să apară în Explorer; dacă nu apare, activează mai întâi pentru el „Activează utilizarea ca disc” în iTunes."
+ },
+ "moreHead": "Sunt conectate mai multe iPoduri",
+ "moreText": "{n, plural, one {Este conectat # iPod. Lasă conectat doar pe cel pe care instalezi.} few {Sunt conectate # iPoduri. Lasă conectat doar pe cel pe care instalezi.} other {Sunt conectate # de iPoduri. Lasă conectat doar pe cel pe care instalezi.}}",
+ "macHead": {
+  "mac": "Acest iPod este formatat pentru Mac",
+  "windows": "Acest iPod nu este formatat pentru Windows"
+ },
+ "macText": {
+  "mac": "RockWheel are nevoie de formatul Windows (FAT32). Pentru a schimba formatul, iPodul trebuie șters: sincronizează-l mai întâi, iar restul îl explică README.",
+  "windows": "RockWheel are nevoie de formatul Windows (FAT32). Restaurează iPodul în iTunes pe acest PC: așa primește FAT32 și se șterge. Sincronizează-l mai întâi, apoi instalează RockWheel."
+ },
+ "macLink": "Cum schimbi formatul",
+ "noVolumeHead": "Volumul de muzică al iPodului lipsește",
+ "noVolumeText": {
+  "mac": "Mac-ul vede iPodul, dar nu i-a montat volumul de muzică. Așteaptă puțin sau deconectează-l și conectează-l din nou.",
+  "windows": "Windows vede iPodul, dar nu i-a dat o literă de unitate. Poate că e formatat pentru Mac: „Verifică iPodul” îți va spune."
+ },
+ "cantReadText": {
+  "mac": "RockWheel nu are permisiunea să citească iPodul. Permite-i în Configurări sistem › Confidențialitate și securitate › Fișiere și dosare › Volume amovibile.",
+  "windows": "RockWheel nu a putut citi unitatea iPodului."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libere}}",
+ "gb": "{n} GB",
+ "noDevice": "Niciun iPod",
+ "onYourIpod": "Pe iPodul tău",
+ "latest": "Cea mai nouă",
+ "available": "Disponibilă",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Doar firmware-ul original",
+ "kindDev": "Versiune de dezvoltare",
+ "kindUnfinished": "Actualizare neterminată",
+ "kindOther": "Firmware pentru alt player ({target})",
+ "noRockWheel": "Niciunul",
+ "versionUnknown": "Necunoscută",
+ "latestUnknown": "—",
+ "latestOffline": "Nu s-a putut verifica",
+ "latestChecking": "Se verifică…",
+ "offers": {
+  "install": "Se poate instala RockWheel {to}. Muzica ta rămâne pe iPod, la fel și firmware-ul original.",
+  "rockbox": "Rockbox. Configurările sale ar fi păstrate într-un dosar numit .rockbox-old.",
+  "update": "Actualizare {from} → {to} disponibilă. Configurările, biblioteca și numărul de redări rămân așa cum sunt.",
+  "up_to_date": "La zi: {version} este cea mai nouă versiune.",
+  "newer": "{version} este mai nouă decât cea mai nouă versiune publicată, {latest}.",
+  "development_build": "O versiune de dezvoltare: nu i se oferă de la sine nicio versiune.",
+  "unknown_version": "RockWheel, dar versiunea sa nu poate fi citită.",
+  "no_release": "",
+  "not_supported": "Acest iPod nu este acceptat: RockWheel funcționează doar pe iPod Video (generația a 5-a și a 5,5-a).",
+  "finish": "Actualizarea la {to} nu s-a terminat. Până atunci, iPodul pornește versiunea anterioară."
+ },
+ "go": {
+  "install": "Instalează RockWheel {to}",
+  "update": "Actualizează la {to}",
+  "reinstall": "Reinstalează {version}",
+  "finish": "Termină actualizarea la {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS îți cere parola pentru a citi discul iPodului. „Verifică iPodul” nu scrie nimic.",
+  "windows": "Windows îți cere permisiunea pentru a citi discul iPodului. „Verifică iPodul” nu scrie nimic."
+ },
+ "goNote": {
+  "mac": "macOS îți cere parola o dată, pentru a verifica discul iPodului.",
+  "windows": "Windows îți cere permisiunea o dată, pentru a verifica discul iPodului."
+ },
+ "cancelledNote": "Anulat. Nu s-a schimbat nimic.",
+ "resultHead": "Rezultatele verificării",
+ "resultRaw": "Raportul complet",
+ "cancelled": "Verificarea a fost anulată. Nu s-a citit nimic.",
+ "failed": "Verificarea a eșuat: {error}",
+ "rows": {
+  "model": "Model",
+  "format": "Format",
+  "bootloader": "Încărcător de pornire",
+  "partition": "Partiția firmware-ului",
+  "sector": "Mărimea sectorului",
+  "osos": "Imaginea principală a firmware-ului",
+  "next": "Imaginea următoare",
+  "gap": "Spațiu după încărcător",
+  "maxBoot": "Cel mai mare încărcător pe loc",
+  "method": "Citit prin",
+  "patcherError": "ipodpatcher",
+  "directError": "Citire directă",
+  "refused": "Refuzat"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Alt iPod (model {number})",
+ "formatWin": "Windows (FAT32), „winpod”",
+ "formatMac": "Mac (HFS+), „macpod”",
+ "bootloaderYes": "{name, select, none {Instalat, {n, plural, one {# byte} few {# byți} other {# de byți}}} other {Instalat, {n, plural, one {# byte} few {# byți} other {# de byți}} ({name})}}",
+ "bootloaderNo": "Neinstalat",
+ "bootloaderUnknown": "Necunoscut: discul nu a putut fi citit",
+ "bytes": "{n, plural, one {# byte} few {# byți} other {# de byți}}",
+ "osos": "la {offset}, lungime {length}, încărcător la +{entry}",
+ "methods": {
+  "authopen": "authopen din macOS",
+  "direct": "o citire directă",
+  "helper": "asistentul"
+ },
+ "run": {
+  "headUpdate": "Se actualizează la {version}",
+  "headFinish": "Se termină actualizarea la {version}",
+  "headFolder": "Se instalează dintr-un dosar",
+  "sub": "Lasă iPodul conectat.",
+  "files": {
+   "now": "Se descarcă {version}",
+   "nowFolder": "Se verifică fișierele",
+   "done": "Descărcat și verificat",
+   "doneFolder": "Fișiere verificate"
+  },
+  "ipod": {
+   "now": "Se verifică iPodul",
+   "nowNote": {
+    "mac": "macOS îți cere parola",
+    "windows": "Windows îți cere permisiunea"
+   },
+   "done": "iPod verificat",
+   "doneNote": "iPod Video, gata pentru actualizare",
+   "doneNoteFirst": "iPod Video, gata pentru RockWheel"
+  },
+  "prepare": {
+   "now": "Se pregătește iPodul să pornească RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows îți cere din nou permisiunea"
+   },
+   "done": "iPod gata să pornească RockWheel",
+   "doneNote": "Firmware-ul propriu al iPodului rămâne și el"
+  },
+  "copy": "Se copiază RockWheel {version}",
+  "check": "Se verifică copia",
+  "eject": {
+   "mac": "Se scoate",
+   "windows": "Se elimină în siguranță"
+  },
+  "filesOf": "{total, plural, one {{done} din # fișier} few {{done} din # fișiere} other {{done} din # de fișiere}}",
+  "mbOf": "{done} din {total} MB",
+  "stop": "Oprește",
+  "stopping": "Se oprește după acest fișier…"
+ },
+ "done": {
+  "head": "RockWheel {version} este pe iPodul tău",
+  "ejected": {
+   "mac": "iPodul a fost scos.",
+   "windows": "iPodul a fost eliminat în siguranță."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPodul nu a putut fi scos. Scoate-l în Finder înainte de a-l deconecta.} other {iPodul nu a putut fi scos: îl folosește {by}. Scoate-l în Finder înainte de a-l deconecta.}}",
+   "windows": "{by, select, none {iPodul nu a putut fi eliminat în siguranță. Elimină-l din Explorer înainte de a-l deconecta.} other {iPodul nu a putut fi eliminat în siguranță: îl folosește {by}. Elimină-l din Explorer înainte de a-l deconecta.}}"
+  },
+  "notEjected": {
+   "mac": "Scoate iPodul în Finder înainte de a-l deconecta.",
+   "windows": "Elimină iPodul în siguranță din Explorer înainte de a-l deconecta."
+  },
+  "next": "Deconectează iPodul. Repornește singur cu {version}.",
+  "firstSteps": {
+   "mac": [
+    "Deconectează iPodul. Dacă nu repornește singur, ține apăsate Menu și butonul din mijloc până repornește.",
+    "Conectează-l din nou. Apare în Finder ca un iPod: sincronizează-ți muzica de acolo. Nu alege Restaurează în Finder: șterge iPodul și elimină RockWheel.",
+    "Deconectează-l. Biblioteca se încarcă în timp ce avansează bara de progres."
+   ],
+   "windows": [
+    "Deconectează iPodul. Dacă nu repornește singur, ține apăsate Menu și butonul din mijloc până repornește.",
+    "Conectează-l din nou. Apare în iTunes ca un iPod: sincronizează-ți muzica de acolo. Nu alege Restaurează în iTunes: șterge iPodul și elimină RockWheel.",
+    "Deconectează-l. Biblioteca se încarcă în timp ce avansează bara de progres."
+   ]
+  },
+  "firstNote": "Pentru a porni în schimb firmware-ul original, de exemplu pentru video, activează comutatorul Hold în timpul pornirii.",
+  "rewritten": "{n, plural, one {# fișier a fost scris de două ori: prima copie nu s-a recitit la fel.} few {# fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.} other {# de fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.}}",
+  "gamesMissing": "Aceste fișiere nu au jocurile suplimentare, așa că jocurile au rămas cum erau.",
+  "button": "Gata"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPodul mai are nevoie de {short_mb} MB spațiu liber",
+   "text": {
+    "mac": "Eliberează puțin spațiu (elimină câteva albume în Finder) și încearcă din nou. Nu s-a schimbat nimic pe iPod.",
+    "windows": "Eliberează puțin spațiu (elimină câteva albume în iTunes) și încearcă din nou. Nu s-a schimbat nimic pe iPod."
+   }
+  },
+  "download": {
+   "head": "RockWheel nu a putut fi descărcat",
+   "text": "Verifică conexiunea la internet și apasă Continuă."
+  },
+  "damaged": {
+   "head": "Descărcarea este deteriorată",
+   "text": "Sumele sale de control nu se potrivesc, așa că nu s-a copiat nimic. Încearcă din nou mai târziu."
+  },
+  "unknown_bootloader": {
+   "head": "Încărcătorul de pornire nu este cel așteptat",
+   "text": "Încărcătorul de pornire al versiunii nu este unul pe care aplicația îl cunoaște. Nu s-a copiat nimic."
+  },
+  "missing": {
+   "head": "rockbox.zip nu este în acel dosar",
+   "text": "Alege dosarul unei versiuni RockWheel sau un dosar de compilare care conține rockbox.zip."
+  },
+  "archive": {
+   "head": "Fișierele nu pot fi citite",
+   "text": "rockbox.zip este deteriorat sau nu este RockWheel pentru iPod Video. Nu s-a copiat nimic."
+  },
+  "files": {
+   "head": "Fișierele nu pot fi citite",
+   "text": "Copiază raportul pentru a semnala problema."
+  },
+  "no_ipod": {
+   "head": "iPodul nu este conectat",
+   "text": "Conectează-l și apasă Continuă."
+  },
+  "no_volume": {
+   "head": "Volumul de muzică al iPodului lipsește",
+   "text": "Așteaptă puțin sau deconectează iPodul și conectează-l din nou, apoi apasă Continuă."
+  },
+  "more_than_one": {
+   "head": "Sunt conectate mai multe iPoduri",
+   "text": "Lasă conectat doar pe cel pe care instalezi."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Acest iPod este formatat pentru Mac",
+    "windows": "Acest iPod nu este formatat pentru Windows"
+   },
+   "text": {
+    "mac": "RockWheel are nevoie de formatul Windows (FAT32). Schimbarea lui șterge iPodul: README explică cum. Nu s-a schimbat nimic.",
+    "windows": "RockWheel are nevoie de formatul Windows (FAT32). Restaurează iPodul în iTunes pe acest PC: așa primește FAT32 și se șterge. Nu s-a schimbat nimic."
+   }
+  },
+  "other_model": {
+   "head": "Acest iPod are firmware pentru alt player",
+   "text": "RockWheel funcționează doar pe iPod Video (generația a 5-a și a 5,5-a)."
+  },
+  "not_video": {
+   "head": "Acesta nu este un iPod Video",
+   "text": "RockWheel funcționează doar pe iPod Video (generația a 5-a și a 5,5-a). Nu s-a schimbat nimic."
+  },
+  "unreadable": {
+   "head": "iPodul nu poate fi citit",
+   "text": "Conectează-l din nou și apasă Continuă."
+  },
+  "not_allowed": {
+   "head": "Parola nu a fost acceptată",
+   "text": "Pentru a citi și pregăti discul iPodului e nevoie de parola unui administrator. Nu s-a schimbat nimic."
+  },
+  "no_bootloader_file": {
+   "head": "Aceste fișiere nu pot pregăti un iPod nou",
+   "text": "O primă instalare are nevoie de fișierul bootloader-ipodvideo.ipod al versiunii. Alege dosarul unei versiuni sau instalează cea mai nouă versiune. Nu s-a schimbat nimic."
+  },
+  "no_room_bootloader": {
+   "head": "Firmware-ul iPodului nu are loc pentru pornirea RockWheel",
+   "text": "Partiția sa de firmware este organizată neobișnuit. Copiază raportul pentru a semnala problema. Nu s-a schimbat nimic."
+  },
+  "prepare_refused": {
+   "head": "iPodul nu poate fi pregătit",
+   "text": "Firmware-ul său nu este organizat cum se așteaptă. Copiază raportul pentru a semnala problema. Nu s-a schimbat nimic."
+  },
+  "backup": {
+   "head": "RockWheel nu a putut păstra o copie de rezervă",
+   "text": "Mai întâi păstrează pe acest computer o copie a ceea ce schimbă, și nu a putut. Nu s-a schimbat nimic."
+  },
+  "unmount": {
+   "head": "iPodul este folosit",
+   "text": "{by, select, none {Închide orice fereastră deschisă pe iPod și apasă Continuă. Nu s-a schimbat nimic.} other {{by} folosește iPodul. Închide aplicația și apasă Continuă. Nu s-a schimbat nimic.}}"
+  },
+  "rolled_back": {
+   "head": "iPodul nu a putut fi pregătit",
+   "text": "Ce s-a scris nu s-a recitit la fel, așa că RockWheel a readus iPodul cum era. Conectează-l din nou și apasă Continuă pentru a încerca iar."
+  },
+  "restore_failed": {
+   "head": "iPodul a rămas pe jumătate pregătit",
+   "text": {
+    "mac": "RockWheel a păstrat pe acest computer ce a schimbat. Conectează iPodul din nou și apasă Continuă: mai întâi termină sau anulează schimbarea. Dacă între timp iPodul nu pornește, modul său disc funcționează în continuare: ține apăsate butonul din mijloc și Play în timp ce repornește.",
+    "windows": "Conectează iPodul din nou și apasă Continuă: RockWheel îl pregătește din nou de la început. Dacă între timp iPodul nu pornește, modul său disc funcționează în continuare: ține apăsate butonul din mijloc și Play în timp ce repornește."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel nu a putut păstra copia sa de rezervă",
+   "text": "Copia de rezervă a iPodului nu a putut fi copiată în dosarul propriu al aplicației, așa că a rămas unde spune raportul. Copiază raportul pentru a semnala problema."
+  },
+  "fda_refused": {
+   "head": "macOS refuză în continuare discul iPodului",
+   "text": "Accesul total la disc este activat, și totuși macOS nu a lăsat RockWheel să ajungă la discul iPodului. Copiază raportul pentru a semnala problema. Nu s-a schimbat nimic."
+  },
+  "prepare_failed": {
+   "head": "iPodul nu a putut fi pregătit",
+   "text": "Nu s-a schimbat nimic pe iPod. Detaliile spun de ce; apasă Continuă pentru a încerca din nou și copiază raportul dacă se întâmplă iar."
+  },
+  "check_unknown": {
+   "head": "Discul iPodului nu a putut fi citit",
+   "text": "Conectează iPodul din nou și apasă Continuă. Nu s-a schimbat nimic."
+  },
+  "check_failed": {
+   "head": "iPodul nu a putut fi verificat",
+   "text": "Conectează iPodul din nou și apasă Continuă. Nu s-a schimbat nimic."
+  },
+  "ipod_changed": {
+   "head": "iPodul s-a schimbat",
+   "text": "Conectează doar iPodul cu care ai început și apasă Continuă."
+  },
+  "write": {
+   "head": "Copierea s-a oprit",
+   "text": "Conectează iPodul din nou și apasă Continuă: actualizarea continuă de aici. Până atunci, iPodul pornește versiunea anterioară."
+  },
+  "full": {
+   "head": "iPodul este plin",
+   "text": "Eliberează puțin spațiu și apasă Continuă. Până atunci, iPodul pornește versiunea anterioară."
+  },
+  "read": {
+   "head": "Copia nu a putut fi recitită",
+   "text": "Conectează iPodul din nou și apasă Continuă pentru a o verifica din nou."
+  },
+  "remount": {
+   "head": "Copia nu a putut fi verificată",
+   "text": "{by, select, none {Închide orice fereastră Finder deschisă pe iPod și apasă Continuă.} other {{by} folosește iPodul. Închide aplicația și apasă Continuă.}}"
+  },
+  "mismatch": {
+   "head": "Copia nu s-a potrivit, de două ori",
+   "text": "Un fișier s-a recitit diferit după ce a fost scris din nou. iPodul poate avea o problemă de disc: copiază raportul pentru a semnala problema, apoi apasă Continuă pentru a mai încerca o dată."
+  },
+  "generic": {
+   "head": "Ceva nu a mers bine",
+   "text": "Copiază raportul pentru a semnala problema."
+  }
+ },
+ "stopped": {
+  "head": "Oprit",
+  "text": "Actualizarea nu s-a terminat. Până atunci, iPodul pornește versiunea anterioară. Aplicația îți va oferi data viitoare să o termini.",
+  "textEarly": "Nu s-a schimbat nimic pe iPod."
+ },
+ "copyReport": "Copiază raportul",
+ "copied": "Copiat",
+ "continueButton": "Continuă",
+ "finishButton": "Termină actualizarea",
+ "back": "Înapoi",
+ "details": "Detalii",
+ "fda": {
+  "head": "Permite-i lui RockWheel să ajungă la discul iPodului",
+  "text": "macOS nu a lăsat RockWheel să citească sau să pregătească discul iPodului, nici măcar cu parola ta. Are nevoie o dată de acces total la disc:",
+  "steps": [
+   "Deschide Configurări sistem › Confidențialitate și securitate › Acces total la disc.",
+   "Activează RockWheel. Dacă nu e în listă, adaugă-l cu +: se află în Aplicații.",
+   "Dacă macOS cere să închidă RockWheel, lasă-l, apoi deschide-l din nou.",
+   "Apasă Încearcă din nou."
+  ],
+  "open": "Deschide Configurări",
+  "again": "Încearcă din nou",
+  "note": "RockWheel îl folosește doar pentru discul iPodului. Poți dezactiva din nou accesul după aceea."
+ },
+ "options": {
+  "head": "Opțiuni",
+  "done": "Gata",
+  "games": {
+   "title": "Jocuri suplimentare",
+   "text": "Opt jocuri din Rockbox în Extra › Jocuri, actualizate cu fiecare actualizare.",
+   "pendingOn": "Jocurile suplimentare se adaugă când instalezi sau actualizezi.",
+   "pendingOff": "Jocurile suplimentare se elimină când instalezi sau actualizezi.",
+   "noIpod": "Conectează iPodul pentru a alege."
+  },
+  "folders": {
+   "title": "Dosare de liste de redare",
+   "text": {
+    "mac": "Finder nu sincronizează dosarele de liste de redare pe acest iPod. Adu-le din Muzică și vor apărea după următoarea sincronizare.",
+    "windows": "iTunes nu sincronizează dosarele de liste de redare pe acest iPod. Adu-le din iTunes și vor apărea după următoarea sincronizare."
+   },
+   "more": {
+    "mac": "Ți-ai schimbat dosarele? Adu-le din nou. Pe iPod ajung doar numele dosarelor și ce liste conțin, și nimic nu părăsește acest Mac.",
+    "windows": "Ți-ai schimbat dosarele? Adu-le din nou. Pe iPod ajung doar numele dosarelor și ce liste conțin, și nimic nu părăsește acest PC."
+   },
+   "hint": {
+    "mac": "macOS te întreabă o dată dacă RockWheel îți poate citi listele de redare din Muzică.",
+    "windows": "E nevoie de iTunes de pe site-ul Apple: cel din Microsoft Store nu poate fi citit."
+   },
+   "go": {
+    "mac": "Adu din Muzică",
+    "windows": "Adu din iTunes"
+   },
+   "reading": {
+    "mac": "Se citesc listele tale de redare din Muzică…",
+    "windows": "Se citesc listele tale de redare din iTunes…"
+   },
+   "done": "{folders, plural, one {# dosar cu {playlists, plural, one {# listă} few {# liste} other {# de liste}} a ajuns pe iPod. Va apărea după următoarea sincronizare.} few {# dosare cu {playlists, plural, one {# listă} few {# liste} other {# de liste}} au ajuns pe iPod. Vor apărea după următoarea sincronizare.} other {# de dosare cu {playlists, plural, one {# listă} few {# liste} other {# de liste}} au ajuns pe iPod. Vor apărea după următoarea sincronizare.}}",
+   "none": {
+    "mac": "Muzică nu are dosare de liste de redare, așa că nu s-a scris nimic: iPodul își păstrează dosarele pe care le are. Dacă Muzică tocmai s-a deschis, așteaptă să se încarce biblioteca și încearcă din nou.",
+    "windows": "iTunes nu are dosare de liste de redare, așa că nu s-a scris nimic: iPodul își păstrează dosarele pe care le are. Dacă iTunes tocmai s-a deschis, așteaptă să se încarce biblioteca și încearcă din nou."
+   },
+   "needsRockWheel": "Instalează mai întâi RockWheel: dosarele ajung în propriul său dosar de pe iPod.",
+   "openAutomation": "Deschide Configurări",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel nu are permisiunea să citească Muzică. În Configurări sistem › Confidențialitate și securitate › Automatizare, activează Muzică sub RockWheel și încearcă din nou. Nu s-a scris nimic.",
+     "windows": "iTunes a refuzat. Nu s-a scris nimic."
+    },
+    "no_answer": {
+     "mac": "Muzică nu a răspuns. Deschide Muzică, închide orice fereastră pe care o afișează și încearcă din nou. Nu s-a scris nimic.",
+     "windows": "iTunes nu a răspuns. Deschide iTunes, închide orice fereastră pe care o afișează și încearcă din nou. Nu s-a scris nimic."
+    },
+    "no_itunes": "iTunes nu a putut fi accesat. Instalează iTunes de pe site-ul Apple (cel din Microsoft Store nu poate fi citit), deschide-l o dată și încearcă din nou. Nu s-a scris nimic.",
+    "unreadable": {
+     "mac": "Răspunsul aplicației Muzică nu a putut fi citit. Nu s-a scris nimic.",
+     "windows": "Răspunsul iTunes nu a putut fi citit. Nu s-a scris nimic."
+    },
+    "failed": {
+     "mac": "Citirea listelor de redare din Muzică a eșuat. Nu s-a scris nimic.",
+     "windows": "Citirea listelor de redare din iTunes a eșuat. Nu s-a scris nimic."
+    },
+    "no_rockwheel": "Instalează mai întâi RockWheel: dosarele ajung în propriul său dosar de pe iPod. Nu s-a scris nimic.",
+    "no_ipod": "Conectează iPodul, apoi încearcă din nou. Nu s-a scris nimic.",
+    "more_than_one": "Sunt conectate mai multe iPoduri. Lasă doar unul, apoi încearcă din nou. Nu s-a scris nimic.",
+    "mac_formatted": "Acest iPod are nevoie mai întâi de formatul Windows (FAT32). Nu s-a scris nimic.",
+    "no_volume": "Volumul de muzică al iPodului lipsește. Așteaptă puțin, apoi încearcă din nou. Nu s-a scris nimic.",
+    "ipod_changed": "iPodul s-a schimbat în timp ce se citeau listele. Conectează-l din nou, apoi încearcă din nou. Nu s-a scris nimic.",
+    "write": "Dosarele nu au putut fi scrise pe iPod. Conectează-l din nou, apoi adu-le din nou.",
+    "generic": "Ceva nu a mers bine. Nu s-a scris nimic."
+   }
+  },
+  "covers": {
+   "title": "Refă copertele sincronizate",
+   "text": "La următoarea sincronizare, computerul creează din nou toate copertele, clare pentru meniul principal.",
+   "hint": "Pe iPod: Setări › Refă copertele sincronizate, apoi sincronizează."
+  },
+  "extcovers": {
+   "title": "Coperte pentru melodiile adăugate fără sincronizare",
+   "text": {
+    "mac": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest Mac le face copertele mult mai repede decât iPodul, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur.",
+    "windows": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest PC le face copertele mult mai repede decât iPodul, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur."
+   },
+   "hint": "Imaginile vin din melodiile însele sau din cover.jpg ori folder.jpg de lângă ele.",
+   "go": "Fă copertele",
+   "stop": "Oprește",
+   "stopping": "Se oprește…",
+   "reading": "Se citesc melodiile de pe iPod…",
+   "readingCount": "Se citesc melodiile de pe iPod… {done} din {total}",
+   "making": "Se fac copertele… {done} din {total}",
+   "writing": "Se scriu copertele pe iPod…",
+   "done": "{n, plural, one {# copertă a ajuns pe iPod.} few {# coperte au ajuns pe iPod.} other {# de coperte au ajuns pe iPod.}}",
+   "leftOut": "{n, plural, one {# nu a mai încăput: iPodul o face singur, dacă poate.} few {# nu au mai încăput: iPodul le face singur pe cele pe care le poate.} other {# nu au mai încăput: iPodul le face singur pe cele pe care le poate.}}",
+   "clashing": "{n, plural, one {# imagine a rămas pentru iPod: începe și se termină ca alta, iar iPodul le-ar încurca.} few {# imagini au rămas pentru iPod: fiecare începe și se termină ca alta, iar iPodul le-ar încurca.} other {# de imagini au rămas pentru iPod: fiecare începe și se termină ca alta, iar iPodul le-ar încurca.}}",
+   "undecodable": "{n, plural, one {# imagine nu a putut fi citită.} few {# imagini nu au putut fi citite.} other {# de imagini nu au putut fi citite.}}",
+   "eject": "Scoate-l, iar copertele apar după ce își actualizează biblioteca.",
+   "noSongs": "Acest iPod nu are melodii adăugate fără sincronizare.",
+   "noPictures": "Niciuna dintre melodiile adăugate fără sincronizare nu are imagine, nici în melodie, nici lângă ea.",
+   "allKnown": "iPodul are deja copertele tuturor melodiilor adăugate fără sincronizare.",
+   "knownRest": "Pe celelalte iPodul le are deja.",
+   "unreadable": "Imaginile acestor melodii nu au putut fi citite. Nu s-a scris nimic.",
+   "noRoom": "Nu e loc pe iPod pentru coperte. Eliberează spațiu, apoi încearcă din nou. Nu s-a scris nimic.",
+   "stopped": "Oprit. Nu s-a scris nimic.",
+   "needsRockWheel": "Instalează mai întâi RockWheel: copertele ajung în propriul său dosar de pe iPod.",
+   "errors": {
+    "older": "Actualizează mai întâi RockWheel: versiunea de pe acest iPod nu primește coperte de la computer. Nu s-a scris nimic.",
+    "read": "Melodiile de pe iPod nu au putut fi citite. Conectează-l din nou, apoi încearcă din nou. Nu s-a scris nimic.",
+    "not_allowed": "macOS nu permite RockWheel să citească iPodul: permite-l în Configurări sistem › Confidențialitate și securitate › Fișiere și dosare › RockWheel › Volume amovibile. Nu s-a scris nimic.",
+    "not_allowed_old": "macOS nu permite RockWheel să citească iPodul: permite-l în Preferințe sistem › Securitate și intimitate › Intimitate › Fișiere și dosare › RockWheel › Volume amovibile. Nu s-a scris nimic.",
+    "write": "Copertele nu au putut fi scrise pe iPod. Conectează-l din nou, apoi încearcă din nou."
+   }
+  },
+  "language": {
+   "title": "Limbă",
+   "automatic": "Automat: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Trimite ascultările mele la Last.fm",
+  "text": {
+   "mac": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din bara de meniuri arată asta.",
+   "windows": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din zona de notificare arată asta."
+  },
+  "signingIn": "Permite RockWheel pe pagina Last.fm din browser, apoi revino aici.",
+  "openPage": "Deschide din nou pagina",
+  "cancel": "Anulează",
+  "signInFailed": "Autentificarea nu a reușit: {error}",
+  "failed": "Trimiterea nu a reușit: {error}",
+  "loginFailed": "Pornirea la autentificare nu a putut fi schimbată: {error}",
+  "moveFirst": "Mută mai întâi RockWheel în dosarul Aplicații: asistentul Last.fm pornește la autentificare de acolo de unde se află RockWheel.",
+  "move": "Mută în Aplicații",
+  "moveFailed": "RockWheel nu a putut fi mutat: {error}",
+  "moveDenied": "macOS nu a permis RockWheel să schimbe copia din dosarul Aplicații. Trage tu RockWheel acolo sau permite-l în Configurări sistem › Confidențialitate și securitate › Gestionarea aplicațiilor, apoi încearcă din nou.",
+  "moveNotYours": "Copia RockWheel din dosarul Aplicații aparține altui utilizator sau macOS, așa că aceasta nu o poate înlocui. Trage tu RockWheel acolo: Finder îți va cere parola.",
+  "logKept": "Jurnalul iPodului nu a putut fi golit, așa că ascultările lui vor fi verificate din nou data viitoare; nimic nu pleacă de două ori.",
+  "signedIn": "Autentificat ca {name}",
+  "signOut": "Deconectează-te de la Last.fm",
+  "atLogin": "Pornește la autentificare",
+  "notify": "Anunță-mă după fiecare trimitere",
+  "stopped": "Trimiterea e oprită: nu se trimite nimic până nu o pornești de aici sau nu te autentifici din nou.",
+  "start": "Pornește",
+  "signInAgain": "Autentifică-te din nou",
+  "waitingPlays": "{n, plural, one {# ascultare așteaptă următoarea trimitere.} few {# ascultări așteaptă următoarea trimitere.} other {# de ascultări așteaptă următoarea trimitere.}}",
+  "tooOld": "{n, plural, one {# ascultare era mai veche de două săptămâni, iar Last.fm nu o acceptă.} few {# ascultări erau mai vechi de două săptămâni, iar Last.fm nu le acceptă.} other {# de ascultări erau mai vechi de două săptămâni, iar Last.fm nu le acceptă.}}",
+  "ahead": "{n, plural, one {# ascultare are data cu peste o zi înaintea ceasului acestui computer: probabil ceasul iPodului era greșit.} few {# ascultări au data cu peste o zi înaintea ceasului acestui computer: probabil ceasul iPodului era greșit.} other {# de ascultări au data cu peste o zi înaintea ceasului acestui computer: probabil ceasul iPodului era greșit.}}",
+  "review": "Vezi…",
+  "aheadSheet": {
+   "head": "Ascultări datate în viitor",
+   "text": "Ceasul acestui computer arată {now} ({zone}). iPodul a înregistrat aceste ascultări cu peste o zi mai târziu, așa că Last.fm nu le-ar accepta: ele așteaptă în jurnalul iPodului.",
+   "logged": "Înregistrată",
+   "song": "Melodie",
+   "setAside": "Pune-le deoparte",
+   "keep": "Lasă-le să aștepte",
+   "note": "Cele puse deoparte nu se trimit, iar o copie rămâne pe acest computer. Apoi potrivește ceasul iPodului.",
+   "needsIpod": "Conectează iPodul ca să le pui deoparte."
+  },
+  "agent": {
+   "waiting": "Se așteaptă un iPod",
+   "sending": "Se trimit ascultări la Last.fm…",
+   "sent": "{n, plural, one {S-a trimis # ascultare, {when}} few {S-au trimis # ascultări, {when}} other {S-au trimis # de ascultări, {when}}}",
+   "nothing": "Nimic nou de trimis, {when}",
+   "allSent": "Nicio ascultare nouă: totul a fost deja trimis (verificat {when})",
+   "when": "{day, select, today {azi la {time}} yesterday {ieri la {time}} other {pe {date} la {time}}}",
+   "notSignedIn": "Autentifică-te la Last.fm în RockWheel",
+   "signInAgain": "Last.fm cere să te autentifici din nou",
+   "network": "Last.fm nu răspunde: se reîncearcă mai târziu",
+   "dailyLimit": "S-a atins limita zilnică Last.fm: restul mâine",
+   "noApi": "Această versiune nu poate trimite la Last.fm",
+   "failed": "Trimiterea nu a reușit: vezi RockWheel",
+   "sendNow": "Trimite acum",
+   "open": "Deschide RockWheel…",
+   "atLogin": "Pornește la autentificare",
+   "quit": "Ieși",
+   "notifySent": "{n, plural, one {S-a trimis # ascultare la Last.fm} few {S-au trimis # ascultări la Last.fm} other {S-au trimis # de ascultări la Last.fm}}",
+   "notifySignIn": "Last.fm cere să te autentifici din nou: deschide RockWheel",
+   "notifyAllSent": "Nicio ascultare nouă: totul a fost deja trimis la Last.fm",
+   "busy": "RockWheel lucrează cu iPodul: încearcă din nou peste un minut",
+   "noIpod": "Nu este conectat niciun iPod cu RockWheel",
+   "unreadable": "Jurnalul iPodului nu a putut fi citit: încearcă din nou peste o clipă",
+   "notAllowed": "macOS nu permite RockWheel Last.fm să citească iPodul: permite-l în Configurări sistem › Confidențialitate și securitate › Fișiere și dosare › RockWheel Last.fm › Volume amovibile",
+   "notAllowedOld": "macOS nu permite RockWheel Last.fm să citească iPodul: permite-l în Preferințe sistem › Securitate și intimitate › Intimitate › Fișiere și dosare › RockWheel Last.fm › Volume amovibile"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Versiunea aplicației {version}",
+  "line": "{version} · {system}",
+  "licence": "Software liber: îl poți distribui și modifica în condițiile GNU General Public License, versiunea 3 sau ulterioară. Codul său sursă este sub GPL versiunea 2 sau ulterioară; aplicația este construită cu biblioteca de ferestre Tauri, aflată sub Licența Apache 2.0, așa că aplicația în ansamblu este sub versiunea 3 sau ulterioară.",
+  "network": "La deschidere, întreabă o dată GitHub care este cea mai nouă versiune RockWheel și descarcă doar fișierele acelei versiuni. Nu se trimite nimic despre tine, acest computer sau iPodul tău. Cu „Trimite ascultările mele la Last.fm” activat, melodiile redate de iPodul tău ajung în contul tău Last.fm.",
+  "close": "Închide"
+ },
+ "system": {
+  "prompt_check": "RockWheel vrea să citească discul iPodului tău, pentru a vedea ce firmware pornește.",
+  "prompt_install": "RockWheel vrea să verifice discul iPodului tău și să-l pregătească să pornească RockWheel.",
+  "prompt_prepare": "RockWheel vrea să pregătească discul iPodului tău să pornească RockWheel.",
+  "prompt_admin_read": "RockWheel vrea să citească direct discul iPodului tău.",
+  "prompt_admin_prepare": "RockWheel vrea să pregătească discul iPodului tău să pornească RockWheel.",
+  "picker_title": "Alege dosarul unei versiuni RockWheel sau un dosar de compilare cu rockbox.zip",
+  "plist_apple_events": "RockWheel îți citește dosarele de liste de redare din Muzică, pentru a le afișa pe iPodul tău.",
+  "plist_removable_volumes": "RockWheel citește ce versiune a firmware-ului său este pe iPodul tău.",
+  "menu_about": "Despre RockWheel",
+  "menu_services": "Servicii",
+  "menu_hide": "Ascunde RockWheel",
+  "menu_hide_others": "Ascunde-le pe celelalte",
+  "menu_show_all": "Afișează-le pe toate",
+  "menu_quit": "Ieși din RockWheel",
+  "menu_file": "Fișier",
+  "menu_close_window": "Închide fereastra",
+  "menu_edit": "Editare",
+  "menu_undo": "Anulează",
+  "menu_redo": "Refă",
+  "menu_cut": "Taie",
+  "menu_copy": "Copiază",
+  "menu_paste": "Lipește",
+  "menu_select_all": "Selectează tot",
+  "menu_view": "Afișare",
+  "menu_fullscreen": "Intră în modul ecran complet",
+  "menu_window": "Fereastră",
+  "menu_minimize": "Minimizează",
+  "menu_zoom": "Zoom",
+  "menu_help": "Ajutor"
+ }
+});

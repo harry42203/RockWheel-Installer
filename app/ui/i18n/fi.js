@@ -1,0 +1,580 @@
+// RockWheel's window in fi: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("fi", {
+ "checkButton": "Tarkista iPod",
+ "checking": "Tarkistetaan…",
+ "fromFolder": "Asenna kansiosta…",
+ "optionsLink": "Valinnat…",
+ "footChecks": "Etsii uudet versiot, kun avaat sen",
+ "about": "Tietoja",
+ "download": "{mb} Mt:n lataus",
+ "searching": "Etsitään iPodia…",
+ "connectHead": "Liitä iPod",
+ "connectText": {
+  "mac": "Liitä se kaapelilla. Alkuperäisellä laiteohjelmistolla sen pitäisi näkyä Finderissa; jos ei näy, salli sen käyttö levynä ensin Finderissa.",
+  "windows": "Liitä se kaapelilla. Alkuperäisellä laiteohjelmistolla sen pitäisi näkyä Resurssienhallinnassa; jos ei näy, laita sille ensin päälle ”Käytä levynä” iTunesissa."
+ },
+ "moreHead": "Useampi kuin yksi iPod on liitettynä",
+ "moreText": "{n, plural, one {# iPod on liitettynä. Jätä liitetyksi vain se, johon asennat.} other {# iPodia on liitettynä. Jätä liitetyksi vain se, johon asennat.}}",
+ "macHead": {
+  "mac": "Tämä iPod on alustettu Macille",
+  "windows": "Tätä iPodia ei ole alustettu Windowsille"
+ },
+ "macText": {
+  "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Muodon vaihtaminen vaatii iPodin tyhjentämisen: synkronoi se ensin, ja README kertoo loput.",
+  "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Synkronoi se ensin ja asenna sitten RockWheel."
+ },
+ "macLink": "Näin vaihdat muodon",
+ "noVolumeHead": "iPodin musiikkitaltio puuttuu",
+ "noVolumeText": {
+  "mac": "Mac näkee iPodin, mutta ei ole liittänyt sen musiikkitaltiota. Odota hetki tai irrota se ja liitä uudelleen.",
+  "windows": "Windows näkee iPodin, mutta ei ole antanut sille asemakirjainta. Se voi olla alustettu Macille: ”Tarkista iPod” kertoo."
+ },
+ "cantReadText": {
+  "mac": "RockWheel ei saanut lukea iPodia. Salli se kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Tiedostot ja kansiot › Irrotettavat taltiot.",
+  "windows": "RockWheel ei voinut lukea iPodin asemaa."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vapaana}}",
+ "gb": "{n} Gt",
+ "noDevice": "Ei iPodia",
+ "onYourIpod": "iPodissasi",
+ "latest": "Uusin",
+ "available": "Saatavilla",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Vain alkuperäinen laiteohjelmisto",
+ "kindDev": "Kehitysversio",
+ "kindUnfinished": "Päivitys kesken",
+ "kindOther": "Toisen soittimen laiteohjelmisto ({target})",
+ "noRockWheel": "Ei mitään",
+ "versionUnknown": "Tuntematon",
+ "latestUnknown": "—",
+ "latestOffline": "Tarkistus ei onnistunut",
+ "latestChecking": "Tarkistetaan…",
+ "offers": {
+  "install": "RockWheel {to} voidaan asentaa. Musiikkisi jää iPodiin, samoin alkuperäinen laiteohjelmisto.",
+  "rockbox": "Rockbox. Sen asetukset säilytettäisiin kansiossa .rockbox-old.",
+  "update": "Päivitys {from} → {to} saatavilla. Asetuksesi, kirjastosi ja toistokerrat säilyvät ennallaan.",
+  "up_to_date": "Ajan tasalla: {version} on uusin versio.",
+  "newer": "{version} on uudempi kuin uusin versio, {latest}.",
+  "development_build": "Kehitysversio: sille ei tarjota versiota itsestään.",
+  "unknown_version": "RockWheel, mutta sen versiota ei voi lukea.",
+  "no_release": "",
+  "not_supported": "Tätä iPodia ei tueta: RockWheel toimii vain iPod Videossa (5. ja 5.5. sukupolvi).",
+  "finish": "Päivitys versioon {to} jäi kesken. Siihen asti iPod käynnistää edellisen versionsa."
+ },
+ "go": {
+  "install": "Asenna RockWheel {to}",
+  "update": "Päivitä versioon {to}",
+  "reinstall": "Asenna {version} uudelleen",
+  "finish": "Viimeistele päivitys versioon {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS kysyy salasanaasi lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään.",
+  "windows": "Windows kysyy lupaa lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään."
+ },
+ "goNote": {
+  "mac": "macOS kysyy salasanaasi kerran tarkistaakseen iPodin levyn.",
+  "windows": "Windows kysyy lupaa kerran tarkistaakseen iPodin levyn."
+ },
+ "cancelledNote": "Peruttu. Mitään ei muutettu.",
+ "resultHead": "Tarkistuksen tulokset",
+ "resultRaw": "Koko raportti",
+ "cancelled": "Tarkistus peruttiin. Mitään ei luettu.",
+ "failed": "Tarkistus epäonnistui: {error}",
+ "rows": {
+  "model": "Malli",
+  "format": "Muoto",
+  "bootloader": "Käynnistyslatain",
+  "partition": "Laiteohjelmistoosio",
+  "sector": "Sektorin koko",
+  "osos": "Laiteohjelmiston pääkuva",
+  "next": "Seuraava kuva",
+  "gap": "Tilaa käynnistyslataimen jälkeen",
+  "maxBoot": "Suurin paikalleen mahtuva käynnistyslatain",
+  "method": "Luettu käyttäen",
+  "patcherError": "ipodpatcher",
+  "directError": "Suora luku",
+  "refused": "Torjuttu"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Toinen iPod (malli {number})",
+ "formatWin": "Windows (FAT32), ”winpod”",
+ "formatMac": "Mac (HFS+), ”macpod”",
+ "bootloaderYes": "{name, select, none {Asennettu, {n, plural, one {# tavu} other {# tavua}}} other {Asennettu, {n, plural, one {# tavu} other {# tavua}} ({name})}}",
+ "bootloaderNo": "Ei asennettu",
+ "bootloaderUnknown": "Tuntematon: levyä ei voitu lukea",
+ "bytes": "{n, plural, one {# tavu} other {# tavua}}",
+ "osos": "kohdassa {offset}, pituus {length}, käynnistyslatain kohdassa +{entry}",
+ "methods": {
+  "authopen": "macOS:n authopen",
+  "direct": "suora luku",
+  "helper": "apuohjelma"
+ },
+ "run": {
+  "headUpdate": "Päivitetään versioon {version}",
+  "headFinish": "Viimeistellään päivitystä versioon {version}",
+  "headFolder": "Asennetaan kansiosta",
+  "sub": "Pidä iPod liitettynä.",
+  "files": {
+   "now": "Ladataan {version}",
+   "nowFolder": "Tarkistetaan tiedostoja",
+   "done": "Ladattu ja tarkistettu",
+   "doneFolder": "Tiedostot tarkistettu"
+  },
+  "ipod": {
+   "now": "Tarkistetaan iPodia",
+   "nowNote": {
+    "mac": "macOS kysyy salasanaasi",
+    "windows": "Windows kysyy lupaa"
+   },
+   "done": "iPod tarkistettu",
+   "doneNote": "iPod Video, valmis päivitykseen",
+   "doneNoteFirst": "iPod Video, valmis RockWheeliin"
+  },
+  "prepare": {
+   "now": "Valmistellaan iPodia käynnistämään RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows kysyy lupaa uudelleen"
+   },
+   "done": "iPod valmis käynnistämään RockWheelin",
+   "doneNote": "iPodin oma laiteohjelmisto säilyy myös"
+  },
+  "copy": "Kopioidaan RockWheel {version}",
+  "check": "Tarkistetaan kopiota",
+  "eject": {
+   "mac": "Poistetaan",
+   "windows": "Poistetaan turvallisesti"
+  },
+  "filesOf": "{total, plural, one {{done}/# tiedosto} other {{done}/# tiedostoa}}",
+  "mbOf": "{done}/{total} Mt",
+  "stop": "Pysäytä",
+  "stopping": "Pysähtyy tämän tiedoston jälkeen…"
+ },
+ "done": {
+  "head": "RockWheel {version} on iPodissasi",
+  "ejected": {
+   "mac": "iPod on poistettu.",
+   "windows": "iPod on poistettu turvallisesti."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPodia ei voitu poistaa. Poista se Finderissa ennen irrottamista.} other {iPodia ei voitu poistaa: {by} käyttää sitä. Poista se Finderissa ennen irrottamista.}}",
+   "windows": "{by, select, none {iPodia ei voitu poistaa turvallisesti. Poista se Resurssienhallinnassa ennen irrottamista.} other {iPodia ei voitu poistaa turvallisesti: {by} käyttää sitä. Poista se Resurssienhallinnassa ennen irrottamista.}}"
+  },
+  "notEjected": {
+   "mac": "Poista iPod Finderissa ennen irrottamista.",
+   "windows": "Poista iPod turvallisesti Resurssienhallinnassa ennen irrottamista."
+  },
+  "next": "Irrota iPod. Se käynnistyy itse uudelleen versioon {version}.",
+  "firstSteps": {
+   "mac": [
+    "Irrota iPod. Jos se ei käynnisty itse uudelleen, pidä Menu- ja keskipainiketta painettuina, kunnes se käynnistyy.",
+    "Liitä se uudelleen. Se näkyy Finderissa iPodina: synkronoi musiikkisi sieltä. Älä valitse Finderissa ”Palauta”: se tyhjentää iPodin ja poistaa RockWheelin.",
+    "Irrota se. Kirjasto luetaan, kun edistymispalkki näkyy."
+   ],
+   "windows": [
+    "Irrota iPod. Jos se ei käynnisty itse uudelleen, pidä Menu- ja keskipainiketta painettuina, kunnes se käynnistyy.",
+    "Liitä se uudelleen. Se näkyy iTunesissa iPodina: synkronoi musiikkisi sieltä. Älä valitse iTunesissa ”Palauta”: se tyhjentää iPodin ja poistaa RockWheelin.",
+    "Irrota se. Kirjasto luetaan, kun edistymispalkki näkyy."
+   ]
+  },
+  "firstNote": "Jos haluat käynnistää alkuperäisen laiteohjelmiston, esimerkiksi videota varten, laita Hold-kytkin päälle käynnistyksen aikana.",
+  "rewritten": "{n, plural, one {# tiedosto kirjoitettiin kahdesti: ensimmäinen kopio ei lukeutunut samana.} other {# tiedostoa kirjoitettiin kahdesti: ensimmäinen kopio ei lukeutunut samana.}}",
+  "gamesMissing": "Näissä tiedostoissa ei ole lisäpelejä, joten pelit jäivät ennalleen.",
+  "button": "Valmis"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod tarvitsee {short_mb} Mt lisää vapaata tilaa",
+   "text": {
+    "mac": "Vapauta tilaa (poista muutama albumi Finderissa) ja yritä uudelleen. iPodissa ei muutettu mitään.",
+    "windows": "Vapauta tilaa (poista muutama albumi iTunesissa) ja yritä uudelleen. iPodissa ei muutettu mitään."
+   }
+  },
+  "download": {
+   "head": "RockWheelia ei voitu ladata",
+   "text": "Tarkista internetyhteys ja paina Jatka."
+  },
+  "damaged": {
+   "head": "Lataus on vioittunut",
+   "text": "Sen tarkistussummat eivät täsmää, joten mitään ei kopioitu. Yritä myöhemmin uudelleen."
+  },
+  "unknown_bootloader": {
+   "head": "Käynnistyslatain ei ole odotettu",
+   "text": "Tämä sovellus ei tunne version käynnistyslatainta. Mitään ei kopioitu."
+  },
+  "missing": {
+   "head": "Kansiossa ei ole rockbox.zip-tiedostoa",
+   "text": "Valitse RockWheelin versiokansio tai käännöskansio, jossa on rockbox.zip."
+  },
+  "archive": {
+   "head": "Tiedostoja ei voi lukea",
+   "text": "rockbox.zip on vioittunut tai ei ole RockWheel iPod Videolle. Mitään ei kopioitu."
+  },
+  "files": {
+   "head": "Tiedostoja ei voi lukea",
+   "text": "Kopioi raportti issueta varten."
+  },
+  "no_ipod": {
+   "head": "iPodia ei ole liitetty",
+   "text": "Liitä se ja paina Jatka."
+  },
+  "no_volume": {
+   "head": "iPodin musiikkitaltio puuttuu",
+   "text": "Odota hetki tai irrota iPod ja liitä se uudelleen, paina sitten Jatka."
+  },
+  "more_than_one": {
+   "head": "Useampi kuin yksi iPod on liitettynä",
+   "text": "Jätä liitetyksi vain se, johon asennat."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Tämä iPod on alustettu Macille",
+    "windows": "Tätä iPodia ei ole alustettu Windowsille"
+   },
+   "text": {
+    "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Sen vaihtaminen tyhjentää iPodin: README kertoo miten. Mitään ei muutettu.",
+    "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Mitään ei muutettu."
+   }
+  },
+  "other_model": {
+   "head": "Tässä iPodissa on toisen soittimen laiteohjelmisto",
+   "text": "RockWheel toimii vain iPod Videossa (5. ja 5.5. sukupolvi)."
+  },
+  "not_video": {
+   "head": "Tämä ei ole iPod Video",
+   "text": "RockWheel toimii vain iPod Videossa (5. ja 5.5. sukupolvi). Mitään ei muutettu."
+  },
+  "unreadable": {
+   "head": "iPodia ei voi lukea",
+   "text": "Liitä se uudelleen ja paina Jatka."
+  },
+  "not_allowed": {
+   "head": "Salasanaa ei hyväksytty",
+   "text": "iPodin levyn lukemiseen ja valmisteluun tarvitaan ylläpitäjän salasana. Mitään ei muutettu."
+  },
+  "no_bootloader_file": {
+   "head": "Nämä tiedostot eivät voi valmistella uutta iPodia",
+   "text": "Ensiasennus tarvitsee version tiedoston bootloader-ipodvideo.ipod. Valitse versiokansio tai asenna uusin versio. Mitään ei muutettu."
+  },
+  "no_room_bootloader": {
+   "head": "iPodin laiteohjelmistossa ei ole tilaa RockWheelin käynnistykselle",
+   "text": "Sen laiteohjelmistoosio on jaettu epätavallisesti. Kopioi raportti issueta varten. Mitään ei muutettu."
+  },
+  "prepare_refused": {
+   "head": "iPodia ei voi valmistella",
+   "text": "Sen laiteohjelmistoa ei ole jaettu odotetusti. Kopioi raportti issueta varten. Mitään ei muutettu."
+  },
+  "backup": {
+   "head": "RockWheel ei voinut tehdä varmuuskopiota",
+   "text": "Se tallentaa ensin tälle tietokoneelle kopion siitä, mitä muuttaa, eikä se onnistunut. Mitään ei muutettu."
+  },
+  "unmount": {
+   "head": "iPod on käytössä",
+   "text": "{by, select, none {Sulje kaikki iPodin ikkunat ja paina Jatka. Mitään ei muutettu.} other {{by} käyttää iPodia. Lopeta se ja paina Jatka. Mitään ei muutettu.}}"
+  },
+  "rolled_back": {
+   "head": "iPodia ei voitu valmistella",
+   "text": "Kirjoitettu ei lukeutunut samana, joten RockWheel palautti iPodin ennalleen. Liitä se uudelleen ja paina Jatka yrittääksesi uudelleen."
+  },
+  "restore_failed": {
+   "head": "iPod jäi puoliksi valmistelluksi",
+   "text": {
+    "mac": "RockWheel säilytti muuttamansa tällä tietokoneella. Liitä iPod uudelleen ja paina Jatka: ensin muutos viedään loppuun tai perutaan. Jos iPod ei sillä välin käynnisty, sen levytila toimii yhä: pidä keskipainiketta ja Play-painiketta painettuina sen käynnistyessä uudelleen.",
+    "windows": "Liitä iPod uudelleen ja paina Jatka: RockWheel valmistelee sen uudelleen alusta. Jos iPod ei sillä välin käynnisty, sen levytila toimii yhä: pidä keskipainiketta ja Play-painiketta painettuina sen käynnistyessä uudelleen."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel ei voinut säilyttää varmuuskopiotaan",
+   "text": "iPodin varmuuskopiota ei voitu kopioida sovelluksen omaan kansioon, joten se jäi raportissa mainittuun paikkaan. Kopioi raportti issueta varten."
+  },
+  "fda_refused": {
+   "head": "macOS estää yhä iPodin levyn",
+   "text": "Täysi levyn käyttöoikeus on päällä, eikä macOS silti päästänyt RockWheeliä iPodin levylle. Kopioi raportti issueta varten. Mitään ei muutettu."
+  },
+  "prepare_failed": {
+   "head": "iPodia ei voitu valmistella",
+   "text": "iPodissa ei muutettu mitään. Lisätiedot kertovat syyn; paina Jatka yrittääksesi uudelleen ja kopioi raportti, jos sama toistuu."
+  },
+  "check_unknown": {
+   "head": "iPodin levyä ei voitu lukea",
+   "text": "Liitä iPod uudelleen ja paina Jatka. Mitään ei muutettu."
+  },
+  "check_failed": {
+   "head": "iPodia ei voitu tarkistaa",
+   "text": "Liitä iPod uudelleen ja paina Jatka. Mitään ei muutettu."
+  },
+  "ipod_changed": {
+   "head": "iPod vaihtui",
+   "text": "Liitä vain se iPod, jolla aloitit, ja paina Jatka."
+  },
+  "write": {
+   "head": "Kopiointi keskeytyi",
+   "text": "Liitä iPod uudelleen ja paina Jatka: päivitys viedään loppuun tästä kohdasta. Siihen asti iPod käynnistää edellisen versionsa."
+  },
+  "full": {
+   "head": "iPod on täynnä",
+   "text": "Vapauta tilaa ja paina Jatka. Siihen asti iPod käynnistää edellisen versionsa."
+  },
+  "read": {
+   "head": "Kopiota ei voitu lukea takaisin",
+   "text": "Liitä iPod uudelleen ja paina Jatka tarkistaaksesi sen uudelleen."
+  },
+  "remount": {
+   "head": "Kopiota ei voitu tarkistaa",
+   "text": "{by, select, none {Sulje kaikki iPodin Finder-ikkunat ja paina Jatka.} other {{by} käyttää iPodia. Lopeta se ja paina Jatka.}}"
+  },
+  "mismatch": {
+   "head": "Kopio ei täsmännyt kahdesti",
+   "text": "Tiedosto lukeutui eri tavalla myös uudelleenkirjoituksen jälkeen. iPodin levyssä voi olla vika: kopioi raportti issueta varten ja paina sitten Jatka yrittääksesi vielä kerran."
+  },
+  "generic": {
+   "head": "Jokin meni pieleen",
+   "text": "Kopioi raportti issueta varten."
+  }
+ },
+ "stopped": {
+  "head": "Pysäytetty",
+  "text": "Päivitys on kesken. Siihen asti iPod käynnistää edellisen versionsa. Sovellus tarjoutuu viemään sen loppuun ensi kerralla.",
+  "textEarly": "iPodissa ei muutettu mitään."
+ },
+ "copyReport": "Kopioi raportti",
+ "copied": "Kopioitu",
+ "continueButton": "Jatka",
+ "finishButton": "Viimeistele päivitys",
+ "back": "Takaisin",
+ "details": "Lisätiedot",
+ "fda": {
+  "head": "Salli RockWheelin käyttää iPodin levyä",
+  "text": "macOS ei antanut RockWheelin lukea tai valmistella iPodin levyä edes salasanallasi. Se tarvitsee kerran täyden levyn käyttöoikeuden:",
+  "steps": [
+   "Avaa Järjestelmäasetukset › Tietosuoja ja suojaus › Täysi levyn käyttöoikeus.",
+   "Laita RockWheel päälle. Jos se ei ole luettelossa, lisää se +-painikkeella: se on Ohjelmat-kansiossa.",
+   "Jos macOS pyytää lopettamaan RockWheelin, anna sen tehdä niin ja avaa se uudelleen.",
+   "Paina Yritä uudelleen."
+  ],
+  "open": "Avaa Tietosuoja ja suojaus",
+  "again": "Yritä uudelleen",
+  "note": "RockWheel käyttää oikeutta vain iPodin levyyn. Voit poistaa sen jälkeenpäin."
+ },
+ "options": {
+  "head": "Valinnat",
+  "done": "Valmis",
+  "games": {
+   "title": "Lisäpelit",
+   "text": "Kahdeksan Rockboxin peliä kohdassa Lisätoiminnot › Pelit, ajan tasalla jokaisen päivityksen myötä.",
+   "pendingOn": "Lisäpelit lisätään, kun asennat tai päivität.",
+   "pendingOff": "Lisäpelit poistetaan, kun asennat tai päivität.",
+   "noIpod": "Liitä iPod valitaksesi."
+  },
+  "folders": {
+   "title": "Soittolistakansiot",
+   "text": {
+    "mac": "Finder ei synkronoi soittolistakansioita tähän iPodiin. Siirrä ne Musiikista, niin ne näkyvät seuraavan synkronoinnin jälkeen.",
+    "windows": "iTunes ei synkronoi soittolistakansioita tähän iPodiin. Siirrä ne iTunesista, niin ne näkyvät seuraavan synkronoinnin jälkeen."
+   },
+   "more": {
+    "mac": "Muutitko kansioita? Siirrä ne uudelleen. iPodiin menevät vain kansioiden nimet ja se, mitkä soittolistat niissä ovat, eikä mitään lähde tältä Macilta.",
+    "windows": "Muutitko kansioita? Siirrä ne uudelleen. iPodiin menevät vain kansioiden nimet ja se, mitkä soittolistat niissä ovat, eikä mitään lähde tältä PC:ltä."
+   },
+   "hint": {
+    "mac": "macOS kysyy kerran, saako RockWheel lukea soittolistasi Musiikissa.",
+    "windows": "Tähän tarvitaan iTunes Applen verkkosivustolta: Microsoft Storen versiota ei voi lukea."
+   },
+   "go": {
+    "mac": "Siirrä Musiikista",
+    "windows": "Siirrä iTunesista"
+   },
+   "reading": {
+    "mac": "Luetaan soittolistojasi Musiikissa…",
+    "windows": "Luetaan soittolistojasi iTunesissa…"
+   },
+   "done": "{folders, plural, one {# kansio, jossa on {playlists, plural, one {# soittolista} other {# soittolistaa}}, siirrettiin iPodiin. Se näkyy seuraavan synkronoinnin jälkeen.} other {# kansiota, joissa on {playlists, plural, one {# soittolista} other {# soittolistaa}}, siirrettiin iPodiin. Ne näkyvät seuraavan synkronoinnin jälkeen.}}",
+   "none": {
+    "mac": "Musiikissa ei ole soittolistakansioita, joten mitään ei kirjoitettu: iPodiin jäävät sen omat kansiot. Jos Musiikki avautui juuri, odota kirjaston latautumista ja yritä uudelleen.",
+    "windows": "iTunesissa ei ole soittolistakansioita, joten mitään ei kirjoitettu: iPodiin jäävät sen omat kansiot. Jos iTunes avautui juuri, odota kirjaston latautumista ja yritä uudelleen."
+   },
+   "needsRockWheel": "Asenna ensin RockWheel: kansiot tallennetaan sen omaan kansioon iPodissa.",
+   "openAutomation": "Avaa Tietosuoja ja suojaus",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel ei saa lukea Musiikkia. Laita kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Automaatio Musiikki päälle RockWheelin alla ja yritä uudelleen. Mitään ei kirjoitettu.",
+     "windows": "iTunes kieltäytyi. Mitään ei kirjoitettu."
+    },
+    "no_answer": {
+     "mac": "Musiikki ei vastannut. Avaa Musiikki, sulje sen näyttämät ikkunat ja yritä uudelleen. Mitään ei kirjoitettu.",
+     "windows": "iTunes ei vastannut. Avaa iTunes, sulje sen näyttämät ikkunat ja yritä uudelleen. Mitään ei kirjoitettu."
+    },
+    "no_itunes": "iTunesiin ei saatu yhteyttä. Asenna iTunes Applen verkkosivustolta (Microsoft Storen versiota ei voi lukea), avaa se kerran ja yritä uudelleen. Mitään ei kirjoitettu.",
+    "unreadable": {
+     "mac": "Musiikin vastausta ei voitu lukea. Mitään ei kirjoitettu.",
+     "windows": "iTunesin vastausta ei voitu lukea. Mitään ei kirjoitettu."
+    },
+    "failed": {
+     "mac": "Soittolistojen lukeminen Musiikista epäonnistui. Mitään ei kirjoitettu.",
+     "windows": "Soittolistojen lukeminen iTunesista epäonnistui. Mitään ei kirjoitettu."
+    },
+    "no_rockwheel": "Asenna ensin RockWheel: kansiot tallennetaan sen omaan kansioon iPodissa. Mitään ei kirjoitettu.",
+    "no_ipod": "Liitä iPod ja yritä uudelleen. Mitään ei kirjoitettu.",
+    "more_than_one": "Useampi kuin yksi iPod on liitettynä. Jätä vain yksi ja yritä uudelleen. Mitään ei kirjoitettu.",
+    "mac_formatted": "Tämä iPod tarvitsee ensin Windows-muodon (FAT32). Mitään ei kirjoitettu.",
+    "no_volume": "iPodin musiikkitaltio puuttuu. Odota hetki ja yritä uudelleen. Mitään ei kirjoitettu.",
+    "ipod_changed": "iPod vaihtui soittolistojen lukemisen aikana. Liitä se uudelleen ja yritä uudelleen. Mitään ei kirjoitettu.",
+    "write": "Kansioita ei voitu kirjoittaa iPodiin. Liitä se uudelleen ja siirrä ne uudelleen.",
+    "generic": "Jokin meni pieleen. Mitään ei kirjoitettu."
+   }
+  },
+  "covers": {
+   "title": "Luo synkronoidut kannet uudelleen",
+   "text": "Tietokoneesi tekee kaikki kannet uudelleen seuraavassa synkronoinnissa, tarkat päävalikkoa varten.",
+   "hint": "iPodissa: Asetukset › Luo synkronoidut kannet uudelleen, synkronoi sitten."
+  },
+  "extcovers": {
+   "title": "Kannet ilman synkronointia lisätyille kappaleille",
+   "text": {
+    "mac": "Kappaleille, jotka kopioit iPodiin itse. Tämä Mac tekee niiden kannet paljon nopeammin kuin iPod, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
+    "windows": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet paljon nopeammin kuin iPod, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä."
+   },
+   "hint": "Kuvat tulevat itse kappaleista tai niiden vieressä olevista tiedostoista cover.jpg ja folder.jpg.",
+   "go": "Tee kannet",
+   "stop": "Pysäytä",
+   "stopping": "Pysäytetään…",
+   "reading": "Luetaan iPodin kappaleita…",
+   "readingCount": "Luetaan iPodin kappaleita… {done}/{total}",
+   "making": "Tehdään kansia… {done}/{total}",
+   "writing": "Kirjoitetaan kansia iPodiin…",
+   "done": "{n, plural, one {# kansi siirtyi iPodiin.} other {# kantta siirtyi iPodiin.}}",
+   "leftOut": "{n, plural, one {# ei mahtunut: iPod tekee sen itse, jos pystyy.} other {# ei mahtunut: iPod tekee itse ne, jotka pystyy.}}",
+   "clashing": "{n, plural, one {# kuva jäi iPodin tehtäväksi: se alkaa ja loppuu kuin toinen, ja iPod sekoittaisi ne.} other {# kuvaa jäi iPodin tehtäväksi: kukin alkaa ja loppuu kuin jokin toinen, ja iPod sekoittaisi ne.}}",
+   "undecodable": "{n, plural, one {# kuvaa ei voitu lukea.} other {# kuvaa ei voitu lukea.}}",
+   "eject": "Poista se, niin kannet näkyvät, kun iPod on päivittänyt kirjastonsa.",
+   "noSongs": "Tässä iPodissa ei ole ilman synkronointia lisättyjä kappaleita.",
+   "noPictures": "Yhdessäkään ilman synkronointia lisätyssä kappaleessa ei ole kuvaa, ei kappaleessa eikä sen vieressä.",
+   "allKnown": "iPodissa on jo kaikkien ilman synkronointia lisättyjen kappaleiden kannet.",
+   "knownRest": "Muut iPodissa on jo.",
+   "unreadable": "Näiden kappaleiden kuvia ei voitu lukea. Mitään ei kirjoitettu.",
+   "noRoom": "iPodissa ei ole tilaa kansille. Vapauta tilaa ja yritä uudelleen. Mitään ei kirjoitettu.",
+   "stopped": "Pysäytetty. Mitään ei kirjoitettu.",
+   "needsRockWheel": "Asenna ensin RockWheel: kannet tallennetaan sen omaan kansioon iPodissa.",
+   "errors": {
+    "older": "Päivitä ensin RockWheel: tämän iPodin versio ei ota kansia tietokoneelta. Mitään ei kirjoitettu.",
+    "read": "iPodin kappaleita ei voitu lukea. Liitä se uudelleen ja yritä uudelleen. Mitään ei kirjoitettu.",
+    "not_allowed": "macOS ei anna RockWheelin lukea iPodia: salli se kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Tiedostot ja kansiot › RockWheel › Irrotettavat taltiot. Mitään ei kirjoitettu.",
+    "not_allowed_old": "macOS ei anna RockWheelin lukea iPodia: salli se kohdassa Järjestelmäasetukset › Suojaus ja yksityisyys › Yksityisyys › Tiedostot ja kansiot › RockWheel › Irrotettavat taltiot. Mitään ei kirjoitettu.",
+    "write": "Kansia ei voitu kirjoittaa iPodiin. Liitä se uudelleen ja yritä uudelleen."
+   }
+  },
+  "language": {
+   "title": "Kieli",
+   "automatic": "Automaattinen: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Lähetä kuuntelemani kappaleet Last.fm:ään",
+  "text": {
+   "mac": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, valikkorivin kuvake näyttää sen.",
+   "windows": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, ilmaisinalueen kuvake näyttää sen."
+  },
+  "signingIn": "Salli RockWheel Last.fm:n sivulla selaimessasi ja palaa sitten tänne.",
+  "openPage": "Avaa sivu uudelleen",
+  "cancel": "Kumoa",
+  "signInFailed": "Kirjautuminen ei onnistunut: {error}",
+  "failed": "Lähettäminen ei onnistunut: {error}",
+  "loginFailed": "Käynnistystä sisäänkirjautuessa ei voitu muuttaa: {error}",
+  "moveFirst": "Siirrä RockWheel ensin Ohjelmat-kansioon: Last.fm-apuri käynnistyy sisäänkirjautuessa siitä, missä RockWheel on.",
+  "move": "Siirrä Ohjelmat-kansioon",
+  "moveFailed": "RockWheeliä ei voitu siirtää: {error}",
+  "moveDenied": "macOS ei antanut RockWheelin muuttaa Ohjelmat-kansion kopiota. Vedä RockWheel sinne itse tai salli se kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Apien hallinta ja yritä uudelleen.",
+  "moveNotYours": "Ohjelmat-kansion RockWheel-kopio kuuluu toiselle käyttäjälle tai macOS:lle, joten tämä ei voi korvata sitä. Vedä RockWheel sinne itse: Finder kysyy salasanaasi.",
+  "logKept": "iPodin lokia ei voitu tyhjentää, joten sen kuuntelut tarkistetaan uudelleen ensi kerralla; mitään ei lähetetä kahdesti.",
+  "signedIn": "Kirjautuneena: {name}",
+  "signOut": "Kirjaudu ulos Last.fm:stä",
+  "atLogin": "Käynnistä sisäänkirjautuessa",
+  "notify": "Ilmoita jokaisen lähetyksen jälkeen",
+  "stopped": "Lähettäminen on pysäytetty: mitään ei lähetetä, ennen kuin käynnistät sen täältä tai kirjaudut uudelleen sisään.",
+  "start": "Käynnistä",
+  "signInAgain": "Kirjaudu uudelleen",
+  "waitingPlays": "{n, plural, one {# kuuntelu odottaa seuraavaa lähetystä.} other {# kuuntelua odottaa seuraavaa lähetystä.}}",
+  "tooOld": "{n, plural, one {# kuuntelu oli yli kaksi viikkoa vanha, eikä Last.fm ota sitä vastaan.} other {# kuuntelua oli yli kaksi viikkoa vanhoja, eikä Last.fm ota niitä vastaan.}}",
+  "ahead": "{n, plural, one {# kuuntelun aika on yli vuorokauden tämän tietokoneen kellon edellä: iPodin kello oli luultavasti väärässä.} other {# kuuntelun ajat ovat yli vuorokauden tämän tietokoneen kellon edellä: iPodin kello oli luultavasti väärässä.}}",
+  "review": "Tarkastele…",
+  "aheadSheet": {
+   "head": "Tulevaisuuteen päivätyt kuuntelut",
+   "text": "Tämän tietokoneen kello näyttää {now} ({zone}). iPod kirjasi nämä kuuntelut yli vuorokautta myöhemmäksi, joten Last.fm ei ottaisi niitä vastaan: ne odottavat iPodin lokissa.",
+   "logged": "Kirjattu",
+   "song": "Kappale",
+   "setAside": "Siirrä syrjään",
+   "keep": "Odota edelleen",
+   "note": "Syrjään siirrettyjä ei lähetetä, ja niistä jää kopio tälle tietokoneelle. Aseta sitten iPodin kello.",
+   "needsIpod": "Liitä iPod siirtääksesi ne syrjään."
+  },
+  "agent": {
+   "waiting": "Odotetaan iPodia",
+   "sending": "Lähetetään kuunteluja Last.fm:ään…",
+   "sent": "{n, plural, one {Lähetetty # kuuntelu, {when}} other {Lähetetty # kuuntelua, {when}}}",
+   "nothing": "Ei mitään uutta lähetettävää, {when}",
+   "allSent": "Ei uusia kuunteluja: kaikki on jo lähetetty (tarkistettu {when})",
+   "when": "{day, select, today {tänään klo {time}} yesterday {eilen klo {time}} other {{date} klo {time}}}",
+   "notSignedIn": "Kirjaudu Last.fm:ään RockWheelissä",
+   "signInAgain": "Last.fm pyytää kirjautumaan uudelleen",
+   "network": "Last.fm ei vastaa: yritetään myöhemmin uudelleen",
+   "dailyLimit": "Last.fm:n päiväraja on täynnä: loput menevät huomenna",
+   "noApi": "Tämä versio ei voi lähettää Last.fm:ään",
+   "failed": "Lähettäminen ei onnistunut: katso RockWheel",
+   "sendNow": "Lähetä nyt",
+   "open": "Avaa RockWheel…",
+   "atLogin": "Käynnistä sisäänkirjautuessa",
+   "quit": "Lopeta",
+   "notifySent": "{n, plural, one {Lähetetty # kuuntelu Last.fm:ään} other {Lähetetty # kuuntelua Last.fm:ään}}",
+   "notifySignIn": "Last.fm pyytää kirjautumaan uudelleen: avaa RockWheel",
+   "notifyAllSent": "Ei uusia kuunteluja: kaikki on jo lähetetty Last.fm:ään",
+   "busy": "RockWheel käsittelee iPodia: yritä minuutin päästä uudelleen",
+   "noIpod": "RockWheel-iPodia ei ole liitetty",
+   "unreadable": "iPodin lokia ei voitu lukea: yritä hetken päästä uudelleen",
+   "notAllowed": "macOS ei anna RockWheel Last.fm:n lukea iPodia: salli se kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Tiedostot ja kansiot › RockWheel Last.fm › Irrotettavat taltiot",
+   "notAllowedOld": "macOS ei anna RockWheel Last.fm:n lukea iPodia: salli se kohdassa Järjestelmäasetukset › Suojaus ja yksityisyys › Yksityisyys › Tiedostot ja kansiot › RockWheel Last.fm › Irrotettavat taltiot"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Sovelluksen versio {version}",
+  "line": "{version} · {system}",
+  "licence": "Vapaa ohjelmisto: voit jakaa ja muuttaa sitä GNU General Public Licensen version 3 tai myöhemmän ehdoin. Sen lähdekoodi on GPL:n version 2 tai myöhemmän alainen; sovellus on tehty Taurin ikkunakirjastolla, joka on Apache License 2.0:n alainen, joten sovellus kokonaisuutena on version 3 tai myöhemmän alainen.",
+  "network": "Avautuessaan se kysyy GitHubilta kerran RockWheelin uusinta versiota ja lataa vain sen version tiedostot. Mitään sinusta, tästä tietokoneesta tai iPodistasi ei lähetetä. Kun ”Lähetä kuuntelemani kappaleet Last.fm:ään” on päällä, iPodilla soitetut kappaleet menevät Last.fm-tilillesi.",
+  "close": "Sulje"
+ },
+ "system": {
+  "prompt_check": "RockWheel haluaa lukea iPodisi levyn nähdäkseen, minkä laiteohjelmiston se käynnistää.",
+  "prompt_install": "RockWheel haluaa tarkistaa iPodisi levyn ja valmistella sen käynnistämään RockWheelin.",
+  "prompt_prepare": "RockWheel haluaa valmistella iPodisi levyn käynnistämään RockWheelin.",
+  "prompt_admin_read": "RockWheel haluaa lukea iPodisi levyä suoraan.",
+  "prompt_admin_prepare": "RockWheel haluaa valmistella iPodisi levyn käynnistämään RockWheelin.",
+  "picker_title": "Valitse RockWheelin versiokansio tai käännöskansio, jossa on rockbox.zip",
+  "plist_apple_events": "RockWheel lukee soittolistakansiosi Musiikista näyttääkseen ne iPodissasi.",
+  "plist_removable_volumes": "RockWheel lukee, mikä sen laiteohjelmiston versio iPodissasi on.",
+  "menu_about": "Tietoja: RockWheel",
+  "menu_services": "Palvelut",
+  "menu_hide": "Kätke RockWheel",
+  "menu_hide_others": "Kätke muut",
+  "menu_show_all": "Näytä kaikki",
+  "menu_quit": "Lopeta RockWheel",
+  "menu_file": "Arkisto",
+  "menu_close_window": "Sulje ikkuna",
+  "menu_edit": "Muokkaa",
+  "menu_undo": "Kumoa",
+  "menu_redo": "Tee uudelleen",
+  "menu_cut": "Leikkaa",
+  "menu_copy": "Kopioi",
+  "menu_paste": "Sijoita",
+  "menu_select_all": "Valitse kaikki",
+  "menu_view": "Näytä",
+  "menu_fullscreen": "Siirry koko näytön tilaan",
+  "menu_window": "Ikkuna",
+  "menu_minimize": "Pienennä",
+  "menu_zoom": "Zoomaa",
+  "menu_help": "Ohjeet"
+ }
+});

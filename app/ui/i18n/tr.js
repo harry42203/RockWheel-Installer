@@ -1,0 +1,580 @@
+// RockWheel's window in tr: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("tr", {
+ "checkButton": "iPod'u Denetle",
+ "checking": "Denetleniyor…",
+ "fromFolder": "Klasörden Yükle…",
+ "optionsLink": "Seçenekler…",
+ "footChecks": "Açılırken yeni sürümleri denetler",
+ "about": "Hakkında",
+ "download": "{mb} MB indirme",
+ "searching": "iPod'unuz aranıyor…",
+ "connectHead": "iPod'unuzu bağlayın",
+ "connectText": {
+  "mac": "Kablosuyla bağlayın. Orijinal yazılımla Finder'da görünmesi gerekir; görünmüyorsa önce Finder'da disk olarak kullanımını açın.",
+  "windows": "Kablosuyla bağlayın. Orijinal yazılımla Dosya Gezgini'nde görünmesi gerekir; görünmüyorsa önce iTunes'ta onun için “Disk kullanımını etkinleştir” seçeneğini açın."
+ },
+ "moreHead": "Birden fazla iPod bağlı",
+ "moreText": "{n, plural, one {# iPod bağlı. Yalnızca yükleme yapacağınız iPod'u bağlı bırakın.} other {# iPod bağlı. Yalnızca yükleme yapacağınız iPod'u bağlı bırakın.}}",
+ "macHead": {
+  "mac": "Bu iPod Mac için biçimlendirilmiş",
+  "windows": "Bu iPod Windows için biçimlendirilmemiş"
+ },
+ "macText": {
+  "mac": "RockWheel Windows biçimine (FAT32) gereksinim duyar. Biçimi değiştirmek için iPod'un silinmesi gerekir: önce eşzamanlayın; gerisini README açıklıyor.",
+  "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Önce eşzamanlayın, sonra RockWheel'i yükleyin."
+ },
+ "macLink": "Biçim nasıl değiştirilir",
+ "noVolumeHead": "iPod'un müzik birimi yok",
+ "noVolumeText": {
+  "mac": "Mac iPod'u görüyor ama müzik birimini bağlamadı. Biraz bekleyin ya da çıkarıp yeniden bağlayın.",
+  "windows": "Windows iPod'u görüyor ama ona sürücü harfi vermedi. Mac için biçimlendirilmiş olabilir: “iPod'u Denetle” gösterir."
+ },
+ "cantReadText": {
+  "mac": "RockWheel'in iPod'u okumasına izin verilmedi. Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler › Çıkarılabilir Birimler'de izin verin.",
+  "windows": "RockWheel iPod'un sürücüsünü okuyamadı."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} boş}}",
+ "gb": "{n} GB",
+ "noDevice": "iPod yok",
+ "onYourIpod": "iPod'unuzda",
+ "latest": "En yeni",
+ "available": "Kullanılabilir",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Yalnızca orijinal yazılım",
+ "kindDev": "Geliştirme sürümü",
+ "kindUnfinished": "Güncelleme tamamlanmadı",
+ "kindOther": "Başka bir çalar için yazılım ({target})",
+ "noRockWheel": "Yok",
+ "versionUnknown": "Bilinmiyor",
+ "latestUnknown": "—",
+ "latestOffline": "Denetlenemedi",
+ "latestChecking": "Denetleniyor…",
+ "offers": {
+  "install": "RockWheel {to} yüklenebilir. Müzikleriniz iPod'da kalır, orijinal yazılım da kalır.",
+  "rockbox": "Rockbox. Ayarları .rockbox-old adlı bir klasörde saklanır.",
+  "update": "{from} → {to} güncellemesi var. Ayarlarınız, arşiviniz ve çalma sayılarınız olduğu gibi kalır.",
+  "up_to_date": "Güncel: {version} en yeni sürüm.",
+  "newer": "{version}, en yeni sürüm olan {latest} sürümünden daha yeni.",
+  "development_build": "Bir geliştirme sürümü: kendiliğinden ona hiçbir sürüm önerilmez.",
+  "unknown_version": "RockWheel, ancak sürümü okunamıyor.",
+  "no_release": "",
+  "not_supported": "Bu iPod desteklenmiyor: RockWheel yalnızca iPod Video'da (5. ve 5,5. nesil) çalışır.",
+  "finish": "{to} güncellemesi tamamlanmadı. Tamamlanana kadar iPod önceki sürümünü başlatır."
+ },
+ "go": {
+  "install": "RockWheel {to} Yükle",
+  "update": "{to} Sürümüne Güncelle",
+  "reinstall": "{version} Sürümünü Yeniden Yükle",
+  "finish": "{to} Güncellemesini Bitir"
+ },
+ "passwordNote": {
+  "mac": "macOS, iPod'un diskini okumak için parolanızı ister. “iPod'u Denetle” hiçbir şey yazmaz.",
+  "windows": "Windows, iPod'un diskini okumak için izninizi ister. “iPod'u Denetle” hiçbir şey yazmaz."
+ },
+ "goNote": {
+  "mac": "macOS, iPod'un diskini denetlemek için parolanızı bir kez ister.",
+  "windows": "Windows, iPod'un diskini denetlemek için izninizi bir kez ister."
+ },
+ "cancelledNote": "İptal edildi. Hiçbir şey değişmedi.",
+ "resultHead": "Denetim sonuçları",
+ "resultRaw": "Tam rapor",
+ "cancelled": "Denetim iptal edildi. Hiçbir şey okunmadı.",
+ "failed": "Denetim başarısız oldu: {error}",
+ "rows": {
+  "model": "Model",
+  "format": "Biçim",
+  "bootloader": "Önyükleyici",
+  "partition": "Yazılım bölümü",
+  "sector": "Kesim boyutu",
+  "osos": "Ana yazılım görüntüsü",
+  "next": "Sonraki görüntü",
+  "gap": "Önyükleyiciden sonraki alan",
+  "maxBoot": "Yerine sığan en büyük önyükleyici",
+  "method": "Okuma yolu",
+  "patcherError": "ipodpatcher",
+  "directError": "Doğrudan okuma",
+  "refused": "Reddedildi"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Başka bir iPod (model {number})",
+ "formatWin": "Windows (FAT32), “winpod”",
+ "formatMac": "Mac (HFS+), “macpod”",
+ "bootloaderYes": "{name, select, none {Yüklü, {n, plural, one {# bayt} other {# bayt}}} other {Yüklü, {n, plural, one {# bayt} other {# bayt}} ({name})}}",
+ "bootloaderNo": "Yüklü değil",
+ "bootloaderUnknown": "Bilinmiyor: disk okunamadı",
+ "bytes": "{n, plural, one {# bayt} other {# bayt}}",
+ "osos": "{offset} konumunda, {length} uzunluğunda, önyükleyici +{entry} konumunda",
+ "methods": {
+  "authopen": "macOS'un authopen aracı",
+  "direct": "doğrudan okuma",
+  "helper": "yardımcı"
+ },
+ "run": {
+  "headUpdate": "{version} sürümüne güncelleniyor",
+  "headFinish": "{version} güncellemesi bitiriliyor",
+  "headFolder": "Klasörden yükleniyor",
+  "sub": "iPod'u bağlı tutun.",
+  "files": {
+   "now": "{version} indiriliyor",
+   "nowFolder": "Dosyalar denetleniyor",
+   "done": "İndirildi ve denetlendi",
+   "doneFolder": "Dosyalar denetlendi"
+  },
+  "ipod": {
+   "now": "iPod denetleniyor",
+   "nowNote": {
+    "mac": "macOS parolanızı istiyor",
+    "windows": "Windows izin istiyor"
+   },
+   "done": "iPod denetlendi",
+   "doneNote": "iPod Video, güncellemeye hazır",
+   "doneNoteFirst": "iPod Video, RockWheel'e hazır"
+  },
+  "prepare": {
+   "now": "iPod RockWheel'i başlatmaya hazırlanıyor",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows yeniden izin istiyor"
+   },
+   "done": "iPod RockWheel'i başlatmaya hazır",
+   "doneNote": "iPod'un kendi yazılımı da kalır"
+  },
+  "copy": "RockWheel {version} kopyalanıyor",
+  "check": "Kopya denetleniyor",
+  "eject": {
+   "mac": "Çıkarılıyor",
+   "windows": "Güvenli şekilde kaldırılıyor"
+  },
+  "filesOf": "{total, plural, one {# dosyadan {done} tanesi} other {# dosyadan {done} tanesi}}",
+  "mbOf": "{total} MB'ın {done} MB'ı",
+  "stop": "Durdur",
+  "stopping": "Bu dosyadan sonra duracak…"
+ },
+ "done": {
+  "head": "RockWheel {version} iPod'unuzda",
+  "ejected": {
+   "mac": "iPod çıkarıldı.",
+   "windows": "iPod güvenli şekilde kaldırıldı."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPod çıkarılamadı. Çıkarmadan önce Finder'da çıkarın.} other {iPod çıkarılamadı: {by} onu kullanıyor. Çıkarmadan önce Finder'da çıkarın.}}",
+   "windows": "{by, select, none {iPod güvenli şekilde kaldırılamadı. Kabloyu çıkarmadan önce Dosya Gezgini'nden kaldırın.} other {iPod güvenli şekilde kaldırılamadı: {by} onu kullanıyor. Kabloyu çıkarmadan önce Dosya Gezgini'nden kaldırın.}}"
+  },
+  "notEjected": {
+   "mac": "Kabloyu çıkarmadan önce iPod'u Finder'da çıkarın.",
+   "windows": "Kabloyu çıkarmadan önce iPod'u Dosya Gezgini'nde güvenli şekilde kaldırın."
+  },
+  "next": "iPod'un kablosunu çıkarın. Kendiliğinden {version} ile yeniden başlar.",
+  "firstSteps": {
+   "mac": [
+    "iPod'un kablosunu çıkarın. Kendiliğinden yeniden başlamazsa, yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun.",
+    "Yeniden bağlayın. Finder'da iPod olarak görünür: müziklerinizi oradan eşzamanlayın. Finder'da Geri Yükle'yi seçmeyin: iPod'u siler ve RockWheel'i kaldırır.",
+    "Kablosunu çıkarın. İlerleme çubuğu ilerlerken arşiv yüklenir."
+   ],
+   "windows": [
+    "iPod'un kablosunu çıkarın. Kendiliğinden yeniden başlamazsa, yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun.",
+    "Yeniden bağlayın. iTunes'ta iPod olarak görünür: müziklerinizi oradan eşzamanlayın. iTunes'ta Geri Yükle'yi seçmeyin: iPod'u siler ve RockWheel'i kaldırır.",
+    "Kablosunu çıkarın. İlerleme çubuğu ilerlerken arşiv yüklenir."
+   ]
+  },
+  "firstNote": "Bunun yerine orijinal yazılımı başlatmak için, örneğin video için, açılırken Hold anahtarını açın.",
+  "rewritten": "{n, plural, one {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.} other {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.}}",
+  "gamesMissing": "Bu dosyalarda ek oyunlar yok, bu yüzden oyunlar olduğu gibi bırakıldı.",
+  "button": "Bitti"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod'un {short_mb} MB daha boş alana ihtiyacı var",
+   "text": {
+    "mac": "Biraz yer açın (Finder'da birkaç albümü kaldırın) ve yeniden deneyin. iPod'da hiçbir şey değişmedi.",
+    "windows": "Biraz yer açın (iTunes'ta birkaç albümü kaldırın) ve yeniden deneyin. iPod'da hiçbir şey değişmedi."
+   }
+  },
+  "download": {
+   "head": "RockWheel indirilemedi",
+   "text": "İnternet bağlantısını denetleyin ve Devam'a basın."
+  },
+  "damaged": {
+   "head": "İndirilen dosya bozuk",
+   "text": "Sağlama toplamları uyuşmuyor, bu yüzden hiçbir şey kopyalanmadı. Daha sonra yeniden deneyin."
+  },
+  "unknown_bootloader": {
+   "head": "Önyükleyici beklenen değil",
+   "text": "Sürümün önyükleyicisi bu uygulamanın tanıdığı biri değil. Hiçbir şey kopyalanmadı."
+  },
+  "missing": {
+   "head": "rockbox.zip o klasörde değil",
+   "text": "Bir RockWheel sürüm klasörü ya da içinde rockbox.zip olan bir derleme klasörü seçin."
+  },
+  "archive": {
+   "head": "Dosyalar okunamıyor",
+   "text": "rockbox.zip bozuk ya da iPod Video için RockWheel değil. Hiçbir şey kopyalanmadı."
+  },
+  "files": {
+   "head": "Dosyalar okunamıyor",
+   "text": "Sorunu bildirmek için raporu kopyalayın."
+  },
+  "no_ipod": {
+   "head": "iPod bağlı değil",
+   "text": "Bağlayın ve Devam'a basın."
+  },
+  "no_volume": {
+   "head": "iPod'un müzik birimi yok",
+   "text": "Biraz bekleyin ya da iPod'u çıkarıp yeniden bağlayın, sonra Devam'a basın."
+  },
+  "more_than_one": {
+   "head": "Birden fazla iPod bağlı",
+   "text": "Yalnızca yükleme yapacağınız iPod'u bağlı bırakın."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Bu iPod Mac için biçimlendirilmiş",
+    "windows": "Bu iPod Windows için biçimlendirilmemiş"
+   },
+   "text": {
+    "mac": "RockWheel Windows biçimine (FAT32) gereksinim duyar. Değiştirmek iPod'u siler: README nasıl yapılacağını açıklıyor. Hiçbir şey değişmedi.",
+    "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Hiçbir şey değişmedi."
+   }
+  },
+  "other_model": {
+   "head": "Bu iPod'da başka bir çalar için yazılım var",
+   "text": "RockWheel yalnızca iPod Video'da (5. ve 5,5. nesil) çalışır."
+  },
+  "not_video": {
+   "head": "Bu bir iPod Video değil",
+   "text": "RockWheel yalnızca iPod Video'da (5. ve 5,5. nesil) çalışır. Hiçbir şey değişmedi."
+  },
+  "unreadable": {
+   "head": "iPod okunamıyor",
+   "text": "Yeniden bağlayın ve Devam'a basın."
+  },
+  "not_allowed": {
+   "head": "Parola kabul edilmedi",
+   "text": "iPod'un diskini okumak ve hazırlamak için bir yöneticinin parolası gerekir. Hiçbir şey değişmedi."
+  },
+  "no_bootloader_file": {
+   "head": "Bu dosyalar yeni bir iPod'u hazırlayamaz",
+   "text": "İlk yükleme için sürümün bootloader-ipodvideo.ipod dosyası gerekir. Bir sürüm klasörü seçin ya da en yeni sürümü yükleyin. Hiçbir şey değişmedi."
+  },
+  "no_room_bootloader": {
+   "head": "iPod'un yazılımında RockWheel'in başlangıcı için yer yok",
+   "text": "Yazılım bölümü alışılmadık şekilde düzenlenmiş. Sorunu bildirmek için raporu kopyalayın. Hiçbir şey değişmedi."
+  },
+  "prepare_refused": {
+   "head": "iPod hazırlanamıyor",
+   "text": "Yazılımı beklendiği gibi düzenlenmemiş. Sorunu bildirmek için raporu kopyalayın. Hiçbir şey değişmedi."
+  },
+  "backup": {
+   "head": "RockWheel yedek tutamadı",
+   "text": "Değiştirdiği şeyin bir kopyasını önce bu bilgisayarda tutar ve bunu yapamadı. Hiçbir şey değişmedi."
+  },
+  "unmount": {
+   "head": "iPod kullanımda",
+   "text": "{by, select, none {iPod'da açık olan pencereleri kapatın ve Devam'a basın. Hiçbir şey değişmedi.} other {{by} iPod'u kullanıyor. Ondan çıkın ve Devam'a basın. Hiçbir şey değişmedi.}}"
+  },
+  "rolled_back": {
+   "head": "iPod hazırlanamadı",
+   "text": "Yazılanlar geri okunduğunda aynı değildi, bu yüzden RockWheel iPod'u eski hâline getirdi. Yeniden bağlayın ve yeniden denemek için Devam'a basın."
+  },
+  "restore_failed": {
+   "head": "iPod yarı hazırlanmış kaldı",
+   "text": {
+    "mac": "RockWheel değiştirdiklerini bu bilgisayarda tuttu. iPod'u yeniden bağlayın ve Devam'a basın: önce değişikliği bitirir ya da geri alır. Bu sırada iPod başlamazsa disk kipi yine çalışır: yeniden başlarken orta düğmeyi ve Play'i basılı tutun.",
+    "windows": "iPod'u yeniden bağlayın ve Devam'a basın: RockWheel onu baştan yeniden hazırlar. Bu sırada iPod başlamazsa disk kipi yine çalışır: yeniden başlarken orta düğmeyi ve Play'i basılı tutun."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel yedeğini tutamadı",
+   "text": "iPod'un yedeği uygulamanın kendi klasörüne kopyalanamadı, bu yüzden raporun söylediği yerde kaldı. Sorunu bildirmek için raporu kopyalayın."
+  },
+  "fda_refused": {
+   "head": "macOS iPod'un diskini hâlâ reddediyor",
+   "text": "Tam Disk Erişimi açık, yine de macOS RockWheel'in iPod'un diskine ulaşmasına izin vermedi. Sorunu bildirmek için raporu kopyalayın. Hiçbir şey değişmedi."
+  },
+  "prepare_failed": {
+   "head": "iPod hazırlanamadı",
+   "text": "iPod'da hiçbir şey değişmedi. Ayrıntılar nedenini söyler; yeniden denemek için Devam'a basın ve yine olursa raporu kopyalayın."
+  },
+  "check_unknown": {
+   "head": "iPod'un diski okunamadı",
+   "text": "iPod'u yeniden bağlayın ve Devam'a basın. Hiçbir şey değişmedi."
+  },
+  "check_failed": {
+   "head": "iPod denetlenemedi",
+   "text": "iPod'u yeniden bağlayın ve Devam'a basın. Hiçbir şey değişmedi."
+  },
+  "ipod_changed": {
+   "head": "iPod değişti",
+   "text": "Yalnızca başladığınız iPod'u bağlayın ve Devam'a basın."
+  },
+  "write": {
+   "head": "Kopyalama durdu",
+   "text": "iPod'u yeniden bağlayın ve Devam'a basın: güncelleme buradan devam eder. O zamana kadar iPod önceki sürümünü başlatır."
+  },
+  "full": {
+   "head": "iPod dolu",
+   "text": "Biraz yer açın ve Devam'a basın. O zamana kadar iPod önceki sürümünü başlatır."
+  },
+  "read": {
+   "head": "Kopya geri okunamadı",
+   "text": "iPod'u yeniden bağlayın ve yeniden denetlemek için Devam'a basın."
+  },
+  "remount": {
+   "head": "Kopya denetlenemedi",
+   "text": "{by, select, none {iPod'da açık olan Finder pencerelerini kapatın ve Devam'a basın.} other {{by} iPod'u kullanıyor. Ondan çıkın ve Devam'a basın.}}"
+  },
+  "mismatch": {
+   "head": "Kopya iki kez de uyuşmadı",
+   "text": "Bir dosya yeniden yazıldıktan sonra farklı okundu. iPod'un diskinde sorun olabilir: sorunu bildirmek için raporu kopyalayın, sonra bir kez daha denemek için Devam'a basın."
+  },
+  "generic": {
+   "head": "Bir şeyler ters gitti",
+   "text": "Sorunu bildirmek için raporu kopyalayın."
+  }
+ },
+ "stopped": {
+  "head": "Durduruldu",
+  "text": "Güncelleme bitmedi. Bitene kadar iPod önceki sürümünü başlatır. Uygulama bir dahaki sefere bitirmeyi önerecek.",
+  "textEarly": "iPod'da hiçbir şey değişmedi."
+ },
+ "copyReport": "Raporu Kopyala",
+ "copied": "Kopyalandı",
+ "continueButton": "Devam",
+ "finishButton": "Güncellemeyi Bitir",
+ "back": "Geri",
+ "details": "Ayrıntılar",
+ "fda": {
+  "head": "RockWheel'in iPod'un diskine ulaşmasına izin verin",
+  "text": "macOS, parolanızla bile RockWheel'in iPod'un diskini okumasına ya da hazırlamasına izin vermedi. Bir kez Tam Disk Erişimi'ne ihtiyacı var:",
+  "steps": [
+   "Sistem Ayarları › Gizlilik ve Güvenlik › Tam Disk Erişimi'ni açın.",
+   "RockWheel'i açın. Listede yoksa + ile ekleyin: Uygulamalar klasöründedir.",
+   "macOS RockWheel'den çıkmayı isterse buna izin verin ve yeniden açın.",
+   "Yeniden Dene'ye basın."
+  ],
+  "open": "Ayarları Aç",
+  "again": "Yeniden Dene",
+  "note": "RockWheel bunu yalnızca iPod'un diski için kullanır. Sonrasında erişimi yeniden kapatabilirsiniz."
+ },
+ "options": {
+  "head": "Seçenekler",
+  "done": "Bitti",
+  "games": {
+   "title": "Ek oyunlar",
+   "text": "Rockbox'tan sekiz oyun Ekstralar › Oyunlar'da, her güncellemeyle güncel tutulur.",
+   "pendingOn": "Ek oyunlar yükleme ya da güncelleme sırasında eklenir.",
+   "pendingOff": "Ek oyunlar yükleme ya da güncelleme sırasında kaldırılır.",
+   "noIpod": "Seçmek için iPod'u bağlayın."
+  },
+  "folders": {
+   "title": "Çalma listesi klasörleri",
+   "text": {
+    "mac": "Finder çalma listesi klasörlerini bu iPod'a eşzamanlamaz. Onları Müzik'ten aktarın; bir sonraki eşzamanlamanızdan sonra görünürler.",
+    "windows": "iTunes çalma listesi klasörlerini bu iPod'a eşzamanlamaz. Onları iTunes'tan aktarın; bir sonraki eşzamanlamanızdan sonra görünürler."
+   },
+   "more": {
+    "mac": "Klasörlerinizi mi değiştirdiniz? Onları yeniden aktarın. iPod'a yalnızca klasörlerin adları ve içlerinde hangi çalma listelerinin olduğu gider; bu Mac'ten hiçbir şey çıkmaz.",
+    "windows": "Klasörlerinizi mi değiştirdiniz? Onları yeniden aktarın. iPod'a yalnızca klasörlerin adları ve içlerinde hangi çalma listelerinin olduğu gider; bu bilgisayardan hiçbir şey çıkmaz."
+   },
+   "hint": {
+    "mac": "macOS, RockWheel'in Müzik'teki çalma listelerinizi okumasına izin verip vermediğinizi bir kez sorar.",
+    "windows": "Bunun için Apple'ın sitesindeki iTunes gerekir: Microsoft Store'daki okunamaz."
+   },
+   "go": {
+    "mac": "Müzik'ten Aktar",
+    "windows": "iTunes'tan Aktar"
+   },
+   "reading": {
+    "mac": "Müzik'teki çalma listeleriniz okunuyor…",
+    "windows": "iTunes'taki çalma listeleriniz okunuyor…"
+   },
+   "done": "{folders, plural, one {{playlists, plural, one {# çalma listesi} other {# çalma listesi}} içeren # klasör iPod'a aktarıldı. Bir sonraki eşzamanlamanızdan sonra görünür.} other {{playlists, plural, one {# çalma listesi} other {# çalma listesi}} içeren # klasör iPod'a aktarıldı. Bir sonraki eşzamanlamanızdan sonra görünürler.}}",
+   "none": {
+    "mac": "Müzik'te çalma listesi klasörü yok, bu yüzden hiçbir şey yazılmadı: iPod mevcut klasörlerini korur. Müzik yeni açıldıysa arşivinizin yüklenmesini bekleyin ve yeniden deneyin.",
+    "windows": "iTunes'ta çalma listesi klasörü yok, bu yüzden hiçbir şey yazılmadı: iPod mevcut klasörlerini korur. iTunes yeni açıldıysa arşivinizin yüklenmesini bekleyin ve yeniden deneyin."
+   },
+   "needsRockWheel": "Önce RockWheel'i yükleyin: klasörler iPod'da onun kendi klasörüne gider.",
+   "openAutomation": "Ayarları Aç",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel'in Müzik'i okumasına izin verilmiyor. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da RockWheel altında Müzik'i açın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+     "windows": "iTunes reddetti. Hiçbir şey yazılmadı."
+    },
+    "no_answer": {
+     "mac": "Müzik yanıt vermedi. Müzik'i açın, gösterdiği pencereleri kapatın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+     "windows": "iTunes yanıt vermedi. iTunes'u açın, gösterdiği pencereleri kapatın ve yeniden deneyin. Hiçbir şey yazılmadı."
+    },
+    "no_itunes": "iTunes'a ulaşılamadı. iTunes'u Apple'ın sitesinden yükleyin (Microsoft Store'daki okunamaz), bir kez açın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+    "unreadable": {
+     "mac": "Müzik'in yanıtı okunamadı. Hiçbir şey yazılmadı.",
+     "windows": "iTunes'un yanıtı okunamadı. Hiçbir şey yazılmadı."
+    },
+    "failed": {
+     "mac": "Müzik'teki çalma listeleri okunamadı. Hiçbir şey yazılmadı.",
+     "windows": "iTunes'taki çalma listeleri okunamadı. Hiçbir şey yazılmadı."
+    },
+    "no_rockwheel": "Önce RockWheel'i yükleyin: klasörler iPod'da onun kendi klasörüne gider. Hiçbir şey yazılmadı.",
+    "no_ipod": "iPod'u bağlayın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+    "more_than_one": "Birden fazla iPod bağlı. Yalnızca birini bırakın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+    "mac_formatted": "Bu iPod'un önce Windows biçimine (FAT32) ihtiyacı var. Hiçbir şey yazılmadı.",
+    "no_volume": "iPod'un müzik birimi yok. Biraz bekleyin ve yeniden deneyin. Hiçbir şey yazılmadı.",
+    "ipod_changed": "Çalma listeleri okunurken iPod değişti. Yeniden bağlayın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+    "write": "Klasörler iPod'a yazılamadı. Yeniden bağlayın ve onları yeniden aktarın.",
+    "generic": "Bir şeyler ters gitti. Hiçbir şey yazılmadı."
+   }
+  },
+  "covers": {
+   "title": "Eşzamanlı Kapakları Yenile",
+   "text": "Sonraki eşzamanlamada bilgisayar tüm kapakları yeniden yapar, ana menü için net olanlarıyla.",
+   "hint": "iPod'da: Ayarlar › Eşzamanlı Kapakları Yenile, sonra eşzamanlayın."
+  },
+  "extcovers": {
+   "title": "Eşzamanlamadan eklenen şarkıların kapakları",
+   "text": {
+    "mac": "iPod'a kendiniz kopyaladığınız şarkılar için. Bu Mac onların kapaklarını iPod'dan çok daha hızlı yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
+    "windows": "iPod'a kendiniz kopyaladığınız şarkılar için. Bu bilgisayar onların kapaklarını iPod'dan çok daha hızlı yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de."
+   },
+   "hint": "Görüntüler şarkıların kendisinden ya da yanlarındaki cover.jpg veya folder.jpg dosyasından alınır.",
+   "go": "Kapakları Yap",
+   "stop": "Durdur",
+   "stopping": "Durduruluyor…",
+   "reading": "iPod'daki şarkılar okunuyor…",
+   "readingCount": "iPod'daki şarkılar okunuyor… {done}/{total}",
+   "making": "Kapaklar yapılıyor… {done}/{total}",
+   "writing": "Kapaklar iPod'a yazılıyor…",
+   "done": "{n, plural, one {# kapak iPod'a gitti.} other {# kapak iPod'a gitti.}}",
+   "leftOut": "{n, plural, one {# tanesi sığmadı: iPod yapabilirse kendisi yapar.} other {# tanesi sığmadı: iPod yapabildiklerini kendisi yapar.}}",
+   "clashing": "{n, plural, one {# görüntü iPod'a bırakıldı: başı ve sonu bir başkasıyla aynı ve iPod onları karıştırırdı.} other {# görüntü iPod'a bırakıldı: her birinin başı ve sonu bir başkasıyla aynı ve iPod onları karıştırırdı.}}",
+   "undecodable": "{n, plural, one {# görüntü okunamadı.} other {# görüntü okunamadı.}}",
+   "eject": "Çıkarın; iPod arşivini güncelleyince kapaklar görünür.",
+   "noSongs": "Bu iPod'da eşzamanlamadan eklenmiş şarkı yok.",
+   "noPictures": "Eşzamanlamadan eklenen şarkıların hiçbirinde, ne içinde ne yanında, görüntü yok.",
+   "allKnown": "iPod'da eşzamanlamadan eklenen tüm şarkıların kapakları zaten var.",
+   "knownRest": "Diğerleri iPod'da zaten var.",
+   "unreadable": "Bu şarkıların görüntüleri okunamadı. Hiçbir şey yazılmadı.",
+   "noRoom": "iPod'da kapaklar için yer yok. Biraz yer açın, sonra yeniden deneyin. Hiçbir şey yazılmadı.",
+   "stopped": "Durduruldu. Hiçbir şey yazılmadı.",
+   "needsRockWheel": "Önce RockWheel'i yükleyin: kapaklar iPod'da onun kendi klasörüne gider.",
+   "errors": {
+    "older": "Önce RockWheel'i güncelleyin: bu iPod'daki sürüm bilgisayardan kapak almıyor. Hiçbir şey yazılmadı.",
+    "read": "iPod'daki şarkılar okunamadı. Yeniden bağlayın ve yeniden deneyin. Hiçbir şey yazılmadı.",
+    "not_allowed": "macOS, RockWheel’in iPod’u okumasına izin vermiyor: Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler › RockWheel › Çıkarılabilir Birimler’de izin verin. Hiçbir şey yazılmadı.",
+    "not_allowed_old": "macOS, RockWheel’in iPod’u okumasına izin vermiyor: Sistem Tercihleri › Güvenlik ve Gizlilik › Gizlilik › Dosyalar ve Klasörler › RockWheel › Çıkarılabilir Birimler’de izin verin. Hiçbir şey yazılmadı.",
+    "write": "Kapaklar iPod'a yazılamadı. Yeniden bağlayın ve yeniden deneyin."
+   }
+  },
+  "language": {
+   "title": "Dil",
+   "automatic": "Otomatik: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Dinlediklerimi Last.fm’e gönder",
+  "text": {
+   "mac": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece menü çubuğundaki bir simge bunu gösterir.",
+   "windows": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece bildirim alanındaki bir simge bunu gösterir."
+  },
+  "signingIn": "Tarayıcınızdaki Last.fm sayfasında RockWheel’e izin verin, sonra buraya dönün.",
+  "openPage": "Sayfayı Yeniden Aç",
+  "cancel": "Vazgeç",
+  "signInFailed": "Giriş yapılamadı: {error}",
+  "failed": "Gönderilemedi: {error}",
+  "loginFailed": "Oturum açılınca başlatma değiştirilemedi: {error}",
+  "moveFirst": "Önce RockWheel’i Uygulamalar klasörüne taşıyın: Last.fm yardımcısı oturum açılınca RockWheel nerede ise oradan başlar.",
+  "move": "Uygulamalar’a Taşı",
+  "moveFailed": "RockWheel taşınamadı: {error}",
+  "moveDenied": "macOS, RockWheel’in Uygulamalar klasöründeki kopyayı değiştirmesine izin vermedi. RockWheel’i oraya kendiniz sürükleyin ya da Sistem Ayarları › Gizlilik ve Güvenlik › Uygulama Yönetimi’nde izin verin, sonra yeniden deneyin.",
+  "moveNotYours": "Uygulamalar klasöründeki RockWheel kopyası başka bir kullanıcıya ya da macOS’e ait, bu yüzden bu kopya onun yerini alamaz. RockWheel’i oraya kendiniz sürükleyin: Finder parolanızı sorar.",
+  "logKept": "iPod’un kaydı boşaltılamadı; bu yüzden dinlemeleri bir dahaki sefere yeniden denetlenecek, hiçbiri iki kez gönderilmez.",
+  "signedIn": "{name} olarak giriş yapıldı",
+  "signOut": "Last.fm’den Çıkış Yap",
+  "atLogin": "Oturum açılınca başlat",
+  "notify": "Her gönderimden sonra haber ver",
+  "stopped": "Gönderim durdu: burada başlatana ya da yeniden oturum açana kadar hiçbir şey gönderilmez.",
+  "start": "Başlat",
+  "signInAgain": "Yeniden Giriş Yap",
+  "waitingPlays": "{n, plural, one {# dinleme bir sonraki gönderimi bekliyor.} other {# dinleme bir sonraki gönderimi bekliyor.}}",
+  "tooOld": "{n, plural, one {# dinleme iki haftadan eskiydi; Last.fm bunu kabul etmiyor.} other {# dinleme iki haftadan eskiydi; Last.fm bunları kabul etmiyor.}}",
+  "ahead": "{n, plural, one {# dinlemenin tarihi bu bilgisayarın saatinden bir günden fazla ileride: iPod’un saati büyük olasılıkla yanlıştı.} other {# dinlemenin tarihi bu bilgisayarın saatinden bir günden fazla ileride: iPod’un saati büyük olasılıkla yanlıştı.}}",
+  "review": "İncele…",
+  "aheadSheet": {
+   "head": "Geleceğe tarihli dinlemeler",
+   "text": "Bu bilgisayarın saati {now} ({zone}) gösteriyor. iPod bu dinlemeleri bir günden fazla sonraya kaydetti, bu yüzden Last.fm bunları kabul etmez: iPod’un kaydında bekliyorlar.",
+   "logged": "Kayıt zamanı",
+   "song": "Şarkı",
+   "setAside": "Kenara Ayır",
+   "keep": "Beklemeye Devam Et",
+   "note": "Kenara ayrılanlar gönderilmez ve bir kopyası bu bilgisayarda kalır. Ardından iPod’un saatini ayarlayın.",
+   "needsIpod": "Kenara ayırmak için iPod’u bağlayın."
+  },
+  "agent": {
+   "waiting": "iPod bekleniyor",
+   "sending": "Dinlemeler Last.fm’e gönderiliyor…",
+   "sent": "{n, plural, one {# dinleme gönderildi, {when}} other {# dinleme gönderildi, {when}}}",
+   "nothing": "Gönderilecek yeni bir şey yok, {when}",
+   "allSent": "Yeni dinleme yok: hepsi zaten gönderildi ({when} denetlendi)",
+   "when": "{day, select, today {bugün {time}} yesterday {dün {time}} other {{date} {time}}}",
+   "notSignedIn": "RockWheel’de Last.fm’e giriş yapın",
+   "signInAgain": "Last.fm yeniden giriş yapmanızı istiyor",
+   "network": "Last.fm’e ulaşılamadı: daha sonra yeniden denenecek",
+   "dailyLimit": "Last.fm’in günlük sınırına ulaşıldı: kalanı yarın",
+   "noApi": "Bu sürüm Last.fm’e gönderemez",
+   "failed": "Gönderilemedi: RockWheel’e bakın",
+   "sendNow": "Şimdi Gönder",
+   "open": "RockWheel’i Aç…",
+   "atLogin": "Oturum Açılınca Başlat",
+   "quit": "Çık",
+   "notifySent": "{n, plural, one {Last.fm’e # dinleme gönderildi} other {Last.fm’e # dinleme gönderildi}}",
+   "notifySignIn": "Last.fm yeniden giriş yapmanızı istiyor: RockWheel’i açın",
+   "notifyAllSent": "Yeni dinleme yok: hepsi zaten Last.fm’e gönderildi",
+   "busy": "RockWheel iPod ile çalışıyor: bir dakika sonra yeniden deneyin",
+   "noIpod": "RockWheel’li bir iPod bağlı değil",
+   "unreadable": "iPod’un kaydı okunamadı: birazdan yeniden deneyin",
+   "notAllowed": "macOS, RockWheel Last.fm’in iPod’u okumasına izin vermiyor: Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler › RockWheel Last.fm › Çıkarılabilir Birimler’de izin verin",
+   "notAllowedOld": "macOS, RockWheel Last.fm’in iPod’u okumasına izin vermiyor: Sistem Tercihleri › Güvenlik ve Gizlilik › Gizlilik › Dosyalar ve Klasörler › RockWheel Last.fm › Çıkarılabilir Birimler’de izin verin"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Uygulama sürümü {version}",
+  "line": "{version} · {system}",
+  "licence": "Özgür yazılım: GNU Genel Kamu Lisansı'nın 3. sürümü ya da sonrası koşullarında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu GPL'nin 2. sürümü ya da sonrası altındadır; uygulama, Apache Lisansı 2.0 altındaki Tauri pencere kitaplığıyla derlenir, bu yüzden uygulamanın tamamı 3. sürüm ya da sonrası altındadır.",
+  "network": "Açılırken GitHub'a en yeni RockWheel sürümünü bir kez sorar ve yalnızca o sürümün dosyalarını indirir. Sizin, bu bilgisayarın ya da iPod'unuzun hakkında hiçbir şey gönderilmez. “Dinlediklerimi Last.fm’e gönder” açıkken iPod’unuzda çalınan şarkılar Last.fm hesabınıza gider.",
+  "close": "Kapat"
+ },
+ "system": {
+  "prompt_check": "RockWheel, hangi yazılımı başlattığını görmek için iPod'unuzun diskini okumak istiyor.",
+  "prompt_install": "RockWheel, iPod'unuzun diskini denetlemek ve RockWheel'i başlatmaya hazırlamak istiyor.",
+  "prompt_prepare": "RockWheel, iPod'unuzun diskini RockWheel'i başlatmaya hazırlamak istiyor.",
+  "prompt_admin_read": "RockWheel, iPod'unuzun diskini doğrudan okumak istiyor.",
+  "prompt_admin_prepare": "RockWheel, iPod'unuzun diskini RockWheel'i başlatmaya hazırlamak istiyor.",
+  "picker_title": "Bir RockWheel sürüm klasörü ya da rockbox.zip içeren bir derleme klasörü seçin",
+  "plist_apple_events": "RockWheel, iPod'unuzda göstermek için çalma listesi klasörlerinizi Müzik'ten okur.",
+  "plist_removable_volumes": "RockWheel, iPod'unuzda yazılımının hangi sürümünün olduğunu okur.",
+  "menu_about": "RockWheel Hakkında",
+  "menu_services": "Servisler",
+  "menu_hide": "RockWheel'i Gizle",
+  "menu_hide_others": "Diğerlerini Gizle",
+  "menu_show_all": "Tümünü Göster",
+  "menu_quit": "RockWheel'den Çık",
+  "menu_file": "Dosya",
+  "menu_close_window": "Pencereyi Kapat",
+  "menu_edit": "Düzen",
+  "menu_undo": "Geri Al",
+  "menu_redo": "Yinele",
+  "menu_cut": "Kes",
+  "menu_copy": "Kopyala",
+  "menu_paste": "Yapıştır",
+  "menu_select_all": "Tümünü Seç",
+  "menu_view": "Görüntü",
+  "menu_fullscreen": "Tam Ekrana Gir",
+  "menu_window": "Pencere",
+  "menu_minimize": "Küçült",
+  "menu_zoom": "Büyüt/Küçült",
+  "menu_help": "Yardım"
+ }
+});

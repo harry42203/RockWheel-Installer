@@ -26,7 +26,8 @@
 //! and only those not in the history go again.
 
 use crate::api::{
-    CallError, Client, ErrorClass, Outcome, Scrobble, Session, TransportError, IGNORED_DAILY_LIMIT, MAX_BATCH,
+    CallError, Client, ErrorClass, Outcome, Pages, Scrobble, Session, TransportError, IGNORED_DAILY_LIMIT,
+    MAX_BATCH,
 };
 use crate::fsutil::{remove_apple_double, replace_file, temp_path, RunLock};
 use crate::ledger::{Change, DeviceId, Entry, Key, Ledger, State};
@@ -274,7 +275,9 @@ pub fn run(opts: &Options, api: Option<(&Client, &Session)>) -> Result<Report, S
         Some(RunLock::acquire(opts.data_dir).map_err(|e| format!("{}: {e}", opts.data_dir.display()))?)
     };
     if !opts.dry_run {
-        // Left by a rewrite that was cut short; the log itself is intact
+        // Left by a rewrite that was cut short. The log is either intact or,
+        // after a FAT rename cut in the middle, missing; its lines were
+        // settled and archived before the rewrite either way.
         let tmp = temp_path(&log_path);
         if tmp.is_file() {
             fs::remove_file(&tmp).map_err(|e| format!("{}: {e}", tmp.display()))?;
@@ -513,7 +516,7 @@ enum Sent {
     Stopped,
 }
 
-impl Run<'_, '_> {
+impl<'a> Run<'a, '_> {
     /// Stamped with the clock at the time of writing: an `inflight` record's
     /// time is when its batch went out, however long the run has taken
     fn record(&mut self, changes: &[(Key, i64, Change)]) -> Result<(), String> {
@@ -566,6 +569,15 @@ impl Run<'_, '_> {
         }
     }
 
+    /// Whether one more history page still fits the run's lookup budget,
+    /// counted from now (review 4, N10): a lookup whose pages each answer
+    /// slowly stops between pages, so the bound is the budget plus one request
+    fn more_time(&self) -> impl Fn() -> bool + 'a {
+        let clock = self.opts.clock;
+        let deadline = clock() + (LOOKUP_BUDGET_SECS - self.lookup_secs);
+        move || clock() < deadline
+    }
+
     /// From now on this run sends without looking the history up
     fn unreadable(&mut self, why: String) -> History {
         self.history_unreadable = true;
@@ -614,11 +626,14 @@ impl Run<'_, '_> {
         let from = items.iter().map(|i| i.utc).min().unwrap_or(0) - 1;
         let to = items.iter().map(|i| i.utc).max().unwrap_or(0) + 1;
         let (client, user, sk) = (self.client, self.session.name.clone(), self.session.key.clone());
-        let signed =
-            self.lookup(read_again, || client.recent_timestamps(&user, from, to, HISTORY_MAX_PAGES, Some(&sk)));
+        let more = self.more_time();
+        let signed = self.lookup(read_again, || {
+            client.recent_timestamps(&user, from, to, HISTORY_MAX_PAGES, Some(&sk), &more)
+        });
         let first = match signed {
-            Ok(Some(set)) => return History::Found(set),
-            Ok(None) => return self.unreadable(too_many.into()),
+            Ok(Pages::All(set)) => return History::Found(set),
+            Ok(Pages::TooMany) => return self.unreadable(too_many.into()),
+            Ok(Pages::OutOfTime) => return self.unreadable(too_long.into()),
             Err(e) => e,
         };
         if blocks_sending(&first) {
@@ -632,12 +647,14 @@ impl Run<'_, '_> {
         // the method needs no session, so once more without it. After a
         // timeout, a single try: the same hang shouldn't cost the pauses twice.
         let again = if first.class() == ErrorClass::Uncertain { write_again } else { read_again };
-        match self.lookup(again, || client.recent_timestamps(&user, from, to, HISTORY_MAX_PAGES, None)) {
-            Ok(Some(set)) => {
+        let more = self.more_time();
+        match self.lookup(again, || client.recent_timestamps(&user, from, to, HISTORY_MAX_PAGES, None, &more)) {
+            Ok(Pages::All(set)) => {
                 self.warn_once(format!("the history was read without the session (signed lookup: {first})"));
                 History::Found(set)
             }
-            Ok(None) => self.unreadable(too_many.into()),
+            Ok(Pages::TooMany) => self.unreadable(too_many.into()),
+            Ok(Pages::OutOfTime) => self.unreadable(format!("{too_long} ({first})")),
             Err(e) if blocks_sending(&e) || e.class() == ErrorClass::Config => {
                 self.stop_for(&e);
                 History::Stop
@@ -1266,6 +1283,80 @@ mod tests {
         assert_eq!(secs, 5 + 30 + 1);
         assert_eq!((r.accepted, r.unchecked), (150, 150));
         assert!(r.warnings.iter().any(|w| w.contains("couldn't be read")), "{:?}", r.warnings);
+    }
+
+    /// History pages that each answer after `secs`, `pages` of them per lookup
+    struct SlowPages<'c> {
+        clock: &'c Cell<i64>,
+        secs: i64,
+        pages: u32,
+        requests: Cell<usize>,
+        inner: Fake,
+    }
+
+    impl Transport for SlowPages<'_> {
+        fn post_form(&self, url: &str, body: &str) -> Result<HttpReply, TransportError> {
+            if body.contains("method=user.getRecentTracks") {
+                self.requests.set(self.requests.get() + 1);
+                self.clock.set(self.clock.get() + self.secs);
+                let ok = format!(r#"{{"recenttracks":{{"track":[],"@attr":{{"totalPages":"{}"}}}}}}"#, self.pages);
+                return Ok(HttpReply { status: 200, retry_after: None, body: ok });
+            }
+            self.inner.post_form(url, body)
+        }
+    }
+
+    /// Review 4, N10 (probe P18): a lookup whose pages all answer, each just
+    /// under the timeout, stops between pages once the run's budget is spent,
+    /// and no later batch starts another lookup
+    #[test]
+    fn slow_history_pages_stop_at_the_budget() {
+        let lines: Vec<String> = (0..150)
+            .map(|i| format!("Artist {i}\tAlbum\tSong {i}\t1\t200\tL\t{}\t", NOW - 3 * 3600 + i * 60))
+            .collect();
+        let (vol, data) = volume("slow-pages", &lines);
+        let clock = Cell::new(NOW);
+        let t = SlowPages { clock: &clock, secs: 59, pages: HISTORY_MAX_PAGES, requests: Cell::new(0), inner: Fake::default() };
+        let now = || clock.get();
+        let sleep = |d: Duration| clock.set(clock.get() + d.as_secs() as i64);
+        let mut o = opts(&vol, &data, false);
+        o.clock = &now;
+        o.sleep = &sleep;
+        let cfg = ApiConfig::new("k", "s");
+        let client = Client::new(&cfg, &t);
+        let r = run(&o, Some((&client, &session()))).unwrap();
+        // Pages at 59, 118, 177, 236 s: the fourth starts before the budget
+        // and is the last; nothing more for batches 2 and 3
+        assert_eq!(t.requests.get(), 4);
+        assert!(clock.get() - NOW <= LOOKUP_BUDGET_SECS + 60, "{} s", clock.get() - NOW);
+        assert_eq!((r.accepted, r.unchecked, r.batches), (150, 150, 3));
+        assert!(r.warnings.iter().any(|w| w.contains("took too long")), "{:?}", r.warnings);
+        assert!(r.log_emptied);
+    }
+
+    /// Review 1 of the helper, L3: lookups that each answer in one slow page
+    /// never meet the between-pages check, so the check before each lookup
+    /// is what stops them: 5 batches, 4 lookups of 59 s (59…236 s), none
+    /// after the budget
+    #[test]
+    fn slow_single_page_lookups_stop_before_the_next_batch() {
+        let lines: Vec<String> = (0..250)
+            .map(|i| format!("Artist {i}\tAlbum\tSong {i}\t1\t200\tL\t{}\t", NOW - 5 * 3600 + i * 60))
+            .collect();
+        let (vol, data) = volume("slow-one-page", &lines);
+        let clock = Cell::new(NOW);
+        let t = SlowPages { clock: &clock, secs: 59, pages: 1, requests: Cell::new(0), inner: Fake::default() };
+        let now = || clock.get();
+        let sleep = |d: Duration| clock.set(clock.get() + d.as_secs() as i64);
+        let mut o = opts(&vol, &data, false);
+        o.clock = &now;
+        o.sleep = &sleep;
+        let cfg = ApiConfig::new("k", "s");
+        let client = Client::new(&cfg, &t);
+        let r = run(&o, Some((&client, &session()))).unwrap();
+        assert_eq!(t.requests.get(), 4, "batches 1–4 look up; batch 5 doesn't");
+        assert_eq!((r.accepted, r.batches), (250, 5));
+        assert!(r.warnings.iter().any(|w| w.contains("took too long")), "{:?}", r.warnings);
     }
 
     /// A whole run on a mounted FAT32 image, as the iPod's volume:

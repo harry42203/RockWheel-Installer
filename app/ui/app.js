@@ -1,11 +1,13 @@
 // The window: the main screen (the iPod's state, polled; the latest release,
 // once when the window opens; Check iPod), the Options sheet (the extra games
-// for the next run, playlist folders, the covers hint, Install from a
-// Folder…), and an install or update told by the backend's "install" events:
+// for the next run, playlist folders, the covers hint, covers for songs added
+// without syncing, Install from a Folder…), and an install or update told by
+// the backend's "install" events:
 // progress, done, an error with its report, or the Full Disk Access screen.
+// Every text comes from the language's catalog (i18n.js), as S.
 "use strict";
 
-const S = STRINGS;
+let S = I18N.strings(I18N.SOURCE);
 const $ = (id) => document.getElementById(id);
 const invoke = (cmd, args) => window.__TAURI__.core.invoke(cmd, args);
 const listen = (name, f) => window.__TAURI__.event.listen(name, f);
@@ -17,12 +19,16 @@ let platform = "mac";
 let busy = false; // Check iPod is reading
 let lastKey = "";
 let view = null; // the last StateView
-let note = ""; // a one-time line under the versions ("Cancelled…")
+let note = ""; // a one-time line under the versions, by its key ("cancelledNote")
 
 // The Options sheet's games switch, for the iPod it was set for: kept in the
 // window until a run takes it to the iPod, or another iPod is connected
 let games = null; // { key, on }
 let bringing = false; // playlist folders are being read and written
+// covers for songs added without syncing are being made: their last progress,
+// and whether Stop was asked
+let covering = null; // { progress, stopping }
+let coversAnswer = null; // the last run's end, for a change of language
 
 // the run in progress or just ended
 let run = null; // { tag, folder, games, version, finishing, checkOnly, fromFolder }
@@ -31,14 +37,27 @@ let fdaRun = null; // the run the Full Disk Access screen came from, for Try Aga
 
 const per = (table) => (typeof table === "string" ? table : table[platform] || table.mac);
 const val = (x, arg) => (typeof x === "function" ? x(arg) : per(x));
-const gb = (b) => (b == null ? null : `${(b / 1e9).toFixed(b >= 100e9 ? 0 : 1)} GB`);
+// A size in GB, one decimal below 100, in the language's digits
+function gb(b) {
+  if (b == null) return null;
+  const digits = b >= 100e9 ? 0 : 1;
+  let n = (b / 1e9).toFixed(digits);
+  try {
+    n = new Intl.NumberFormat(I18N.current, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(b / 1e9);
+  } catch {
+    // the number as it is
+  }
+  // isolated (U+2068…U+2069), so that "30.0 GB" stays one piece inside a
+  // right-to-left sentence
+  return `\u2068${S.gb(n)}\u2069`;
+}
 const mb = (b) => Math.round(b / 1e6);
 const hex = (n) => (n == null ? "?" : "0x" + n.toString(16));
 
 function dateText(iso) {
   if (!iso) return "";
   try {
-    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+    return new Intl.DateTimeFormat(I18N.current, { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
   } catch {
     return "";
   }
@@ -71,15 +90,29 @@ function markOverflow() {
 
 // ---------------------------------------------------------------- main screen
 
+// A test build's release address (the test-release-source feature), for
+// its yellow line; null in a real build
+let testBase = null;
+
+// The test build's line says where its releases come from, and that its
+// server doesn't answer when it doesn't; English, for testing only
+function testBanner() {
+  if (!testBase) return;
+  setText(
+    "test-banner",
+    latestState === "error" ? `Test build: the release server at ${testBase} doesn’t answer` : `Test build: releases from ${testBase}, not GitHub`
+  );
+  show("test-banner", true);
+}
+
 function renderLatest() {
+  testBanner();
   const v = latest && latest.release;
-  if (latestState === "ok" && v) {
-    setText("ver-latest", v.version || v.tag);
-    setText("ver-latest-date", dateText(v.published_at));
-  } else {
-    setText("ver-latest", latestState === "error" ? S.latestOffline : S.latestChecking);
-    setText("ver-latest-date", "");
-  }
+  const known = latestState === "ok" && !!v;
+  setText("ver-latest", known ? v.version || v.tag : latestState === "error" ? S.latestOffline : S.latestChecking);
+  // a version reads left to right in Arabic and Hebrew; "Checking…" doesn't
+  $("ver-latest").classList.toggle("code", known);
+  setText("ver-latest-date", known ? dateText(v.published_at) : "");
 }
 
 // The drawings (index.html's symbols), with their size in px
@@ -99,39 +132,50 @@ const BY_TARGET = {
   ipod6g: "classic",
 };
 let checkedModel = null; // { disk, number } from the last Check iPod of this iPod
+// A table's own entry for a key from the iPod or the disk, never one an
+// object inherits ("constructor", "__proto__"). Object.hasOwn would need
+// Safari 15.4, and macOS 11's WebKit can be older.
+const own = (table, key) => (key != null && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined);
 
 // What the window knows of the model: Check iPod's answer for this disk,
 // else the iPod's SysInfoExtended, else the firmware's target on the
 // volume; the Video by default
 function modelPic(st) {
-  if (st && st.ipod && checkedModel && checkedModel.disk === st.ipod.disk && BY_NUMBER[checkedModel.number]) {
-    return BY_NUMBER[checkedModel.number];
+  if (st && st.ipod && checkedModel && checkedModel.disk === st.ipod.disk && own(BY_NUMBER, checkedModel.number)) {
+    return own(BY_NUMBER, checkedModel.number);
   }
-  if (st && st.ipod && view && view.state === st && view.model && view.model in PICS) return view.model;
-  if (st && st.installed && st.installed.kind === "other_model" && BY_TARGET[st.installed.target]) return BY_TARGET[st.installed.target];
+  if (st && st.ipod && view && view.state === st && own(PICS, view.model)) return view.model;
+  if (st && st.installed && st.installed.kind === "other_model" && own(BY_TARGET, st.installed.target)) return own(BY_TARGET, st.installed.target);
   return "video";
 }
 
 function devicePic(key) {
   const svg = $("device-pic").querySelector("svg");
-  const [w, h] = PICS[key] || PICS.video;
+  const pic = own(PICS, key) ? key : "video";
+  const [w, h] = PICS[pic];
   svg.setAttribute("width", w);
   svg.setAttribute("height", h);
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  svg.querySelector("use").setAttribute("href", `#ipod-${key in PICS ? key : "video"}`);
+  svg.querySelector("use").setAttribute("href", `#ipod-${pic}`);
 }
 
 function deviceCard(ipod) {
   $("device").classList.toggle("absent", !ipod);
   devicePic(modelPic(view && view.state));
   show("dot", !!ipod);
+  // a name from the iPod keeps its own direction; the catalog's take the window's
+  $("device-name").dir = "";
   if (!ipod) {
     setText("device-name", S.noDevice);
     setText("device-meta", "");
     return;
   }
-  setText("device-name", ipod.volume_name || S.deviceName);
-  setText("device-meta", S.deviceMeta(gb(ipod.disk_bytes), gb(ipod.free_bytes)));
+  // the name Finder or iTunes gave it, else its volume's, else "iPod"
+  const named = (view && view.state && view.state.ipod === ipod && view.name) || ipod.volume_name;
+  $("device-name").dir = named ? "auto" : "";
+  setText("device-name", named || S.deviceName);
+  const size = gb(ipod.disk_bytes);
+  setText("device-meta", size ? S.deviceMeta(size, gb(ipod.free_bytes)) : "");
 }
 
 function message(head, text, link) {
@@ -142,27 +186,28 @@ function message(head, text, link) {
   setText("message-link", link);
 }
 
+// [value, kind, small, a code (a version), not words]
 function versionCell(v, kindText) {
-  if (v && v.kind === "development") return [v.raw, S.kindDev, true];
-  return [v ? v.version : S.versionUnknown, kindText, false];
+  if (v && v.kind === "development") return [v.raw, S.kindDev, true, true];
+  return [v ? v.version : S.versionUnknown, kindText, false, !!v];
 }
 
 function installedCell(installed) {
   switch (installed.kind) {
     case "stock_only":
-      return [S.noRockWheel, S.kindStock, false];
+      return [S.noRockWheel, S.kindStock, false, false];
     case "rockwheel":
       return versionCell(installed.version, S.kindRockWheel);
     case "rockbox":
       return versionCell(installed.version, S.kindRockbox);
     case "unfinished": {
-      const [v, , small] = versionCell(installed.version, "");
-      return [installed.version ? v : S.versionUnknown, S.kindUnfinished, small];
+      const [v, , small, code] = versionCell(installed.version, "");
+      return [installed.version ? v : S.versionUnknown, S.kindUnfinished, small, code];
     }
     case "other_model":
-      return ["—", S.kindOther(installed.target), false];
+      return ["—", S.kindOther(installed.target), false, true];
     default:
-      return ["?", "", false];
+      return ["?", "", false, true];
   }
 }
 
@@ -240,10 +285,11 @@ function render(v) {
     case "one": {
       deviceCard(st.ipod);
       message("", "");
-      const [value, kind, small] = installedCell(st.installed);
+      const [value, kind, small, code] = installedCell(st.installed);
       setText("ver-on-label", S.onYourIpod);
       setText("ver-on", value);
       $("ver-on").classList.toggle("small", small);
+      $("ver-on").classList.toggle("code", code);
       setText("ver-on-kind", kind);
       setText("ver-latest-label", st.installed.kind === "rockwheel" ? S.available : S.latest);
       renderLatest();
@@ -255,7 +301,7 @@ function render(v) {
   }
   const noteEl = $("note");
   noteEl.classList.toggle("warn", st.kind === "one" && ["unreadable", "other_model", "unfinished"].includes(st.installed.kind));
-  noteEl.textContent = note || text;
+  noteEl.textContent = (note && S[note]) || text;
   // a change the next run makes: games added, or games there taken off
   const pending = gamesChoice();
   const change = pending === "add" ? S.options.games.pendingOn : pending === "remove" && gamesOnIpod() ? S.options.games.pendingOff : "";
@@ -268,7 +314,7 @@ function render(v) {
   if (go) {
     goBtn.textContent = go[0];
     goBtn.classList.toggle("sec", go[2]);
-    goBtn.disabled = busy || bringing;
+    goBtn.disabled = busy || bringing || !!covering;
   }
   setText("hint", go ? per(S.goNote) : canCheck ? per(S.passwordNote) : "");
   // the download's size, only when the button would download that release:
@@ -277,9 +323,9 @@ function render(v) {
   const downloads = go && rel && go[1].tag === rel.tag && rel.download_bytes;
   setText("foot-left", downloads ? S.download(Math.round(rel.download_bytes / 1e6)) : "");
   const btn = $("check");
-  btn.disabled = busy || !canCheck;
+  btn.disabled = busy || !canCheck || bringing || !!covering;
   btn.textContent = busy ? S.checking : S.checkButton;
-  $("from-folder").disabled = busy || bringing || st.kind !== "one";
+  $("from-folder").disabled = busy || bringing || !!covering || st.kind !== "one";
   // a different iPod (or none): old results no longer apply
   const key = st.ipod ? st.ipod.disk : st.kind;
   if (key !== lastKey) show("result", false);
@@ -333,7 +379,10 @@ function bootloaderText(s) {
   return S.bootloaderUnknown;
 }
 
+let lastResult = null; // the check result shown, for a change of language
+
 function showResult(res) {
+  lastResult = res;
   const dl = $("result-rows");
   dl.replaceChildren();
   setText("result-head", S.resultHead);
@@ -345,6 +394,9 @@ function showResult(res) {
   } else if (res.kind === "failed") {
     row(dl, "", S.failed(res.error), true);
     show("result-details", false);
+  } else if (res.kind === "refused") {
+    row(dl, "", (S.errors[res.code] || S.errors.generic).head, true);
+    show("result-details", false);
   } else if (res.kind === "needs_full_disk_access") {
     fdaScreen(null);
     return;
@@ -355,7 +407,8 @@ function showResult(res) {
       deviceCard(view.state.ipod);
     }
     row(dl, r.refused, s.refused, true);
-    row(dl, r.model, s.model, s.is_video === false);
+    const model = s.model_number == null ? s.model : s.model_number === 0xb0 ? S.modelVideo : S.modelOther(hex(s.model_number));
+    row(dl, r.model, model, s.is_video === false);
     row(dl, r.format, s.format === "winpod" ? S.formatWin : s.format === "macpod" ? S.formatMac : s.format);
     row(dl, r.bootloader, bootloaderText(s), s.has_bootloader == null);
     if (s.fw_partition_bytes != null) row(dl, r.partition, S.bytes(s.fw_partition_bytes));
@@ -364,7 +417,7 @@ function showResult(res) {
     if (s.next_dev_offset != null) row(dl, r.next, hex(s.next_dev_offset));
     if (s.gap_after_osos != null) row(dl, r.gap, S.bytes(s.gap_after_osos), s.gap_after_osos < 0);
     if (s.max_bootloader_without_move != null) row(dl, r.maxBoot, S.bytes(s.max_bootloader_without_move));
-    row(dl, r.method, s.method && (S.methods[s.method] || s.method));
+    row(dl, r.method, s.method && (own(S.methods, s.method) || s.method));
     row(dl, r.patcherError, s.patcher_error, true);
     row(dl, r.directError, s.direct_error, true);
     setText("result-raw", res.report);
@@ -375,7 +428,7 @@ function showResult(res) {
 }
 
 async function check(afterFda) {
-  if (busy || run) return;
+  if (busy || run || bringing || covering) return;
   busy = true;
   note = "";
   $("check").disabled = true;
@@ -456,7 +509,7 @@ function renderOptions() {
   const go = $("folders-go");
   const hasRockWheel = !!st && ["rockwheel", "unfinished"].includes(st.installed.kind);
   go.textContent = per(f.go);
-  go.disabled = bringing || !!run || !hasRockWheel;
+  go.disabled = busy || bringing || !!run || !!covering || !hasRockWheel;
   const status = $("folders-status");
   if (bringing) {
     status.className = "status";
@@ -469,11 +522,42 @@ function renderOptions() {
     status.title = "";
   }
 
+  renderLastfm();
+
   setText("covers-title", o.covers.title);
   setText("covers-text", o.covers.text);
   setText("covers-hint", o.covers.hint);
 
-  $("from-folder").disabled = busy || bringing || !!run || !(view && view.state.kind === "one");
+  renderExtCovers(hasRockWheel);
+
+  // the language: automatic (the system's), or one by its own name
+  setText("lang-title", o.language.title);
+  const sel = $("lang-select");
+  const chosen = savedLanguage();
+  const auto = I18N.LANGS.find((l) => l[0] === I18N.match(systemLangs));
+  const items = [["auto", o.language.automatic(auto ? auto[1] : "English")], ...I18N.LANGS.map((l) => [l[0], l[1]])];
+  // not at every poll: an open list would be rebuilt under the pointer
+  const built = `${I18N.current}|${chosen}|${items[0][1]}`;
+  if (sel.dataset.built !== built) {
+    sel.dataset.built = built;
+    sel.replaceChildren(
+      ...items.map(([value, label]) => {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = label;
+        // each language's name in its own script and direction
+        const l = I18N.LANGS.find((x) => x[0] === value);
+        if (l) {
+          opt.lang = l[0];
+          opt.dir = l[2];
+        }
+        opt.selected = value === chosen;
+        return opt;
+      })
+    );
+  }
+
+  $("from-folder").disabled = busy || bringing || !!run || !!covering || !(view && view.state.kind === "one");
   setText("options-done", o.done);
 }
 
@@ -485,8 +569,11 @@ function openOptions() {
     delete status.dataset.kept;
     show("folders-open", false);
   }
+  // the last covers' answer stays only until the sheet is opened again
+  if (!covering) coversAnswer = null;
   renderOptions();
   show("options", true);
+  refreshLastfm();
   const sw = $("games-switch");
   (sw.disabled ? $("options-done") : sw).focus();
 }
@@ -497,7 +584,7 @@ function closeOptions() {
 }
 
 async function bringFolders() {
-  if (bringing || run) return;
+  if (busy || bringing || run || covering) return;
   bringing = true;
   const status = $("folders-status");
   show("folders-open", false);
@@ -510,6 +597,126 @@ async function bringFolders() {
     res = { kind: "failed", code: "generic", detail: String(e) };
   }
   bringing = false;
+  foldersAnswer = res;
+  foldersStatus(res);
+  $("folders-status").dataset.kept = "1";
+  renderOptions();
+  if (view) render(view);
+}
+
+let foldersAnswer = null; // the last Bring Over's answer, for a change of language
+
+// ---------------------------------------------------------------- covers for
+// songs added without syncing: made on the computer, taken by the iPod at its
+// next Updating Library (rw_core::covers), a run of their own
+
+function renderExtCovers(hasRockWheel) {
+  const c = S.options.extcovers;
+  setText("extcovers-title", c.title);
+  setText("extcovers-text", per(c.text));
+  setText("extcovers-hint", c.hint);
+  const go = $("extcovers-go");
+  const p = covering && covering.progress;
+  go.textContent = covering ? c.stop : c.go;
+  // Stop can't take effect once the file is being written
+  go.disabled = covering ? covering.stopping || (!!p && p.phase === "writing") : busy || bringing || !!run || !hasRockWheel;
+  const bar = $("extcovers-bar");
+  bar.hidden = !(p && p.total > 0);
+  if (!bar.hidden) $("extcovers-bar-fill").style.width = `${Math.min(1, p.done / p.total) * 100}%`;
+  const status = $("extcovers-status");
+  status.title = "";
+  if (covering) {
+    status.className = "status";
+    status.textContent = covering.stopping ? c.stopping : coversProgress(p);
+  } else if (coversAnswer) {
+    coversStatus(coversAnswer);
+  } else {
+    const st = optionsIpod();
+    status.className = "status";
+    status.textContent = st && !hasRockWheel ? c.needsRockWheel : "";
+  }
+}
+
+function coversProgress(p) {
+  const c = S.options.extcovers;
+  if (!p || (p.phase === "reading" && !p.total)) return c.reading;
+  if (p.phase === "reading") return c.readingCount({ done: p.done, total: p.total });
+  if (p.phase === "making") return c.making({ done: p.done, total: p.total });
+  return c.writing;
+}
+
+// a run's end in words: what went, what didn't and why
+function coversStatus(res) {
+  const status = $("extcovers-status");
+  const c = S.options.extcovers;
+  const f = S.options.folders;
+  // what was left out, and why: as another's ends, or unreadable here
+  const aside = [...(res.clashing ? [c.clashing(res.clashing)] : []), ...(res.undecodable ? [c.undecodable(res.undecodable)] : [])];
+  let cls = "status";
+  let text;
+  if (res.kind === "done") {
+    cls = "status ok";
+    text = [c.done(res.made), ...(res.left_out ? [c.leftOut(res.left_out)] : []), ...aside, c.eject].join(" ");
+  } else if (res.kind === "nothing") {
+    if (!res.songs) text = c.noSongs;
+    else if (!res.with_picture) text = c.noPictures;
+    else if (aside.length) text = [...aside, ...(res.known ? [c.knownRest] : [])].join(" ");
+    else text = res.known ? c.allKnown : c.unreadable;
+  } else if (res.kind === "no_room") {
+    cls = "status bad";
+    text = c.noRoom;
+  } else if (res.kind === "stopped") {
+    text = c.stopped;
+  } else {
+    cls = "status bad";
+    // the iPod's connection as Bring Over says it; the rest the covers' own
+    const ipod = ["no_ipod", "more_than_one", "mac_formatted", "no_volume"].includes(res.code);
+    if (ipod) text = per(own(f.errors, res.code));
+    else if (res.code === "no_rockwheel") text = c.needsRockWheel;
+    else text = own(c.errors, res.code) || f.errors.generic;
+    status.title = res.detail || "";
+  }
+  status.className = cls;
+  status.textContent = text;
+}
+
+async function extCovers() {
+  if (covering) {
+    covering.stopping = true;
+    renderOptions();
+    try {
+      await invoke("stop_covers");
+    } catch {
+      // the run ends by itself
+    }
+    return;
+  }
+  if (busy || bringing || run) return;
+  covering = { progress: null, stopping: false };
+  coversAnswer = null;
+  renderOptions();
+  if (view) render(view);
+  try {
+    await invoke("start_covers");
+  } catch (e) {
+    onCovers({ kind: "failed", code: "generic", detail: String(e) });
+  }
+}
+
+function onCovers(e) {
+  if (!covering) return;
+  if (e.kind === "progress") {
+    covering.progress = e;
+  } else {
+    covering = null;
+    coversAnswer = e;
+  }
+  if (!$("options").hidden) renderOptions();
+  if (view) render(view);
+}
+
+function foldersStatus(res) {
+  const status = $("folders-status");
   const f = S.options.folders;
   if (res.kind === "done") {
     status.className = "status ok";
@@ -519,14 +726,11 @@ async function bringFolders() {
     status.textContent = per(f.none);
   } else {
     status.className = "status bad";
-    status.textContent = per(f.errors[res.code] || f.errors.generic);
+    status.textContent = per(own(f.errors, res.code) || f.errors.generic);
     status.title = res.detail || "";
     show("folders-open", platform === "mac" && res.code === "not_allowed");
     setText("folders-open", f.openAutomation);
   }
-  status.dataset.kept = "1";
-  renderOptions();
-  if (view) render(view);
 }
 
 // ---------------------------------------------------------------- a run
@@ -563,7 +767,7 @@ function startScreen() {
   setText("run-head", runHead());
   setText("run-sub", S.run.sub);
   setText("run-note", "");
-  setStep("files", "now", run.fromFolder ? S.run.files.nowFolder : `${S.run.files.now} ${v}`, "");
+  setStep("files", "now", run.fromFolder ? S.run.files.nowFolder : S.run.files.now(v), "");
   setStep("ipod", "todo", S.run.ipod.now, "");
   setStep("prepare", "todo", S.run.prepare.now, "");
   stepEl("prepare").hidden = true;
@@ -577,7 +781,7 @@ function startScreen() {
 }
 
 async function start(args) {
-  if (run || bringing) return;
+  if (run || bringing || covering) return;
   note = "";
   run = {
     tag: args.tag || null,
@@ -648,7 +852,7 @@ function onEvent(e) {
       break;
     case "cancelled":
       endRun();
-      note = S.cancelledNote;
+      note = "cancelledNote";
       screen("main");
       refresh(true);
       break;
@@ -789,7 +993,7 @@ function backToMain() {
 }
 
 async function fromFolder() {
-  if (run || busy || bringing) return;
+  if (run || busy || bringing || covering) return;
   show("options", false);
   let folder = null;
   try {
@@ -807,20 +1011,353 @@ async function showAbout() {
   setText("about-close", S.aboutText.close);
   try {
     const a = await invoke("about");
-    setText("about-version", `${S.aboutText.version(a.version)} · ${a.system}`);
+    setText("about-version", S.aboutText.line(S.aboutText.version(a.version), a.system));
   } catch {
     setText("about-version", "");
   }
   show("about", true);
 }
 
+// ---------------------------------------------------------------- language
+
+const LANG_KEY = "rockwheel.language"; // "auto", or a catalog's tag
+let systemLangs = [];
+
+// "auto", or a language this build has: one saved by another build that
+// this one hasn't is Automatic, as the picker then shows
+function savedLanguage() {
+  let v = null;
+  try {
+    v = localStorage.getItem(LANG_KEY);
+  } catch {
+    // nothing kept
+  }
+  return v && I18N.LANGS.some((l) => l[0] === v) ? v : "auto";
+}
+
+function saveLanguage(v) {
+  try {
+    localStorage.setItem(LANG_KEY, v);
+  } catch {
+    // remembered for this session only
+  }
+}
+
+// ---------------------------------------------------------------- Last.fm
+
+// Options › Last.fm. The helper (agent/) sends; the window shows its state
+// (lastfm_state), signs in and out through it, and sets its switches.
+let lf = null; // the last lastfm_state answer
+let lfSigning = false; // a sign-in waits for the browser
+let lfPage = null; // Last.fm's page for that sign-in
+let lfError = ""; // the last sign-in's or switch's failure
+let lfBusy = false; // a switch is being applied
+let lfAside = false; // "Set Them Aside" runs
+
+async function refreshLastfm() {
+  try {
+    lf = await invoke("lastfm_state");
+  } catch {
+    lf = null;
+  }
+  if (!$("options").hidden) renderLastfm();
+  if (!$("ahead").hidden) renderAhead();
+}
+
+// "today at 15:40", in the window's language and the computer's zone
+function lfWhen(at) {
+  const d = new Date(at * 1000);
+  const now = new Date();
+  const midnight = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const days = Math.round((midnight(now) - midnight(d)) / 86400000);
+  const loc = I18N.current;
+  const time = new Intl.DateTimeFormat(loc, { hour: "numeric", minute: "2-digit" }).format(d);
+  const date = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long" }).format(d);
+  const day = days === 0 ? "today" : days === 1 ? "yesterday" : "earlier";
+  return S.lastfm.agent.when({ day, time, date });
+}
+
+// The last send, as the helper's menu says it
+function lfLast(l) {
+  const a = S.lastfm.agent;
+  const t = {
+    not_signed_in: a.notSignedIn,
+    sign_in_again: a.signInAgain,
+    no_api_account: a.noApi,
+    network: a.network,
+    daily_limit: a.dailyLimit,
+  }[l.trouble];
+  if (t) return t;
+  if (l.trouble === "failed") return S.lastfm.failed(l.detail || "");
+  if (l.nothing_new) return a.allSent({ when: lfWhen(l.at) });
+  return l.accepted > 0 ? a.sent({ n: l.accepted, when: lfWhen(l.at) }) : a.nothing({ when: lfWhen(l.at) });
+}
+
+// A switch's failure in the person's words
+function lfFailure(e) {
+  const t = String(e);
+  if (t === "misplaced") return S.lastfm.moveFirst;
+  if (t.startsWith("login: ")) return S.lastfm.loginFailed(t.slice(7));
+  return S.lastfm.failed(t);
+}
+
+function renderLastfm() {
+  const L = S.lastfm;
+  setText("lastfm-title", L.send);
+  setText("lastfm-text", per(L.text));
+  const sw = $("lastfm-switch");
+  const usable = !!lf && lf.available && lf.api;
+  const on = !!lf && lf.enabled && !!lf.account;
+  // from a disk image or outside Applications it can only be turned off
+  sw.disabled = !usable || lfBusy || lfSigning || (!!lf && lf.misplaced && !on);
+  sw.setAttribute("aria-checked", on || lfSigning ? "true" : "false");
+  const hint = !lf ? "" : !usable ? L.agent.noApi : lf.misplaced ? [L.moveFirst, lfError].filter(Boolean).join(" ") : lfError;
+  setText("lastfm-hint", hint);
+  show("lastfm-hint", !!hint);
+
+  show("lastfm-wait", lfSigning);
+  setText("lastfm-page", L.openPage);
+  setText("lastfm-cancel", L.cancel);
+  $("lastfm-page").disabled = !lfPage;
+  if (lfSigning) {
+    setText("lastfm-status", L.signingIn);
+    $("lastfm-status").className = "status";
+  }
+
+  show("lastfm-on", on && !lfSigning);
+  if (on) {
+    setText("lastfm-account", L.signedIn(lf.account));
+    setText("lastfm-signout", L.signOut);
+    setText("lastfm-login-label", L.atLogin);
+    setText("lastfm-notify-label", L.notify);
+    $("lastfm-login").setAttribute("aria-checked", lf.at_login ? "true" : "false");
+    $("lastfm-notify").setAttribute("aria-checked", lf.notify ? "true" : "false");
+    for (const id of ["lastfm-login", "lastfm-notify", "lastfm-signout"]) $(id).disabled = lfBusy;
+  }
+
+  // what happened last, and the one thing to do about it
+  let status = "";
+  let act = null;
+  if (lf && lf.misplaced) {
+    // the hint says why; nothing starts from here until it is moved
+    act = ["move", L.move];
+  } else if (!lfSigning && on) {
+    const l = lf.last;
+    if (!lf.running && lf.stopped) {
+      status = L.stopped;
+      act = ["start", L.start];
+    } else if (lf.sending) {
+      status = L.agent.sending;
+    } else if (l && l.at) {
+      const lines = [lfLast(l)];
+      if (l.log_kept) lines.push(L.logKept);
+      if (l.ahead && l.ahead.length) lines.push(L.ahead(l.ahead.length));
+      else if (l.waiting > 0) lines.push(L.waitingPlays(l.waiting));
+      if (l.too_old > 0) lines.push(L.tooOld(l.too_old));
+      status = lines.join("\n");
+      if (l.trouble === "sign_in_again" || l.trouble === "not_signed_in") act = ["signin", L.signInAgain];
+      else if (l.ahead && l.ahead.length) act = ["review", L.review];
+    } else {
+      status = S.lastfm.agent.waiting;
+    }
+  }
+  if (!lfSigning) {
+    setText("lastfm-status", status);
+    $("lastfm-status").className = "status";
+  }
+  show("lastfm-acts", !!act);
+  if (act) {
+    const b = $("lastfm-act");
+    b.dataset.act = act[0];
+    b.textContent = act[1];
+    b.disabled = lfBusy;
+  }
+}
+
+async function lfSet(args) {
+  lfBusy = true;
+  lfError = "";
+  renderLastfm();
+  try {
+    await invoke("lastfm_set", args);
+  } catch (e) {
+    lfError = lfFailure(e);
+  }
+  lfBusy = false;
+  await refreshLastfm();
+}
+
+async function lfSignIn() {
+  lfSigning = true;
+  lfPage = null;
+  lfError = "";
+  renderLastfm();
+  let name = null;
+  try {
+    name = await invoke("lastfm_sign_in");
+  } catch (e) {
+    if (String(e) !== "cancelled") lfError = S.lastfm.signInFailed(String(e));
+  }
+  lfSigning = false;
+  lfPage = null;
+  if (name) {
+    // signed in: sending on, with its start at login
+    await lfSet({ enabled: true });
+  } else {
+    await refreshLastfm();
+  }
+}
+
+async function lfToggle() {
+  if (!lf || lfBusy || lfSigning) return;
+  const on = lf.enabled && !!lf.account;
+  if (on) return lfSet({ enabled: false });
+  if (!lf.account) return lfSignIn();
+  return lfSet({ enabled: true });
+}
+
+async function lfAct() {
+  const what = $("lastfm-act").dataset.act;
+  if (what === "start") {
+    lfBusy = true;
+    renderLastfm();
+    try {
+      await invoke("lastfm_start");
+    } catch (e) {
+      lfError = lfFailure(e);
+    }
+    lfBusy = false;
+    await refreshLastfm();
+  } else if (what === "signin") {
+    await lfSignIn();
+  } else if (what === "review") {
+    openAhead();
+  } else if (what === "move") {
+    lfBusy = true;
+    lfError = "";
+    renderLastfm();
+    try {
+      // on success this copy quits and the moved one opens
+      await invoke("lastfm_move_to_applications");
+    } catch (e) {
+      // a refusal by macOS's App Management, or a copy that isn't this
+      // person's to replace: what to do instead
+      const why = String(e);
+      lfError = why === "app_management" ? S.lastfm.moveDenied : why === "not_yours" ? S.lastfm.moveNotYours : S.lastfm.moveFailed(why);
+    }
+    lfBusy = false;
+    await refreshLastfm();
+  }
+}
+
+// ---- plays logged far ahead: each one's time beside the computer's
+
+function renderAhead() {
+  const A = S.lastfm.aheadSheet;
+  const l = lf && lf.last;
+  const plays = (l && l.ahead) || [];
+  const loc = I18N.current;
+  const full = new Intl.DateTimeFormat(loc, { dateStyle: "medium", timeStyle: "short" });
+  const zone = (l && l.zone) || Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  setText("ahead-title", A.head);
+  setText("ahead-text", A.text(full.format(new Date((lf ? lf.now : Date.now() / 1000) * 1000)), zone));
+  setText("ahead-logged", A.logged);
+  setText("ahead-song", A.song);
+  $("ahead-rows").replaceChildren(
+    ...plays.map((p) => {
+      const tr = document.createElement("tr");
+      const t = document.createElement("td");
+      t.textContent = full.format(new Date(p.utc * 1000));
+      const song = document.createElement("td");
+      song.textContent = `${p.artist} – ${p.title}`;
+      song.dir = "auto";
+      tr.append(t, song);
+      return tr;
+    })
+  );
+  setText("ahead-note", A.note);
+  setText("ahead-keep", A.keep);
+  setText("ahead-aside", A.setAside);
+  $("ahead-aside").disabled = lfAside || !plays.length;
+  $("ahead-keep").disabled = lfAside;
+}
+
+function openAhead() {
+  setText("ahead-status", "");
+  renderAhead();
+  show("ahead", true);
+  $("ahead-keep").focus();
+}
+
+function closeAhead() {
+  show("ahead", false);
+  if (!$("options").hidden) $("lastfm-act").focus();
+}
+
+async function setAside() {
+  lfAside = true;
+  setText("ahead-status", "");
+  renderAhead();
+  let res = null;
+  try {
+    res = await invoke("lastfm_set_aside", { ipod: (lf && lf.last && lf.last.ipod) || "" });
+  } catch (e) {
+    setText("ahead-status", S.lastfm.failed(String(e)));
+  }
+  lfAside = false;
+  await refreshLastfm();
+  if (res && res.ipod === false) setText("ahead-status", S.lastfm.aheadSheet.needsIpod);
+  else if (res && res.busy) setText("ahead-status", S.lastfm.agent.sending);
+  else if (res) closeAhead();
+  else renderAhead();
+}
+
+// The texts that don't depend on a screen's state
+function relabel() {
+  setText("foot-right", S.footChecks);
+  setText("check", busy ? S.checking : S.checkButton);
+  setText("from-folder", S.fromFolder);
+  setText("options-open", S.optionsLink);
+  setText("about-open", S.about);
+}
+
+// Loads and shows a language: the choice, or the system's, or English
+let langRequest = 0;
+
+async function applyLanguage(choice) {
+  const mine = ++langRequest;
+  const want = choice && choice !== "auto" ? choice : I18N.match(systemLangs);
+  const tag = await I18N.load(want);
+  await I18N.load(I18N.SOURCE);
+  // a later choice came while this one loaded: that one applies
+  if (mine !== langRequest) return;
+  I18N.current = tag;
+  S = I18N.strings(tag);
+  document.documentElement.lang = tag;
+  document.documentElement.dir = I18N.dir(tag);
+  relabel();
+  // the Rust side's own texts: the password dialog, the folder picker
+  invoke("set_texts", { texts: S.system }).catch(() => {});
+  // the Last.fm helper's menu and notifications, in this language
+  const raw = (I18N.catalogs[tag] && I18N.catalogs[tag].lastfm) || I18N.catalogs[I18N.SOURCE].lastfm;
+  invoke("lastfm_texts", { language: tag, texts: raw.agent }).catch(() => {});
+  if (view && !run) render(view);
+  else if (!view) message(S.searching, "");
+  renderLatest();
+  if (lastResult && !$("result").hidden && lastResult.kind !== "needs_full_disk_access") showResult(lastResult);
+  if (foldersAnswer && $("folders-status").dataset.kept && !bringing) foldersStatus(foldersAnswer);
+  if (!$("options").hidden) renderOptions();
+  if (!$("ahead").hidden) renderAhead();
+}
+
+async function chooseLanguage(choice) {
+  saveLanguage(choice);
+  await applyLanguage(choice);
+}
+
 // ---------------------------------------------------------------- wiring
 
-setText("foot-right", S.footChecks);
-setText("check", S.checkButton);
-setText("from-folder", S.fromFolder);
-setText("options-open", S.optionsLink);
-setText("about-open", S.about);
+relabel();
 $("check").addEventListener("click", () => check(false));
 $("from-folder").addEventListener("click", fromFolder);
 $("go").addEventListener("click", () => {
@@ -867,26 +1404,75 @@ $("fda-open").addEventListener("click", () => invoke("open_privacy_settings").ca
 $("about-open").addEventListener("click", showAbout);
 $("options-open").addEventListener("click", openOptions);
 $("options-done").addEventListener("click", closeOptions);
+$("extcovers-go").addEventListener("click", extCovers);
 $("options").addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeOptions();
 });
 $("games-switch").addEventListener("click", toggleGames);
+$("lang-select").addEventListener("change", (e) => chooseLanguage(e.target.value));
 $("folders-go").addEventListener("click", bringFolders);
 $("folders-open").addEventListener("click", () => invoke("open_privacy_settings", { pane: "automation" }).catch(() => {}));
 $("message-link").addEventListener("click", () => invoke("open_help", { topic: "mac_format" }).catch(() => {}));
 $("about-close").addEventListener("click", () => show("about", false));
+$("lastfm-switch").addEventListener("click", lfToggle);
+$("lastfm-login").addEventListener("click", () => lf && lfSet({ atLogin: !lf.at_login }));
+$("lastfm-notify").addEventListener("click", () => lf && lfSet({ notify: !lf.notify }));
+$("lastfm-signout").addEventListener("click", async () => {
+  lfBusy = true;
+  renderLastfm();
+  try {
+    await invoke("lastfm_sign_out");
+  } catch (e) {
+    lfError = lfFailure(e);
+  }
+  lfBusy = false;
+  await refreshLastfm();
+});
+$("lastfm-cancel").addEventListener("click", () => invoke("lastfm_cancel_sign_in").catch(() => {}));
+$("lastfm-page").addEventListener("click", () => lfPage && invoke("lastfm_open_page", { url: lfPage }).catch(() => {}));
+$("lastfm-act").addEventListener("click", lfAct);
+$("ahead-keep").addEventListener("click", closeAhead);
+$("ahead-aside").addEventListener("click", setAside);
+$("ahead").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeAhead();
+});
+listen("lastfm-page", (ev) => {
+  lfPage = ev.payload;
+  if (!$("options").hidden) renderLastfm();
+});
 
 listen("install", (ev) => onEvent(ev.payload));
+listen("covers", (ev) => onCovers(ev.payload));
 window.addEventListener("resize", markOverflow);
 // a Details opened or closed changes the height
 document.addEventListener("toggle", markOverflow, true);
 deviceCard(null);
 message(S.searching, "");
 screen("main");
-refresh(false);
-loadLatest();
+(async () => {
+  try {
+    systemLangs = (await invoke("system_languages")) || [];
+  } catch {
+    systemLangs = [];
+  }
+  if (!systemLangs.length && typeof navigator !== "undefined") systemLangs = navigator.languages || [navigator.language];
+  try {
+    await applyLanguage(savedLanguage());
+  } finally {
+    document.body.classList.remove("booting");
+  }
+  try {
+    testBase = (await invoke("test_source")) || null;
+  } catch {
+    // an older backend: a real build
+  }
+  testBanner();
+  refresh(false);
+  loadLatest();
+})();
 setInterval(() => {
   if (!busy && !run && document.visibilityState === "visible") refresh(false);
+  if (document.visibilityState === "visible" && (!$("options").hidden || !$("ahead").hidden)) refreshLastfm();
 }, POLL_MS);
 window.addEventListener("focus", () => {
   if (!busy && !run) refresh(false);

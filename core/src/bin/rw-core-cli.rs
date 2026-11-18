@@ -24,6 +24,16 @@
 //!                                  with --hex): the file it makes, printed, or
 //!                                  written into the folder's .rockbox
 //!
+//!   rw-core-cli covers --volume <folder> [--dry-run] [--free <bytes>]
+//!                                  the covers for the songs outside Finder,
+//!                                  made for the firmware to take: written as
+//!                                  the folder's .rockbox/covers_inbox.dat
+//!                                  (--dry-run: made and reported only;
+//!                                  --free: the free space taken for the disk's)
+//!   rw-core-cli covers-tags <file>...
+//!                                  where each song's own picture is, as the
+//!                                  firmware's parsers place it, one line each
+//!
 //! `--volume` must be a folder standing for the iPod's volume, never a
 //! mounted disk: the CLI refuses anything under /Volumes. Nothing here needs
 //! administrator rights.
@@ -44,7 +54,8 @@ fn usage() -> ExitCode {
         "usage: rw-core-cli state | volume <folder> | latest [<cache file>] | \
          parse-list <file> | read-image <file> [<sector size>] | fetch <tag> [--cache <dir>] | \
          (plan|install|check) --volume <folder> (--tag <tag> | --from <path>) [--games keep|add|remove] | \
-         mark <folder> | folders <answer file> [--hex] [--volume <folder>]"
+         mark <folder> | folders <answer file> [--hex] [--volume <folder>] | \
+         covers --volume <folder> [--dry-run] [--free <bytes>] | covers-tags <file>..."
     );
     ExitCode::from(2)
 }
@@ -73,6 +84,28 @@ fn main() -> ExitCode {
         ["mark", folder] => mark(Path::new(folder)),
         ["folders", answer, rest @ ..] => match folders_opts(rest) {
             Some((hex, volume)) => folders(Path::new(answer), hex, volume),
+            None => return usage(),
+        },
+        ["covers-tags", files @ ..] if !files.is_empty() => {
+            for f in files {
+                match rw_core::covers::tags::read(Path::new(f)) {
+                    Ok(t) => match t.picture {
+                        // the type as warble -m prints it, with its flags
+                        Some(p) => println!(
+                            "{f}\ttype {} at {}, {} bytes",
+                            p.kind as u8 | if p.unsync { 0x10 } else { 0 } | if p.base64 { 0x20 } else { 0 },
+                            p.pos,
+                            p.size
+                        ),
+                        None => println!("{f}\tnone"),
+                    },
+                    Err(e) => println!("{f}\terror {e}"),
+                }
+            }
+            Ok(())
+        }
+        ["covers", rest @ ..] => match covers_opts(rest) {
+            Some((volume, dry_run, free)) => covers(&volume, dry_run, free),
             None => return usage(),
         },
         [cmd @ ("plan" | "install" | "check"), rest @ ..] => match Opts::parse(rest) {
@@ -151,7 +184,7 @@ fn show_state(state: &IpodState) {
 }
 
 fn show_latest(cache: &Path) -> Result<(), String> {
-    let l = release::latest(release::FIRMWARE_REPO, cache, release::now(), &release::Http::default())?;
+    let l = release::latest(&release::GITHUB, cache, release::now(), &release::Http::default())?;
     println!(
         "Latest: {} ({:?}), published {}, rockbox.zip {} bytes",
         l.release.tag,
@@ -200,7 +233,7 @@ fn read_image(file: &Path, sector: u32) -> Result<(), String> {
 fn fetch(tag: &str, cache: &Path) -> Result<Files, String> {
     let stop = AtomicBool::new(false);
     let mut shown = (String::new(), 0u64);
-    source::fetch_release(&source::Http, release::FIRMWARE_REPO, tag, cache, &stop, &mut |p| {
+    source::fetch_release(&source::Http, &release::GITHUB, tag, cache, &stop, &mut |p| {
         let mb = p.done >> 23; // every 8 MB
         if (p.file.as_str(), mb) != (shown.0.as_str(), shown.1) || Some(p.done) == p.total {
             eprintln!("  {}: {} of {} MB", p.file, p.done >> 20, p.total.unwrap_or(0) >> 20);
@@ -327,5 +360,33 @@ fn run(cmd: &str, o: &Opts) -> Result<(), String> {
     };
     res.map_err(|e| format!("{e} [{}]", e.code()))?;
     println!("Done.");
+    Ok(())
+}
+
+/// covers' options: the volume folder, --dry-run, --free <bytes>
+fn covers_opts(rest: &[&str]) -> Option<(PathBuf, bool, Option<u64>)> {
+    let (mut volume, mut dry_run, mut free) = (None, false, None);
+    let mut it = rest.iter();
+    while let Some(a) = it.next() {
+        match *a {
+            "--volume" => volume = Some(PathBuf::from(it.next()?)),
+            "--dry-run" => dry_run = true,
+            "--free" => free = Some(it.next()?.parse().ok()?),
+            _ => return None,
+        }
+    }
+    Some((volume?, dry_run, free))
+}
+
+fn covers(volume: &Path, dry_run: bool, free: Option<u64>) -> Result<(), String> {
+    folder_only(volume)?;
+    let root = volume.to_path_buf();
+    let opts = rw_core::covers::Options {
+        dry_run,
+        maker: format!("RockWheel {}", env!("CARGO_PKG_VERSION")),
+        free_bytes: free,
+    };
+    let report = rw_core::covers::run(&root, &opts, &AtomicBool::new(false)).map_err(|e| e.to_string())?;
+    print_json(&report);
     Ok(())
 }

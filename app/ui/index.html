@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RockWheel</title>
 <link rel="stylesheet" href="style.css">
-<script src="strings.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n/args.js"></script>
+<script src="i18n/en-GB.js"></script>
 <script src="app.js" defer></script>
 </head>
-<body>
+<body class="booting">
 <!-- The device card's drawings: the Photo/Color, the Video and the classic, at
      one scale (0.58 px per mm of the real front). app.js shows the one for the
      model it knows; other models take the nearest of these -->
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
   <symbol id="ipod-video" viewBox="0 0 36 60" fill="none">
     <rect x="1" y="1" width="34" height="58" rx="7" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
     <rect x="5" y="5" width="26" height="20" rx="1.5" fill="currentColor" fill-opacity=".22"/>
@@ -30,6 +32,9 @@
     <path fill-rule="evenodd" fill="currentColor" fill-opacity=".16" d="M18 30a12 12 0 1 1 0 24a12 12 0 1 1 0 -24zM18 37.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9z"/>
   </symbol>
 </svg>
+<!-- A test build's mark (the test-release-source feature): its releases
+     come from a served folder, not GitHub. Never shown by a real build. -->
+<div class="test-banner" id="test-banner" hidden></div>
 <!-- 1. The main screen (mockups.html, screen 1) -->
 <main class="body" id="screen-main">
   <div class="scroll">
@@ -170,10 +175,79 @@
         <div class="hint" id="covers-hint"></div>
       </div>
     </div>
+    <div class="opt" id="extcovers-opt">
+      <div class="txt">
+        <div class="t" id="extcovers-title"></div>
+        <div class="s" id="extcovers-text"></div>
+        <div class="hint" id="extcovers-hint"></div>
+        <div class="opt-act">
+          <button class="ghost" type="button" id="extcovers-go" aria-describedby="extcovers-status"></button>
+        </div>
+        <div class="bar2" id="extcovers-bar" hidden><i id="extcovers-bar-fill"></i></div>
+        <div class="status" id="extcovers-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="opt" id="lastfm-opt">
+      <div class="txt">
+        <div class="t" id="lastfm-title"></div>
+        <div class="s" id="lastfm-text"></div>
+        <div class="hint" id="lastfm-hint" hidden></div>
+        <div id="lastfm-on" hidden>
+          <div class="lf-account">
+            <span class="s" id="lastfm-account"></span>
+            <button class="link small" type="button" id="lastfm-signout"></button>
+          </div>
+          <div class="lf-row">
+            <span id="lastfm-login-label"></span>
+            <button class="sw" type="button" role="switch" aria-checked="false" id="lastfm-login" aria-labelledby="lastfm-login-label"></button>
+          </div>
+          <div class="lf-row">
+            <span id="lastfm-notify-label"></span>
+            <button class="sw" type="button" role="switch" aria-checked="false" id="lastfm-notify" aria-labelledby="lastfm-notify-label"></button>
+          </div>
+        </div>
+        <div class="status" id="lastfm-status" role="status" aria-live="polite"></div>
+        <div class="opt-act" id="lastfm-wait" hidden>
+          <button class="link small" type="button" id="lastfm-page"></button>
+          <button class="link small" type="button" id="lastfm-cancel"></button>
+        </div>
+        <div class="opt-act" id="lastfm-acts" hidden>
+          <button class="ghost" type="button" id="lastfm-act"></button>
+        </div>
+      </div>
+      <button class="sw" type="button" role="switch" aria-checked="false" id="lastfm-switch" aria-labelledby="lastfm-title" aria-describedby="lastfm-text"></button>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <label class="t" id="lang-title" for="lang-select"></label>
+      </div>
+      <select class="lang" id="lang-select"></select>
+    </div>
     <div class="adv">
       <button class="ghost" type="button" id="from-folder"></button>
     </div>
     <div class="actions"><button class="small-btn" type="button" id="options-done"></button></div>
+  </div>
+</div>
+
+<!-- Plays logged far ahead of the computer's clock: each with its logged
+     time, and the choice to set them aside -->
+<div class="scrim" id="ahead" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ahead-title">
+    <h3 id="ahead-title"></h3>
+    <p class="sub" id="ahead-text"></p>
+    <div class="ahead-list">
+      <table>
+        <thead><tr><th id="ahead-logged"></th><th id="ahead-song"></th></tr></thead>
+        <tbody id="ahead-rows"></tbody>
+      </table>
+    </div>
+    <p class="sub" id="ahead-note"></p>
+    <div class="status" id="ahead-status" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="ghost" type="button" id="ahead-keep"></button>
+      <button class="small-btn" type="button" id="ahead-aside"></button>
+    </div>
   </div>
 </div>
 

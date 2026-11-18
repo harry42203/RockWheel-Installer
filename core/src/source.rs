@@ -11,6 +11,7 @@
 
 use crate::archive::{sha256_file, Archive, ArchiveError};
 use crate::bootloaders;
+use crate::release::Origin;
 use crate::version::VersionKind;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -232,10 +233,6 @@ pub fn check_tag(tag: &str) -> Result<(), SourceError> {
     }
 }
 
-pub fn download_url(repo: &str, tag: &str, name: &str) -> String {
-    format!("https://github.com/{repo}/releases/download/{tag}/{name}")
-}
-
 #[derive(Debug)]
 pub enum DownloadError {
     NotFound,
@@ -356,7 +353,7 @@ struct Verified {
 /// Where one release's files come from and go
 struct Place<'a> {
     net: &'a dyn Download,
-    repo: &'a str,
+    origin: &'a Origin,
     tag: &'a str,
     dir: &'a Path,
     stop: &'a AtomicBool,
@@ -367,7 +364,7 @@ struct Place<'a> {
 fn fetch_one(p: &Place, name: &str, limit: u64, each: &mut dyn FnMut(&Fetching)) -> Result<bool, SourceError> {
     let part = p.dir.join(format!("{name}.part"));
     let mut f = fs::File::create(&part)?;
-    let r = p.net.get(&download_url(p.repo, p.tag, name), &mut f, limit, &mut |done, total| {
+    let r = p.net.get(&p.origin.download_url(p.tag, name), &mut f, limit, &mut |done, total| {
         each(&Fetching { file: name.to_string(), done, total });
         !p.stop.load(Ordering::SeqCst)
     });
@@ -394,18 +391,18 @@ fn fetch_one(p: &Place, name: &str, limit: u64, each: &mut dyn FnMut(&Fetching))
 /// still match, otherwise downloaded and checked
 pub fn fetch_release(
     net: &dyn Download,
-    repo: &str,
+    origin: &Origin,
     tag: &str,
     cache: &Path,
     stop: &AtomicBool,
     each: &mut dyn FnMut(&Fetching),
 ) -> Result<Files, SourceError> {
-    fetch_release_with(net, repo, tag, cache, stop, each, &in_table)
+    fetch_release_with(net, origin, tag, cache, stop, each, &in_table)
 }
 
 fn fetch_release_with(
     net: &dyn Download,
-    repo: &str,
+    origin: &Origin,
     tag: &str,
     cache: &Path,
     stop: &AtomicBool,
@@ -420,7 +417,7 @@ fn fetch_release_with(
     let _ = fs::remove_file(dir.join(VERIFIED));
     fs::create_dir_all(&dir)?;
 
-    let place = Place { net, repo, tag, dir: &dir, stop };
+    let place = Place { net, origin, tag, dir: &dir, stop };
     let need = |found: bool, name: &str| if found { Ok(()) } else { Err(SourceError::NotFound(name.to_string())) };
     need(fetch_one(&place, SUMS, LIMIT_SMALL, each)?, SUMS)?;
     need(fetch_one(&place, FIRMWARE_ZIP, LIMIT_ZIP, each)?, FIRMWARE_ZIP)?;
@@ -547,7 +544,7 @@ mod tests {
     }
 
     fn fetch(net: &FakeNet, cache: &Path, stop: &AtomicBool, each: &mut dyn FnMut(&Fetching)) -> Result<Files, SourceError> {
-        fetch_release_with(net, "o/r", "v1.4.1", cache, stop, each, &known)
+        fetch_release_with(net, &Origin::GitHub("o/r"), "v1.4.1", cache, stop, each, &known)
     }
 
     fn release(boot: &[u8], with_games: bool) -> FakeNet {
@@ -603,7 +600,7 @@ mod tests {
         assert!(matches!(err, SourceError::UnknownBootloader), "{err}");
         // and the real table alone doesn't know the test one
         let net = release(TEST_BOOT, true);
-        let err = fetch_release(&net, "o/r", "v1.4.1", &cache, &stop, &mut |_| {}).unwrap_err();
+        let err = fetch_release(&net, &Origin::GitHub("o/r"), "v1.4.1", &cache, &stop, &mut |_| {}).unwrap_err();
         assert!(matches!(err, SourceError::UnknownBootloader), "{err}");
         fs::remove_dir_all(&cache).unwrap();
     }
@@ -698,5 +695,93 @@ mod tests {
         assert!(matches!(from_folder(&empty), Err(SourceError::Missing(_))));
         fs::remove_dir_all(&dir).unwrap();
         fs::remove_dir_all(&empty).unwrap();
+    }
+    /// A test build's served folder, as scripts/make-test-release.py lays
+    /// it out, over real http in this process: the latest release's answer
+    /// and the files, through the real downloader
+    #[cfg(all(feature = "test-release-source", feature = "net"))]
+    #[test]
+    fn a_served_test_release() {
+        use crate::release::{self, Origin};
+        use std::io::{BufRead, BufReader, Read};
+        use std::net::TcpListener;
+
+        let root = scratch("src-served");
+        let tag = "v1.4.2";
+        let files = root.join("releases/download").join(tag);
+        fs::create_dir_all(&files).unwrap();
+        let fw = testzip::firmware("cf470a2529-261116", 3);
+        fs::write(files.join(FIRMWARE_ZIP), &fw).unwrap();
+        fs::write(files.join(bootloaders::FILE_NAME), TEST_BOOT).unwrap();
+        fs::write(files.join(SUMS), sums(&[(FIRMWARE_ZIP, &fw), (bootloaders::FILE_NAME, TEST_BOOT)])).unwrap();
+        let answer = format!(
+            r#"{{"tag_name": "{tag}", "name": "Test", "published_at": "2026-11-16T00:00:00Z", "assets": [{{"name": "rockbox.zip", "size": {}, "browser_download_url": "x"}}]}}"#,
+            fw.len()
+        );
+        fs::write(root.join("releases/latest"), answer).unwrap();
+
+        // a server as plain as python's http.server: GET, 200 or 404
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let served = root.clone();
+        let asked = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let log = asked.clone();
+        std::thread::spawn(move || {
+            for conn in listener.incoming() {
+                let Ok(mut conn) = conn else { continue };
+                let mut r = BufReader::new(conn.try_clone().unwrap());
+                let mut line = String::new();
+                r.read_line(&mut line).unwrap();
+                loop {
+                    let mut h = String::new();
+                    if r.read_line(&mut h).unwrap() == 0 || h == "\r\n" {
+                        break;
+                    }
+                }
+                let path = line.split_whitespace().nth(1).unwrap_or("/").to_string();
+                log.lock().unwrap().push(path.clone());
+                let file = served.join(path.trim_start_matches('/'));
+                let reply = match fs::File::open(&file).and_then(|mut f| {
+                    let mut v = Vec::new();
+                    f.read_to_end(&mut v).map(|_| v)
+                }) {
+                    Ok(body) if file.is_file() => {
+                        let mut v = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len()).into_bytes();
+                        v.extend(body);
+                        v
+                    }
+                    _ => b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".to_vec(),
+                };
+                let _ = conn.write_all(&reply);
+            }
+        });
+
+        let origin = Origin::Local(base);
+        let cache = scratch("src-served-cache");
+        let latest = release::latest(&origin, &cache.join("latest-release.json"), release::now(), &release::Http::default()).unwrap();
+        assert_eq!(latest.release.tag, tag);
+        assert_eq!(latest.release.version.as_deref(), Some("1.4.2"));
+        assert_eq!(latest.release.download_bytes, Some(fw.len() as u64));
+        let stop = AtomicBool::new(false);
+        let f = fetch_release_with(&Http, &origin, tag, &cache, &stop, &mut |_| {}, &known).unwrap();
+        assert_eq!(f.version, Some(VersionKind::Development { raw: "cf470a2529-261116".into() }));
+        assert_eq!(f.firmware_sha256, crate::archive::sha256_bytes(&fw));
+        assert_eq!(fs::read(&f.firmware).unwrap(), fw);
+        assert!(f.games.is_none());
+        let paths = asked.lock().unwrap().clone();
+        assert_eq!(paths[0], "/releases/latest");
+        for name in [SUMS, FIRMWARE_ZIP, bootloaders::FILE_NAME, SUMS_GAMES] {
+            assert!(paths.contains(&format!("/releases/download/{tag}/{name}")), "{paths:?}");
+        }
+        // a file damaged on the server is refused, as from GitHub
+        let mut bad = fw.clone();
+        bad[100] ^= 1;
+        fs::write(files.join(FIRMWARE_ZIP), &bad).unwrap();
+        let fresh = scratch("src-served-cache2");
+        let err = fetch_release_with(&Http, &origin, tag, &fresh, &stop, &mut |_| {}, &known).unwrap_err();
+        assert!(matches!(&err, SourceError::Damaged(n) if n == FIRMWARE_ZIP), "{err}");
+        for d in [root, cache, fresh] {
+            fs::remove_dir_all(d).unwrap();
+        }
     }
 }

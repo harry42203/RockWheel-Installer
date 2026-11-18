@@ -1,0 +1,580 @@
+// RockWheel's window in is: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("is", {
+ "checkButton": "Athuga iPod",
+ "checking": "Athuga…",
+ "fromFolder": "Setja upp úr möppu…",
+ "optionsLink": "Valkostir…",
+ "footChecks": "Leitar að nýjum útgáfum þegar það er opnað",
+ "about": "Um",
+ "download": "{mb} MB niðurhal",
+ "searching": "Leita að iPodnum…",
+ "connectHead": "Tengdu iPodinn",
+ "connectText": {
+  "mac": "Tengdu hann með snúrunni. Með upprunalega fastbúnaðinum ætti hann að birtast í Finder; ef ekki, kveiktu þá fyrst á notkun hans sem disks í Finder.",
+  "windows": "Tengdu hann með snúrunni. Með upprunalega fastbúnaðinum ætti hann að birtast í Skráarkönnuði; ef ekki, kveiktu þá fyrst á „Leyfa notkun sem disk“ fyrir hann í iTunes."
+ },
+ "moreHead": "Fleiri en einn iPod er tengdur",
+ "moreText": "{n, plural, one {# iPod er tengdur. Hafðu aðeins þann tengdan sem þú setur upp á.} other {# iPod eru tengdir. Hafðu aðeins þann tengdan sem þú setur upp á.}}",
+ "macHead": {
+  "mac": "Þessi iPod er sniðinn fyrir Mac",
+  "windows": "Þessi iPod er ekki sniðinn fyrir Windows"
+ },
+ "macText": {
+  "mac": "RockWheel þarf Windows-snið (FAT32). Til að skipta um snið þarf að eyða öllu af iPodnum: samstilltu hann fyrst; README útskýrir afganginn.",
+  "windows": "RockWheel þarf Windows-snið (FAT32). Endurheimtu iPodinn í iTunes á þessari tölvu: þá fær hann FAT32 og öllu er eytt af honum. Samstilltu hann fyrst og settu svo upp RockWheel."
+ },
+ "macLink": "Hvernig skipt er um snið",
+ "noVolumeHead": "Tónlistardrif iPodsins vantar",
+ "noVolumeText": {
+  "mac": "Mac-tölvan sér iPodinn en hefur ekki tengt tónlistardrifið hans. Bíddu aðeins, eða aftengdu hann og tengdu aftur.",
+  "windows": "Windows sér iPodinn en hefur ekki gefið honum drifbókstaf. Kannski er hann sniðinn fyrir Mac: „Athuga iPod“ segir til um það."
+ },
+ "cantReadText": {
+  "mac": "RockWheel fékk ekki leyfi til að lesa iPodinn. Leyfðu það í Kerfisstillingar › Persónuvernd og öryggi › Skrár og möppur › Útskiptanleg drif.",
+  "windows": "RockWheel gat ekki lesið drif iPodsins."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} laus}}",
+ "gb": "{n} GB",
+ "noDevice": "Enginn iPod",
+ "onYourIpod": "Á iPodnum",
+ "latest": "Nýjust",
+ "available": "Í boði",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Aðeins upprunalegur fastbúnaður",
+ "kindDev": "Þróunarútgáfa",
+ "kindUnfinished": "Uppfærslu ekki lokið",
+ "kindOther": "Fastbúnaður fyrir annan spilara ({target})",
+ "noRockWheel": "Ekkert",
+ "versionUnknown": "Óþekkt",
+ "latestUnknown": "—",
+ "latestOffline": "Tókst ekki að athuga",
+ "latestChecking": "Athuga…",
+ "offers": {
+  "install": "Hægt er að setja upp RockWheel {to}. Tónlistin þín verður áfram á iPodnum, og upprunalegi fastbúnaðurinn líka.",
+  "rockbox": "Rockbox. Stillingar þess yrðu geymdar í möppu sem heitir .rockbox-old.",
+  "update": "Uppfærsla {from} → {to} í boði. Stillingar, safn og spilunartölur þínar haldast óbreyttar.",
+  "up_to_date": "Uppfært: {version} er nýjasta útgáfan.",
+  "newer": "{version} er nýrri en nýjasta útgáfan, {latest}.",
+  "development_build": "Þróunarútgáfa: henni er ekki boðin nein útgáfa af sjálfu sér.",
+  "unknown_version": "RockWheel, en ekki er hægt að lesa útgáfuna.",
+  "no_release": "",
+  "not_supported": "Þessi iPod er ekki studdur: RockWheel keyrir aðeins á iPod Video (5. og 5,5. kynslóð).",
+  "finish": "Uppfærslunni í {to} lauk ekki. Þangað til ræsir iPodinn fyrri útgáfu sína."
+ },
+ "go": {
+  "install": "Setja upp RockWheel {to}",
+  "update": "Uppfæra í {to}",
+  "reinstall": "Setja {version} upp aftur",
+  "finish": "Ljúka uppfærslu í {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS biður um aðgangsorðið þitt til að lesa disk iPodsins. „Athuga iPod“ skrifar ekkert.",
+  "windows": "Windows biður um leyfi til að lesa disk iPodsins. „Athuga iPod“ skrifar ekkert."
+ },
+ "goNote": {
+  "mac": "macOS biður einu sinni um aðgangsorðið þitt, til að athuga disk iPodsins.",
+  "windows": "Windows biður einu sinni um leyfi, til að athuga disk iPodsins."
+ },
+ "cancelledNote": "Hætt við. Engu var breytt.",
+ "resultHead": "Niðurstöður athugunar",
+ "resultRaw": "Öll skýrslan",
+ "cancelled": "Hætt var við athugunina. Ekkert var lesið.",
+ "failed": "Athugun mistókst: {error}",
+ "rows": {
+  "model": "Gerð",
+  "format": "Snið",
+  "bootloader": "Ræsiforrit",
+  "partition": "Disksneið fastbúnaðar",
+  "sector": "Stærð geira",
+  "osos": "Aðalmynd fastbúnaðar",
+  "next": "Næsta mynd",
+  "gap": "Pláss á eftir ræsiforriti",
+  "maxBoot": "Stærsta ræsiforrit sem passar",
+  "method": "Lesið með",
+  "patcherError": "ipodpatcher",
+  "directError": "Bein lesning",
+  "refused": "Hafnað"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Annar iPod (gerð {number})",
+ "formatWin": "Windows (FAT32), „winpod“",
+ "formatMac": "Mac (HFS+), „macpod“",
+ "bootloaderYes": "{name, select, none {Uppsett, {n, plural, one {# bæti} other {# bæti}}} other {Uppsett, {n, plural, one {# bæti} other {# bæti}} ({name})}}",
+ "bootloaderNo": "Ekki uppsett",
+ "bootloaderUnknown": "Óþekkt: ekki tókst að lesa diskinn",
+ "bytes": "{n, plural, one {# bæti} other {# bæti}}",
+ "osos": "við {offset}, lengd {length}, ræsiforrit við +{entry}",
+ "methods": {
+  "authopen": "authopen í macOS",
+  "direct": "bein lesning",
+  "helper": "hjálparforritið"
+ },
+ "run": {
+  "headUpdate": "Uppfæri í {version}",
+  "headFinish": "Lýk uppfærslu í {version}",
+  "headFolder": "Set upp úr möppu",
+  "sub": "Hafðu iPodinn tengdan.",
+  "files": {
+   "now": "Sæki {version}",
+   "nowFolder": "Athuga skrárnar",
+   "done": "Sótt og athugað",
+   "doneFolder": "Skrár athugaðar"
+  },
+  "ipod": {
+   "now": "Athuga iPodinn",
+   "nowNote": {
+    "mac": "macOS biður um aðgangsorðið þitt",
+    "windows": "Windows biður um leyfi"
+   },
+   "done": "iPod athugaður",
+   "doneNote": "iPod Video, tilbúinn fyrir uppfærsluna",
+   "doneNoteFirst": "iPod Video, tilbúinn fyrir RockWheel"
+  },
+  "prepare": {
+   "now": "Undirbý iPodinn til að ræsa RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows biður aftur um leyfi"
+   },
+   "done": "iPodinn er tilbúinn til að ræsa RockWheel",
+   "doneNote": "Eigin fastbúnaður iPodsins verður líka áfram"
+  },
+  "copy": "Afrita RockWheel {version}",
+  "check": "Athuga afritið",
+  "eject": {
+   "mac": "Aftengi",
+   "windows": "Fjarlægi á öruggan hátt"
+  },
+  "filesOf": "{total, plural, one {{done} af # skrá} other {{done} af # skrám}}",
+  "mbOf": "{done} af {total} MB",
+  "stop": "Stöðva",
+  "stopping": "Stöðvast eftir þessa skrá…"
+ },
+ "done": {
+  "head": "RockWheel {version} er á iPodnum",
+  "ejected": {
+   "mac": "iPodinn hefur verið aftengdur.",
+   "windows": "iPodinn hefur verið fjarlægður á öruggan hátt."
+  },
+  "busy": {
+   "mac": "{by, select, none {Ekki tókst að aftengja iPodinn. Aftengdu hann í Finder áður en þú tekur hann úr sambandi.} other {Ekki tókst að aftengja iPodinn: {by} er að nota hann. Aftengdu hann í Finder áður en þú tekur hann úr sambandi.}}",
+   "windows": "{by, select, none {Ekki tókst að fjarlægja iPodinn á öruggan hátt. Fjarlægðu hann í Skráarkönnuði áður en þú tekur hann úr sambandi.} other {Ekki tókst að fjarlægja iPodinn á öruggan hátt: {by} er að nota hann. Fjarlægðu hann í Skráarkönnuði áður en þú tekur hann úr sambandi.}}"
+  },
+  "notEjected": {
+   "mac": "Aftengdu iPodinn í Finder áður en þú tekur hann úr sambandi.",
+   "windows": "Fjarlægðu iPodinn á öruggan hátt í Skráarkönnuði áður en þú tekur hann úr sambandi."
+  },
+  "next": "Taktu iPodinn úr sambandi. Hann endurræsir sig sjálfur í {version}.",
+  "firstSteps": {
+   "mac": [
+    "Taktu iPodinn úr sambandi. Ef hann endurræsir sig ekki sjálfur skaltu halda Menu og miðjuhnappnum inni þar til hann gerir það.",
+    "Tengdu hann aftur. Hann birtist í Finder sem iPod: samstilltu tónlistina þína þaðan. Ekki velja Endurheimta í Finder: það eyðir öllu af iPodnum og fjarlægir RockWheel.",
+    "Taktu hann úr sambandi. Safnið hleðst inn á meðan framvindustikan gengur."
+   ],
+   "windows": [
+    "Taktu iPodinn úr sambandi. Ef hann endurræsir sig ekki sjálfur skaltu halda Menu og miðjuhnappnum inni þar til hann gerir það.",
+    "Tengdu hann aftur. Hann birtist í iTunes sem iPod: samstilltu tónlistina þína þaðan. Ekki velja Endurheimta í iTunes: það eyðir öllu af iPodnum og fjarlægir RockWheel.",
+    "Taktu hann úr sambandi. Safnið hleðst inn á meðan framvindustikan gengur."
+   ]
+  },
+  "firstNote": "Til að ræsa upprunalega fastbúnaðinn í staðinn, til dæmis fyrir myndskeið, kveiktu á Hold-rofanum á meðan hann ræsist.",
+  "rewritten": "{n, plural, one {# skrá var skrifuð tvisvar: fyrsta afritið las ekki eins til baka.} other {# skrár voru skrifaðar tvisvar: fyrsta afritið las ekki eins til baka.}}",
+  "gamesMissing": "Þessar skrár eru ekki með aukaleikjunum, svo leikjunum var haldið eins og þeir voru.",
+  "button": "Lokið"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPodinn þarf {short_mb} MB meira laust pláss",
+   "text": {
+    "mac": "Losaðu um pláss (fjarlægðu nokkur albúm í Finder) og reyndu aftur. Engu var breytt á iPodnum.",
+    "windows": "Losaðu um pláss (fjarlægðu nokkur albúm í iTunes) og reyndu aftur. Engu var breytt á iPodnum."
+   }
+  },
+  "download": {
+   "head": "Ekki tókst að sækja RockWheel",
+   "text": "Athugaðu nettenginguna og ýttu á Halda áfram."
+  },
+  "damaged": {
+   "head": "Niðurhalið er skemmt",
+   "text": "Gátsummurnar passa ekki, svo ekkert var afritað. Reyndu aftur síðar."
+  },
+  "unknown_bootloader": {
+   "head": "Ræsiforritið er ekki það sem búist var við",
+   "text": "Ræsiforrit útgáfunnar er ekki eitt af þeim sem þetta forrit þekkir. Ekkert var afritað."
+  },
+  "missing": {
+   "head": "rockbox.zip er ekki í þessari möppu",
+   "text": "Veldu útgáfumöppu RockWheel, eða smíðamöppu með rockbox.zip."
+  },
+  "archive": {
+   "head": "Ekki er hægt að lesa skrárnar",
+   "text": "rockbox.zip er skemmt eða er ekki RockWheel fyrir iPod Video. Ekkert var afritað."
+  },
+  "files": {
+   "head": "Ekki er hægt að lesa skrárnar",
+   "text": "Afritaðu skýrsluna til að tilkynna vandann."
+  },
+  "no_ipod": {
+   "head": "iPodinn er ekki tengdur",
+   "text": "Tengdu hann og ýttu á Halda áfram."
+  },
+  "no_volume": {
+   "head": "Tónlistardrif iPodsins vantar",
+   "text": "Bíddu aðeins, eða aftengdu iPodinn og tengdu hann aftur, og ýttu svo á Halda áfram."
+  },
+  "more_than_one": {
+   "head": "Fleiri en einn iPod er tengdur",
+   "text": "Hafðu aðeins þann tengdan sem þú setur upp á."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Þessi iPod er sniðinn fyrir Mac",
+    "windows": "Þessi iPod er ekki sniðinn fyrir Windows"
+   },
+   "text": {
+    "mac": "RockWheel þarf Windows-snið (FAT32). Að skipta um það eyðir öllu af iPodnum: README útskýrir hvernig. Engu var breytt.",
+    "windows": "RockWheel þarf Windows-snið (FAT32). Endurheimtu iPodinn í iTunes á þessari tölvu: þá fær hann FAT32 og öllu er eytt af honum. Engu var breytt."
+   }
+  },
+  "other_model": {
+   "head": "Þessi iPod er með fastbúnað fyrir annan spilara",
+   "text": "RockWheel keyrir aðeins á iPod Video (5. og 5,5. kynslóð)."
+  },
+  "not_video": {
+   "head": "Þetta er ekki iPod Video",
+   "text": "RockWheel keyrir aðeins á iPod Video (5. og 5,5. kynslóð). Engu var breytt."
+  },
+  "unreadable": {
+   "head": "Ekki er hægt að lesa iPodinn",
+   "text": "Tengdu hann aftur og ýttu á Halda áfram."
+  },
+  "not_allowed": {
+   "head": "Aðgangsorðið var ekki samþykkt",
+   "text": "Aðgangsorð kerfisstjóra þarf til að lesa og undirbúa disk iPodsins. Engu var breytt."
+  },
+  "no_bootloader_file": {
+   "head": "Þessar skrár geta ekki undirbúið nýjan iPod",
+   "text": "Fyrsta uppsetning þarf bootloader-ipodvideo.ipod útgáfunnar. Veldu útgáfumöppu, eða settu upp nýjustu útgáfuna. Engu var breytt."
+  },
+  "no_room_bootloader": {
+   "head": "Fastbúnaður iPodsins hefur ekki pláss fyrir ræsingu RockWheel",
+   "text": "Disksneið fastbúnaðarins er óvenjulega skipulögð. Afritaðu skýrsluna til að tilkynna vandann. Engu var breytt."
+  },
+  "prepare_refused": {
+   "head": "Ekki er hægt að undirbúa iPodinn",
+   "text": "Fastbúnaður hans er ekki skipulagður eins og búist var við. Afritaðu skýrsluna til að tilkynna vandann. Engu var breytt."
+  },
+  "backup": {
+   "head": "RockWheel gat ekki geymt öryggisafrit",
+   "text": "Það geymir fyrst á þessari tölvu afrit af því sem það breytir, og gat það ekki. Engu var breytt."
+  },
+  "unmount": {
+   "head": "iPodinn er í notkun",
+   "text": "{by, select, none {Lokaðu öllum gluggum á iPodnum og ýttu á Halda áfram. Engu var breytt.} other {{by} er að nota iPodinn. Hættu í því og ýttu á Halda áfram. Engu var breytt.}}"
+  },
+  "rolled_back": {
+   "head": "Ekki tókst að undirbúa iPodinn",
+   "text": "Það sem var skrifað las ekki eins til baka, svo RockWheel setti iPodinn aftur eins og hann var. Tengdu hann aftur og ýttu á Halda áfram til að reyna aftur."
+  },
+  "restore_failed": {
+   "head": "iPodinn varð eftir hálfundirbúinn",
+   "text": {
+    "mac": "RockWheel geymdi á þessari tölvu það sem það breytti. Tengdu iPodinn aftur og ýttu á Halda áfram: það lýkur fyrst við breytinguna eða afturkallar hana. Ef iPodinn ræsist ekki á meðan virkar diskhamur hans enn: haltu miðjuhnappnum og Play inni á meðan hann endurræsist.",
+    "windows": "Tengdu iPodinn aftur og ýttu á Halda áfram: RockWheel undirbýr hann aftur frá byrjun. Ef iPodinn ræsist ekki á meðan virkar diskhamur hans enn: haltu miðjuhnappnum og Play inni á meðan hann endurræsist."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel gat ekki geymt öryggisafritið sitt",
+   "text": "Ekki tókst að afrita öryggisafrit iPodsins í eigin möppu forritsins, svo það varð eftir þar sem skýrslan segir. Afritaðu skýrsluna til að tilkynna vandann."
+  },
+  "fda_refused": {
+   "head": "macOS hafnar enn diski iPodsins",
+   "text": "Kveikt er á fullum aðgangi að diski, og samt leyfði macOS RockWheel ekki að komast að diski iPodsins. Afritaðu skýrsluna til að tilkynna vandann. Engu var breytt."
+  },
+  "prepare_failed": {
+   "head": "Ekki tókst að undirbúa iPodinn",
+   "text": "Engu var breytt á iPodnum. Upplýsingar segja hvers vegna; ýttu á Halda áfram til að reyna aftur, og afritaðu skýrsluna ef þetta gerist aftur."
+  },
+  "check_unknown": {
+   "head": "Ekki tókst að lesa disk iPodsins",
+   "text": "Tengdu iPodinn aftur og ýttu á Halda áfram. Engu var breytt."
+  },
+  "check_failed": {
+   "head": "Ekki tókst að athuga iPodinn",
+   "text": "Tengdu iPodinn aftur og ýttu á Halda áfram. Engu var breytt."
+  },
+  "ipod_changed": {
+   "head": "iPodinn breyttist",
+   "text": "Tengdu aðeins iPodinn sem þú byrjaðir með og ýttu á Halda áfram."
+  },
+  "write": {
+   "head": "Afritun stöðvaðist",
+   "text": "Tengdu iPodinn aftur og ýttu á Halda áfram: uppfærslan heldur áfram héðan. Þangað til ræsir iPodinn fyrri útgáfu sína."
+  },
+  "full": {
+   "head": "iPodinn er fullur",
+   "text": "Losaðu um pláss og ýttu á Halda áfram. Þangað til ræsir iPodinn fyrri útgáfu sína."
+  },
+  "read": {
+   "head": "Ekki tókst að lesa afritið til baka",
+   "text": "Tengdu iPodinn aftur og ýttu á Halda áfram til að athuga það aftur."
+  },
+  "remount": {
+   "head": "Ekki tókst að athuga afritið",
+   "text": "{by, select, none {Lokaðu öllum Finder-gluggum á iPodnum og ýttu á Halda áfram.} other {{by} er að nota iPodinn. Hættu í því og ýttu á Halda áfram.}}"
+  },
+  "mismatch": {
+   "head": "Afritið passaði ekki, tvisvar",
+   "text": "Skrá las öðruvísi til baka eftir að hún var skrifuð aftur. iPodinn gæti verið með diskvanda: afritaðu skýrsluna til að tilkynna vandann og ýttu svo á Halda áfram til að reyna einu sinni enn."
+  },
+  "generic": {
+   "head": "Eitthvað fór úrskeiðis",
+   "text": "Afritaðu skýrsluna til að tilkynna vandann."
+  }
+ },
+ "stopped": {
+  "head": "Stöðvað",
+  "text": "Uppfærslunni er ekki lokið. Þangað til ræsir iPodinn fyrri útgáfu sína. Forritið býðst til að ljúka henni næst.",
+  "textEarly": "Engu var breytt á iPodnum."
+ },
+ "copyReport": "Afrita skýrslu",
+ "copied": "Afritað",
+ "continueButton": "Halda áfram",
+ "finishButton": "Ljúka uppfærslu",
+ "back": "Til baka",
+ "details": "Upplýsingar",
+ "fda": {
+  "head": "Leyfðu RockWheel að komast að diski iPodsins",
+  "text": "macOS leyfði RockWheel ekki að lesa eða undirbúa disk iPodsins, ekki einu sinni með aðgangsorðinu þínu. Það þarf fullan aðgang að diski einu sinni:",
+  "steps": [
+   "Opnaðu Kerfisstillingar › Persónuvernd og öryggi › Fullur aðgangur að diski.",
+   "Kveiktu á RockWheel. Ef það er ekki á listanum skaltu bæta því við með +: það er í Forritum.",
+   "Ef macOS biður um að hætta í RockWheel, leyfðu það og opnaðu það svo aftur.",
+   "Ýttu á Reyna aftur."
+  ],
+  "open": "Opna stillingar",
+  "again": "Reyna aftur",
+  "note": "RockWheel notar hann aðeins fyrir disk iPodsins. Þú getur slökkt á aðganginum aftur á eftir."
+ },
+ "options": {
+  "head": "Valkostir",
+  "done": "Lokið",
+  "games": {
+   "title": "Aukaleikir",
+   "text": "Átta leikir frá Rockbox í Aukaefni › Leikir, uppfærðir með hverri uppfærslu.",
+   "pendingOn": "Aukaleikjunum er bætt við þegar þú setur upp eða uppfærir.",
+   "pendingOff": "Aukaleikirnir eru fjarlægðir þegar þú setur upp eða uppfærir.",
+   "noIpod": "Tengdu iPodinn til að velja."
+  },
+  "folders": {
+   "title": "Spilunarlistamöppur",
+   "text": {
+    "mac": "Finder samstillir ekki spilunarlistamöppur við þennan iPod. Sæktu þær úr Music og þær birtast eftir næstu samstillingu.",
+    "windows": "iTunes samstillir ekki spilunarlistamöppur við þennan iPod. Sæktu þær úr iTunes og þær birtast eftir næstu samstillingu."
+   },
+   "more": {
+    "mac": "Breyttirðu möppunum? Sæktu þær aftur. Aðeins nöfn möppanna og hvaða spilunarlistar eru í þeim fara á iPodinn, og ekkert fer frá þessari Mac-tölvu.",
+    "windows": "Breyttirðu möppunum? Sæktu þær aftur. Aðeins nöfn möppanna og hvaða spilunarlistar eru í þeim fara á iPodinn, og ekkert fer frá þessari tölvu."
+   },
+   "hint": {
+    "mac": "macOS spyr einu sinni hvort RockWheel megi lesa spilunarlistana þína í Music.",
+    "windows": "Til þess þarf iTunes af vef Apple: útgáfan úr Microsoft Store er ekki læsileg."
+   },
+   "go": {
+    "mac": "Sækja úr Music",
+    "windows": "Sækja úr iTunes"
+   },
+   "reading": {
+    "mac": "Les spilunarlistana þína í Music…",
+    "windows": "Les spilunarlistana þína í iTunes…"
+   },
+   "done": "{folders, plural, one {# mappa með {playlists, plural, one {# spilunarlista} other {# spilunarlistum}} fór á iPodinn. Hún birtist eftir næstu samstillingu.} other {# möppur með {playlists, plural, one {# spilunarlista} other {# spilunarlistum}} fóru á iPodinn. Þær birtast eftir næstu samstillingu.}}",
+   "none": {
+    "mac": "Music er ekki með neinar spilunarlistamöppur, svo ekkert var skrifað: iPodinn heldur möppunum sem hann er með. Ef Music var að opnast skaltu bíða þar til safnið hefur hlaðist og reyna aftur.",
+    "windows": "iTunes er ekki með neinar spilunarlistamöppur, svo ekkert var skrifað: iPodinn heldur möppunum sem hann er með. Ef iTunes var að opnast skaltu bíða þar til safnið hefur hlaðist og reyna aftur."
+   },
+   "needsRockWheel": "Settu fyrst upp RockWheel: möppurnar fara í eigin möppu þess á iPodnum.",
+   "openAutomation": "Opna stillingar",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel hefur ekki leyfi til að lesa Music. Kveiktu á Music undir RockWheel í Kerfisstillingar › Persónuvernd og öryggi › Sjálfvirkni og reyndu aftur. Ekkert var skrifað.",
+     "windows": "iTunes hafnaði. Ekkert var skrifað."
+    },
+    "no_answer": {
+     "mac": "Music svaraði ekki. Opnaðu Music, lokaðu öllum gluggum sem það sýnir og reyndu aftur. Ekkert var skrifað.",
+     "windows": "iTunes svaraði ekki. Opnaðu iTunes, lokaðu öllum gluggum sem það sýnir og reyndu aftur. Ekkert var skrifað."
+    },
+    "no_itunes": "Ekki náðist í iTunes. Settu upp iTunes af vef Apple (útgáfan úr Microsoft Store er ekki læsileg), opnaðu það einu sinni og reyndu aftur. Ekkert var skrifað.",
+    "unreadable": {
+     "mac": "Ekki tókst að lesa svar Music. Ekkert var skrifað.",
+     "windows": "Ekki tókst að lesa svar iTunes. Ekkert var skrifað."
+    },
+    "failed": {
+     "mac": "Lestur spilunarlistanna í Music mistókst. Ekkert var skrifað.",
+     "windows": "Lestur spilunarlistanna í iTunes mistókst. Ekkert var skrifað."
+    },
+    "no_rockwheel": "Settu fyrst upp RockWheel: möppurnar fara í eigin möppu þess á iPodnum. Ekkert var skrifað.",
+    "no_ipod": "Tengdu iPodinn og reyndu aftur. Ekkert var skrifað.",
+    "more_than_one": "Fleiri en einn iPod er tengdur. Hafðu aðeins einn tengdan og reyndu aftur. Ekkert var skrifað.",
+    "mac_formatted": "Þessi iPod þarf fyrst Windows-snið (FAT32). Ekkert var skrifað.",
+    "no_volume": "Tónlistardrif iPodsins vantar. Bíddu aðeins og reyndu aftur. Ekkert var skrifað.",
+    "ipod_changed": "iPodinn breyttist á meðan spilunarlistarnir voru lesnir. Tengdu hann aftur og reyndu aftur. Ekkert var skrifað.",
+    "write": "Ekki tókst að skrifa möppurnar á iPodinn. Tengdu hann aftur og sæktu þær aftur.",
+    "generic": "Eitthvað fór úrskeiðis. Ekkert var skrifað."
+   }
+  },
+  "covers": {
+   "title": "Endurgera samstillt umslög",
+   "text": "Við næstu samstillingu gerir tölvan öll umslög aftur, með skörpum fyrir aðalvalmyndina.",
+   "hint": "Á iPodnum: Stillingar › Endurgera samstillt umslög, og samstilltu svo."
+  },
+  "extcovers": {
+   "title": "Umslög fyrir lög sem bætt var við án samstillingar",
+   "text": {
+    "mac": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi Mac-tölva gerir umslög þeirra miklu hraðar en iPodinn getur, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur.",
+    "windows": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi tölva gerir umslög þeirra miklu hraðar en iPodinn getur, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur."
+   },
+   "hint": "Myndirnar koma úr lögunum sjálfum, eða úr cover.jpg eða folder.jpg við hliðina á þeim.",
+   "go": "Gera umslög",
+   "stop": "Stöðva",
+   "stopping": "Stöðvar…",
+   "reading": "Les lögin á iPodnum…",
+   "readingCount": "Les lögin á iPodnum… {done} af {total}",
+   "making": "Gerir umslög… {done} af {total}",
+   "writing": "Skrifar umslögin á iPodinn…",
+   "done": "{n, plural, one {# umslag fór á iPodinn.} other {# umslög fóru á iPodinn.}}",
+   "leftOut": "{n, plural, one {# komst ekki fyrir: iPodinn gerir það sjálfur ef hann getur.} other {# komust ekki fyrir: iPodinn gerir sjálfur þau sem hann getur.}}",
+   "clashing": "{n, plural, one {# mynd var látin iPodnum eftir: hún byrjar og endar eins og önnur og iPodinn myndi rugla þeim saman.} other {# myndir voru látnar iPodnum eftir: hver byrjar og endar eins og önnur og iPodinn myndi rugla þeim saman.}}",
+   "undecodable": "{n, plural, one {Ekki tókst að lesa # mynd.} other {Ekki tókst að lesa # myndir.}}",
+   "eject": "Taktu hann út og umslögin birtast þegar hann hefur uppfært safnið sitt.",
+   "noSongs": "Á þessum iPod eru engin lög sem bætt var við án samstillingar.",
+   "noPictures": "Ekkert laganna sem bætt var við án samstillingar er með mynd, hvorki í laginu né við hliðina.",
+   "allKnown": "iPodinn er þegar með umslög allra laga sem bætt var við án samstillingar.",
+   "knownRest": "Hin er iPodinn þegar með.",
+   "unreadable": "Ekki tókst að lesa myndir þessara laga. Ekkert var skrifað.",
+   "noRoom": "Það er ekki pláss á iPodnum fyrir umslögin. Losaðu pláss og reyndu aftur. Ekkert var skrifað.",
+   "stopped": "Stöðvað. Ekkert var skrifað.",
+   "needsRockWheel": "Settu fyrst upp RockWheel: umslögin fara í eigin möppu þess á iPodnum.",
+   "errors": {
+    "older": "Uppfærðu fyrst RockWheel: útgáfan á þessum iPod tekur ekki við umslögum úr tölvunni. Ekkert var skrifað.",
+    "read": "Ekki tókst að lesa lögin á iPodnum. Tengdu hann aftur og reyndu aftur. Ekkert var skrifað.",
+    "not_allowed": "macOS leyfir RockWheel ekki að lesa iPodinn: leyfðu það í Kerfisstillingar › Persónuvernd og öryggi › Skrár og möppur › RockWheel › Útskiptanleg drif. Ekkert var skrifað.",
+    "not_allowed_old": "macOS leyfir RockWheel ekki að lesa iPodinn: leyfðu það í Kerfisstillingar › Öryggi og persónuvernd › Persónuvernd › Skrár og möppur › RockWheel › Útskiptanleg drif. Ekkert var skrifað.",
+    "write": "Ekki tókst að skrifa umslögin á iPodinn. Tengdu hann aftur og reyndu aftur."
+   }
+  },
+  "language": {
+   "title": "Tungumál",
+   "automatic": "Sjálfvirkt: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Senda hlustunina mína á Last.fm",
+  "text": {
+   "mac": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn í valmyndastikunni það.",
+   "windows": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn á tilkynningasvæðinu það."
+  },
+  "signingIn": "Leyfðu RockWheel á síðu Last.fm í vafranum og komdu svo aftur hingað.",
+  "openPage": "Opna síðuna aftur",
+  "cancel": "Hætta við",
+  "signInFailed": "Innskráning tókst ekki: {error}",
+  "failed": "Sending tókst ekki: {error}",
+  "loginFailed": "Ekki tókst að breyta ræsingu við innskráningu: {error}",
+  "moveFirst": "Færðu RockWheel fyrst í Forrit-möppuna: Last.fm-hjálparinn ræsist við innskráningu þaðan sem RockWheel er.",
+  "move": "Færa í Forrit",
+  "moveFailed": "Ekki tókst að færa RockWheel: {error}",
+  "moveDenied": "macOS leyfði RockWheel ekki að breyta afritinu í Forrit-möppunni. Dragðu RockWheel þangað sjálf(ur) eða leyfðu það í Kerfisstillingar › Persónuvernd og öryggi › Forritastjórnun og reyndu aftur.",
+  "moveNotYours": "Afrit RockWheel í Forrit-möppunni tilheyrir öðrum notanda eða macOS, svo þetta getur ekki komið í stað þess. Dragðu RockWheel þangað sjálf(ur): Finder biður um lykilorðið þitt.",
+  "logKept": "Ekki tókst að tæma annál iPod-sins, svo hlustanir hans verða athugaðar aftur næst; ekkert fer tvisvar.",
+  "signedIn": "Innskráð(ur) sem {name}",
+  "signOut": "Skrá út af Last.fm",
+  "atLogin": "Ræsa við innskráningu",
+  "notify": "Láta mig vita eftir hverja sendingu",
+  "stopped": "Sending er stöðvuð: ekkert er sent fyrr en þú ræsir hana hér eða skráir þig inn aftur.",
+  "start": "Ræsa",
+  "signInAgain": "Skrá inn aftur",
+  "waitingPlays": "{n, plural, one {# hlustun bíður næstu sendingar.} other {# hlustanir bíða næstu sendingar.}}",
+  "tooOld": "{n, plural, one {# hlustun var eldri en tveggja vikna, sem Last.fm tekur ekki við.} other {# hlustanir voru eldri en tveggja vikna, sem Last.fm tekur ekki við.}}",
+  "ahead": "{n, plural, one {# hlustun er dagsett meira en sólarhring á undan klukku þessarar tölvu: klukka iPod-sins var líklega röng.} other {# hlustanir eru dagsettar meira en sólarhring á undan klukku þessarar tölvu: klukka iPod-sins var líklega röng.}}",
+  "review": "Skoða…",
+  "aheadSheet": {
+   "head": "Hlustanir dagsettar í framtíðinni",
+   "text": "Klukka þessarar tölvu segir {now} ({zone}). iPod-inn skráði þessar hlustanir meira en sólarhring síðar, svo Last.fm tæki ekki við þeim: þær bíða í annál iPod-sins.",
+   "logged": "Skráð",
+   "song": "Lag",
+   "setAside": "Leggja til hliðar",
+   "keep": "Láta bíða",
+   "note": "Það sem er lagt til hliðar er ekki sent, og afrit verður eftir á þessari tölvu. Stilltu svo klukku iPod-sins.",
+   "needsIpod": "Tengdu iPod-inn til að leggja þær til hliðar."
+  },
+  "agent": {
+   "waiting": "Bíður eftir iPod",
+   "sending": "Sendir hlustanir á Last.fm…",
+   "sent": "{n, plural, one {Sendi # hlustun, {when}} other {Sendi # hlustanir, {when}}}",
+   "nothing": "Ekkert nýtt að senda, {when}",
+   "allSent": "Engar nýjar hlustanir: allt er þegar sent (athugað {when})",
+   "when": "{day, select, today {í dag kl. {time}} yesterday {í gær kl. {time}} other {{date} kl. {time}}}",
+   "notSignedIn": "Skráðu þig inn á Last.fm í RockWheel",
+   "signInAgain": "Last.fm biður þig að skrá þig inn aftur",
+   "network": "Náði ekki í Last.fm: reynir aftur síðar",
+   "dailyLimit": "Dagleg mörk Last.fm náð: afgangurinn fer á morgun",
+   "noApi": "Þessi útgáfa getur ekki sent á Last.fm",
+   "failed": "Sending tókst ekki: sjá RockWheel",
+   "sendNow": "Senda núna",
+   "open": "Opna RockWheel…",
+   "atLogin": "Ræsa við innskráningu",
+   "quit": "Hætta",
+   "notifySent": "{n, plural, one {Sendi # hlustun á Last.fm} other {Sendi # hlustanir á Last.fm}}",
+   "notifySignIn": "Last.fm biður þig að skrá þig inn aftur: opnaðu RockWheel",
+   "notifyAllSent": "Engar nýjar hlustanir: allt er þegar sent á Last.fm",
+   "busy": "RockWheel er að vinna með iPod-inn: reyndu aftur eftir mínútu",
+   "noIpod": "Enginn iPod með RockWheel er tengdur",
+   "unreadable": "Ekki tókst að lesa annál iPod-sins: reyndu aftur eftir smástund",
+   "notAllowed": "macOS leyfir RockWheel Last.fm ekki að lesa iPodinn: leyfðu það í Kerfisstillingar › Persónuvernd og öryggi › Skrár og möppur › RockWheel Last.fm › Útskiptanleg drif",
+   "notAllowedOld": "macOS leyfir RockWheel Last.fm ekki að lesa iPodinn: leyfðu það í Kerfisstillingar › Öryggi og persónuvernd › Persónuvernd › Skrár og möppur › RockWheel Last.fm › Útskiptanleg drif"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Útgáfa forrits {version}",
+  "line": "{version} · {system}",
+  "licence": "Frjáls hugbúnaður: þú mátt deila honum og breyta samkvæmt GNU General Public License, útgáfu 3 eða nýrri. Frumkóði hans er undir GPL útgáfu 2 eða nýrri; forritið er smíðað með gluggasafni Tauri, sem er undir Apache License 2.0, svo forritið í heild er undir útgáfu 3 eða nýrri.",
+  "network": "Þegar það er opnað spyr það GitHub einu sinni um nýjustu útgáfu RockWheel og sækir aðeins skrár þeirrar útgáfu. Ekkert um þig, þessa tölvu eða iPodinn þinn er sent. Þegar kveikt er á „Senda hlustanir mínar á Last.fm“ fara lögin sem iPod-inn þinn spilaði á Last.fm-reikninginn þinn.",
+  "close": "Loka"
+ },
+ "system": {
+  "prompt_check": "RockWheel vill lesa disk iPodsins þíns til að sjá hvaða fastbúnað hann ræsir.",
+  "prompt_install": "RockWheel vill athuga disk iPodsins þíns og undirbúa hann til að ræsa RockWheel.",
+  "prompt_prepare": "RockWheel vill undirbúa disk iPodsins þíns til að ræsa RockWheel.",
+  "prompt_admin_read": "RockWheel vill lesa disk iPodsins þíns beint.",
+  "prompt_admin_prepare": "RockWheel vill undirbúa disk iPodsins þíns til að ræsa RockWheel.",
+  "picker_title": "Veldu útgáfumöppu RockWheel, eða smíðamöppu með rockbox.zip",
+  "plist_apple_events": "RockWheel les spilunarlistamöppurnar þínar úr Music til að sýna þær á iPodnum þínum.",
+  "plist_removable_volumes": "RockWheel les hvaða útgáfa fastbúnaðar þess er á iPodnum þínum.",
+  "menu_about": "Um RockWheel",
+  "menu_services": "Þjónustur",
+  "menu_hide": "Fela RockWheel",
+  "menu_hide_others": "Fela aðra",
+  "menu_show_all": "Sýna allt",
+  "menu_quit": "Hætta í RockWheel",
+  "menu_file": "Skrá",
+  "menu_close_window": "Loka glugga",
+  "menu_edit": "Breyta",
+  "menu_undo": "Afturkalla",
+  "menu_redo": "Endurgera",
+  "menu_cut": "Klippa",
+  "menu_copy": "Afrita",
+  "menu_paste": "Líma",
+  "menu_select_all": "Velja allt",
+  "menu_view": "Skoða",
+  "menu_fullscreen": "Fullur skjár",
+  "menu_window": "Gluggi",
+  "menu_minimize": "Lágmarka",
+  "menu_zoom": "Aðdráttur",
+  "menu_help": "Hjálp"
+ }
+});

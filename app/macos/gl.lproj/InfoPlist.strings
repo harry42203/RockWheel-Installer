@@ -1,0 +1,3 @@
+/* RockWheel: made by scripts/make-infoplist-strings.py from app/ui/i18n/gl.js */
+"NSAppleEventsUsageDescription" = "RockWheel le os teus cartafoles de listas en Música para mostralos no teu iPod.";
+"NSRemovableVolumesUsageDescription" = "RockWheel le que versión do seu firmware hai no teu iPod.";

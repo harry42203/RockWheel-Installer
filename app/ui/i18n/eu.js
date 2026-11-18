@@ -1,0 +1,580 @@
+// RockWheel's window in eu: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("eu", {
+ "checkButton": "Egiaztatu iPoda",
+ "checking": "Egiaztatzen…",
+ "fromFolder": "Instalatu karpeta batetik…",
+ "optionsLink": "Aukerak…",
+ "footChecks": "Bertsio berriak bilatzen ditu irekitzean",
+ "about": "Honi buruz",
+ "download": "{mb} MB deskargatzeko",
+ "searching": "iPoda bilatzen…",
+ "connectHead": "Konektatu iPoda",
+ "connectText": {
+  "mac": "Konektatu bere kablearekin. Jatorrizko firmwarearekin Finder-en agertu beharko luke; agertzen ez bada, gaitu lehenik disko gisa erabiltzea Finder-en.",
+  "windows": "Konektatu bere kablearekin. Jatorrizko firmwarearekin Fitxategi-arakatzailean agertu beharko luke; agertzen ez bada, gaitu lehenik «Gaitu diskoa erabiltzea» iTunes-en."
+ },
+ "moreHead": "iPod bat baino gehiago dago konektatuta",
+ "moreText": "{n, plural, one {iPod # dago konektatuta. Utzi konektatuta instalatu nahi duzuna bakarrik.} other {# iPod daude konektatuta. Utzi konektatuta instalatu nahi duzuna bakarrik.}}",
+ "macHead": {
+  "mac": "iPod hau Mac-erako formateatuta dago",
+  "windows": "iPod hau ez dago Windows-erako formateatuta"
+ },
+ "macText": {
+  "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Formatua aldatzeko iPoda ezabatu egin behar da: sinkronizatu lehenik; gainerakoa README-k azaltzen du.",
+  "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Sinkronizatu lehenik, eta gero instalatu RockWheel."
+ },
+ "macLink": "Nola aldatu formatua",
+ "noVolumeHead": "iPodaren musika-bolumena ez dago",
+ "noVolumeText": {
+  "mac": "Mac-ak iPoda ikusten du, baina ez du haren musika-bolumena muntatu. Itxaron une bat, edo deskonektatu eta konektatu berriro.",
+  "windows": "Windows-ek iPoda ikusten du, baina ez dio unitate-letrarik eman. Agian Mac-erako formateatuta dago: «Egiaztatu iPoda» aukerak esango dizu."
+ },
+ "cantReadText": {
+  "mac": "RockWheel-ek ez du iPoda irakurtzeko baimenik. Baimendu hemen: Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Fitxategiak eta karpetak › Bolumen aldagarriak.",
+  "windows": "RockWheel-ek ezin izan du iPodaren unitatea irakurri."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libre}}",
+ "gb": "{n} GB",
+ "noDevice": "iPodik ez",
+ "onYourIpod": "Zure iPodean",
+ "latest": "Azkena",
+ "available": "Eskuragarri",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Jatorrizko firmwarea soilik",
+ "kindDev": "Garapen-bertsioa",
+ "kindUnfinished": "Eguneratzea amaitu gabe",
+ "kindOther": "Beste erreproduzitzaile baterako firmwarea ({target})",
+ "noRockWheel": "Bat ere ez",
+ "versionUnknown": "Ezezaguna",
+ "latestUnknown": "—",
+ "latestOffline": "Ezin izan da egiaztatu",
+ "latestChecking": "Egiaztatzen…",
+ "offers": {
+  "install": "RockWheel {to} instala daiteke. Zure musika iPodean geratzen da, eta jatorrizko firmwarea ere bai.",
+  "rockbox": "Rockbox. Haren ezarpenak .rockbox-old izeneko karpeta batean gordeko lirateke.",
+  "update": "{from} → {to} eguneratzea eskuragarri. Zure ezarpenak, liburutegia eta erreprodukzio-kontuak dauden bezala geratzen dira.",
+  "up_to_date": "Eguneratuta: {version} da azken bertsioa.",
+  "newer": "{version} azken bertsio argitaratua ({latest}) baino berriagoa da.",
+  "development_build": "Garapen-bertsio bat: ez zaio bertsiorik eskaintzen berez.",
+  "unknown_version": "RockWheel, baina ezin da haren bertsioa irakurri.",
+  "no_release": "",
+  "not_supported": "iPod hau ez da bateragarria: RockWheel iPod Video-n bakarrik dabil (5. eta 5,5. belaunaldiak).",
+  "finish": "{to} bertsiorako eguneratzea ez da amaitu. Amaitu arte, iPodak aurreko bertsioa abiarazten du."
+ },
+ "go": {
+  "install": "Instalatu RockWheel {to}",
+  "update": "Eguneratu {to} bertsiora",
+  "reinstall": "Berriro instalatu {version}",
+  "finish": "Amaitu {to} bertsiorako eguneratzea"
+ },
+ "passwordNote": {
+  "mac": "macOS-ek pasahitza eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten.",
+  "windows": "Windows-ek baimena eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten."
+ },
+ "goNote": {
+  "mac": "macOS-ek behin eskatzen dizu pasahitza, iPodaren diskoa egiaztatzeko.",
+  "windows": "Windows-ek behin eskatzen dizu baimena, iPodaren diskoa egiaztatzeko."
+ },
+ "cancelledNote": "Bertan behera utzi da. Ez da ezer aldatu.",
+ "resultHead": "Egiaztapenaren emaitzak",
+ "resultRaw": "Txosten osoa",
+ "cancelled": "Egiaztapena bertan behera utzi da. Ez da ezer irakurri.",
+ "failed": "Egiaztapenak huts egin du: {error}",
+ "rows": {
+  "model": "Modeloa",
+  "format": "Formatua",
+  "bootloader": "Abio-kargatzailea",
+  "partition": "Firmwarearen partizioa",
+  "sector": "Sektorearen tamaina",
+  "osos": "Firmwarearen irudi nagusia",
+  "next": "Hurrengo irudia",
+  "gap": "Tartea kargatzailearen ondoren",
+  "maxBoot": "Bere lekuan sartzen den kargatzaile handiena",
+  "method": "Irakurtzeko bidea",
+  "patcherError": "ipodpatcher",
+  "directError": "Irakurketa zuzena",
+  "refused": "Ukatua"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Beste iPod bat ({number} modeloa)",
+ "formatWin": "Windows (FAT32), «winpod»",
+ "formatMac": "Mac (HFS+), «macpod»",
+ "bootloaderYes": "{name, select, none {Instalatuta, {n, plural, one {# byte} other {# byte}}} other {Instalatuta, {n, plural, one {# byte} other {# byte}} ({name})}}",
+ "bootloaderNo": "Instalatu gabe",
+ "bootloaderUnknown": "Ezezaguna: ezin izan da diskoa irakurri",
+ "bytes": "{n, plural, one {# byte} other {# byte}}",
+ "osos": "{offset} helbidean, {length} luze, kargatzailea +{entry} helbidean",
+ "methods": {
+  "authopen": "macOS-en authopen",
+  "direct": "irakurketa zuzena",
+  "helper": "laguntzailea"
+ },
+ "run": {
+  "headUpdate": "{version} bertsiora eguneratzen",
+  "headFinish": "{version} bertsiorako eguneratzea amaitzen",
+  "headFolder": "Karpeta batetik instalatzen",
+  "sub": "Utzi iPoda konektatuta.",
+  "files": {
+   "now": "{version} deskargatzen",
+   "nowFolder": "Fitxategiak egiaztatzen",
+   "done": "Deskargatuta eta egiaztatuta",
+   "doneFolder": "Fitxategiak egiaztatuta"
+  },
+  "ipod": {
+   "now": "iPoda egiaztatzen",
+   "nowNote": {
+    "mac": "macOS-ek pasahitza eskatzen du",
+    "windows": "Windows-ek baimena eskatzen du"
+   },
+   "done": "iPoda egiaztatuta",
+   "doneNote": "iPod Video, eguneratzeko prest",
+   "doneNoteFirst": "iPod Video, RockWheel-erako prest"
+  },
+  "prepare": {
+   "now": "iPoda prestatzen RockWheel abiarazteko",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows-ek berriro eskatzen du baimena"
+   },
+   "done": "iPoda prest RockWheel abiarazteko",
+   "doneNote": "iPodaren firmwarea ere geratzen da"
+  },
+  "copy": "RockWheel {version} kopiatzen",
+  "check": "Kopia egiaztatzen",
+  "eject": {
+   "mac": "Egozten",
+   "windows": "Segurtasunez kentzen"
+  },
+  "filesOf": "{total, plural, one {{done}/# fitxategi} other {{done}/# fitxategi}}",
+  "mbOf": "{done}/{total} MB",
+  "stop": "Gelditu",
+  "stopping": "Fitxategi honen ondoren geldituko da…"
+ },
+ "done": {
+  "head": "RockWheel {version} zure iPodean dago",
+  "ejected": {
+   "mac": "iPoda egotzi da.",
+   "windows": "iPoda segurtasunez kendu da."
+  },
+  "busy": {
+   "mac": "{by, select, none {Ezin izan da iPoda egotzi. Egotzi Finder-en deskonektatu aurretik.} other {Ezin izan da iPoda egotzi: {by} ari da erabiltzen. Egotzi Finder-en deskonektatu aurretik.}}",
+   "windows": "{by, select, none {Ezin izan da iPoda segurtasunez kendu. Kendu Fitxategi-arakatzailetik deskonektatu aurretik.} other {Ezin izan da iPoda segurtasunez kendu: {by} ari da erabiltzen. Kendu Fitxategi-arakatzailetik deskonektatu aurretik.}}"
+  },
+  "notEjected": {
+   "mac": "Egotzi iPoda Finder-en deskonektatu aurretik.",
+   "windows": "Kendu iPoda segurtasunez Fitxategi-arakatzailean deskonektatu aurretik."
+  },
+  "next": "Deskonektatu iPoda. Berez berrabiaraziko da {version} bertsioarekin.",
+  "firstSteps": {
+   "mac": [
+    "Deskonektatu iPoda. Berez berrabiarazten ez bada, eutsi Menu eta erdiko botoiari sakatuta berrabiarazi arte.",
+    "Konektatu berriro. Finder-en iPod gisa agertzen da: sinkronizatu zure musika handik. Ez aukeratu Leheneratu Finder-en: iPoda ezabatzen du eta RockWheel kentzen du.",
+    "Deskonektatu. Liburutegia aurrerapen-barrak dirauen bitartean kargatzen da."
+   ],
+   "windows": [
+    "Deskonektatu iPoda. Berez berrabiarazten ez bada, eutsi Menu eta erdiko botoiari sakatuta berrabiarazi arte.",
+    "Konektatu berriro. iTunes-en iPod gisa agertzen da: sinkronizatu zure musika handik. Ez aukeratu Leheneratu iTunes-en: iPoda ezabatzen du eta RockWheel kentzen du.",
+    "Deskonektatu. Liburutegia aurrerapen-barrak dirauen bitartean kargatzen da."
+   ]
+  },
+  "firstNote": "Jatorrizko firmwarea abiarazteko, adibidez bideorako, aktibatu Hold etengailua abiarazten ari den bitartean.",
+  "rewritten": "{n, plural, one {Fitxategi # bi aldiz idatzi da: lehen kopia ez zen berdin irakurtzen.} other {# fitxategi bi aldiz idatzi dira: lehen kopia ez zen berdin irakurtzen.}}",
+  "gamesMissing": "Fitxategi hauek ez dakarte joko gehigarririk; beraz, jokoak zeuden bezala utzi dira.",
+  "button": "Eginda"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPodak {short_mb} MB libre gehiago behar ditu",
+   "text": {
+    "mac": "Askatu toki pixka bat (kendu album batzuk Finder-en) eta saiatu berriro. Ez da ezer aldatu iPodean.",
+    "windows": "Askatu toki pixka bat (kendu album batzuk iTunes-en) eta saiatu berriro. Ez da ezer aldatu iPodean."
+   }
+  },
+  "download": {
+   "head": "Ezin izan da RockWheel deskargatu",
+   "text": "Egiaztatu interneterako konexioa eta sakatu Jarraitu."
+  },
+  "damaged": {
+   "head": "Deskarga hondatuta dago",
+   "text": "Egiaztapen-baturak ez datoz bat; beraz, ez da ezer kopiatu. Saiatu berriro geroago."
+  },
+  "unknown_bootloader": {
+   "head": "Abio-kargatzailea ez da espero zena",
+   "text": "Bertsio honen abio-kargatzailea ez da aplikazioak ezagutzen duen bat. Ez da ezer kopiatu."
+  },
+  "missing": {
+   "head": "rockbox.zip ez dago karpeta horretan",
+   "text": "Aukeratu RockWheel bertsio baten karpeta, edo rockbox.zip duen konpilazio-karpeta bat."
+  },
+  "archive": {
+   "head": "Ezin dira fitxategiak irakurri",
+   "text": "rockbox.zip hondatuta dago edo ez da iPod Video-rako RockWheel. Ez da ezer kopiatu."
+  },
+  "files": {
+   "head": "Ezin dira fitxategiak irakurri",
+   "text": "Kopiatu txostena arazo bat jakinarazteko."
+  },
+  "no_ipod": {
+   "head": "iPoda ez dago konektatuta",
+   "text": "Konektatu eta sakatu Jarraitu."
+  },
+  "no_volume": {
+   "head": "iPodaren musika-bolumena ez dago",
+   "text": "Itxaron une bat, edo deskonektatu iPoda eta konektatu berriro; gero sakatu Jarraitu."
+  },
+  "more_than_one": {
+   "head": "iPod bat baino gehiago dago konektatuta",
+   "text": "Utzi konektatuta instalatu nahi duzuna bakarrik."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "iPod hau Mac-erako formateatuta dago",
+    "windows": "iPod hau ez dago Windows-erako formateatuta"
+   },
+   "text": {
+    "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Aldatzeak iPoda ezabatzen du: README-k azaltzen du nola. Ez da ezer aldatu.",
+    "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Ez da ezer aldatu."
+   }
+  },
+  "other_model": {
+   "head": "iPod honek beste erreproduzitzaile baterako firmwarea du",
+   "text": "RockWheel iPod Video-n bakarrik dabil (5. eta 5,5. belaunaldiak)."
+  },
+  "not_video": {
+   "head": "Hau ez da iPod Video bat",
+   "text": "RockWheel iPod Video-n bakarrik dabil (5. eta 5,5. belaunaldiak). Ez da ezer aldatu."
+  },
+  "unreadable": {
+   "head": "Ezin da iPoda irakurri",
+   "text": "Konektatu berriro eta sakatu Jarraitu."
+  },
+  "not_allowed": {
+   "head": "Pasahitza ez da onartu",
+   "text": "Administratzaile baten pasahitza behar da iPodaren diskoa irakurri eta prestatzeko. Ez da ezer aldatu."
+  },
+  "no_bootloader_file": {
+   "head": "Fitxategi hauek ezin dute iPod berri bat prestatu",
+   "text": "Lehen instalazio batek bertsioaren bootloader-ipodvideo.ipod behar du. Aukeratu bertsio baten karpeta, edo instalatu azken bertsioa. Ez da ezer aldatu."
+  },
+  "no_room_bootloader": {
+   "head": "iPodaren firmwareak ez du tokirik RockWheel-en abiorako",
+   "text": "Haren firmware-partizioa ohiz kanpoko moduan antolatuta dago. Kopiatu txostena arazo bat jakinarazteko. Ez da ezer aldatu."
+  },
+  "prepare_refused": {
+   "head": "Ezin da iPoda prestatu",
+   "text": "Haren firmwarea ez dago espero bezala antolatuta. Kopiatu txostena arazo bat jakinarazteko. Ez da ezer aldatu."
+  },
+  "backup": {
+   "head": "RockWheel-ek ezin izan du babeskopiarik gorde",
+   "text": "Aldatzen duenaren kopia bat gordetzen du lehenik ordenagailu honetan, eta ezin izan du. Ez da ezer aldatu."
+  },
+  "unmount": {
+   "head": "iPoda erabiltzen ari dira",
+   "text": "{by, select, none {Itxi iPodean irekita dagoen edozein leiho eta sakatu Jarraitu. Ez da ezer aldatu.} other {{by} iPoda erabiltzen ari da. Itxi eta sakatu Jarraitu. Ez da ezer aldatu.}}"
+  },
+  "rolled_back": {
+   "head": "Ezin izan da iPoda prestatu",
+   "text": "Idatzitakoa ez zen berdin irakurtzen; beraz, RockWheel-ek iPoda lehen zegoen bezala utzi du. Konektatu berriro eta sakatu Jarraitu berriro saiatzeko."
+  },
+  "restore_failed": {
+   "head": "iPoda erdi prestatuta geratu da",
+   "text": {
+    "mac": "RockWheel-ek aldatutakoa gorde du ordenagailu honetan. Konektatu berriro iPoda eta sakatu Jarraitu: lehenik aldaketa amaitu edo desegingo du. Bitartean iPodak abiarazten ez badu, disko modua dabil oraindik: eutsi erdiko botoiari eta Play-ri sakatuta berrabiarazten ari den bitartean.",
+    "windows": "Konektatu berriro iPoda eta sakatu Jarraitu: RockWheel-ek hasieratik prestatuko du berriro. Bitartean iPodak abiarazten ez badu, disko modua dabil oraindik: eutsi erdiko botoiari eta Play-ri sakatuta berrabiarazten ari den bitartean."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel-ek ezin izan du bere babeskopia gorde",
+   "text": "iPodaren babeskopia ezin izan da aplikazioaren karpetara kopiatu; beraz, txostenak dioen tokian geratu da. Kopiatu txostena arazo bat jakinarazteko."
+  },
+  "fda_refused": {
+   "head": "macOS-ek iPodaren diskoa ukatzen jarraitzen du",
+   "text": "Diskorako sarbide osoa aktibatuta dago, eta hala ere macOS-ek ez dio utzi RockWheel-i iPodaren diskora iristen. Kopiatu txostena arazo bat jakinarazteko. Ez da ezer aldatu."
+  },
+  "prepare_failed": {
+   "head": "Ezin izan da iPoda prestatu",
+   "text": "Ez da ezer aldatu iPodean. Xehetasunek esaten dute zergatik; sakatu Jarraitu berriro saiatzeko, eta kopiatu txostena berriro gertatzen bada."
+  },
+  "check_unknown": {
+   "head": "Ezin izan da iPodaren diskoa irakurri",
+   "text": "Konektatu berriro iPoda eta sakatu Jarraitu. Ez da ezer aldatu."
+  },
+  "check_failed": {
+   "head": "Ezin izan da iPoda egiaztatu",
+   "text": "Konektatu berriro iPoda eta sakatu Jarraitu. Ez da ezer aldatu."
+  },
+  "ipod_changed": {
+   "head": "iPoda aldatu da",
+   "text": "Konektatu hasieran zenuen iPoda bakarrik, eta sakatu Jarraitu."
+  },
+  "write": {
+   "head": "Kopia gelditu da",
+   "text": "Konektatu berriro iPoda eta sakatu Jarraitu: eguneratzeak hemendik jarraituko du. Ordura arte iPodak aurreko bertsioa abiarazten du."
+  },
+  "full": {
+   "head": "iPoda beteta dago",
+   "text": "Askatu toki pixka bat eta sakatu Jarraitu. Ordura arte iPodak aurreko bertsioa abiarazten du."
+  },
+  "read": {
+   "head": "Ezin izan da kopia berriro irakurri",
+   "text": "Konektatu berriro iPoda eta sakatu Jarraitu berriro egiaztatzeko."
+  },
+  "remount": {
+   "head": "Ezin izan da kopia egiaztatu",
+   "text": "{by, select, none {Itxi iPodean irekita dagoen Finder-en edozein leiho eta sakatu Jarraitu.} other {{by} iPoda erabiltzen ari da. Itxi eta sakatu Jarraitu.}}"
+  },
+  "mismatch": {
+   "head": "Kopia ez dator bat, bi aldiz",
+   "text": "Fitxategi bat desberdin irakurri da berriro idatzi ondoren. Baliteke iPodak disko-arazo bat izatea: kopiatu txostena arazo bat jakinarazteko, eta gero sakatu Jarraitu beste behin saiatzeko."
+  },
+  "generic": {
+   "head": "Zerbait gaizki joan da",
+   "text": "Kopiatu txostena arazo bat jakinarazteko."
+  }
+ },
+ "stopped": {
+  "head": "Geldituta",
+  "text": "Eguneratzea ez da amaitu. Amaitu arte, iPodak aurreko bertsioa abiarazten du. Aplikazioak hurrengoan amaitzea eskainiko dizu.",
+  "textEarly": "Ez da ezer aldatu iPodean."
+ },
+ "copyReport": "Kopiatu txostena",
+ "copied": "Kopiatuta",
+ "continueButton": "Jarraitu",
+ "finishButton": "Amaitu eguneratzea",
+ "back": "Atzera",
+ "details": "Xehetasunak",
+ "fda": {
+  "head": "Utzi RockWheel-i iPodaren diskora iristen",
+  "text": "macOS-ek ez dio utzi RockWheel-i iPodaren diskoa irakurtzen edo prestatzen, ezta zure pasahitzarekin ere. Diskorako sarbide osoa behar du behin:",
+  "steps": [
+   "Ireki Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Diskorako sarbide osoa.",
+   "Aktibatu RockWheel. Zerrendan ez badago, gehitu + botoiarekin: Aplikazioak karpetan dago.",
+   "macOS-ek RockWheel-etik irteteko eskatzen badu, onartu, eta ireki berriro.",
+   "Sakatu Saiatu berriro."
+  ],
+  "open": "Ireki ezarpenak",
+  "again": "Saiatu berriro",
+  "note": "RockWheel-ek iPodaren diskorako bakarrik erabiltzen du. Gero sarbidea desaktiba dezakezu berriro."
+ },
+ "options": {
+  "head": "Aukerak",
+  "done": "Eginda",
+  "games": {
+   "title": "Joko gehigarriak",
+   "text": "Rockbox-en zortzi joko Gehigarriak › Jokuak atalean, eguneratze bakoitzarekin eguneratuta.",
+   "pendingOn": "Joko gehigarriak instalatzean edo eguneratzean gehitzen dira.",
+   "pendingOff": "Joko gehigarriak instalatzean edo eguneratzean kentzen dira.",
+   "noIpod": "Konektatu iPoda aukeratzeko."
+  },
+  "folders": {
+   "title": "Zerrenden karpetak",
+   "text": {
+    "mac": "Finder-ek ez ditu zerrenden karpetak sinkronizatzen iPod honekin. Ekarri itzazu Music aplikaziotik, eta hurrengo sinkronizazioaren ondoren agertuko dira.",
+    "windows": "iTunes-ek ez ditu zerrenden karpetak sinkronizatzen iPod honekin. Ekarri itzazu iTunes-etik, eta hurrengo sinkronizazioaren ondoren agertuko dira."
+   },
+   "more": {
+    "mac": "Karpetak aldatu dituzu? Ekarri berriro. Karpeten izenak eta haietan dauden zerrendak bakarrik doaz iPodera, eta ezer ez da Mac honetatik ateratzen.",
+    "windows": "Karpetak aldatu dituzu? Ekarri berriro. Karpeten izenak eta haietan dauden zerrendak bakarrik doaz iPodera, eta ezer ez da PC honetatik ateratzen."
+   },
+   "hint": {
+    "mac": "macOS-ek behin galdetzen du RockWheel-ek zure zerrendak Music aplikazioan irakur ditzakeen.",
+    "windows": "Apple-ren webguneko iTunes behar da: Microsoft Store-koa ezin da irakurri."
+   },
+   "go": {
+    "mac": "Ekarri Music aplikaziotik",
+    "windows": "Ekarri iTunes-etik"
+   },
+   "reading": {
+    "mac": "Zure zerrendak irakurtzen Music aplikazioan…",
+    "windows": "Zure zerrendak irakurtzen iTunes-en…"
+   },
+   "done": "{folders, plural, one {Karpeta # iPodera eraman da, {playlists, plural, one {zerrenda #} other {# zerrenda}} barnean dituela. Hurrengo sinkronizazioaren ondoren agertuko da.} other {# karpeta iPodera eraman dira, {playlists, plural, one {zerrenda #} other {# zerrenda}} barnean dituztela. Hurrengo sinkronizazioaren ondoren agertuko dira.}}",
+   "none": {
+    "mac": "Music aplikazioak ez du zerrenden karpetarik; beraz, ez da ezer idatzi: iPodak dituen karpetak gordetzen ditu. Music ireki berria bada, itxaron liburutegia kargatu arte, eta saiatu berriro.",
+    "windows": "iTunes-ek ez du zerrenden karpetarik; beraz, ez da ezer idatzi: iPodak dituen karpetak gordetzen ditu. iTunes ireki berria bada, itxaron liburutegia kargatu arte, eta saiatu berriro."
+   },
+   "needsRockWheel": "Instalatu RockWheel lehenik: karpetak iPodeko bere karpetara doaz.",
+   "openAutomation": "Ireki ezarpenak",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel-ek ez du Music irakurtzeko baimenik. Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Automatizazioa atalean, aktibatu Music RockWheel-en azpian, eta saiatu berriro. Ez da ezer idatzi.",
+     "windows": "iTunes-ek ukatu egin du. Ez da ezer idatzi."
+    },
+    "no_answer": {
+     "mac": "Music aplikazioak ez du erantzun. Ireki Music, itxi erakusten duen edozein leiho, eta saiatu berriro. Ez da ezer idatzi.",
+     "windows": "iTunes-ek ez du erantzun. Ireki iTunes, itxi erakusten duen edozein leiho, eta saiatu berriro. Ez da ezer idatzi."
+    },
+    "no_itunes": "Ezin izan da iTunes-ekin konektatu. Instalatu iTunes Apple-ren webgunetik (Microsoft Store-koa ezin da irakurri), ireki behin, eta saiatu berriro. Ez da ezer idatzi.",
+    "unreadable": {
+     "mac": "Ezin izan da Music aplikazioaren erantzuna irakurri. Ez da ezer idatzi.",
+     "windows": "Ezin izan da iTunes-en erantzuna irakurri. Ez da ezer idatzi."
+    },
+    "failed": {
+     "mac": "Music aplikazioko zerrendak irakurtzeak huts egin du. Ez da ezer idatzi.",
+     "windows": "iTunes-eko zerrendak irakurtzeak huts egin du. Ez da ezer idatzi."
+    },
+    "no_rockwheel": "Instalatu RockWheel lehenik: karpetak iPodeko bere karpetara doaz. Ez da ezer idatzi.",
+    "no_ipod": "Konektatu iPoda, eta saiatu berriro. Ez da ezer idatzi.",
+    "more_than_one": "iPod bat baino gehiago dago konektatuta. Utzi bat bakarrik, eta saiatu berriro. Ez da ezer idatzi.",
+    "mac_formatted": "iPod honek Windows formatua (FAT32) behar du lehenik. Ez da ezer idatzi.",
+    "no_volume": "iPodaren musika-bolumena ez dago. Itxaron une bat, eta saiatu berriro. Ez da ezer idatzi.",
+    "ipod_changed": "iPoda aldatu da zerrendak irakurtzen ziren bitartean. Konektatu berriro, eta saiatu berriro. Ez da ezer idatzi.",
+    "write": "Ezin izan dira karpetak iPodean idatzi. Konektatu berriro, eta ekarri berriro.",
+    "generic": "Zerbait gaizki joan da. Ez da ezer idatzi."
+   }
+  },
+  "covers": {
+   "title": "Berregin sinkronizatutako azalak",
+   "text": "Hurrengo sinkronizazioan ordenagailuak azal guztiak berriro egiten ditu, garbiak menu nagusirako.",
+   "hint": "iPodean: Aukerak › Berregin sinkronizatutako azalak, eta gero sinkronizatu."
+  },
+  "extcovers": {
+   "title": "Sinkronizatu gabe gehitutako abestien azalak",
+   "text": {
+    "mac": "Zuk zeuk iPodera kopiatutako abestietarako. Mac honek iPodak baino askoz azkarrago egiten ditu haien azalak, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
+    "windows": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek iPodak baino askoz azkarrago egiten ditu haien azalak, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere."
+   },
+   "hint": "Irudiak abestietatik bertatik ateratzen dira, edo ondoko cover.jpg edo folder.jpg fitxategietatik.",
+   "go": "Egin azalak",
+   "stop": "Gelditu",
+   "stopping": "Gelditzen…",
+   "reading": "iPodeko abestiak irakurtzen…",
+   "readingCount": "iPodeko abestiak irakurtzen… {done}/{total}",
+   "making": "Azalak egiten… {done}/{total}",
+   "writing": "Azalak iPodean idazten…",
+   "done": "{n, plural, one {# azal joan da iPodera.} other {# azal joan dira iPodera.}}",
+   "leftOut": "{n, plural, one {# ez da sartu: iPodak berak egingo du, ahal badu.} other {# ez dira sartu: iPodak berak egingo ditu ahal dituenak.}}",
+   "clashing": "{n, plural, one {# irudi iPodak egiteko utzi da: beste baten antzera hasi eta amaitzen da, eta iPodak nahastu egingo lituzke.} other {# irudi iPodak egiteko utzi dira: bakoitza beste baten antzera hasi eta amaitzen da, eta iPodak nahastu egingo lituzke.}}",
+   "undecodable": "{n, plural, one {Ezin izan da # irudi irakurri.} other {Ezin izan dira # irudi irakurri.}}",
+   "eject": "Egotzi, eta azalak agertuko dira bere liburutegia eguneratu ondoren.",
+   "noSongs": "iPod honek ez du sinkronizatu gabe gehitutako abestirik.",
+   "noPictures": "Sinkronizatu gabe gehitutako abestietako batek ere ez du irudirik, ez barruan ez ondoan.",
+   "allKnown": "iPodak badauzka jada sinkronizatu gabe gehitutako abesti guztien azalak.",
+   "knownRest": "Gainerakoak iPodak badauzka jada.",
+   "unreadable": "Ezin izan dira abesti hauen irudiak irakurri. Ez da ezer idatzi.",
+   "noRoom": "Ez dago lekurik iPodean azalentzat. Egin lekua, eta saiatu berriro. Ez da ezer idatzi.",
+   "stopped": "Gelditu da. Ez da ezer idatzi.",
+   "needsRockWheel": "Instalatu RockWheel lehenik: azalak iPodeko bere karpetara doaz.",
+   "errors": {
+    "older": "Eguneratu RockWheel lehenik: iPod honetako bertsioak ez ditu ordenagailuko azalak hartzen. Ez da ezer idatzi.",
+    "read": "Ezin izan dira iPodeko abestiak irakurri. Konektatu berriro, eta saiatu berriro. Ez da ezer idatzi.",
+    "not_allowed": "macOS-k ez dio RockWheel-i iPoda irakurtzen uzten: baimendu Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Fitxategiak eta karpetak › RockWheel › Bolumen aldagarriak atalean. Ez da ezer idatzi.",
+    "not_allowed_old": "macOS-k ez dio RockWheel-i iPoda irakurtzen uzten: baimendu Sistemaren hobespenak › Segurtasuna eta pribatutasuna › Pribatutasuna › Fitxategiak eta karpetak › RockWheel › Bolumen aldagarriak atalean. Ez da ezer idatzi.",
+    "write": "Ezin izan dira azalak iPodean idatzi. Konektatu berriro, eta saiatu berriro."
+   }
+  },
+  "language": {
+   "title": "Hizkuntza",
+   "automatic": "Automatikoa: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Bidali nire erreprodukzioak Last.fm-ra",
+  "text": {
+   "mac": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, menu-barrako ikono batek erakusten du.",
+   "windows": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, jakinarazpen-eremuko ikono batek erakusten du."
+  },
+  "signingIn": "Baimendu RockWheel Last.fm-ren orrian, nabigatzailean, eta itzuli hona.",
+  "openPage": "Ireki orria berriro",
+  "cancel": "Utzi",
+  "signInFailed": "Ezin izan da saioa hasi: {error}",
+  "failed": "Ezin izan da bidali: {error}",
+  "loginFailed": "Ezin izan da aldatu saioa hastean abiaraztea: {error}",
+  "moveFirst": "Eraman RockWheel Aplikazioak karpetara lehenik: Last.fm laguntzailea saioa hastean RockWheel dagoen tokitik abiarazten da.",
+  "move": "Eraman Aplikazioak karpetara",
+  "moveFailed": "Ezin izan da RockWheel eraman: {error}",
+  "moveDenied": "macOS-k ez dio RockWheel-i utzi Aplikazioak karpetako kopia aldatzen. Arrastatu zuk zeuk RockWheel hara, edo baimendu Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Aplikazioen kudeaketa atalean, eta saiatu berriro.",
+  "moveNotYours": "Aplikazioak karpetako RockWheel-en kopia beste erabiltzaile batena edo macOS-ena da, eta honek ezin du ordeztu. Arrastatu zuk zeuk RockWheel hara: Finder-ek pasahitza eskatuko dizu.",
+  "logKept": "Ezin izan da iPod-aren erregistroa hustu, beraz bere erreprodukzioak berriro egiaztatuko dira hurrengoan; ez da ezer bitan bidaliko.",
+  "signedIn": "Saioa hasita: {name}",
+  "signOut": "Amaitu Last.fm-ko saioa",
+  "atLogin": "Abiarazi saioa hastean",
+  "notify": "Jakinarazi bidalketa bakoitzaren ondoren",
+  "stopped": "Bidalketa geldituta dago: ez da ezer bidaltzen hemen abiarazi arte edo saioa berriro hasi arte.",
+  "start": "Abiarazi",
+  "signInAgain": "Hasi saioa berriro",
+  "waitingPlays": "{n, plural, one {Erreprodukzio # hurrengo bidalketaren zain dago.} other {# erreprodukzio hurrengo bidalketaren zain daude.}}",
+  "tooOld": "{n, plural, one {Erreprodukzio # bi aste baino zaharragoa zen, eta Last.fm-k ez du onartzen.} other {# erreprodukzio bi aste baino zaharragoak ziren, eta Last.fm-k ez ditu onartzen.}}",
+  "ahead": "{n, plural, one {Erreprodukzio baten data ordenagailu honen erlojua baino egun bat baino gehiago aurrerago dago: iPod-aren erlojua okerra zen seguruenik.} other {# erreprodukzioren data ordenagailu honen erlojua baino egun bat baino gehiago aurrerago dago: iPod-aren erlojua okerra zen seguruenik.}}",
+  "review": "Berrikusi…",
+  "aheadSheet": {
+   "head": "Etorkizuneko datadun erreprodukzioak",
+   "text": "Ordenagailu honen erlojuak {now} ({zone}) dio. iPod-ak erreprodukzio hauek egun bat baino gehiago geroago erregistratu zituen, beraz Last.fm-k ez lituzke onartuko: iPod-aren erregistroan zain daude.",
+   "logged": "Erregistratua",
+   "song": "Abestia",
+   "setAside": "Utzi alde batera",
+   "keep": "Itxaron",
+   "note": "Alde batera utzitakoak ez dira bidaltzen, eta kopia bat geratzen da ordenagailu honetan. Ondoren, doitu iPod-aren erlojua.",
+   "needsIpod": "Konektatu iPod-a alde batera uzteko."
+  },
+  "agent": {
+   "waiting": "iPod baten zain",
+   "sending": "Erreprodukzioak Last.fm-ra bidaltzen…",
+   "sent": "{n, plural, one {Erreprodukzio # bidalia, {when}} other {# erreprodukzio bidaliak, {when}}}",
+   "nothing": "Ez dago ezer berririk bidaltzeko, {when}",
+   "allSent": "Ez dago erreprodukzio berririk: dena bidalita dago (egiaztatua: {when})",
+   "when": "{day, select, today {gaur, {time}} yesterday {atzo, {time}} other {{date}, {time}}}",
+   "notSignedIn": "Hasi saioa Last.fm-n RockWheel-en",
+   "signInAgain": "Last.fm-k saioa berriro hasteko eskatzen du",
+   "network": "Ezin izan da Last.fm-ra iritsi: geroago saiatuko da",
+   "dailyLimit": "Last.fm-ren eguneko muga gainditu da: gainerakoa bihar",
+   "noApi": "Bertsio honek ezin du Last.fm-ra bidali",
+   "failed": "Ezin izan da bidali: ikusi RockWheel",
+   "sendNow": "Bidali orain",
+   "open": "Ireki RockWheel…",
+   "atLogin": "Abiarazi saioa hastean",
+   "quit": "Irten",
+   "notifySent": "{n, plural, one {Erreprodukzio # bidali da Last.fm-ra} other {# erreprodukzio bidali dira Last.fm-ra}}",
+   "notifySignIn": "Last.fm-k saioa berriro hasteko eskatzen du: ireki RockWheel",
+   "notifyAllSent": "Ez dago erreprodukzio berririk: dena bidalita dago Last.fm-ra",
+   "busy": "RockWheel iPod-arekin lanean ari da: saiatu berriro minutu batean",
+   "noIpod": "Ez dago RockWheel duen iPod-ik konektatuta",
+   "unreadable": "Ezin izan da iPod-aren erregistroa irakurri: saiatu berriro une batean",
+   "notAllowed": "macOS-k ez dio RockWheel Last.fm-i iPoda irakurtzen uzten: baimendu Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Fitxategiak eta karpetak › RockWheel Last.fm › Bolumen aldagarriak atalean",
+   "notAllowedOld": "macOS-k ez dio RockWheel Last.fm-i iPoda irakurtzen uzten: baimendu Sistemaren hobespenak › Segurtasuna eta pribatutasuna › Pribatutasuna › Fitxategiak eta karpetak › RockWheel Last.fm › Bolumen aldagarriak atalean"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Aplikazioaren bertsioa: {version}",
+  "line": "{version} · {system}",
+  "licence": "Software librea: partekatu eta alda dezakezu GNU Lizentzia Publiko Orokorraren 3. bertsioaren edo ondorengo baten arabera. Haren iturburu-kodea GPLren 2. bertsioaren edo ondorengo baten pean dago; aplikazioa Tauri-ren leiho-liburutegiarekin eraikitzen da, Apache 2.0 Lizentziaren pean dagoena; beraz, aplikazioa osotasunean 3. bertsioaren edo ondorengo baten pean dago.",
+  "network": "Irekitzean, behin galdetzen dio GitHub-i zein den RockWheel-en azken bertsioa, eta bertsio horren fitxategiak bakarrik deskargatzen ditu. Ez da ezer bidaltzen zuri, ordenagailu honi edo zure iPodari buruz. «Bidali nire erreprodukzioak Last.fm-ra» aktibatuta dagoenean, zure iPod-ak erreproduzitutako abestiak zure Last.fm kontura doaz.",
+  "close": "Itxi"
+ },
+ "system": {
+  "prompt_check": "RockWheel-ek zure iPodaren diskoa irakurri nahi du, zein firmware abiarazten duen ikusteko.",
+  "prompt_install": "RockWheel-ek zure iPodaren diskoa egiaztatu eta RockWheel abiarazteko prestatu nahi du.",
+  "prompt_prepare": "RockWheel-ek zure iPodaren diskoa RockWheel abiarazteko prestatu nahi du.",
+  "prompt_admin_read": "RockWheel-ek zure iPodaren diskoa zuzenean irakurri nahi du.",
+  "prompt_admin_prepare": "RockWheel-ek zure iPodaren diskoa RockWheel abiarazteko prestatu nahi du.",
+  "picker_title": "Aukeratu RockWheel bertsio baten karpeta, edo rockbox.zip duen konpilazio-karpeta bat",
+  "plist_apple_events": "RockWheel-ek zure zerrenden karpetak Music aplikaziotik irakurtzen ditu, zure iPodean erakusteko.",
+  "plist_removable_volumes": "RockWheel-ek irakurtzen du bere firmwarearen zein bertsio dagoen zure iPodean.",
+  "menu_about": "RockWheel-i buruz",
+  "menu_services": "Zerbitzuak",
+  "menu_hide": "Ezkutatu RockWheel",
+  "menu_hide_others": "Ezkutatu besteak",
+  "menu_show_all": "Erakutsi guztiak",
+  "menu_quit": "Irten RockWheel-etik",
+  "menu_file": "Fitxategia",
+  "menu_close_window": "Itxi leihoa",
+  "menu_edit": "Editatu",
+  "menu_undo": "Desegin",
+  "menu_redo": "Berregin",
+  "menu_cut": "Ebaki",
+  "menu_copy": "Kopiatu",
+  "menu_paste": "Itsatsi",
+  "menu_select_all": "Hautatu dena",
+  "menu_view": "Ikusi",
+  "menu_fullscreen": "Sartu pantaila osoan",
+  "menu_window": "Leihoa",
+  "menu_minimize": "Minimizatu",
+  "menu_zoom": "Zooma",
+  "menu_help": "Laguntza"
+ }
+});

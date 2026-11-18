@@ -1,0 +1,3 @@
+/* RockWheel: made by scripts/make-infoplist-strings.py from app/ui/i18n/eu.js */
+"NSAppleEventsUsageDescription" = "RockWheel-ek zure zerrenden karpetak Music aplikaziotik irakurtzen ditu, zure iPodean erakusteko.";
+"NSRemovableVolumesUsageDescription" = "RockWheel-ek irakurtzen du bere firmwarearen zein bertsio dagoen zure iPodean.";

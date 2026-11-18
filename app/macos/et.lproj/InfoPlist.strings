@@ -1,0 +1,3 @@
+/* RockWheel: made by scripts/make-infoplist-strings.py from app/ui/i18n/et.js */
+"NSAppleEventsUsageDescription" = "RockWheel loeb sinu esitusloendite kaustu rakendusest Music, et näidata neid sinu iPodis.";
+"NSRemovableVolumesUsageDescription" = "RockWheel loeb, milline selle püsivara versioon on sinu iPodis.";

@@ -1,0 +1,580 @@
+// RockWheel's window in sl: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("sl", {
+ "checkButton": "Preveri iPod",
+ "checking": "Preverjanje …",
+ "fromFolder": "Namesti iz mape …",
+ "optionsLink": "Možnosti …",
+ "footChecks": "Ob odpiranju poišče nove različice",
+ "about": "Vizitka",
+ "download": "Prenos {mb} MB",
+ "searching": "Iskanje vašega iPoda …",
+ "connectHead": "Priključite svoj iPod",
+ "connectText": {
+  "mac": "Priključite ga s kablom. Z izvirno strojno programsko opremo bi se moral pojaviti v Finderju; če se ne, najprej v Finderju vklopite njegovo uporabo kot disk.",
+  "windows": "Priključite ga s kablom. Z izvirno strojno programsko opremo bi se moral pojaviti v Raziskovalcu; če se ne, najprej zanj v iTunes vklopite »Omogoči uporabo diska«."
+ },
+ "moreHead": "Priključenih je več iPodov",
+ "moreText": "{n, plural, one {Priključen je # iPod. Pustite priključenega le tistega, na katerega nameščate.} two {Priključena sta # iPoda. Pustite priključenega le tistega, na katerega nameščate.} few {Priključeni so # iPodi. Pustite priključenega le tistega, na katerega nameščate.} other {Priključenih je # iPodov. Pustite priključenega le tistega, na katerega nameščate.}}",
+ "macHead": {
+  "mac": "Ta iPod je formatiran za Mac",
+  "windows": "Ta iPod ni formatiran za Windows"
+ },
+ "macText": {
+  "mac": "RockWheel potrebuje format Windows (FAT32). Za spremembo formata je treba iPod izbrisati: najprej ga sinhronizirajte, ostalo pojasni README.",
+  "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Najprej ga sinhronizirajte, nato namestite RockWheel."
+ },
+ "macLink": "Kako spremeniti format",
+ "noVolumeHead": "Glasbenega nosilca iPoda ni",
+ "noVolumeText": {
+  "mac": "Mac vidi iPod, vendar ni priklopil njegovega glasbenega nosilca. Počakajte trenutek ali ga izključite in znova priključite.",
+  "windows": "Windows vidi iPod, vendar mu ni dodelil črke pogona. Morda je formatiran za Mac: »Preveri iPod« bo pokazal."
+ },
+ "cantReadText": {
+  "mac": "RockWheel nima dovoljenja za branje iPoda. Dovolite to v Sistemske nastavitve › Zasebnost in varnost › Datoteke in mape › Izmenljivi nosilci.",
+  "windows": "RockWheel ni mogel prebrati pogona iPoda."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · prosto {free}}}",
+ "gb": "{n} GB",
+ "noDevice": "Ni iPoda",
+ "onYourIpod": "Na vašem iPodu",
+ "latest": "Najnovejša",
+ "available": "Na voljo",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Samo izvirna strojna programska oprema",
+ "kindDev": "Razvojna različica",
+ "kindUnfinished": "Posodobitev ni dokončana",
+ "kindOther": "Strojna programska oprema za drug predvajalnik ({target})",
+ "noRockWheel": "Ni",
+ "versionUnknown": "Neznana",
+ "latestUnknown": "—",
+ "latestOffline": "Preverjanje ni uspelo",
+ "latestChecking": "Preverjanje …",
+ "offers": {
+  "install": "RockWheel {to} je mogoče namestiti. Vaša glasba ostane na iPodu, prav tako izvirna strojna programska oprema.",
+  "rockbox": "Rockbox. Njegove nastavitve bi se ohranile v mapi z imenom .rockbox-old.",
+  "update": "Na voljo je posodobitev {from} → {to}. Vaše nastavitve, knjižnica in števci predvajanj ostanejo, kot so.",
+  "up_to_date": "Posodobljeno: {version} je najnovejša različica.",
+  "newer": "{version} je novejša od najnovejše izdane različice, {latest}.",
+  "development_build": "Razvojna različica: sama od sebe ne dobi ponudbe nobene različice.",
+  "unknown_version": "RockWheel, vendar njegove različice ni mogoče prebrati.",
+  "no_release": "",
+  "not_supported": "Ta iPod ni podprt: RockWheel deluje samo na iPodu Video (5. in 5,5. generacija).",
+  "finish": "Posodobitev na {to} ni bila dokončana. Do takrat iPod zažene svojo prejšnjo različico."
+ },
+ "go": {
+  "install": "Namesti RockWheel {to}",
+  "update": "Posodobi na {to}",
+  "reinstall": "Znova namesti {version}",
+  "finish": "Dokončaj posodobitev na {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS zahteva vaše geslo za branje diska iPoda. »Preveri iPod« ničesar ne zapiše.",
+  "windows": "Windows zahteva vaše dovoljenje za branje diska iPoda. »Preveri iPod« ničesar ne zapiše."
+ },
+ "goNote": {
+  "mac": "macOS enkrat zahteva vaše geslo, da preveri disk iPoda.",
+  "windows": "Windows enkrat zahteva vaše dovoljenje, da preveri disk iPoda."
+ },
+ "cancelledNote": "Preklicano. Nič ni bilo spremenjeno.",
+ "resultHead": "Rezultati preverjanja",
+ "resultRaw": "Celotno poročilo",
+ "cancelled": "Preverjanje je bilo preklicano. Nič ni bilo prebrano.",
+ "failed": "Preverjanje ni uspelo: {error}",
+ "rows": {
+  "model": "Model",
+  "format": "Format",
+  "bootloader": "Zagonski nalagalnik",
+  "partition": "Razdelek strojne programske opreme",
+  "sector": "Velikost sektorja",
+  "osos": "Glavna slika strojne programske opreme",
+  "next": "Naslednja slika",
+  "gap": "Prostor za nalagalnikom",
+  "maxBoot": "Največji nalagalnik, ki gre na mesto",
+  "method": "Prebrano prek",
+  "patcherError": "ipodpatcher",
+  "directError": "Neposredno branje",
+  "refused": "Zavrnjeno"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Drug iPod (model {number})",
+ "formatWin": "Windows (FAT32), »winpod«",
+ "formatMac": "Mac (HFS+), »macpod«",
+ "bootloaderYes": "{name, select, none {Nameščen, {n, plural, one {# bajt} two {# bajta} few {# bajti} other {# bajtov}}} other {Nameščen, {n, plural, one {# bajt} two {# bajta} few {# bajti} other {# bajtov}} ({name})}}",
+ "bootloaderNo": "Ni nameščen",
+ "bootloaderUnknown": "Neznano: diska ni bilo mogoče prebrati",
+ "bytes": "{n, plural, one {# bajt} two {# bajta} few {# bajti} other {# bajtov}}",
+ "osos": "na {offset}, dolžina {length}, nalagalnik na +{entry}",
+ "methods": {
+  "authopen": "authopen sistema macOS",
+  "direct": "neposredno branje",
+  "helper": "pomožni program"
+ },
+ "run": {
+  "headUpdate": "Posodabljanje na {version}",
+  "headFinish": "Dokončevanje posodobitve na {version}",
+  "headFolder": "Nameščanje iz mape",
+  "sub": "Pustite iPod priključen.",
+  "files": {
+   "now": "Prenašanje {version}",
+   "nowFolder": "Preverjanje datotek",
+   "done": "Preneseno in preverjeno",
+   "doneFolder": "Datoteke preverjene"
+  },
+  "ipod": {
+   "now": "Preverjanje iPoda",
+   "nowNote": {
+    "mac": "macOS zahteva vaše geslo",
+    "windows": "Windows zahteva dovoljenje"
+   },
+   "done": "iPod preverjen",
+   "doneNote": "iPod Video, pripravljen na posodobitev",
+   "doneNoteFirst": "iPod Video, pripravljen na RockWheel"
+  },
+  "prepare": {
+   "now": "Pripravljanje iPoda za zagon RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows znova zahteva dovoljenje"
+   },
+   "done": "iPod je pripravljen za zagon RockWheel",
+   "doneNote": "Tudi lastna strojna programska oprema iPoda ostane"
+  },
+  "copy": "Kopiranje RockWheel {version}",
+  "check": "Preverjanje kopije",
+  "eject": {
+   "mac": "Izvrženje",
+   "windows": "Varna odstranitev"
+  },
+  "filesOf": "{total, plural, one {{done} od # datoteke} two {{done} od # datotek} few {{done} od # datotek} other {{done} od # datotek}}",
+  "mbOf": "{done} od {total} MB",
+  "stop": "Ustavi",
+  "stopping": "Ustavitev po tej datoteki …"
+ },
+ "done": {
+  "head": "RockWheel {version} je na vašem iPodu",
+  "ejected": {
+   "mac": "iPod je izvržen.",
+   "windows": "iPod je varno odstranjen."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPoda ni bilo mogoče izvreči. Izvrzite ga v Finderju, preden ga izključite.} other {iPoda ni bilo mogoče izvreči: uporablja ga {by}. Izvrzite ga v Finderju, preden ga izključite.}}",
+   "windows": "{by, select, none {iPoda ni bilo mogoče varno odstraniti. Odstranite ga v Raziskovalcu, preden ga izključite.} other {iPoda ni bilo mogoče varno odstraniti: uporablja ga {by}. Odstranite ga v Raziskovalcu, preden ga izključite.}}"
+  },
+  "notEjected": {
+   "mac": "Izvrzite iPod v Finderju, preden ga izključite.",
+   "windows": "Varno odstranite iPod v Raziskovalcu, preden ga izključite."
+  },
+  "next": "Izključite iPod. Sam se bo znova zagnal z {version}.",
+  "firstSteps": {
+   "mac": [
+    "Izključite iPod. Če se ne zažene znova sam, držite Menu in srednji gumb, dokler se ne zažene.",
+    "Znova ga priključite. V Finderju se prikaže kot iPod: od tam sinhronizirajte glasbo. V Finderju ne izberite Obnovi: to izbriše iPod in odstrani RockWheel.",
+    "Izključite ga. Knjižnica se naloži, medtem ko teče vrstica napredka."
+   ],
+   "windows": [
+    "Izključite iPod. Če se ne zažene znova sam, držite Menu in srednji gumb, dokler se ne zažene.",
+    "Znova ga priključite. V iTunes se prikaže kot iPod: od tam sinhronizirajte glasbo. V iTunes ne izberite Obnovi: to izbriše iPod in odstrani RockWheel.",
+    "Izključite ga. Knjižnica se naloži, medtem ko teče vrstica napredka."
+   ]
+  },
+  "firstNote": "Če želite namesto tega zagnati izvirno strojno programsko opremo, na primer za video, med zagonom vklopite stikalo Hold.",
+  "rewritten": "{n, plural, one {# datoteka je bila zapisana dvakrat: prva kopija se ni prebrala enako.} two {# datoteki sta bili zapisani dvakrat: prva kopija se ni prebrala enako.} few {# datoteke so bile zapisane dvakrat: prva kopija se ni prebrala enako.} other {# datotek je bilo zapisanih dvakrat: prva kopija se ni prebrala enako.}}",
+  "gamesMissing": "Te datoteke nimajo dodatnih iger, zato so igre ostale, kot so bile.",
+  "button": "Končano"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod potrebuje še {short_mb} MB prostora",
+   "text": {
+    "mac": "Sprostite nekaj prostora (odstranite nekaj albumov v Finderju) in poskusite znova. Na iPodu ni bilo nič spremenjeno.",
+    "windows": "Sprostite nekaj prostora (odstranite nekaj albumov v iTunes) in poskusite znova. Na iPodu ni bilo nič spremenjeno."
+   }
+  },
+  "download": {
+   "head": "RockWheel ni bilo mogoče prenesti",
+   "text": "Preverite internetno povezavo in pritisnite Nadaljuj."
+  },
+  "damaged": {
+   "head": "Prenos je poškodovan",
+   "text": "Kontrolne vsote se ne ujemajo, zato ni bilo nič kopirano. Poskusite znova pozneje."
+  },
+  "unknown_bootloader": {
+   "head": "Zagonski nalagalnik ni pričakovani",
+   "text": "Zagonski nalagalnik izdaje ni eden od tistih, ki jih aplikacija pozna. Nič ni bilo kopirano."
+  },
+  "missing": {
+   "head": "rockbox.zip ni v tej mapi",
+   "text": "Izberite mapo izdaje RockWheel ali mapo gradnje, v kateri je rockbox.zip."
+  },
+  "archive": {
+   "head": "Datotek ni mogoče prebrati",
+   "text": "rockbox.zip je poškodovan ali ni RockWheel za iPod Video. Nič ni bilo kopirano."
+  },
+  "files": {
+   "head": "Datotek ni mogoče prebrati",
+   "text": "Kopirajte poročilo za prijavo težave."
+  },
+  "no_ipod": {
+   "head": "iPod ni priključen",
+   "text": "Priključite ga in pritisnite Nadaljuj."
+  },
+  "no_volume": {
+   "head": "Glasbenega nosilca iPoda ni",
+   "text": "Počakajte trenutek ali izključite iPod in ga znova priključite, nato pritisnite Nadaljuj."
+  },
+  "more_than_one": {
+   "head": "Priključenih je več iPodov",
+   "text": "Pustite priključenega le tistega, na katerega nameščate."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Ta iPod je formatiran za Mac",
+    "windows": "Ta iPod ni formatiran za Windows"
+   },
+   "text": {
+    "mac": "RockWheel potrebuje format Windows (FAT32). Sprememba formata izbriše iPod: README pojasni kako. Nič ni bilo spremenjeno.",
+    "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Nič ni bilo spremenjeno."
+   }
+  },
+  "other_model": {
+   "head": "Ta iPod ima strojno programsko opremo za drug predvajalnik",
+   "text": "RockWheel deluje samo na iPodu Video (5. in 5,5. generacija)."
+  },
+  "not_video": {
+   "head": "To ni iPod Video",
+   "text": "RockWheel deluje samo na iPodu Video (5. in 5,5. generacija). Nič ni bilo spremenjeno."
+  },
+  "unreadable": {
+   "head": "iPoda ni mogoče prebrati",
+   "text": "Znova ga priključite in pritisnite Nadaljuj."
+  },
+  "not_allowed": {
+   "head": "Geslo ni bilo sprejeto",
+   "text": "Za branje in pripravo diska iPoda je potrebno geslo skrbnika. Nič ni bilo spremenjeno."
+  },
+  "no_bootloader_file": {
+   "head": "Te datoteke ne morejo pripraviti novega iPoda",
+   "text": "Prva namestitev potrebuje datoteko bootloader-ipodvideo.ipod iz izdaje. Izberite mapo izdaje ali namestite najnovejšo izdajo. Nič ni bilo spremenjeno."
+  },
+  "no_room_bootloader": {
+   "head": "Strojna programska oprema iPoda nima prostora za zagon RockWheel",
+   "text": "Njen razdelek je nenavadno razporejen. Kopirajte poročilo za prijavo težave. Nič ni bilo spremenjeno."
+  },
+  "prepare_refused": {
+   "head": "iPoda ni mogoče pripraviti",
+   "text": "Njegova strojna programska oprema ni razporejena, kot je pričakovano. Kopirajte poročilo za prijavo težave. Nič ni bilo spremenjeno."
+  },
+  "backup": {
+   "head": "RockWheel ni mogel shraniti varnostne kopije",
+   "text": "Najprej na tem računalniku shrani kopijo tega, kar spreminja, in tega ni mogel. Nič ni bilo spremenjeno."
+  },
+  "unmount": {
+   "head": "iPod je v uporabi",
+   "text": "{by, select, none {Zaprite vsa okna na iPodu in pritisnite Nadaljuj. Nič ni bilo spremenjeno.} other {iPod uporablja {by}. Zaprite ga in pritisnite Nadaljuj. Nič ni bilo spremenjeno.}}"
+  },
+  "rolled_back": {
+   "head": "iPoda ni bilo mogoče pripraviti",
+   "text": "Zapisano se ni prebralo enako, zato je RockWheel vrnil iPod v prejšnje stanje. Znova ga priključite in pritisnite Nadaljuj za nov poskus."
+  },
+  "restore_failed": {
+   "head": "iPod je ostal napol pripravljen",
+   "text": {
+    "mac": "RockWheel je na tem računalniku shranil, kar je spremenil. Znova priključite iPod in pritisnite Nadaljuj: najprej dokonča ali razveljavi spremembo. Če se iPod medtem ne zažene, njegov način diska še vedno deluje: med ponovnim zagonom držite srednji gumb in Play.",
+    "windows": "Znova priključite iPod in pritisnite Nadaljuj: RockWheel ga znova pripravi od začetka. Če se iPod medtem ne zažene, njegov način diska še vedno deluje: med ponovnim zagonom držite srednji gumb in Play."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel ni mogel shraniti svoje varnostne kopije",
+   "text": "Varnostne kopije iPoda ni bilo mogoče kopirati v lastno mapo aplikacije, zato je ostala tam, kjer piše v poročilu. Kopirajte poročilo za prijavo težave."
+  },
+  "fda_refused": {
+   "head": "macOS še vedno zavrača disk iPoda",
+   "text": "Popoln dostop do diska je vklopljen, a macOS vseeno ni pustil RockWheel do diska iPoda. Kopirajte poročilo za prijavo težave. Nič ni bilo spremenjeno."
+  },
+  "prepare_failed": {
+   "head": "iPoda ni bilo mogoče pripraviti",
+   "text": "Na iPodu ni bilo nič spremenjeno. Podrobnosti povedo zakaj; pritisnite Nadaljuj za nov poskus in kopirajte poročilo, če se ponovi."
+  },
+  "check_unknown": {
+   "head": "Diska iPoda ni bilo mogoče prebrati",
+   "text": "Znova priključite iPod in pritisnite Nadaljuj. Nič ni bilo spremenjeno."
+  },
+  "check_failed": {
+   "head": "iPoda ni bilo mogoče preveriti",
+   "text": "Znova priključite iPod in pritisnite Nadaljuj. Nič ni bilo spremenjeno."
+  },
+  "ipod_changed": {
+   "head": "iPod se je spremenil",
+   "text": "Priključite samo iPod, s katerim ste začeli, in pritisnite Nadaljuj."
+  },
+  "write": {
+   "head": "Kopiranje se je ustavilo",
+   "text": "Znova priključite iPod in pritisnite Nadaljuj: posodobitev se nadaljuje od tu. Do takrat iPod zažene svojo prejšnjo različico."
+  },
+  "full": {
+   "head": "iPod je poln",
+   "text": "Sprostite nekaj prostora in pritisnite Nadaljuj. Do takrat iPod zažene svojo prejšnjo različico."
+  },
+  "read": {
+   "head": "Kopije ni bilo mogoče znova prebrati",
+   "text": "Znova priključite iPod in pritisnite Nadaljuj, da jo znova preverite."
+  },
+  "remount": {
+   "head": "Kopije ni bilo mogoče preveriti",
+   "text": "{by, select, none {Zaprite vsa okna Finderja na iPodu in pritisnite Nadaljuj.} other {iPod uporablja {by}. Zaprite ga in pritisnite Nadaljuj.}}"
+  },
+  "mismatch": {
+   "head": "Kopija se dvakrat ni ujemala",
+   "text": "Datoteka se je po ponovnem zapisu prebrala drugače. iPod ima morda težavo z diskom: kopirajte poročilo za prijavo težave, nato pritisnite Nadaljuj za še en poskus."
+  },
+  "generic": {
+   "head": "Nekaj je šlo narobe",
+   "text": "Kopirajte poročilo za prijavo težave."
+  }
+ },
+ "stopped": {
+  "head": "Ustavljeno",
+  "text": "Posodobitev ni dokončana. Do takrat iPod zažene svojo prejšnjo različico. Aplikacija bo naslednjič ponudila, da jo dokonča.",
+  "textEarly": "Na iPodu ni bilo nič spremenjeno."
+ },
+ "copyReport": "Kopiraj poročilo",
+ "copied": "Kopirano",
+ "continueButton": "Nadaljuj",
+ "finishButton": "Dokončaj posodobitev",
+ "back": "Nazaj",
+ "details": "Podrobnosti",
+ "fda": {
+  "head": "Dovolite RockWheel dostop do diska iPoda",
+  "text": "macOS ni dovolil RockWheel brati ali pripraviti diska iPoda, niti z vašim geslom. Enkrat potrebuje popoln dostop do diska:",
+  "steps": [
+   "Odprite Sistemske nastavitve › Zasebnost in varnost › Popoln dostop do diska.",
+   "Vklopite RockWheel. Če ga ni na seznamu, ga dodajte z gumbom +: je v mapi Aplikacije.",
+   "Če macOS zahteva zaprtje RockWheel, to dovolite in ga znova odprite.",
+   "Pritisnite Poskusi znova."
+  ],
+  "open": "Odpri nastavitve",
+  "again": "Poskusi znova",
+  "note": "RockWheel ga uporablja samo za disk iPoda. Dostop lahko pozneje znova izklopite."
+ },
+ "options": {
+  "head": "Možnosti",
+  "done": "Končano",
+  "games": {
+   "title": "Dodatne igre",
+   "text": "Osem iger iz Rockboxa v Dodatki › Igre, posodobljenih z vsako posodobitvijo.",
+   "pendingOn": "Dodatne igre se dodajo ob namestitvi ali posodobitvi.",
+   "pendingOff": "Dodatne igre se odstranijo ob namestitvi ali posodobitvi.",
+   "noIpod": "Za izbiro priključite iPod."
+  },
+  "folders": {
+   "title": "Mape seznamov predvajanja",
+   "text": {
+    "mac": "Finder ne sinhronizira map seznamov predvajanja v ta iPod. Prenesite jih iz Music in pojavile se bodo po naslednji sinhronizaciji.",
+    "windows": "iTunes ne sinhronizira map seznamov predvajanja v ta iPod. Prenesite jih iz iTunes in pojavile se bodo po naslednji sinhronizaciji."
+   },
+   "more": {
+    "mac": "Ste spremenili mape? Znova jih prenesite. Na iPod gredo samo imena map in kateri seznami so v njih, in nič ne zapusti tega Maca.",
+    "windows": "Ste spremenili mape? Znova jih prenesite. Na iPod gredo samo imena map in kateri seznami so v njih, in nič ne zapusti tega računalnika."
+   },
+   "hint": {
+    "mac": "macOS enkrat vpraša, ali sme RockWheel brati vaše sezname predvajanja v Music.",
+    "windows": "Potreben je iTunes s spletnega mesta Apple: različice iz trgovine Microsoft Store ni mogoče brati."
+   },
+   "go": {
+    "mac": "Prenesi iz Music",
+    "windows": "Prenesi iz iTunes"
+   },
+   "reading": {
+    "mac": "Branje vaših seznamov predvajanja v Music …",
+    "windows": "Branje vaših seznamov predvajanja v iTunes …"
+   },
+   "done": "{folders, plural, one {# mapa s {playlists, plural, one {# seznamom} two {# seznamoma} few {# seznami} other {# seznami}} je prenesena na iPod. Pojavila se bo po naslednji sinhronizaciji.} two {# mapi s {playlists, plural, one {# seznamom} two {# seznamoma} few {# seznami} other {# seznami}} sta preneseni na iPod. Pojavili se bosta po naslednji sinhronizaciji.} few {# mape s {playlists, plural, one {# seznamom} two {# seznamoma} few {# seznami} other {# seznami}} so prenesene na iPod. Pojavile se bodo po naslednji sinhronizaciji.} other {# map s {playlists, plural, one {# seznamom} two {# seznamoma} few {# seznami} other {# seznami}} je prenesenih na iPod. Pojavile se bodo po naslednji sinhronizaciji.}}",
+   "none": {
+    "mac": "Music nima map seznamov predvajanja, zato ni bilo nič zapisano: iPod obdrži mape, ki jih ima. Če se je Music pravkar odprl, počakajte, da se naloži knjižnica, in poskusite znova.",
+    "windows": "iTunes nima map seznamov predvajanja, zato ni bilo nič zapisano: iPod obdrži mape, ki jih ima. Če se je iTunes pravkar odprl, počakajte, da se naloži knjižnica, in poskusite znova."
+   },
+   "needsRockWheel": "Najprej namestite RockWheel: mape gredo v njegovo lastno mapo na iPodu.",
+   "openAutomation": "Odpri nastavitve",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel nima dovoljenja za branje Music. V Sistemske nastavitve › Zasebnost in varnost › Avtomatizacija vklopite Music pod RockWheel in poskusite znova. Nič ni bilo zapisano.",
+     "windows": "iTunes je zavrnil. Nič ni bilo zapisano."
+    },
+    "no_answer": {
+     "mac": "Music se ni odzval. Odprite Music, zaprite vsa okna, ki jih prikazuje, in poskusite znova. Nič ni bilo zapisano.",
+     "windows": "iTunes se ni odzval. Odprite iTunes, zaprite vsa okna, ki jih prikazuje, in poskusite znova. Nič ni bilo zapisano."
+    },
+    "no_itunes": "iTunes ni bil dosegljiv. Namestite iTunes s spletnega mesta Apple (različice iz trgovine Microsoft Store ni mogoče brati), ga enkrat odprite in poskusite znova. Nič ni bilo zapisano.",
+    "unreadable": {
+     "mac": "Odgovora Music ni bilo mogoče prebrati. Nič ni bilo zapisano.",
+     "windows": "Odgovora iTunes ni bilo mogoče prebrati. Nič ni bilo zapisano."
+    },
+    "failed": {
+     "mac": "Branje seznamov predvajanja v Music ni uspelo. Nič ni bilo zapisano.",
+     "windows": "Branje seznamov predvajanja v iTunes ni uspelo. Nič ni bilo zapisano."
+    },
+    "no_rockwheel": "Najprej namestite RockWheel: mape gredo v njegovo lastno mapo na iPodu. Nič ni bilo zapisano.",
+    "no_ipod": "Priključite iPod in poskusite znova. Nič ni bilo zapisano.",
+    "more_than_one": "Priključenih je več iPodov. Pustite samo enega in poskusite znova. Nič ni bilo zapisano.",
+    "mac_formatted": "Ta iPod najprej potrebuje format Windows (FAT32). Nič ni bilo zapisano.",
+    "no_volume": "Glasbenega nosilca iPoda ni. Počakajte trenutek in poskusite znova. Nič ni bilo zapisano.",
+    "ipod_changed": "iPod se je spremenil med branjem seznamov. Znova ga priključite in poskusite znova. Nič ni bilo zapisano.",
+    "write": "Map ni bilo mogoče zapisati na iPod. Znova ga priključite in jih znova prenesite.",
+    "generic": "Nekaj je šlo narobe. Nič ni bilo zapisano."
+   }
+  },
+  "covers": {
+   "title": "Znova ustvari sinhronizirane ovitke",
+   "text": "Ob naslednji sinhronizaciji računalnik znova ustvari vse ovitke, ostre za glavni meni.",
+   "hint": "Na iPodu: Nastavitve › Znova ustvari sinhronizirane ovitke, nato sinhronizirajte."
+  },
+  "extcovers": {
+   "title": "Ovitki za skladbe, dodane brez sinhronizacije",
+   "text": {
+    "mac": "Za skladbe, ki ste jih na iPod kopirali sami. Ta Mac naredi njihove ovitke veliko hitreje kot iPod, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
+    "windows": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke veliko hitreje kot iPod, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže."
+   },
+   "hint": "Slike so iz samih skladb ali iz cover.jpg ali folder.jpg poleg njih.",
+   "go": "Naredi ovitke",
+   "stop": "Ustavi",
+   "stopping": "Ustavljanje …",
+   "reading": "Branje skladb na iPodu …",
+   "readingCount": "Branje skladb na iPodu … {done} od {total}",
+   "making": "Izdelava ovitkov … {done} od {total}",
+   "writing": "Zapisovanje ovitkov na iPod …",
+   "done": "{n, plural, one {# ovitek je šel na iPod.} two {# ovitka sta šla na iPod.} few {# ovitki so šli na iPod.} other {# ovitkov je šlo na iPod.}}",
+   "leftOut": "{n, plural, one {# ni šel zraven: iPod ga naredi sam, če ga zmore.} two {# nista šla zraven: iPod sam naredi tiste, ki jih zmore.} few {# niso šli zraven: iPod sam naredi tiste, ki jih zmore.} other {# jih ni šlo zraven: iPod sam naredi tiste, ki jih zmore.}}",
+   "clashing": "{n, plural, one {# slika je prepuščena iPodu: začne in konča se kot druga in iPod bi ju zamenjal.} two {# sliki sta prepuščeni iPodu: vsaka se začne in konča kot druga in iPod bi ju zamenjal.} few {# slike so prepuščene iPodu: vsaka se začne in konča kot druga in iPod bi jih zamenjal.} other {# slik je prepuščenih iPodu: vsaka se začne in konča kot druga in iPod bi jih zamenjal.}}",
+   "undecodable": "{n, plural, one {# slike ni bilo mogoče prebrati.} two {# slik ni bilo mogoče prebrati.} few {# slik ni bilo mogoče prebrati.} other {# slik ni bilo mogoče prebrati.}}",
+   "eject": "Izvrzite ga in pojavili se bodo, ko bo posodobil svojo knjižnico.",
+   "noSongs": "Na tem iPodu ni skladb, dodanih brez sinhronizacije.",
+   "noPictures": "Nobena od skladb, dodanih brez sinhronizacije, nima slike, ne v skladbi ne poleg nje.",
+   "allKnown": "iPod že ima ovitke vseh skladb, dodanih brez sinhronizacije.",
+   "knownRest": "Ostale iPod že ima.",
+   "unreadable": "Slik teh skladb ni bilo mogoče prebrati. Nič ni bilo zapisano.",
+   "noRoom": "Na iPodu ni prostora za ovitke. Sprostite prostor in poskusite znova. Nič ni bilo zapisano.",
+   "stopped": "Ustavljeno. Nič ni bilo zapisano.",
+   "needsRockWheel": "Najprej namestite RockWheel: ovitki gredo v njegovo lastno mapo na iPodu.",
+   "errors": {
+    "older": "Najprej posodobite RockWheel: različica na tem iPodu ne sprejema ovitkov iz računalnika. Nič ni bilo zapisano.",
+    "read": "Skladb na iPodu ni bilo mogoče prebrati. Znova ga priključite in poskusite znova. Nič ni bilo zapisano.",
+    "not_allowed": "macOS ne dovoli, da RockWheel bere iPod: dovolite to v Sistemske nastavitve › Zasebnost in varnost › Datoteke in mape › RockWheel › Izmenljivi nosilci. Nič ni bilo zapisano.",
+    "not_allowed_old": "macOS ne dovoli, da RockWheel bere iPod: dovolite to v Sistemske nastavitve › Varnost in zasebnost › Zasebnost › Datoteke in mape › RockWheel › Izmenljivi nosilci. Nič ni bilo zapisano.",
+    "write": "Ovitkov ni bilo mogoče zapisati na iPod. Znova ga priključite in poskusite znova."
+   }
+  },
+  "language": {
+   "title": "Jezik",
+   "automatic": "Samodejno: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Pošiljaj moja poslušanja na Last.fm",
+  "text": {
+   "mac": "Ko priključite iPod z RockWheelom, skladbe, ki jih je predvajal, gredo v vaš račun Last.fm. Dokler je to vklopljeno, to kaže ikona v menijski vrstici.",
+   "windows": "Ko priključite iPod z RockWheelom, skladbe, ki jih je predvajal, gredo v vaš račun Last.fm. Dokler je to vklopljeno, to kaže ikona v področju za obvestila."
+  },
+  "signingIn": "Dovolite RockWheel na strani Last.fm v brskalniku, nato se vrnite sem.",
+  "openPage": "Znova odpri stran",
+  "cancel": "Prekliči",
+  "signInFailed": "Prijava ni uspela: {error}",
+  "failed": "Pošiljanje ni uspelo: {error}",
+  "loginFailed": "Zagona ob prijavi ni bilo mogoče spremeniti: {error}",
+  "moveFirst": "Najprej premaknite RockWheel v mapo Programi: pomočnik za Last.fm se ob prijavi zažene od tam, kjer je RockWheel.",
+  "move": "Premakni v Programe",
+  "moveFailed": "RockWheela ni bilo mogoče premakniti: {error}",
+  "moveDenied": "macOS ni dovolil RockWheelu spremeniti kopije v mapi Programi. RockWheel povlecite tja sami ali ga dovolite v Sistemske nastavitve › Zasebnost in varnost › Upravljanje aplikacij, nato poskusite znova.",
+  "moveNotYours": "Kopija RockWheela v mapi Programi pripada drugemu uporabniku ali macOS-u, zato je ta ne more zamenjati. RockWheel povlecite tja sami: Finder bo vprašal za geslo.",
+  "logKept": "Dnevnika iPoda ni bilo mogoče izprazniti, zato bodo njegova poslušanja naslednjič znova preverjena; nič ne gre dvakrat.",
+  "signedIn": "Prijavljeni kot {name}",
+  "signOut": "Odjava iz Last.fm",
+  "atLogin": "Zaženi ob prijavi",
+  "notify": "Obvesti me po vsakem pošiljanju",
+  "stopped": "Pošiljanje je ustavljeno: nič se ne pošlje, dokler ga tukaj ne zaženete ali se znova ne prijavite.",
+  "start": "Zaženi",
+  "signInAgain": "Znova se prijavi",
+  "waitingPlays": "{n, plural, one {# poslušanje čaka na naslednje pošiljanje.} two {# poslušanji čakata na naslednje pošiljanje.} few {# poslušanja čakajo na naslednje pošiljanje.} other {# poslušanj čaka na naslednje pošiljanje.}}",
+  "tooOld": "{n, plural, one {# poslušanje je bilo starejše od dveh tednov, tega pa Last.fm ne sprejme.} two {# poslušanji sta bili starejši od dveh tednov, tega pa Last.fm ne sprejme.} few {# poslušanja so bila starejša od dveh tednov, tega pa Last.fm ne sprejme.} other {# poslušanj je bilo starejših od dveh tednov, tega pa Last.fm ne sprejme.}}",
+  "ahead": "{n, plural, one {# poslušanje ima datum več kot dan pred uro tega računalnika: ura iPoda je najbrž kazala narobe.} two {# poslušanji imata datum več kot dan pred uro tega računalnika: ura iPoda je najbrž kazala narobe.} few {# poslušanja imajo datum več kot dan pred uro tega računalnika: ura iPoda je najbrž kazala narobe.} other {# poslušanj ima datum več kot dan pred uro tega računalnika: ura iPoda je najbrž kazala narobe.}}",
+  "review": "Preglej …",
+  "aheadSheet": {
+   "head": "Poslušanja z datumom v prihodnosti",
+   "text": "Ura tega računalnika kaže {now} ({zone}). iPod je ta poslušanja zabeležil več kot dan pozneje, zato jih Last.fm ne bi sprejel: čakajo v dnevniku iPoda.",
+   "logged": "Zabeleženo",
+   "song": "Skladba",
+   "setAside": "Daj jih na stran",
+   "keep": "Naj čakajo",
+   "note": "Dana na stran se ne pošljejo, kopija pa ostane v tem računalniku. Nato nastavite uro iPoda.",
+   "needsIpod": "Priključite iPod, da jih daste na stran."
+  },
+  "agent": {
+   "waiting": "Čakanje na iPod",
+   "sending": "Pošiljanje poslušanj na Last.fm …",
+   "sent": "{n, plural, one {Poslano # poslušanje, {when}} two {Poslani # poslušanji, {when}} few {Poslana # poslušanja, {when}} other {Poslanih # poslušanj, {when}}}",
+   "nothing": "Nič novega za pošiljanje, {when}",
+   "allSent": "Ni novih poslušanj: vse je že poslano (preverjeno {when})",
+   "when": "{day, select, today {danes ob {time}} yesterday {včeraj ob {time}} other {{date} ob {time}}}",
+   "notSignedIn": "Prijavite se v Last.fm v RockWheelu",
+   "signInAgain": "Last.fm zahteva ponovno prijavo",
+   "network": "Last.fm ni dosegljiv: poskus znova pozneje",
+   "dailyLimit": "Dosežena je dnevna omejitev Last.fm: ostalo jutri",
+   "noApi": "Ta različica ne more pošiljati na Last.fm",
+   "failed": "Pošiljanje ni uspelo: glejte RockWheel",
+   "sendNow": "Pošlji zdaj",
+   "open": "Odpri RockWheel …",
+   "atLogin": "Zaženi ob prijavi",
+   "quit": "Končaj",
+   "notifySent": "{n, plural, one {Na Last.fm poslano # poslušanje} two {Na Last.fm poslani # poslušanji} few {Na Last.fm poslana # poslušanja} other {Na Last.fm poslanih # poslušanj}}",
+   "notifySignIn": "Last.fm zahteva ponovno prijavo: odprite RockWheel",
+   "notifyAllSent": "Ni novih poslušanj: vse je že poslano na Last.fm",
+   "busy": "RockWheel ravno dela z iPodom: poskusite znova čez minuto",
+   "noIpod": "Ni priključenega nobenega iPoda z RockWheelom",
+   "unreadable": "Dnevnika iPoda ni bilo mogoče prebrati: poskusite znova čez trenutek",
+   "notAllowed": "macOS ne dovoli, da RockWheel Last.fm bere iPod: dovolite to v Sistemske nastavitve › Zasebnost in varnost › Datoteke in mape › RockWheel Last.fm › Izmenljivi nosilci",
+   "notAllowedOld": "macOS ne dovoli, da RockWheel Last.fm bere iPod: dovolite to v Sistemske nastavitve › Varnost in zasebnost › Zasebnost › Datoteke in mape › RockWheel Last.fm › Izmenljivi nosilci"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Različica aplikacije {version}",
+  "line": "{version} · {system}",
+  "licence": "Prosto programje: lahko ga delite in spreminjate pod pogoji GNU General Public License, različica 3 ali novejša. Njegova izvorna koda je pod GPL različice 2 ali novejše; aplikacija je zgrajena s Taurijevo knjižnico oken, ki je pod licenco Apache 2.0, zato je aplikacija kot celota pod različico 3 ali novejšo.",
+  "network": "Ob odpiranju enkrat vpraša GitHub za najnovejšo izdajo RockWheel in prenese samo datoteke te izdaje. Nič o vas, tem računalniku ali vašem iPodu se ne pošlje. Ko je vklopljeno »Pošiljaj moja poslušanja na Last.fm«, gredo skladbe, ki jih je predvajal vaš iPod, v vaš račun Last.fm.",
+  "close": "Zapri"
+ },
+ "system": {
+  "prompt_check": "RockWheel želi prebrati disk vašega iPoda, da vidi, katero strojno programsko opremo zažene.",
+  "prompt_install": "RockWheel želi preveriti disk vašega iPoda in ga pripraviti za zagon RockWheel.",
+  "prompt_prepare": "RockWheel želi pripraviti disk vašega iPoda za zagon RockWheel.",
+  "prompt_admin_read": "RockWheel želi neposredno prebrati disk vašega iPoda.",
+  "prompt_admin_prepare": "RockWheel želi pripraviti disk vašega iPoda za zagon RockWheel.",
+  "picker_title": "Izberite mapo izdaje RockWheel ali mapo gradnje z rockbox.zip",
+  "plist_apple_events": "RockWheel bere vaše mape seznamov predvajanja iz Music, da jih pokaže na vašem iPodu.",
+  "plist_removable_volumes": "RockWheel prebere, katera različica njegove strojne programske opreme je na vašem iPodu.",
+  "menu_about": "O RockWheel",
+  "menu_services": "Storitve",
+  "menu_hide": "Skrij RockWheel",
+  "menu_hide_others": "Skrij druge",
+  "menu_show_all": "Pokaži vse",
+  "menu_quit": "Zapri RockWheel",
+  "menu_file": "Datoteka",
+  "menu_close_window": "Zapri okno",
+  "menu_edit": "Uredi",
+  "menu_undo": "Razveljavi",
+  "menu_redo": "Uveljavi",
+  "menu_cut": "Izreži",
+  "menu_copy": "Kopiraj",
+  "menu_paste": "Prilepi",
+  "menu_select_all": "Izberi vse",
+  "menu_view": "Pogled",
+  "menu_fullscreen": "Celozaslonski način",
+  "menu_window": "Okno",
+  "menu_minimize": "Minimiraj",
+  "menu_zoom": "Povečava",
+  "menu_help": "Pomoč"
+ }
+});

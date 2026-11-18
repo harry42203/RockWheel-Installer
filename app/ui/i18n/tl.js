@@ -1,0 +1,580 @@
+// RockWheel's window in tl: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("tl", {
+ "checkButton": "Suriin ang iPod",
+ "checking": "Sinusuri…",
+ "fromFolder": "I-install mula sa Folder…",
+ "optionsLink": "Mga Opsyon…",
+ "footChecks": "Naghahanap ng bagong bersyon tuwing bubuksan",
+ "about": "Tungkol",
+ "download": "{mb} MB na ida-download",
+ "searching": "Hinahanap ang iyong iPod…",
+ "connectHead": "Ikonekta ang iyong iPod",
+ "connectText": {
+  "mac": "Ikonekta ito gamit ang cable nito. Sa orihinal na firmware, dapat itong lumabas sa Finder; kung hindi, i-on muna ang paggamit dito bilang disk sa Finder.",
+  "windows": "Ikonekta ito gamit ang cable nito. Sa orihinal na firmware, dapat itong lumabas sa File Explorer; kung hindi, i-on muna para dito ang “Enable disk use” sa iTunes."
+ },
+ "moreHead": "Higit sa isang iPod ang nakakonekta",
+ "moreText": "{n, plural, one {# iPod ang nakakonekta. Iwan lang ang iPod na gagamitin sa pag-install.} other {# iPod ang nakakonekta. Iwan lang ang iPod na gagamitin sa pag-install.}}",
+ "macHead": {
+  "mac": "Naka-format para sa Mac ang iPod na ito",
+  "windows": "Hindi naka-format para sa Windows ang iPod na ito"
+ },
+ "macText": {
+  "mac": "Kailangan ng RockWheel ang Windows format (FAT32). Para palitan ang format, kailangang burahin ang iPod: i-sync muna ito, at ipinapaliwanag ng README ang iba pa.",
+  "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. I-sync muna ito, saka i-install ang RockWheel."
+ },
+ "macLink": "Paano palitan ang format",
+ "noVolumeHead": "Wala ang music volume ng iPod",
+ "noVolumeText": {
+  "mac": "Nakikita ng Mac ang iPod pero hindi pa nito na-mount ang music volume. Maghintay sandali, o tanggalin ito at ikonekta ulit.",
+  "windows": "Nakikita ng Windows ang iPod pero wala itong ibinigay na drive letter. Baka naka-format ito para sa Mac: sasabihin ng Suriin ang iPod."
+ },
+ "cantReadText": {
+  "mac": "Hindi pinayagan ang RockWheel na basahin ang iPod. Payagan ito sa System Settings › Privacy & Security › Files and Folders › Removable Volumes.",
+  "windows": "Hindi mabasa ng RockWheel ang drive ng iPod."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} bakante}}",
+ "gb": "{n} GB",
+ "noDevice": "Walang iPod",
+ "onYourIpod": "Sa iyong iPod",
+ "latest": "Pinakabago",
+ "available": "Available",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Orihinal na firmware lang",
+ "kindDev": "Development build",
+ "kindUnfinished": "Hindi tapos ang update",
+ "kindOther": "Firmware para sa ibang player ({target})",
+ "noRockWheel": "Wala",
+ "versionUnknown": "Hindi alam",
+ "latestUnknown": "—",
+ "latestOffline": "Hindi masuri",
+ "latestChecking": "Sinusuri…",
+ "offers": {
+  "install": "Puwedeng i-install ang RockWheel {to}. Mananatili sa iPod ang iyong musika, at pati ang orihinal na firmware.",
+  "rockbox": "Rockbox. Itatabi ang mga setting nito sa folder na .rockbox-old.",
+  "update": "May update na {from} → {to}. Mananatili ang iyong mga setting, aklatan at bilang ng pagpapatugtog.",
+  "up_to_date": "Updated: {version} ang pinakabagong release.",
+  "newer": "Mas bago ang {version} kaysa sa pinakabagong release, {latest}.",
+  "development_build": "Isang development build: walang release na kusang iniaalok para dito.",
+  "unknown_version": "RockWheel, pero hindi mabasa ang bersyon nito.",
+  "no_release": "",
+  "not_supported": "Hindi suportado ang iPod na ito: sa iPod Video lang (ika-5 at ika-5.5 na henerasyon) gumagana ang RockWheel.",
+  "finish": "Hindi natapos ang update sa {to}. Hangga’t hindi ito natatapos, ang dating bersyon pa rin ang binubuksan ng iPod."
+ },
+ "go": {
+  "install": "I-install ang RockWheel {to}",
+  "update": "I-update sa {to}",
+  "reinstall": "I-install Ulit ang {version}",
+  "finish": "Tapusin ang Update sa {to}"
+ },
+ "passwordNote": {
+  "mac": "Hihingin ng macOS ang iyong password para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod.",
+  "windows": "Hihingi ng pahintulot ang Windows para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod."
+ },
+ "goNote": {
+  "mac": "Hihingin ng macOS ang iyong password nang isang beses, para masuri ang disk ng iPod.",
+  "windows": "Hihingi ng pahintulot ang Windows nang isang beses, para masuri ang disk ng iPod."
+ },
+ "cancelledNote": "Kinansela. Walang binago.",
+ "resultHead": "Resulta ng pagsuri",
+ "resultRaw": "Ang buong ulat",
+ "cancelled": "Kinansela ang pagsuri. Walang binasa.",
+ "failed": "Nabigo ang pagsuri: {error}",
+ "rows": {
+  "model": "Modelo",
+  "format": "Format",
+  "bootloader": "Bootloader",
+  "partition": "Partition ng firmware",
+  "sector": "Laki ng sector",
+  "osos": "Pangunahing firmware image",
+  "next": "Kasunod na image",
+  "gap": "Puwang pagkatapos ng bootloader",
+  "maxBoot": "Pinakamalaking kasyang bootloader",
+  "method": "Binasa gamit ang",
+  "patcherError": "ipodpatcher",
+  "directError": "Direktang pagbasa",
+  "refused": "Tinanggihan"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Ibang iPod (modelo {number})",
+ "formatWin": "Windows (FAT32), “winpod”",
+ "formatMac": "Mac (HFS+), “macpod”",
+ "bootloaderYes": "{name, select, none {Naka-install, {n, plural, one {# byte} other {# byte}}} other {Naka-install, {n, plural, one {# byte} other {# byte}} ({name})}}",
+ "bootloaderNo": "Hindi naka-install",
+ "bootloaderUnknown": "Hindi alam: hindi mabasa ang disk",
+ "bytes": "{n, plural, one {# byte} other {# byte}}",
+ "osos": "nasa {offset}, {length} ang haba, bootloader sa +{entry}",
+ "methods": {
+  "authopen": "authopen ng macOS",
+  "direct": "direktang pagbasa",
+  "helper": "ang helper"
+ },
+ "run": {
+  "headUpdate": "Ina-update sa {version}",
+  "headFinish": "Tinatapos ang update sa {version}",
+  "headFolder": "Nag-iinstall mula sa folder",
+  "sub": "Panatilihing nakakonekta ang iPod.",
+  "files": {
+   "now": "Dina-download ang {version}",
+   "nowFolder": "Sinusuri ang mga file",
+   "done": "Na-download at nasuri",
+   "doneFolder": "Nasuri ang mga file"
+  },
+  "ipod": {
+   "now": "Sinusuri ang iPod",
+   "nowNote": {
+    "mac": "Hinihingi ng macOS ang iyong password",
+    "windows": "Humihingi ng pahintulot ang Windows"
+   },
+   "done": "Nasuri ang iPod",
+   "doneNote": "iPod Video, handa na sa update",
+   "doneNoteFirst": "iPod Video, handa na para sa RockWheel"
+  },
+  "prepare": {
+   "now": "Inihahanda ang iPod para buksan ang RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Humihingi ulit ng pahintulot ang Windows"
+   },
+   "done": "Handa na ang iPod na buksan ang RockWheel",
+   "doneNote": "Mananatili rin ang sariling firmware ng iPod"
+  },
+  "copy": "Kinokopya ang RockWheel {version}",
+  "check": "Sinusuri ang kopya",
+  "eject": {
+   "mac": "Ini-eject",
+   "windows": "Ligtas na tinatanggal"
+  },
+  "filesOf": "{total, plural, one {{done} sa # file} other {{done} sa # file}}",
+  "mbOf": "{done} sa {total} MB",
+  "stop": "Itigil",
+  "stopping": "Titigil pagkatapos ng file na ito…"
+ },
+ "done": {
+  "head": "Nasa iyong iPod na ang RockWheel {version}",
+  "ejected": {
+   "mac": "Na-eject na ang iPod.",
+   "windows": "Ligtas nang natanggal ang iPod."
+  },
+  "busy": {
+   "mac": "{by, select, none {Hindi ma-eject ang iPod. I-eject ito sa Finder bago mo tanggalin.} other {Hindi ma-eject ang iPod: ginagamit ito ng {by}. I-eject ito sa Finder bago mo tanggalin.}}",
+   "windows": "{by, select, none {Hindi ligtas na matanggal ang iPod. Tanggalin ito sa File Explorer bago mo hugutin.} other {Hindi ligtas na matanggal ang iPod: ginagamit ito ng {by}. Tanggalin ito sa File Explorer bago mo hugutin.}}"
+  },
+  "notEjected": {
+   "mac": "I-eject ang iPod sa Finder bago mo tanggalin.",
+   "windows": "Ligtas na tanggalin ang iPod sa File Explorer bago mo hugutin."
+  },
+  "next": "Tanggalin ang iPod. Kusa itong magre-restart sa {version}.",
+  "firstSteps": {
+   "mac": [
+    "Tanggalin ang iPod. Kung hindi ito kusang mag-restart, pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart.",
+    "Ikonekta ito ulit. Lalabas ito sa Finder bilang iPod: doon i-sync ang iyong musika. Huwag piliin ang Restore sa Finder: binubura nito ang iPod at tinatanggal ang RockWheel.",
+    "Tanggalin ito. Naglo-load ang aklatan habang tumatakbo ang progress bar."
+   ],
+   "windows": [
+    "Tanggalin ang iPod. Kung hindi ito kusang mag-restart, pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart.",
+    "Ikonekta ito ulit. Lalabas ito sa iTunes bilang iPod: doon i-sync ang iyong musika. Huwag piliin ang Restore sa iTunes: binubura nito ang iPod at tinatanggal ang RockWheel.",
+    "Tanggalin ito. Naglo-load ang aklatan habang tumatakbo ang progress bar."
+   ]
+  },
+  "firstNote": "Para buksan ang orihinal na firmware, halimbawa para sa video, i-on ang Hold switch habang nagbubukas ito.",
+  "rewritten": "{n, plural, one {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.} other {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.}}",
+  "gamesMissing": "Walang dagdag na laro ang mga file na ito, kaya hindi ginalaw ang mga laro.",
+  "button": "Tapos"
+ },
+ "errors": {
+  "no_room": {
+   "head": "Kailangan pa ng iPod ng {short_mb} MB na bakanteng espasyo",
+   "text": {
+    "mac": "Magbakante ng kaunti (magtanggal ng ilang album sa Finder) at subukan ulit. Walang binago sa iPod.",
+    "windows": "Magbakante ng kaunti (magtanggal ng ilang album sa iTunes) at subukan ulit. Walang binago sa iPod."
+   }
+  },
+  "download": {
+   "head": "Hindi ma-download ang RockWheel",
+   "text": "Suriin ang koneksyon sa internet at pindutin ang Magpatuloy."
+  },
+  "damaged": {
+   "head": "Sira ang na-download",
+   "text": "Hindi tugma ang mga checksum nito, kaya walang kinopya. Subukan ulit mamaya."
+  },
+  "unknown_bootloader": {
+   "head": "Hindi ang inaasahang bootloader",
+   "text": "Hindi kilala ng app na ito ang bootloader ng release. Walang kinopya."
+  },
+  "missing": {
+   "head": "Wala ang rockbox.zip sa folder na iyon",
+   "text": "Pumili ng release folder ng RockWheel, o ng build folder na may rockbox.zip."
+  },
+  "archive": {
+   "head": "Hindi mabasa ang mga file",
+   "text": "Sira ang rockbox.zip o hindi ito RockWheel para sa iPod Video. Walang kinopya."
+  },
+  "files": {
+   "head": "Hindi mabasa ang mga file",
+   "text": "Kopyahin ang ulat para sa isang issue."
+  },
+  "no_ipod": {
+   "head": "Hindi nakakonekta ang iPod",
+   "text": "Ikonekta ito at pindutin ang Magpatuloy."
+  },
+  "no_volume": {
+   "head": "Wala ang music volume ng iPod",
+   "text": "Maghintay sandali, o tanggalin ang iPod at ikonekta ulit, saka pindutin ang Magpatuloy."
+  },
+  "more_than_one": {
+   "head": "Higit sa isang iPod ang nakakonekta",
+   "text": "Iwan lang ang iPod na gagamitin sa pag-install."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Naka-format para sa Mac ang iPod na ito",
+    "windows": "Hindi naka-format para sa Windows ang iPod na ito"
+   },
+   "text": {
+    "mac": "Kailangan ng RockWheel ang Windows format (FAT32). Mabubura ang iPod kapag pinalitan ito: ipinapaliwanag ng README kung paano. Walang binago.",
+    "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. Walang binago."
+   }
+  },
+  "other_model": {
+   "head": "May firmware para sa ibang player ang iPod na ito",
+   "text": "Sa iPod Video lang (ika-5 at ika-5.5 na henerasyon) gumagana ang RockWheel."
+  },
+  "not_video": {
+   "head": "Hindi ito iPod Video",
+   "text": "Sa iPod Video lang (ika-5 at ika-5.5 na henerasyon) gumagana ang RockWheel. Walang binago."
+  },
+  "unreadable": {
+   "head": "Hindi mabasa ang iPod",
+   "text": "Ikonekta ito ulit at pindutin ang Magpatuloy."
+  },
+  "not_allowed": {
+   "head": "Hindi tinanggap ang password",
+   "text": "Kailangan ang password ng administrator para mabasa at maihanda ang disk ng iPod. Walang binago."
+  },
+  "no_bootloader_file": {
+   "head": "Hindi kayang ihanda ng mga file na ito ang bagong iPod",
+   "text": "Kailangan ng unang install ang bootloader-ipodvideo.ipod ng release. Pumili ng release folder, o i-install ang pinakabagong release. Walang binago."
+  },
+  "no_room_bootloader": {
+   "head": "Walang puwang sa firmware ng iPod para sa pagbukas ng RockWheel",
+   "text": "Kakaiba ang ayos ng partition ng firmware nito. Kopyahin ang ulat para sa isang issue. Walang binago."
+  },
+  "prepare_refused": {
+   "head": "Hindi maihanda ang iPod",
+   "text": "Hindi inaasahan ang ayos ng firmware nito. Kopyahin ang ulat para sa isang issue. Walang binago."
+  },
+  "backup": {
+   "head": "Hindi makapagtabi ng backup ang RockWheel",
+   "text": "Nagtatabi muna ito sa computer na ito ng kopya ng babaguhin nito, at hindi ito nagawa. Walang binago."
+  },
+  "unmount": {
+   "head": "Ginagamit ang iPod",
+   "text": "{by, select, none {Isara ang anumang window sa iPod at pindutin ang Magpatuloy. Walang binago.} other {Ginagamit ng {by} ang iPod. Isara ito at pindutin ang Magpatuloy. Walang binago.}}"
+  },
+  "rolled_back": {
+   "head": "Hindi maihanda ang iPod",
+   "text": "Hindi pareho ang nabasa sa isinulat, kaya ibinalik ng RockWheel ang iPod sa dati. Ikonekta ito ulit at pindutin ang Magpatuloy para subukan ulit."
+  },
+  "restore_failed": {
+   "head": "Kalahati lang ang naihanda sa iPod",
+   "text": {
+    "mac": "Itinabi ng RockWheel sa computer na ito ang binago nito. Ikonekta ulit ang iPod at pindutin ang Magpatuloy: tatapusin o babawiin muna nito ang pagbabago. Kung hindi magbukas ang iPod habang hinihintay ito, gumagana pa rin ang disk mode nito: pindutin nang matagal ang gitnang button at Play habang nagre-restart ito.",
+    "windows": "Ikonekta ulit ang iPod at pindutin ang Magpatuloy: ihahanda ulit ito ng RockWheel mula sa simula. Kung hindi magbukas ang iPod habang hinihintay ito, gumagana pa rin ang disk mode nito: pindutin nang matagal ang gitnang button at Play habang nagre-restart ito."
+   }
+  },
+  "backup_copy": {
+   "head": "Hindi maitabi ng RockWheel ang backup nito",
+   "text": "Hindi makopya ang backup ng iPod sa sariling folder ng app, kaya naiwan ito kung saan sinasabi ng ulat. Kopyahin ang ulat para sa isang issue."
+  },
+  "fda_refused": {
+   "head": "Tinatanggihan pa rin ng macOS ang disk ng iPod",
+   "text": "Naka-on ang Full Disk Access, pero hindi pa rin pinayagan ng macOS ang RockWheel na maabot ang disk ng iPod. Kopyahin ang ulat para sa isang issue. Walang binago."
+  },
+  "prepare_failed": {
+   "head": "Hindi maihanda ang iPod",
+   "text": "Walang binago sa iPod. Sinasabi ng Mga Detalye kung bakit; pindutin ang Magpatuloy para subukan ulit, at kopyahin ang ulat kung maulit ito."
+  },
+  "check_unknown": {
+   "head": "Hindi mabasa ang disk ng iPod",
+   "text": "Ikonekta ulit ang iPod at pindutin ang Magpatuloy. Walang binago."
+  },
+  "check_failed": {
+   "head": "Hindi masuri ang iPod",
+   "text": "Ikonekta ulit ang iPod at pindutin ang Magpatuloy. Walang binago."
+  },
+  "ipod_changed": {
+   "head": "Nagbago ang iPod",
+   "text": "Ikonekta lang ang iPod na sinimulan mo, at pindutin ang Magpatuloy."
+  },
+  "write": {
+   "head": "Huminto ang pagkopya",
+   "text": "Ikonekta ulit ang iPod at pindutin ang Magpatuloy: dito na matatapos ang update. Hanggang doon, ang dating bersyon ang binubuksan ng iPod."
+  },
+  "full": {
+   "head": "Puno na ang iPod",
+   "text": "Magbakante ng espasyo at pindutin ang Magpatuloy. Hanggang doon, ang dating bersyon ang binubuksan ng iPod."
+  },
+  "read": {
+   "head": "Hindi mabasa ulit ang kopya",
+   "text": "Ikonekta ulit ang iPod at pindutin ang Magpatuloy para masuri ulit ito."
+  },
+  "remount": {
+   "head": "Hindi masuri ang kopya",
+   "text": "{by, select, none {Isara ang anumang Finder window sa iPod at pindutin ang Magpatuloy.} other {Ginagamit ng {by} ang iPod. Isara ito at pindutin ang Magpatuloy.}}"
+  },
+  "mismatch": {
+   "head": "Hindi tumugma ang kopya, nang dalawang beses",
+   "text": "Iba ang nabasa sa isang file matapos itong isulat ulit. Baka may problema sa disk ang iPod: kopyahin ang ulat para sa isang issue, saka pindutin ang Magpatuloy para subukan nang isa pang beses."
+  },
+  "generic": {
+   "head": "May nangyaring mali",
+   "text": "Kopyahin ang ulat para sa isang issue."
+  }
+ },
+ "stopped": {
+  "head": "Itinigil",
+  "text": "Hindi pa tapos ang update. Hangga’t hindi ito tapos, ang dating bersyon ang binubuksan ng iPod. Iaalok ng app na tapusin ito sa susunod.",
+  "textEarly": "Walang binago sa iPod."
+ },
+ "copyReport": "Kopyahin ang Ulat",
+ "copied": "Nakopya",
+ "continueButton": "Magpatuloy",
+ "finishButton": "Tapusin ang Update",
+ "back": "Bumalik",
+ "details": "Mga Detalye",
+ "fda": {
+  "head": "Payagan ang RockWheel na maabot ang disk ng iPod",
+  "text": "Hindi pinayagan ng macOS ang RockWheel na basahin o ihanda ang disk ng iPod, kahit may password mo. Kailangan nito ng Full Disk Access nang isang beses:",
+  "steps": [
+   "Buksan ang System Settings › Privacy & Security › Full Disk Access.",
+   "I-on ang RockWheel. Kung wala ito sa listahan, idagdag ito gamit ang +: nasa Applications ito.",
+   "Kung hilingin ng macOS na isara ang RockWheel, payagan ito, at buksan ulit.",
+   "Pindutin ang Subukan Ulit."
+  ],
+  "open": "Buksan ang Settings",
+  "again": "Subukan Ulit",
+  "note": "Para lang sa disk ng iPod ito ginagamit ng RockWheel. Puwede mong i-off ulit ang access pagkatapos."
+ },
+ "options": {
+  "head": "Mga Opsyon",
+  "done": "Tapos",
+  "games": {
+   "title": "Mga dagdag na laro",
+   "text": "Walong laro mula sa Rockbox sa Mga Dagdag › Laro, na naa-update sa bawat update.",
+   "pendingOn": "Idaragdag ang mga dagdag na laro kapag nag-install o nag-update ka.",
+   "pendingOff": "Tatanggalin ang mga dagdag na laro kapag nag-install o nag-update ka.",
+   "noIpod": "Ikonekta ang iPod para pumili."
+  },
+  "folders": {
+   "title": "Mga folder ng playlist",
+   "text": {
+    "mac": "Hindi sini-sync ng Finder ang mga folder ng playlist sa iPod na ito. Dalhin ang mga ito mula sa Music, at lalabas ang mga ito pagkatapos ng susunod mong sync.",
+    "windows": "Hindi sini-sync ng iTunes ang mga folder ng playlist sa iPod na ito. Dalhin ang mga ito mula sa iTunes, at lalabas ang mga ito pagkatapos ng susunod mong sync."
+   },
+   "more": {
+    "mac": "Binago mo ang iyong mga folder? Dalhin ulit ang mga ito. Ang mga pangalan lang ng folder at kung aling mga playlist ang nasa loob ang napupunta sa iPod, at walang lumalabas sa Mac na ito.",
+    "windows": "Binago mo ang iyong mga folder? Dalhin ulit ang mga ito. Ang mga pangalan lang ng folder at kung aling mga playlist ang nasa loob ang napupunta sa iPod, at walang lumalabas sa PC na ito."
+   },
+   "hint": {
+    "mac": "Magtatanong nang isang beses ang macOS kung puwedeng basahin ng RockWheel ang iyong mga playlist sa Music.",
+    "windows": "Kailangan nito ang iTunes mula sa website ng Apple: hindi mabasa ang galing sa Microsoft Store."
+   },
+   "go": {
+    "mac": "Dalhin Mula sa Music",
+    "windows": "Dalhin Mula sa iTunes"
+   },
+   "reading": {
+    "mac": "Binabasa ang iyong mga playlist sa Music…",
+    "windows": "Binabasa ang iyong mga playlist sa iTunes…"
+   },
+   "done": "{folders, plural, one {# folder na may {playlists, plural, one {# playlist} other {# playlist}} ang napunta sa iPod. Lalabas ito pagkatapos ng susunod mong sync.} other {# folder na may {playlists, plural, one {# playlist} other {# playlist}} ang napunta sa iPod. Lalabas ang mga ito pagkatapos ng susunod mong sync.}}",
+   "none": {
+    "mac": "Walang folder ng playlist sa Music, kaya walang isinulat: mananatili sa iPod ang mga folder na mayroon ito. Kung kabubukas lang ng Music, hintaying mag-load ang iyong aklatan, saka subukan ulit.",
+    "windows": "Walang folder ng playlist sa iTunes, kaya walang isinulat: mananatili sa iPod ang mga folder na mayroon ito. Kung kabubukas lang ng iTunes, hintaying mag-load ang iyong aklatan, saka subukan ulit."
+   },
+   "needsRockWheel": "I-install muna ang RockWheel: napupunta ang mga folder sa sarili nitong folder sa iPod.",
+   "openAutomation": "Buksan ang Settings",
+   "errors": {
+    "not_allowed": {
+     "mac": "Hindi pinapayagan ang RockWheel na basahin ang Music. Sa System Settings › Privacy & Security › Automation, i-on ang Music sa ilalim ng RockWheel, saka subukan ulit. Walang isinulat.",
+     "windows": "Tumanggi ang iTunes. Walang isinulat."
+    },
+    "no_answer": {
+     "mac": "Hindi sumagot ang Music. Buksan ang Music, isara ang anumang window na ipinapakita nito, saka subukan ulit. Walang isinulat.",
+     "windows": "Hindi sumagot ang iTunes. Buksan ang iTunes, isara ang anumang window na ipinapakita nito, saka subukan ulit. Walang isinulat."
+    },
+    "no_itunes": "Hindi maabot ang iTunes. I-install ang iTunes mula sa website ng Apple (hindi mabasa ang galing sa Microsoft Store), buksan ito nang isang beses, saka subukan ulit. Walang isinulat.",
+    "unreadable": {
+     "mac": "Hindi mabasa ang sagot ng Music. Walang isinulat.",
+     "windows": "Hindi mabasa ang sagot ng iTunes. Walang isinulat."
+    },
+    "failed": {
+     "mac": "Nabigo ang pagbasa ng mga playlist sa Music. Walang isinulat.",
+     "windows": "Nabigo ang pagbasa ng mga playlist sa iTunes. Walang isinulat."
+    },
+    "no_rockwheel": "I-install muna ang RockWheel: napupunta ang mga folder sa sarili nitong folder sa iPod. Walang isinulat.",
+    "no_ipod": "Ikonekta ang iPod, saka subukan ulit. Walang isinulat.",
+    "more_than_one": "Higit sa isang iPod ang nakakonekta. Iwan lang ang isa, saka subukan ulit. Walang isinulat.",
+    "mac_formatted": "Kailangan muna ng iPod na ito ang Windows format (FAT32). Walang isinulat.",
+    "no_volume": "Wala ang music volume ng iPod. Maghintay sandali, saka subukan ulit. Walang isinulat.",
+    "ipod_changed": "Nagbago ang iPod habang binabasa ang mga playlist. Ikonekta ito ulit, saka subukan ulit. Walang isinulat.",
+    "write": "Hindi maisulat sa iPod ang mga folder. Ikonekta ito ulit, saka dalhin ulit ang mga ito.",
+    "generic": "May nangyaring mali. Walang isinulat."
+   }
+  },
+  "covers": {
+   "title": "Gawing muli ang naka-sync na pabalat",
+   "text": "Sa susunod na sync, gagawin muli ng computer ang lahat ng pabalat, malinaw para sa pangunahing menu.",
+   "hint": "Sa iPod: Mga Setting › Gawing Muli ang Naka-sync na Pabalat, saka mag-sync."
+  },
+  "extcovers": {
+   "title": "Mga pabalat para sa mga kantang idinagdag nang walang sync",
+   "text": {
+    "mac": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Mas mabilis na gagawin ng Mac na ito ang mga pabalat nila kaysa sa iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
+    "windows": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Mas mabilis na gagawin ng PC na ito ang mga pabalat nila kaysa sa iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa."
+   },
+   "hint": "Galing ang mga larawan sa mga kanta mismo, o sa cover.jpg o folder.jpg na katabi nila.",
+   "go": "Gumawa ng pabalat",
+   "stop": "Itigil",
+   "stopping": "Itinitigil…",
+   "reading": "Binabasa ang mga kanta sa iPod…",
+   "readingCount": "Binabasa ang mga kanta sa iPod… {done} sa {total}",
+   "making": "Ginagawa ang mga pabalat… {done} sa {total}",
+   "writing": "Isinusulat ang mga pabalat sa iPod…",
+   "done": "{n, plural, one {# pabalat ang napunta sa iPod.} other {# pabalat ang napunta sa iPod.}}",
+   "leftOut": "{n, plural, one {# ang hindi nagkasya: gagawin ito ng iPod nang mag-isa kung kaya nito.} other {# ang hindi nagkasya: gagawin ng iPod nang mag-isa ang mga kaya nito.}}",
+   "clashing": "{n, plural, one {# larawan ang iniwan sa iPod: nagsisimula at nagtatapos ito gaya ng iba, at mapagpapalit ng iPod ang mga ito.} other {# larawan ang iniwan sa iPod: nagsisimula at nagtatapos ang bawat isa gaya ng iba, at mapagpapalit ng iPod ang mga ito.}}",
+   "undecodable": "{n, plural, one {Hindi mabasa ang # larawan.} other {Hindi mabasa ang # larawan.}}",
+   "eject": "I-eject ito, at lalabas ang mga ito kapag na-update na nito ang library.",
+   "noSongs": "Walang kantang idinagdag nang walang sync sa iPod na ito.",
+   "noPictures": "Wala sa mga kantang idinagdag nang walang sync ang may larawan, sa kanta man o katabi nito.",
+   "allKnown": "Nasa iPod na ang mga pabalat ng lahat ng kantang idinagdag nang walang sync.",
+   "knownRest": "Nasa iPod na ang iba.",
+   "unreadable": "Hindi mabasa ang mga larawan ng mga kantang ito. Walang isinulat.",
+   "noRoom": "Walang espasyo sa iPod para sa mga pabalat. Magbakante ng espasyo, saka subukan ulit. Walang isinulat.",
+   "stopped": "Itinigil. Walang isinulat.",
+   "needsRockWheel": "I-install muna ang RockWheel: napupunta ang mga pabalat sa sarili nitong folder sa iPod.",
+   "errors": {
+    "older": "I-update muna ang RockWheel: hindi tumatanggap ng pabalat mula sa computer ang bersyon sa iPod na ito. Walang isinulat.",
+    "read": "Hindi mabasa ang mga kanta sa iPod. Ikonekta ito ulit, saka subukan ulit. Walang isinulat.",
+    "not_allowed": "Hindi pinapayagan ng macOS ang RockWheel na basahin ang iPod: payagan ito sa System Settings › Privacy & Security › Files and Folders › RockWheel › Removable Volumes. Walang isinulat.",
+    "not_allowed_old": "Hindi pinapayagan ng macOS ang RockWheel na basahin ang iPod: payagan ito sa System Preferences › Security & Privacy › Privacy › Files and Folders › RockWheel › Removable Volumes. Walang isinulat.",
+    "write": "Hindi maisulat sa iPod ang mga pabalat. Ikonekta ito ulit, saka subukan ulit."
+   }
+  },
+  "language": {
+   "title": "Wika",
+   "automatic": "Awtomatiko: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Ipadala sa Last.fm ang mga pinatugtog ko",
+  "text": {
+   "mac": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa menu bar na nagpapakita nito.",
+   "windows": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa notification area na nagpapakita nito."
+  },
+  "signingIn": "Payagan ang RockWheel sa page ng Last.fm sa iyong browser, saka bumalik dito.",
+  "openPage": "Buksan Ulit ang Page",
+  "cancel": "Kanselahin",
+  "signInFailed": "Hindi nakapag-sign in: {error}",
+  "failed": "Hindi naipadala: {error}",
+  "loginFailed": "Hindi mabago ang pagsisimula sa pag-log in: {error}",
+  "moveFirst": "Ilipat muna ang RockWheel sa Applications folder: nagsisimula ang Last.fm helper sa pag-log in mula sa kinalalagyan ng RockWheel.",
+  "move": "Ilipat sa Applications",
+  "moveFailed": "Hindi mailipat ang RockWheel: {error}",
+  "moveDenied": "Hindi pinayagan ng macOS ang RockWheel na baguhin ang kopya sa Applications folder. I-drag mo mismo ang RockWheel doon, o payagan ito sa System Settings › Privacy & Security › App Management, saka subukan ulit.",
+  "moveNotYours": "Ang kopya ng RockWheel sa Applications folder ay pag-aari ng ibang user o ng macOS, kaya hindi ito mapapalitan ng isang ito. I-drag mo mismo ang RockWheel doon: hihingin ng Finder ang password mo.",
+  "logKept": "Hindi maalis ang laman ng log ng iPod, kaya susuriin ulit ang mga pinatugtog nito sa susunod; walang maipapadala nang dalawang beses.",
+  "signedIn": "Naka-sign in bilang {name}",
+  "signOut": "Mag-sign Out sa Last.fm",
+  "atLogin": "Simulan sa pag-log in",
+  "notify": "Sabihan ako pagkatapos ng bawat pagpapadala",
+  "stopped": "Nakatigil ang pagpapadala: walang ipapadala hangga’t hindi mo ito sinisimulan dito o nagla-log in ulit.",
+  "start": "Simulan",
+  "signInAgain": "Mag-sign In Ulit",
+  "waitingPlays": "{n, plural, one {# pinatugtog ang naghihintay sa susunod na pagpapadala.} other {# pinatugtog ang naghihintay sa susunod na pagpapadala.}}",
+  "tooOld": "{n, plural, one {# pinatugtog ang mas luma sa dalawang linggo, na hindi tinatanggap ng Last.fm.} other {# pinatugtog ang mas luma sa dalawang linggo, na hindi tinatanggap ng Last.fm.}}",
+  "ahead": "{n, plural, one {# pinatugtog ang may petsang higit sa isang araw na mas huli sa orasan ng computer na ito: baka mali ang orasan ng iPod.} other {# pinatugtog ang may petsang higit sa isang araw na mas huli sa orasan ng computer na ito: baka mali ang orasan ng iPod.}}",
+  "review": "Tingnan…",
+  "aheadSheet": {
+   "head": "Mga pinatugtog na may petsa sa hinaharap",
+   "text": "{now} ({zone}) ang sabi ng orasan ng computer na ito. Itinala ng iPod ang mga pinatugtog na ito nang higit sa isang araw na mas huli, kaya hindi ito tatanggapin ng Last.fm: naghihintay ang mga ito sa log ng iPod.",
+   "logged": "Naitala noong",
+   "song": "Kanta",
+   "setAside": "Itabi ang mga Ito",
+   "keep": "Maghintay Pa",
+   "note": "Hindi ipinapadala ang mga itinabi, at may kopyang naiiwan sa computer na ito. Pagkatapos, ayusin ang orasan ng iPod.",
+   "needsIpod": "Ikonekta ang iPod para maitabi ang mga ito."
+  },
+  "agent": {
+   "waiting": "Naghihintay ng iPod",
+   "sending": "Ipinapadala sa Last.fm ang mga pinatugtog…",
+   "sent": "{n, plural, one {Naipadala ang # pinatugtog, {when}} other {Naipadala ang # pinatugtog, {when}}}",
+   "nothing": "Walang bagong ipapadala, {when}",
+   "allSent": "Walang bagong pinatugtog: naipadala na ang lahat (sinuri {when})",
+   "when": "{day, select, today {ngayong {time}} yesterday {kahapon nang {time}} other {{date} nang {time}}}",
+   "notSignedIn": "Mag-sign in sa Last.fm sa RockWheel",
+   "signInAgain": "Pinapa-sign in ka ulit ng Last.fm",
+   "network": "Hindi maabot ang Last.fm: susubukan ulit mamaya",
+   "dailyLimit": "Naabot na ang araw-araw na limitasyon ng Last.fm: bukas ang iba",
+   "noApi": "Hindi makakapagpadala sa Last.fm ang build na ito",
+   "failed": "Hindi naipadala: tingnan ang RockWheel",
+   "sendNow": "Ipadala Ngayon",
+   "open": "Buksan ang RockWheel…",
+   "atLogin": "Simulan sa Pag-log In",
+   "quit": "Umalis",
+   "notifySent": "{n, plural, one {Naipadala sa Last.fm ang # pinatugtog} other {Naipadala sa Last.fm ang # pinatugtog}}",
+   "notifySignIn": "Pinapa-sign in ka ulit ng Last.fm: buksan ang RockWheel",
+   "notifyAllSent": "Walang bagong pinatugtog: naipadala na sa Last.fm ang lahat",
+   "busy": "Abala ang RockWheel sa iPod: subukan ulit pagkalipas ng isang minuto",
+   "noIpod": "Walang nakakonektang iPod na may RockWheel",
+   "unreadable": "Hindi mabasa ang log ng iPod: subukan ulit maya-maya",
+   "notAllowed": "Hindi pinapayagan ng macOS ang RockWheel Last.fm na basahin ang iPod: payagan ito sa System Settings › Privacy & Security › Files and Folders › RockWheel Last.fm › Removable Volumes",
+   "notAllowedOld": "Hindi pinapayagan ng macOS ang RockWheel Last.fm na basahin ang iPod: payagan ito sa System Preferences › Security & Privacy › Privacy › Files and Folders › RockWheel Last.fm › Removable Volumes"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Bersyon ng app {version}",
+  "line": "{version} · {system}",
+  "licence": "Libreng software: puwede mo itong ibahagi at baguhin sa ilalim ng GNU General Public License, bersyon 3 o mas bago. Nasa ilalim ng GPL bersyon 2 o mas bago ang source code nito; ginawa ang app gamit ang window library ng Tauri, na nasa ilalim ng Apache License 2.0, kaya ang buong app ay nasa ilalim ng bersyon 3 o mas bago.",
+  "network": "Kapag binuksan ito, isang beses itong nagtatanong sa GitHub ng pinakabagong release ng RockWheel, at ang mga file lang ng release na iyon ang dina-download nito. Walang ipinapadalang anuman tungkol sa iyo, sa computer na ito o sa iyong iPod. Kapag naka-on ang “Ipadala sa Last.fm ang mga pinatugtog ko,” mapupunta sa iyong Last.fm account ang mga kantang pinatugtog ng iyong iPod.",
+  "close": "Isara"
+ },
+ "system": {
+  "prompt_check": "Gustong basahin ng RockWheel ang disk ng iyong iPod, para makita kung aling firmware ang binubuksan nito.",
+  "prompt_install": "Gustong suriin ng RockWheel ang disk ng iyong iPod at ihanda ito para buksan ang RockWheel.",
+  "prompt_prepare": "Gustong ihanda ng RockWheel ang disk ng iyong iPod para buksan ang RockWheel.",
+  "prompt_admin_read": "Gustong direktang basahin ng RockWheel ang disk ng iyong iPod.",
+  "prompt_admin_prepare": "Gustong ihanda ng RockWheel ang disk ng iyong iPod para buksan ang RockWheel.",
+  "picker_title": "Pumili ng release folder ng RockWheel, o ng build folder na may rockbox.zip",
+  "plist_apple_events": "Binabasa ng RockWheel ang iyong mga folder ng playlist mula sa Music, para maipakita ang mga ito sa iyong iPod.",
+  "plist_removable_volumes": "Binabasa ng RockWheel kung aling bersyon ng firmware nito ang nasa iyong iPod.",
+  "menu_about": "Tungkol sa RockWheel",
+  "menu_services": "Mga Serbisyo",
+  "menu_hide": "Itago ang RockWheel",
+  "menu_hide_others": "Itago ang Iba",
+  "menu_show_all": "Ipakita Lahat",
+  "menu_quit": "Isara ang RockWheel",
+  "menu_file": "File",
+  "menu_close_window": "Isara ang Window",
+  "menu_edit": "Edit",
+  "menu_undo": "I-undo",
+  "menu_redo": "I-redo",
+  "menu_cut": "I-cut",
+  "menu_copy": "Kopyahin",
+  "menu_paste": "I-paste",
+  "menu_select_all": "Piliin Lahat",
+  "menu_view": "View",
+  "menu_fullscreen": "Mag-Full Screen",
+  "menu_window": "Window",
+  "menu_minimize": "I-minimize",
+  "menu_zoom": "Zoom",
+  "menu_help": "Tulong"
+ }
+});

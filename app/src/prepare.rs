@@ -211,6 +211,8 @@ pub(crate) fn check_and_prepare(
             CheckResult::Cancelled => return Err(Stop::Cancelled),
             CheckResult::NeedsFullDiskAccess { detail } => return Err(Stop::NeedsFda(detail)),
             CheckResult::Failed { error } => return Err(fail_continue("ipod", "check_failed", error, false)),
+            // check_disk itself never refuses; check_ipod does, before it
+            CheckResult::Refused { code } => return Err(fail_continue("ipod", code, code, false)),
         };
         cx.details.push(("Disk check".into(), format!("{summary:?}")));
         let unusual = summary.direct_error.is_some();
@@ -252,9 +254,9 @@ mod mac {
     use rw_core::bootwrite::{Recovery, WriteError};
     use rw_core::mac_volume::{mount_disk, unmount_disk};
 
-    const PROMPT_CHECK: &str = "RockWheel wants to read your iPod's disk, to see which firmware it starts.";
-    const PROMPT_INSTALL: &str = "RockWheel wants to check your iPod's disk and prepare it to start RockWheel.";
-    const PROMPT_PREPARE: &str = "RockWheel wants to prepare your iPod's disk to start RockWheel.";
+    const PROMPT_CHECK: &str = "RockWheel wants to read your iPod’s disk, to see which firmware it starts.";
+    const PROMPT_INSTALL: &str = "RockWheel wants to check your iPod’s disk and prepare it to start RockWheel.";
+    const PROMPT_PREPARE: &str = "RockWheel wants to prepare your iPod’s disk to start RockWheel.";
 
     /// macOS's refusal asks for Full Disk Access once; after it, it's an error
     fn open_stop(step: &'static str, after_fda: bool) -> impl Fn(OpenError) -> Stop {
@@ -277,7 +279,7 @@ mod mac {
     /// The session can write, asking again if it couldn't
     fn writable(s: &mut Session, disk: &str, after_fda: bool) -> Result<(), Stop> {
         if !s.can_write() {
-            *s = Session::begin(disk, true, PROMPT_PREPARE).map_err(open_stop("prepare", after_fda))?;
+            *s = Session::begin(disk, true, &crate::texts::text("prompt_prepare", PROMPT_PREPARE)).map_err(open_stop("prepare", after_fda))?;
         }
         Ok(())
     }
@@ -363,8 +365,12 @@ mod mac {
         data: &Path,
         cache: &Path,
     ) -> Result<bool, Stop> {
-        let prompt = if want_write { PROMPT_INSTALL } else { PROMPT_CHECK };
-        let mut s = Session::begin(&ipod.disk, want_write, prompt).map_err(open_stop("ipod", after_fda))?;
+        let prompt = if want_write {
+            crate::texts::text("prompt_install", PROMPT_INSTALL)
+        } else {
+            crate::texts::text("prompt_check", PROMPT_CHECK)
+        };
+        let mut s = Session::begin(&ipod.disk, want_write, &prompt).map_err(open_stop("ipod", after_fda))?;
         let (mut info, mut rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;
         if recover(cx, &mut s, &mut rd, &ipod.disk, data, after_fda)? {
             (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;

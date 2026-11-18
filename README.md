@@ -7,9 +7,10 @@ iPod that already starts it: the release by its exact tag (or a folder), the
 room check, the copy, a check of the copy read back from the iPod, and the
 eject. A first install also writes the bootloader, by ipodpatcher's own steps.
 Its Options sheet adds or takes off the extra games, as the scripts'
-`--games` and `--no-games` do, and brings playlist folders over from Music or
-iTunes, as their `--folders` does. A Mac-formatted iPod is refused with what to
-do: the window doesn't convert it.
+`--games` and `--no-games` do, brings playlist folders over from Music or
+iTunes, as their `--folders` does, and makes the covers of songs added
+without syncing for the iPod to take at its next Updating Library. A
+Mac-formatted iPod is refused with what to do: the window doesn't convert it.
 
 The app is called RockWheel wherever a person sees it. Its bundle identifier
 stays `io.github.ssarkisy.rockwheel-installer`, so its data folder, the
@@ -28,15 +29,22 @@ This README is for developers.
 | `core/src/authopen.rs`, `diskinfo.rs`, `mac_volume.rs`, `eject.rs` | Mac: the disk opened through `/usr/libexec/authopen` and read in the app's process; the volume's remount before the check. Both systems: what the disk says (model, bootloader by hash), and the eject. |
 | `core/src/bootwrite.rs`, `core/oracle/` | The bootloader's write: exactly ipodpatcher's `add_bootloader` for the Video, without its image moving, with a backup on the computer first, an identity check right before, a read-back and a restore. The oracle test compiles ipodpatcher.c (vendored, unchanged) against a file-backed I/O layer and requires the same resulting image, byte for byte. It needs `cc`. |
 | `core/src/folders.rs`, `core/src/folders/read-folders.ps1` | Playlist folders: install.sh's AppleScript (osascript) on a Mac; on Windows install.ps1's iTunes COM code, as `read-folders.ps1` beside the app in Program Files, run by PowerShell 5.1 with `-File` and printing hex digits; the answer parsed and checked, and `.rockbox/playlist_folders.txt` written whole under a temporary name and renamed. The tests run osascript on scripts that only return fixtures, never on Music; with PowerShell 7 at hand (`RW_PWSH`), the script runs against a stub of iTunes. |
+| `core/src/sysinfo.rs`, `itunesdb.rs` | The device card: the iPod's family from `SysInfoExtended`, read as a stream of plist events with its nesting capped, and its name, the master playlist's title in `iTunesDB`, by a bounded walk of its records. Both are read as the user, without following a link; anything malformed gives the defaults. |
+| `core/src/covers/` | Covers for the songs outside Finder, made on the computer for the iPod's next Updating Library: each song's own picture where the firmware's parsers find it (`tags.rs`, checked against the firmware's `warble -m`), else its folder's image by the firmware's search (`folder.rs`); decoded (JPEG baseline and progressive, PNG, BMP) and made into every part the iPod makes, at its screen's sizes, with the firmware's rounding and colour (`pictures.rs`); written as `.rockbox/covers_inbox.dat` under a temporary name, given the time the reading began less 2 s, and renamed (`inbox.rs`). Music files are only read. Room short, the pictures the iPod can't read itself go first; no room, no file. It is rw-core's default `covers` feature: the privileged helper and the Last.fm helper are built without it and without its decoders. |
 | `core/src/report.rs` | "Copy Report": the text for an issue, without the serial number, the computer's name or home paths. |
-| `core/src/bin/rw-core-cli.rs` | A test CLI: `state`, `volume <folder>`, `latest`, `parse-list <file>`, `read-image <file>`, `fetch <tag>`, `plan`/`install`/`check --volume <folder> (--tag <tag> \| --from <path>) [--games keep\|add\|remove]`, `mark <folder>`, `folders <saved answer> [--hex] [--volume <folder>]`. It runs on folders only and refuses anything under /Volumes. |
+| `core/src/bin/rw-core-cli.rs` | A test CLI: `state`, `volume <folder>`, `latest`, `parse-list <file>`, `read-image <file>`, `fetch <tag>`, `plan`/`install`/`check --volume <folder> (--tag <tag> \| --from <path>) [--games keep\|add\|remove]`, `mark <folder>`, `folders <saved answer> [--hex] [--volume <folder>]`, `covers --volume <folder> [--dry-run] [--free <bytes>]`, `covers-tags <file>...`. It runs on folders only and refuses anything under /Volumes. |
 | `helper/` | `rw-helper`, the only part that runs with administrator rights. It takes an action and a disk number (`inspect PhysicalDrive2`; `add-bootloader PhysicalDrive2 <volume serial>`), nothing else, and writes into the empty launch folder it is started in, every file created new. `inspect` reads (the bundled ipodpatcher's `--list`, and the directory directly); `add-bootloader` writes the bootloader built into it with `rw_core::bootwrite` on its own descriptor, on a first install (Windows, and a Mac where authopen can't write), and returns its plan as the backup. On a Mac root runs only a private copy of the helper, checked against a SHA-256 built into the app. |
-| `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now); `ui/` is static HTML, CSS and JS, with every string in `ui/strings.js`. |
-| `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling; `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` to the resources, so that the setup puts it beside the app. |
+| `lastfm/` | `rw-lastfm`: the Last.fm helper's core. It reads the iPod's `.scrobbler.log`, signs in through the browser (desktop auth, the session in the Keychain or Credential Manager), sends the plays in batches with a ledger so nothing goes twice, and empties the log (to zero bytes: the firmware starts it again with its header). `rw-lastfm` is its test CLI. |
+| `agent/` | `rw-lastfm-agent`, the Last.fm helper. It is a small native program with no WebView and an icon in the menu bar (Mac) or the notification area (Windows) while "Send my plays to Last.fm" is on. When a RockWheel iPod is mounted (DiskArbitration, `WM_DEVICECHANGE`), it sends its log with `rw-lastfm`; plays left unanswered go again 10 minutes later while it stays connected. Its menu has the last send, Send Now (which always answers, with a notification or, where they aren't shown, an alert), Open RockWheel…, Start at Login and Quit. Start at login is SMAppService on macOS 13 and later, a LaunchAgent on 11 and 12, and the user's Run key on Windows, always read back from the system. On a Mac it is its own app, `RockWheel.app/Contents/Library/LoginItems/RockWheel Last.fm.app`; on Windows `rw-lastfm-agent.exe` sits beside the app. The window runs its commands (`sign-in`, `sign-out`, `login-item`, `send-now`, `info`) and shares its files in rw-lastfm's data folder (`agent/src/files.rs`), so only the helper's own program touches the session. Its menu and notifications use the window's catalog messages `lastfm.agent`, which the window writes into its settings. The helper formats them itself (`message.rs`, `plural.rs`, checked against `Intl.PluralRules`); without them it uses English. |
+| `app/ui/i18n.js`, `app/ui/i18n/` | The window's languages. A catalog per language (`<tag>.js`: strict JSON inside `I18N.add`) with ICU-style messages (`{name}`, `{n, plural, …}` with each CLDR category of the language, `{x, select, …}`), English (UK) as the source and fallback; `args.js` names the arguments of the messages the window calls as functions. The language follows the system's preferred languages (asked from Rust) unless one is chosen in Options. Apostrophes are literal: there is no ICU quoting. `app/tests/i18n.rs` checks every catalog against English (keys, arguments, plural categories, selects, the file's exact template) and that each one is in the bundles; with deno installed it also runs `app/tests/i18n-check.js`, which formats every message with i18n.js itself and checks the language matching. To add a language: add its catalog, its line in `i18n.js`'s `LANGS`, its CLDR categories in the test, and its entry in `app/i18n-bundle.json` (its NSIS language or null, and its `.lproj` if that isn't its tag); for an NSIS language Tauri doesn't wire, add `app/nsis/<Language>.nsh` with Tauri's 27 strings. Then run `python3 -I scripts/make-infoplist-strings.py`, which writes the `InfoPlist.strings` and `tauri.conf.json`'s lists of them and of the setup's languages. |
+| `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
+| `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the run of the covers for songs added without syncing (`covers.rs`: no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
+| `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling, and on a Mac the Last.fm helper's app in `Contents/Library/LoginItems`. `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` and `rw-lastfm-agent.exe` to the resources, so that the setup puts them beside the app. It also adds `app/nsis/hooks.nsh`, which closes the running helper before an install or uninstall. Its start at login is left as it is on an uninstall: a manual upgrade runs the old uninstaller first, and must not turn it off. `app/tauri.test.json` names a test build ("A test build with a local release"). |
 | `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon). |
 | `app/icons/`, `scripts/make-icons.py` | The app's icons and their SVG sources: the 1024 px master on macOS's icon grid, a Windows master, and the 16 and 32 px icons drawn on their own pixel grid. The script makes `icon.icns`, `icon.ico` and Tauri's PNGs from them (rsvg-convert, and iconutil on a Mac). |
 | `vendor/ipodpatcher/SHA256SUMS`, `vendor/bootloader/SHA256SUMS` | The SHA-256 of the ipodpatcher binaries that go into the bundle, and of the bootloader rw-core builds in. The binaries themselves are not committed. |
 | `scripts/sign-mac.sh` | Signing and notarization with your own Developer ID. |
+| `scripts/make-test-release.py` | A served release folder for a test build ("A test build with a local release"). |
 | `deny.toml`, `deny-gplv2.toml` | Licence checks: the whole workspace for the app (GPLv3), and the engine, the helper and the Last.fm crate each on their own (GPLv2). |
 
 ## What you need
@@ -96,13 +104,65 @@ so it must not sit in a folder the user can write to.
 
 `--config app/tauri.bundle.json` runs `cargo xtask prepare` first, which builds
 `rw-helper` in release for the target and puts it and ipodpatcher into
-`app/binaries/` under the names Tauri expects.
+`app/binaries/` under the names Tauri expects. It also builds the Last.fm
+helper: on a Mac its app, `app/binaries/RockWheel Last.fm.app` (signed ad hoc),
+on Windows `app/binaries/agent/rw-lastfm-agent.exe`.
+
+The Last.fm API account goes into the helper's build only. Put the key and the
+shared secret in `.cargo/lastfm-secrets.toml` (git-ignored, as `[env]`
+`RW_LASTFM_API_KEY` and `RW_LASTFM_SHARED_SECRET`) and name that file when
+building:
+
+    RW_LASTFM_CONFIG=.cargo/lastfm-secrets.toml cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
+
+`cargo xtask prepare` passes it to cargo as `--config` for the helper and never
+reads it itself. Without it the build works, and Options › Last.fm says this
+build can't send.
+
+## A test build with a local release
+
+For trying the whole online path on an iPod that may only get a particular
+build: the latest-release check, the download into the cache, the checksums,
+the bootloader table, the install, the check of the copy and the eject, all
+with the real code. Only where the releases come from differs.
+
+A build with the `test-release-source` feature asks a folder served over http
+instead of GitHub. A release build never has it: the code is compiled in only
+with the feature, and the normal builds above don't turn it on.
+
+    python3 -I scripts/make-test-release.py <rockbox.zip> <folder> [--tag v1.4.2] [--games <rockbox-games.zip>]
+    python3 -m http.server 8765 --bind 127.0.0.1 --directory <folder>
+
+The script lays the folder out as GitHub serves a release:
+`releases/latest` holds the API's answer, and
+`releases/download/<tag>/` holds rockbox.zip, the bootloader (by default
+vendor/bootloader's) and SHA256SUMS. It refuses a zip that isn't for the iPod
+Video, and a bootloader that isn't in `core/src/bootloaders.rs`.
+
+The test app, with its own name and identifier so that it sits beside the
+real one and keeps its own data, settings and permissions:
+
+    cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --config app/tauri.test.json --features test-release-source --bundles app
+    cargo xtask dmg "target/universal-apple-darwin/release/bundle/macos/RockWheel Test.app"
+    cargo tauri build --target x86_64-pc-windows-gnu --config app/tauri.bundle.json --config app/tauri.test.json --features test-release-source --bundles nsis
+
+How it differs from the real app:
+
+- It asks `http://127.0.0.1:8765`, or the address in `RW_TEST_RELEASES`
+  (for example a Mac's `http://192.168.1.20:8765` from a PC, served there
+  with `--bind 0.0.0.0`).
+- It keeps its downloads and its latest-release answer in a cache folder of
+  its own (`test-release-source`).
+- A yellow line atop the window names the address.
+- It offers the served release to an iPod with a development build (an
+  ipod-native one), which the real app offers nothing. The version the iPod
+  shows afterwards is the zip's own, whatever the tag.
 
 ## Signing a Mac build
 
     scripts/sign-mac.sh "Developer ID Application: Your Name (TEAMID)" <notarytool profile>
 
-It builds, signs the helpers and the app with hardened runtime and a timestamp,
+It builds, signs the helpers, the Last.fm helper's app and the app with hardened runtime and a timestamp,
 notarizes and staples the app, makes the disk image, then signs, notarizes and
 staples that too. The profile is one made once with `xcrun notarytool store-credentials`.
 
@@ -143,6 +203,14 @@ with its ETag. An update downloads that release's files by their exact tag
 (`releases/download/<tag>/…`) and keeps them in the app's cache folder. TLS is
 the system's (Security.framework, SChannel).
 
+With "Send my plays to Last.fm" on, the Last.fm helper talks to
+`ws.audioscrobbler.com` when a RockWheel iPod is connected: before each batch
+it reads the account's recent scrobbles for the batch's times (so nothing goes
+twice), then sends the plays in its log (artist, title, album, length, time),
+signed with the session. Signing in opens `www.last.fm` in the browser. Nothing
+else is sent. The session stays in the Keychain or Credential Manager after an
+uninstall, and the ledger and the log copies after signing out, until removed.
+
 ## Licence
 
 The source code is under the GNU General Public License, version 2 or (at
@@ -157,4 +225,10 @@ version 3. The app bundle carries both licence texts.
 
 The engine (`core/`), the helper (`helper/`) and the Last.fm crate
 (`lastfm/`) contain nothing under Apache-2.0 alone and stay usable under
-GPLv2: `deny-gplv2.toml` checks each of them on its own.
+GPLv2: `deny-gplv2.toml` checks each of them on its own. The covers' engine
+(`core/src/covers/`) follows RockWheel's firmware (Rockbox, GPL-2.0-or-later)
+in its tag parsers, folder search, sizes, rounding and colour, and decodes
+pictures with `image`, `zune-jpeg` and `png`, each also under MIT, Zlib or
+BSD-3-Clause. The Last.fm helper
+(`agent/`) uses `tao`, `tray-icon` and `muda` on a Mac, so as a program it is
+under version 3 or later, like the app.

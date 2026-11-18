@@ -28,13 +28,15 @@ step "Building the universal app (ad-hoc signed by the build)"
 cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
 APP="target/universal-apple-darwin/release/bundle/macos/RockWheel.app"
 
-# Inside out: the two helpers, then the bundle with its main executable.
-# Hardened runtime and a secure timestamp on each, as notarization requires;
-# the Apple events entitlement only on the app itself.
+# Inside out: the two helpers, the Last.fm helper's own app, then the bundle
+# with its main executable. Hardened runtime and a secure timestamp on each,
+# as notarization requires; the Apple events entitlement only on the app
+# itself.
 step "Signing with $ID"
 sign() { codesign --force --timestamp --options runtime -s "$ID" "$@"; }
 sign "$APP/Contents/MacOS/ipodpatcher"
 sign "$APP/Contents/MacOS/rw-helper"
+sign "$APP/Contents/Library/LoginItems/RockWheel Last.fm.app"
 sign --entitlements app/Entitlements.plist "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 

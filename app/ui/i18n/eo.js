@@ -1,0 +1,580 @@
+// RockWheel's window in eo: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("eo", {
+ "checkButton": "Kontroli iPod-on",
+ "checking": "Kontrolante…",
+ "fromFolder": "Instali el dosierujo…",
+ "optionsLink": "Agordoj…",
+ "footChecks": "Serĉas novajn versiojn, kiam ĝi malfermiĝas",
+ "about": "Pri",
+ "download": "Elŝuto de {mb} MB",
+ "searching": "Serĉante vian iPod-on…",
+ "connectHead": "Konektu vian iPod-on",
+ "connectText": {
+  "mac": "Konektu ĝin per ĝia kablo. Kun la originala mikroprogramo ĝi aperu en Finder; se ne, unue ŝaltu ĝian uzon kiel disko en Finder.",
+  "windows": "Konektu ĝin per ĝia kablo. Kun la originala mikroprogramo ĝi aperu en la Dosieresplorilo; se ne, unue ŝaltu por ĝi «Ebligi uzon kiel disko» en iTunes."
+ },
+ "moreHead": "Pli ol unu iPod estas konektita",
+ "moreText": "{n, plural, one {# iPod estas konektita. Lasu nur tiun, sur kiun vi instalos.} other {# iPod-oj estas konektitaj. Lasu nur tiun, sur kiun vi instalos.}}",
+ "macHead": {
+  "mac": "Ĉi tiu iPod estas formatita por Mac",
+  "windows": "Ĉi tiu iPod ne estas formatita por Windows"
+ },
+ "macText": {
+  "mac": "RockWheel bezonas la formaton de Windows (FAT32). Por ŝanĝi la formaton, oni devas viŝi la iPod-on: unue sinkronigu ĝin; la README klarigas la ceteron.",
+  "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Unue sinkronigu ĝin, poste instalu RockWheel."
+ },
+ "macLink": "Kiel ŝanĝi la formaton",
+ "noVolumeHead": "La muzika volumo de la iPod mankas",
+ "noVolumeText": {
+  "mac": "La Mac vidas la iPod-on, sed ne surmetis ĝian muzikan volumon. Atendu momenton, aŭ malkonektu ĝin kaj rekonektu.",
+  "windows": "Windows vidas la iPod-on, sed donis al ĝi neniun diskliteron. Eble ĝi estas formatita por Mac: «Kontroli iPod-on» diros."
+ },
+ "cantReadText": {
+  "mac": "RockWheel ne rajtis legi la iPod-on. Permesu tion en Sistemaj agordoj › Privateco kaj sekureco › Dosieroj kaj dosierujoj › Demeteblaj volumoj.",
+  "windows": "RockWheel ne povis legi la diskon de la iPod."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} liberaj}}",
+ "gb": "{n} GB",
+ "noDevice": "Neniu iPod",
+ "onYourIpod": "Sur via iPod",
+ "latest": "Plej nova",
+ "available": "Havebla",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Nur la originala mikroprogramo",
+ "kindDev": "Programista versio",
+ "kindUnfinished": "Ĝisdatigo ne finita",
+ "kindOther": "Mikroprogramo por alia ludilo ({target})",
+ "noRockWheel": "Neniu",
+ "versionUnknown": "Nekonata",
+ "latestUnknown": "—",
+ "latestOffline": "Ne eblis kontroli",
+ "latestChecking": "Kontrolante…",
+ "offers": {
+  "install": "RockWheel {to} instaleblas. Via muziko restas sur la iPod, kaj ankaŭ la originala mikroprogramo.",
+  "rockbox": "Rockbox. Ĝiaj agordoj estus konservitaj en dosierujo nomata .rockbox-old.",
+  "update": "Ĝisdatigo {from} → {to} havebla. Viaj agordoj, biblioteko kaj ludnombroj restas kiel ili estas.",
+  "up_to_date": "Ĝisdata: {version} estas la plej nova eldono.",
+  "newer": "{version} estas pli nova ol la plej nova eldono, {latest}.",
+  "development_build": "Programista versio: neniu eldono estas proponata por ĝi per si mem.",
+  "unknown_version": "RockWheel, sed ĝia versio ne legeblas.",
+  "no_release": "",
+  "not_supported": "Ĉi tiu iPod ne estas subtenata: RockWheel funkcias nur ĉe iPod Video (5-a kaj 5,5-a generacioj).",
+  "finish": "La ĝisdatigo al {to} ne finiĝis. Ĝis ĝi finiĝos, la iPod startigas sian antaŭan version."
+ },
+ "go": {
+  "install": "Instali RockWheel {to}",
+  "update": "Ĝisdatigi al {to}",
+  "reinstall": "Reinstali {version}",
+  "finish": "Fini la ĝisdatigon al {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS petas vian pasvorton por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion.",
+  "windows": "Windows petas vian permeson por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion."
+ },
+ "goNote": {
+  "mac": "macOS petas vian pasvorton unu fojon, por kontroli la diskon de la iPod.",
+  "windows": "Windows petas vian permeson unu fojon, por kontroli la diskon de la iPod."
+ },
+ "cancelledNote": "Nuligite. Nenio ŝanĝiĝis.",
+ "resultHead": "Rezultoj de la kontrolo",
+ "resultRaw": "La plena raporto",
+ "cancelled": "La kontrolo estis nuligita. Nenio estis legita.",
+ "failed": "La kontrolo malsukcesis: {error}",
+ "rows": {
+  "model": "Modelo",
+  "format": "Formato",
+  "bootloader": "Startŝargilo",
+  "partition": "Subdisko de la mikroprogramo",
+  "sector": "Grando de sektoro",
+  "osos": "Ĉefa bildo de la mikroprogramo",
+  "next": "Sekva bildo",
+  "gap": "Spaco post la startŝargilo",
+  "maxBoot": "Plej granda startŝargilo surloke",
+  "method": "Legita per",
+  "patcherError": "ipodpatcher",
+  "directError": "Rekta legado",
+  "refused": "Rifuzita"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Alia iPod (modelo {number})",
+ "formatWin": "Windows (FAT32), «winpod»",
+ "formatMac": "Mac (HFS+), «macpod»",
+ "bootloaderYes": "{name, select, none {Instalita, {n, plural, one {# bajto} other {# bajtoj}}} other {Instalita, {n, plural, one {# bajto} other {# bajtoj}} ({name})}}",
+ "bootloaderNo": "Ne instalita",
+ "bootloaderUnknown": "Nekonate: la disko ne legeblis",
+ "bytes": "{n, plural, one {# bajto} other {# bajtoj}}",
+ "osos": "ĉe {offset}, longo {length}, startŝargilo ĉe +{entry}",
+ "methods": {
+  "authopen": "authopen de macOS",
+  "direct": "rekta legado",
+  "helper": "la helpilo"
+ },
+ "run": {
+  "headUpdate": "Ĝisdatigante al {version}",
+  "headFinish": "Finante la ĝisdatigon al {version}",
+  "headFolder": "Instalante el dosierujo",
+  "sub": "Lasu la iPod-on konektita.",
+  "files": {
+   "now": "Elŝutante {version}",
+   "nowFolder": "Kontrolante la dosierojn",
+   "done": "Elŝutita kaj kontrolita",
+   "doneFolder": "Dosieroj kontrolitaj"
+  },
+  "ipod": {
+   "now": "Kontrolante la iPod-on",
+   "nowNote": {
+    "mac": "macOS petas vian pasvorton",
+    "windows": "Windows petas vian permeson"
+   },
+   "done": "iPod kontrolita",
+   "doneNote": "iPod Video, preta por la ĝisdatigo",
+   "doneNoteFirst": "iPod Video, preta por RockWheel"
+  },
+  "prepare": {
+   "now": "Preparante la iPod-on por startigi RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows denove petas permeson"
+   },
+   "done": "iPod preta por startigi RockWheel",
+   "doneNote": "Ankaŭ la propra mikroprogramo de la iPod restas"
+  },
+  "copy": "Kopiante RockWheel {version}",
+  "check": "Kontrolante la kopion",
+  "eject": {
+   "mac": "Elĵetante",
+   "windows": "Sekure forigante"
+  },
+  "filesOf": "{total, plural, one {{done} el # dosiero} other {{done} el # dosieroj}}",
+  "mbOf": "{done} el {total} MB",
+  "stop": "Haltigi",
+  "stopping": "Haltos post ĉi tiu dosiero…"
+ },
+ "done": {
+  "head": "RockWheel {version} estas sur via iPod",
+  "ejected": {
+   "mac": "La iPod estas elĵetita.",
+   "windows": "La iPod estas sekure forigita."
+  },
+  "busy": {
+   "mac": "{by, select, none {Ne eblis elĵeti la iPod-on. Elĵetu ĝin en Finder antaŭ ol malkonekti ĝin.} other {Ne eblis elĵeti la iPod-on: {by} uzas ĝin. Elĵetu ĝin en Finder antaŭ ol malkonekti ĝin.}}",
+   "windows": "{by, select, none {Ne eblis sekure forigi la iPod-on. Forigu ĝin el la Dosieresplorilo antaŭ ol malkonekti ĝin.} other {Ne eblis sekure forigi la iPod-on: {by} uzas ĝin. Forigu ĝin el la Dosieresplorilo antaŭ ol malkonekti ĝin.}}"
+  },
+  "notEjected": {
+   "mac": "Elĵetu la iPod-on en Finder antaŭ ol malkonekti ĝin.",
+   "windows": "Sekure forigu la iPod-on en la Dosieresplorilo antaŭ ol malkonekti ĝin."
+  },
+  "next": "Malkonektu la iPod-on. Ĝi mem restartos en {version}.",
+  "firstSteps": {
+   "mac": [
+    "Malkonektu la iPod-on. Se ĝi ne restartas mem, tenu Menu kaj la mezan butonon, ĝis ĝi restartos.",
+    "Rekonektu ĝin. Ĝi aperas en Finder kiel iPod: sinkronigu vian muzikon de tie. Ne elektu Restarigi en Finder: tio viŝas la iPod-on kaj forigas RockWheel.",
+    "Malkonektu ĝin. La biblioteko ŝargiĝas, dum la progresbreto moviĝas."
+   ],
+   "windows": [
+    "Malkonektu la iPod-on. Se ĝi ne restartas mem, tenu Menu kaj la mezan butonon, ĝis ĝi restartos.",
+    "Rekonektu ĝin. Ĝi aperas en iTunes kiel iPod: sinkronigu vian muzikon de tie. Ne elektu Restarigi en iTunes: tio viŝas la iPod-on kaj forigas RockWheel.",
+    "Malkonektu ĝin. La biblioteko ŝargiĝas, dum la progresbreto moviĝas."
+   ]
+  },
+  "firstNote": "Por anstataŭe startigi la originalan mikroprogramon, ekzemple por video, ŝaltu la ŝaltilon Hold dum ĝi startas.",
+  "rewritten": "{n, plural, one {# dosiero estis skribita dufoje: la unua kopio ne relegiĝis same.} other {# dosieroj estis skribitaj dufoje: la unua kopio ne relegiĝis same.}}",
+  "gamesMissing": "Ĉi tiuj dosieroj ne havas la kromajn ludojn, do la ludoj restis kiel ili estis.",
+  "button": "Farite"
+ },
+ "errors": {
+  "no_room": {
+   "head": "La iPod bezonas {short_mb} MB pli da libera spaco",
+   "text": {
+    "mac": "Liberigu iom da spaco (forigu kelkajn albumojn en Finder) kaj reprovu. Nenio ŝanĝiĝis sur la iPod.",
+    "windows": "Liberigu iom da spaco (forigu kelkajn albumojn en iTunes) kaj reprovu. Nenio ŝanĝiĝis sur la iPod."
+   }
+  },
+  "download": {
+   "head": "Ne eblis elŝuti RockWheel",
+   "text": "Kontrolu la retkonekton kaj premu Daŭrigi."
+  },
+  "damaged": {
+   "head": "La elŝutaĵo estas difektita",
+   "text": "Ĝiaj kontrolsumoj ne kongruas, do nenio estis kopiita. Reprovu poste."
+  },
+  "unknown_bootloader": {
+   "head": "La startŝargilo ne estas la atendita",
+   "text": "La startŝargilo de la eldono ne estas unu, kiun ĉi tiu aplikaĵo konas. Nenio estis kopiita."
+  },
+  "missing": {
+   "head": "rockbox.zip ne estas en tiu dosierujo",
+   "text": "Elektu dosierujon de eldono de RockWheel, aŭ konstruan dosierujon kun rockbox.zip en ĝi."
+  },
+  "archive": {
+   "head": "La dosieroj ne legeblas",
+   "text": "rockbox.zip estas difektita aŭ ne estas RockWheel por iPod Video. Nenio estis kopiita."
+  },
+  "files": {
+   "head": "La dosieroj ne legeblas",
+   "text": "Kopiu la raporton por cimraporto."
+  },
+  "no_ipod": {
+   "head": "La iPod ne estas konektita",
+   "text": "Konektu ĝin kaj premu Daŭrigi."
+  },
+  "no_volume": {
+   "head": "La muzika volumo de la iPod mankas",
+   "text": "Atendu momenton, aŭ malkonektu la iPod-on kaj rekonektu ĝin, poste premu Daŭrigi."
+  },
+  "more_than_one": {
+   "head": "Pli ol unu iPod estas konektita",
+   "text": "Lasu nur tiun, sur kiun vi instalos."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Ĉi tiu iPod estas formatita por Mac",
+    "windows": "Ĉi tiu iPod ne estas formatita por Windows"
+   },
+   "text": {
+    "mac": "RockWheel bezonas la formaton de Windows (FAT32). Ŝanĝi ĝin viŝas la iPod-on: la README klarigas kiel. Nenio ŝanĝiĝis.",
+    "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Nenio ŝanĝiĝis."
+   }
+  },
+  "other_model": {
+   "head": "Ĉi tiu iPod havas mikroprogramon por alia ludilo",
+   "text": "RockWheel funkcias nur ĉe iPod Video (5-a kaj 5,5-a generacioj)."
+  },
+  "not_video": {
+   "head": "Ĉi tio ne estas iPod Video",
+   "text": "RockWheel funkcias nur ĉe iPod Video (5-a kaj 5,5-a generacioj). Nenio ŝanĝiĝis."
+  },
+  "unreadable": {
+   "head": "La iPod ne legeblas",
+   "text": "Rekonektu ĝin kaj premu Daŭrigi."
+  },
+  "not_allowed": {
+   "head": "La pasvorto ne estis akceptita",
+   "text": "La pasvorto de administranto necesas por legi kaj prepari la diskon de la iPod. Nenio ŝanĝiĝis."
+  },
+  "no_bootloader_file": {
+   "head": "Ĉi tiuj dosieroj ne povas prepari novan iPod-on",
+   "text": "Unua instalo bezonas la dosieron bootloader-ipodvideo.ipod de la eldono. Elektu dosierujon de eldono, aŭ instalu la plej novan eldonon. Nenio ŝanĝiĝis."
+  },
+  "no_room_bootloader": {
+   "head": "La mikroprogramo de la iPod ne havas lokon por la starto de RockWheel",
+   "text": "Ĝia subdisko de mikroprogramo estas nekutime aranĝita. Kopiu la raporton por cimraporto. Nenio ŝanĝiĝis."
+  },
+  "prepare_refused": {
+   "head": "La iPod ne prepareblas",
+   "text": "Ĝia mikroprogramo ne estas aranĝita kiel atendite. Kopiu la raporton por cimraporto. Nenio ŝanĝiĝis."
+  },
+  "backup": {
+   "head": "RockWheel ne povis konservi sekurkopion",
+   "text": "Ĝi unue konservas en ĉi tiu komputilo kopion de tio, kion ĝi ŝanĝas, kaj ne povis. Nenio ŝanĝiĝis."
+  },
+  "unmount": {
+   "head": "La iPod estas uzata",
+   "text": "{by, select, none {Fermu ĉiun fenestron sur la iPod kaj premu Daŭrigi. Nenio ŝanĝiĝis.} other {{by} uzas la iPod-on. Ĉesigu ĝin kaj premu Daŭrigi. Nenio ŝanĝiĝis.}}"
+  },
+  "rolled_back": {
+   "head": "Ne eblis prepari la iPod-on",
+   "text": "Tio, kio estis skribita, ne relegiĝis same, do RockWheel remetis la iPod-on kiel ĝi estis. Rekonektu ĝin kaj premu Daŭrigi por reprovi."
+  },
+  "restore_failed": {
+   "head": "La iPod restis duone preparita",
+   "text": {
+    "mac": "RockWheel konservis en ĉi tiu komputilo tion, kion ĝi ŝanĝis. Rekonektu la iPod-on kaj premu Daŭrigi: ĝi unue finas aŭ malfaras la ŝanĝon. Se la iPod intertempe ne startas, ĝia diska reĝimo ankoraŭ funkcias: tenu la mezan butonon kaj Play, dum ĝi restartas.",
+    "windows": "Rekonektu la iPod-on kaj premu Daŭrigi: RockWheel preparas ĝin denove de la komenco. Se la iPod intertempe ne startas, ĝia diska reĝimo ankoraŭ funkcias: tenu la mezan butonon kaj Play, dum ĝi restartas."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel ne povis konservi sian sekurkopion",
+   "text": "La sekurkopio de la iPod ne povis esti kopiita en la propran dosierujon de la aplikaĵo, do ĝi restis tie, kie la raporto diras. Kopiu la raporton por cimraporto."
+  },
+  "fda_refused": {
+   "head": "macOS ankoraŭ rifuzas la diskon de la iPod",
+   "text": "Plena diskaliro estas ŝaltita, kaj macOS ankoraŭ ne lasis RockWheel atingi la diskon de la iPod. Kopiu la raporton por cimraporto. Nenio ŝanĝiĝis."
+  },
+  "prepare_failed": {
+   "head": "Ne eblis prepari la iPod-on",
+   "text": "Nenio ŝanĝiĝis sur la iPod. La detaloj diras kial; premu Daŭrigi por reprovi, kaj kopiu la raporton, se tio denove okazos."
+  },
+  "check_unknown": {
+   "head": "La disko de la iPod ne legeblis",
+   "text": "Rekonektu la iPod-on kaj premu Daŭrigi. Nenio ŝanĝiĝis."
+  },
+  "check_failed": {
+   "head": "Ne eblis kontroli la iPod-on",
+   "text": "Rekonektu la iPod-on kaj premu Daŭrigi. Nenio ŝanĝiĝis."
+  },
+  "ipod_changed": {
+   "head": "La iPod ŝanĝiĝis",
+   "text": "Konektu nur la iPod-on, per kiu vi komencis, kaj premu Daŭrigi."
+  },
+  "write": {
+   "head": "La kopiado haltis",
+   "text": "Rekonektu la iPod-on kaj premu Daŭrigi: la ĝisdatigo daŭras de ĉi tie. Ĝis tiam la iPod startigas sian antaŭan version."
+  },
+  "full": {
+   "head": "La iPod estas plena",
+   "text": "Liberigu iom da spaco kaj premu Daŭrigi. Ĝis tiam la iPod startigas sian antaŭan version."
+  },
+  "read": {
+   "head": "La kopio ne relegeblis",
+   "text": "Rekonektu la iPod-on kaj premu Daŭrigi por denove kontroli ĝin."
+  },
+  "remount": {
+   "head": "Ne eblis kontroli la kopion",
+   "text": "{by, select, none {Fermu ĉiun fenestron de Finder sur la iPod kaj premu Daŭrigi.} other {{by} uzas la iPod-on. Ĉesigu ĝin kaj premu Daŭrigi.}}"
+  },
+  "mismatch": {
+   "head": "La kopio ne kongruis, dufoje",
+   "text": "Dosiero relegiĝis alie, post kiam ĝi estis denove skribita. Eble la iPod havas diskan problemon: kopiu la raporton por cimraporto, poste premu Daŭrigi por provi ankoraŭ unu fojon."
+  },
+  "generic": {
+   "head": "Io misfunkciis",
+   "text": "Kopiu la raporton por cimraporto."
+  }
+ },
+ "stopped": {
+  "head": "Haltigita",
+  "text": "La ĝisdatigo ne finiĝis. Ĝis ĝi finiĝos, la iPod startigas sian antaŭan version. La aplikaĵo proponos fini ĝin venontfoje.",
+  "textEarly": "Nenio ŝanĝiĝis sur la iPod."
+ },
+ "copyReport": "Kopii raporton",
+ "copied": "Kopiite",
+ "continueButton": "Daŭrigi",
+ "finishButton": "Fini la ĝisdatigon",
+ "back": "Reen",
+ "details": "Detaloj",
+ "fda": {
+  "head": "Lasu RockWheel atingi la diskon de la iPod",
+  "text": "macOS ne lasis RockWheel legi aŭ prepari la diskon de la iPod, eĉ kun via pasvorto. Ĝi bezonas plenan diskaliron unu fojon:",
+  "steps": [
+   "Malfermu Sistemaj agordoj › Privateco kaj sekureco › Plena diskaliro.",
+   "Ŝaltu RockWheel. Se ĝi ne estas en la listo, aldonu ĝin per +: ĝi estas en Aplikaĵoj.",
+   "Se macOS petas ĉesigi RockWheel, permesu tion, kaj malfermu ĝin denove.",
+   "Premu Reprovi."
+  ],
+  "open": "Malfermi agordojn",
+  "again": "Reprovi",
+  "note": "RockWheel uzas ĝin nur por la disko de la iPod. Poste vi povas denove malŝalti la aliron."
+ },
+ "options": {
+  "head": "Agordoj",
+  "done": "Farite",
+  "games": {
+   "title": "Kromaj ludoj",
+   "text": "Ok ludoj de Rockbox en Aldonaĵoj › Ludoj, ĝisdatigataj kun ĉiu ĝisdatigo.",
+   "pendingOn": "La kromaj ludoj aldoniĝas, kiam vi instalas aŭ ĝisdatigas.",
+   "pendingOff": "La kromaj ludoj foriĝas, kiam vi instalas aŭ ĝisdatigas.",
+   "noIpod": "Konektu la iPod-on por elekti."
+  },
+  "folders": {
+   "title": "Dosierujoj de ludlistoj",
+   "text": {
+    "mac": "Finder ne sinkronigas dosierujojn de ludlistoj al ĉi tiu iPod. Transportu ilin el Music, kaj ili aperos post via venonta sinkronigo.",
+    "windows": "iTunes ne sinkronigas dosierujojn de ludlistoj al ĉi tiu iPod. Transportu ilin el iTunes, kaj ili aperos post via venonta sinkronigo."
+   },
+   "more": {
+    "mac": "Ĉu vi ŝanĝis viajn dosierujojn? Transportu ilin denove. Nur la nomoj de la dosierujoj kaj kiuj ludlistoj estas en ili iras al la iPod, kaj nenio forlasas ĉi tiun Mac.",
+    "windows": "Ĉu vi ŝanĝis viajn dosierujojn? Transportu ilin denove. Nur la nomoj de la dosierujoj kaj kiuj ludlistoj estas en ili iras al la iPod, kaj nenio forlasas ĉi tiun komputilon."
+   },
+   "hint": {
+    "mac": "macOS demandas unu fojon, ĉu RockWheel rajtas legi viajn ludlistojn en Music.",
+    "windows": "Necesas iTunes el la retejo de Apple: tiu el Microsoft Store ne legeblas."
+   },
+   "go": {
+    "mac": "Transporti el Music",
+    "windows": "Transporti el iTunes"
+   },
+   "reading": {
+    "mac": "Legante viajn ludlistojn en Music…",
+    "windows": "Legante viajn ludlistojn en iTunes…"
+   },
+   "done": "{folders, plural, one {# dosierujo kun {playlists, plural, one {# ludlisto} other {# ludlistoj}} en ĝi iris al la iPod. Ĝi aperos post via venonta sinkronigo.} other {# dosierujoj kun {playlists, plural, one {# ludlisto} other {# ludlistoj}} en ili iris al la iPod. Ili aperos post via venonta sinkronigo.}}",
+   "none": {
+    "mac": "Music havas neniujn dosierujojn de ludlistoj, do nenio estis skribita: la iPod konservas siajn dosierujojn. Se Music ĵus malfermiĝis, atendu, ĝis via biblioteko ŝargiĝos, kaj reprovu.",
+    "windows": "iTunes havas neniujn dosierujojn de ludlistoj, do nenio estis skribita: la iPod konservas siajn dosierujojn. Se iTunes ĵus malfermiĝis, atendu, ĝis via biblioteko ŝargiĝos, kaj reprovu."
+   },
+   "needsRockWheel": "Unue instalu RockWheel: la dosierujoj iras en ĝian propran dosierujon sur la iPod.",
+   "openAutomation": "Malfermi agordojn",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel ne rajtas legi Music. En Sistemaj agordoj › Privateco kaj sekureco › Aŭtomatigo, ŝaltu Music sub RockWheel, kaj reprovu. Nenio estis skribita.",
+     "windows": "iTunes rifuzis. Nenio estis skribita."
+    },
+    "no_answer": {
+     "mac": "Music ne respondis. Malfermu Music, fermu ĉiun fenestron, kiun ĝi montras, kaj reprovu. Nenio estis skribita.",
+     "windows": "iTunes ne respondis. Malfermu iTunes, fermu ĉiun fenestron, kiun ĝi montras, kaj reprovu. Nenio estis skribita."
+    },
+    "no_itunes": "Ne eblis atingi iTunes. Instalu iTunes el la retejo de Apple (tiu el Microsoft Store ne legeblas), malfermu ĝin unu fojon, kaj reprovu. Nenio estis skribita.",
+    "unreadable": {
+     "mac": "La respondo de Music ne legeblis. Nenio estis skribita.",
+     "windows": "La respondo de iTunes ne legeblis. Nenio estis skribita."
+    },
+    "failed": {
+     "mac": "Legi la ludlistojn en Music malsukcesis. Nenio estis skribita.",
+     "windows": "Legi la ludlistojn en iTunes malsukcesis. Nenio estis skribita."
+    },
+    "no_rockwheel": "Unue instalu RockWheel: la dosierujoj iras en ĝian propran dosierujon sur la iPod. Nenio estis skribita.",
+    "no_ipod": "Konektu la iPod-on, kaj reprovu. Nenio estis skribita.",
+    "more_than_one": "Pli ol unu iPod estas konektita. Lasu nur unu, kaj reprovu. Nenio estis skribita.",
+    "mac_formatted": "Ĉi tiu iPod unue bezonas la formaton de Windows (FAT32). Nenio estis skribita.",
+    "no_volume": "La muzika volumo de la iPod mankas. Atendu momenton, kaj reprovu. Nenio estis skribita.",
+    "ipod_changed": "La iPod ŝanĝiĝis, dum la ludlistoj estis legataj. Rekonektu ĝin, kaj reprovu. Nenio estis skribita.",
+    "write": "Ne eblis skribi la dosierujojn al la iPod. Rekonektu ĝin, kaj transportu ilin denove.",
+    "generic": "Io misfunkciis. Nenio estis skribita."
+   }
+  },
+  "covers": {
+   "title": "Refari sinkronigitajn kovrilojn",
+   "text": "Ĉe la sekva sinkronigo la komputilo refaras ĉiujn kovrilojn, kun akraj por la ĉefmenuo.",
+   "hint": "Sur la iPod: Agordoj › Refari sinkronigitajn kovrilojn, poste sinkronigu."
+  },
+  "extcovers": {
+   "title": "Kovriloj por kantoj aldonitaj sen sinkronigo",
+   "text": {
+    "mac": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu Mac faras iliajn kovrilojn multe pli rapide ol la iPod, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
+    "windows": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn multe pli rapide ol la iPod, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras."
+   },
+   "hint": "La bildoj venas el la kantoj mem, aŭ el cover.jpg aŭ folder.jpg apud ili.",
+   "go": "Fari kovrilojn",
+   "stop": "Haltigi",
+   "stopping": "Haltigante…",
+   "reading": "Legante la kantojn sur la iPod…",
+   "readingCount": "Legante la kantojn sur la iPod… {done} el {total}",
+   "making": "Farante kovrilojn… {done} el {total}",
+   "writing": "Skribante la kovrilojn al la iPod…",
+   "done": "{n, plural, one {# kovrilo iris al la iPod.} other {# kovriloj iris al la iPod.}}",
+   "leftOut": "{n, plural, one {# ne havis lokon: la iPod mem faras ĝin, se ĝi povas.} other {# ne havis lokon: la iPod mem faras tiujn, kiujn ĝi povas.}}",
+   "clashing": "{n, plural, one {# bildo restas por la iPod: ĝi komenciĝas kaj finiĝas kiel alia, kaj la iPod konfuzus ilin.} other {# bildoj restas por la iPod: ĉiu komenciĝas kaj finiĝas kiel alia, kaj la iPod konfuzus ilin.}}",
+   "undecodable": "{n, plural, one {# bildo ne legeblis.} other {# bildoj ne legeblis.}}",
+   "eject": "Elĵetu ĝin, kaj ili aperos, kiam ĝi ĝisdatigis sian bibliotekon.",
+   "noSongs": "Ĉi tiu iPod havas neniujn kantojn aldonitajn sen sinkronigo.",
+   "noPictures": "Neniu el la kantoj aldonitaj sen sinkronigo havas bildon, nek en si nek apude.",
+   "allKnown": "La iPod jam havas la kovrilojn de ĉiuj kantoj aldonitaj sen sinkronigo.",
+   "knownRest": "La aliajn la iPod jam havas.",
+   "unreadable": "Ne eblis legi la bildojn de ĉi tiuj kantoj. Nenio estis skribita.",
+   "noRoom": "Mankas loko sur la iPod por la kovriloj. Liberigu iom da loko, kaj reprovu. Nenio estis skribita.",
+   "stopped": "Haltigite. Nenio estis skribita.",
+   "needsRockWheel": "Unue instalu RockWheel: la kovriloj iras en ĝian propran dosierujon sur la iPod.",
+   "errors": {
+    "older": "Unue ĝisdatigu RockWheel: la versio sur ĉi tiu iPod ne akceptas kovrilojn de la komputilo. Nenio estis skribita.",
+    "read": "Ne eblis legi la kantojn sur la iPod. Rekonektu ĝin, kaj reprovu. Nenio estis skribita.",
+    "not_allowed": "macOS ne lasas RockWheel legi la iPod: permesu ĝin en Sistemaj agordoj › Privateco kaj sekureco › Dosieroj kaj dosierujoj › RockWheel › Demeteblaj volumoj. Nenio estis skribita.",
+    "not_allowed_old": "macOS ne lasas RockWheel legi la iPod: permesu ĝin en Sistemaj preferoj › Sekureco kaj privateco › Privateco › Dosieroj kaj dosierujoj › RockWheel › Demeteblaj volumoj. Nenio estis skribita.",
+    "write": "Ne eblis skribi la kovrilojn al la iPod. Rekonektu ĝin, kaj reprovu."
+   }
+  },
+  "language": {
+   "title": "Lingvo",
+   "automatic": "Aŭtomate: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Sendi miajn aŭskultojn al Last.fm",
+  "text": {
+   "mac": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la menubreto montras ĝin.",
+   "windows": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la sciiga areo montras ĝin."
+  },
+  "signingIn": "Permesu RockWheel ĉe la paĝo de Last.fm en via retumilo, poste revenu ĉi tien.",
+  "openPage": "Remalfermi la paĝon",
+  "cancel": "Nuligi",
+  "signInFailed": "Ensaluti ne sukcesis: {error}",
+  "failed": "Sendi ne sukcesis: {error}",
+  "loginFailed": "Ne eblis ŝanĝi la lanĉon ĉe ensaluto: {error}",
+  "moveFirst": "Unue movu RockWheel al la dosierujo Aplikaĵoj: la helpilo de Last.fm lanĉiĝas ĉe ensaluto de tie, kie RockWheel estas.",
+  "move": "Movi al Aplikaĵoj",
+  "moveFailed": "Ne eblis movi RockWheel: {error}",
+  "moveDenied": "macOS ne permesis al RockWheel ŝanĝi la kopion en la dosierujo Aplikaĵoj. Trenu RockWheel tien mem, aŭ permesu ĝin en Sistemaj agordoj › Privateco kaj sekureco › Administrado de aplikaĵoj, poste reprovu.",
+  "moveNotYours": "La kopio de RockWheel en la dosierujo Aplikaĵoj apartenas al alia uzanto aŭ al macOS, do ĉi tiu ne povas anstataŭi ĝin. Trenu RockWheel tien mem: Finder petos vian pasvorton.",
+  "logKept": "Ne eblis malplenigi la protokolon de la iPod, do ĝiaj aŭskultoj estos rekontrolataj venontfoje; nenio iras dufoje.",
+  "signedIn": "Ensalutinta kiel {name}",
+  "signOut": "Elsaluti el Last.fm",
+  "atLogin": "Lanĉi ĉe ensaluto",
+  "notify": "Sciigi min post ĉiu sendo",
+  "stopped": "La sendado estas haltigita: nenio estas sendata, ĝis vi lanĉos ĝin ĉi tie aŭ denove ensalutos.",
+  "start": "Lanĉi",
+  "signInAgain": "Reensaluti",
+  "waitingPlays": "{n, plural, one {# aŭskulto atendas la sekvan sendon.} other {# aŭskultoj atendas la sekvan sendon.}}",
+  "tooOld": "{n, plural, one {# aŭskulto estis pli malnova ol du semajnoj, kion Last.fm ne akceptas.} other {# aŭskultoj estis pli malnovaj ol du semajnoj, kion Last.fm ne akceptas.}}",
+  "ahead": "{n, plural, one {# aŭskulto havas daton pli ol tagon post la horloĝo de ĉi tiu komputilo: la horloĝo de la iPod verŝajne eraris.} other {# aŭskultoj havas daton pli ol tagon post la horloĝo de ĉi tiu komputilo: la horloĝo de la iPod verŝajne eraris.}}",
+  "review": "Rigardi…",
+  "aheadSheet": {
+   "head": "Aŭskultoj datitaj en la estonteco",
+   "text": "La horloĝo de ĉi tiu komputilo montras {now} ({zone}). La iPod registris ĉi tiujn aŭskultojn pli ol tagon poste, do Last.fm ne akceptus ilin: ili atendas en la protokolo de la iPod.",
+   "logged": "Registrita",
+   "song": "Kanto",
+   "setAside": "Flankenmeti ilin",
+   "keep": "Plu atendi",
+   "note": "Flankenmetitaj ne estas sendataj, kaj kopio restas en ĉi tiu komputilo. Poste agordu la horloĝon de la iPod.",
+   "needsIpod": "Konektu la iPod-on por flankenmeti ilin."
+  },
+  "agent": {
+   "waiting": "Atendante iPod-on",
+   "sending": "Sendante aŭskultojn al Last.fm…",
+   "sent": "{n, plural, one {Sendis # aŭskulton, {when}} other {Sendis # aŭskultojn, {when}}}",
+   "nothing": "Nenio nova por sendi, {when}",
+   "allSent": "Neniuj novaj aŭskultoj: ĉio jam estas sendita (kontrolite {when})",
+   "when": "{day, select, today {hodiaŭ je {time}} yesterday {hieraŭ je {time}} other {{date} je {time}}}",
+   "notSignedIn": "Ensalutu al Last.fm en RockWheel",
+   "signInAgain": "Last.fm petas vin reensaluti",
+   "network": "Ne eblis atingi Last.fm: reprovo poste",
+   "dailyLimit": "La taga limo de Last.fm estas atingita: la resto morgaŭ",
+   "noApi": "Ĉi tiu versio ne povas sendi al Last.fm",
+   "failed": "Sendi ne sukcesis: vidu RockWheel",
+   "sendNow": "Sendi nun",
+   "open": "Malfermi RockWheel…",
+   "atLogin": "Lanĉi ĉe ensaluto",
+   "quit": "Ĉesi",
+   "notifySent": "{n, plural, one {Sendis # aŭskulton al Last.fm} other {Sendis # aŭskultojn al Last.fm}}",
+   "notifySignIn": "Last.fm petas vin reensaluti: malfermu RockWheel",
+   "notifyAllSent": "Neniuj novaj aŭskultoj: ĉio jam estas sendita al Last.fm",
+   "busy": "RockWheel okupiĝas pri la iPod: reprovu post minuto",
+   "noIpod": "Neniu iPod kun RockWheel estas konektita",
+   "unreadable": "Ne eblis legi la protokolon de la iPod: reprovu post momento",
+   "notAllowed": "macOS ne lasas RockWheel Last.fm legi la iPod: permesu ĝin en Sistemaj agordoj › Privateco kaj sekureco › Dosieroj kaj dosierujoj › RockWheel Last.fm › Demeteblaj volumoj",
+   "notAllowedOld": "macOS ne lasas RockWheel Last.fm legi la iPod: permesu ĝin en Sistemaj preferoj › Sekureco kaj privateco › Privateco › Dosieroj kaj dosierujoj › RockWheel Last.fm › Demeteblaj volumoj"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Versio de la aplikaĵo {version}",
+  "line": "{version} · {system}",
+  "licence": "Libera programaro: vi rajtas disdoni kaj ŝanĝi ĝin laŭ la Ĝenerala Publika Permesilo de GNU, versio 3 aŭ posta. Ĝia fontkodo estas sub GPL versio 2 aŭ posta; la aplikaĵo estas konstruita per la fenestra biblioteko de Tauri, kiu estas sub la Permesilo Apache 2.0, do la aplikaĵo entute estas sub versio 3 aŭ posta.",
+  "network": "Kiam ĝi malfermiĝas, ĝi demandas GitHub unu fojon pri la plej nova eldono de RockWheel, kaj ĝi elŝutas nur la dosierojn de tiu eldono. Nenio pri vi, ĉi tiu komputilo aŭ via iPod estas sendata. Kun «Sendi miajn aŭskultojn al Last.fm» ŝaltita, la kantoj, kiujn via iPod ludis, iras al via konto ĉe Last.fm.",
+  "close": "Fermi"
+ },
+ "system": {
+  "prompt_check": "RockWheel volas legi la diskon de via iPod, por vidi, kiun mikroprogramon ĝi startigas.",
+  "prompt_install": "RockWheel volas kontroli la diskon de via iPod kaj prepari ĝin por startigi RockWheel.",
+  "prompt_prepare": "RockWheel volas prepari la diskon de via iPod por startigi RockWheel.",
+  "prompt_admin_read": "RockWheel volas rekte legi la diskon de via iPod.",
+  "prompt_admin_prepare": "RockWheel volas prepari la diskon de via iPod por startigi RockWheel.",
+  "picker_title": "Elektu dosierujon de eldono de RockWheel, aŭ konstruan dosierujon kun rockbox.zip",
+  "plist_apple_events": "RockWheel legas viajn dosierujojn de ludlistoj el Music, por montri ilin sur via iPod.",
+  "plist_removable_volumes": "RockWheel legas, kiu versio de ĝia mikroprogramo estas sur via iPod.",
+  "menu_about": "Pri RockWheel",
+  "menu_services": "Servoj",
+  "menu_hide": "Kaŝi RockWheel",
+  "menu_hide_others": "Kaŝi la aliajn",
+  "menu_show_all": "Montri ĉiujn",
+  "menu_quit": "Ĉesigi RockWheel",
+  "menu_file": "Dosiero",
+  "menu_close_window": "Fermi fenestron",
+  "menu_edit": "Redakti",
+  "menu_undo": "Malfari",
+  "menu_redo": "Refari",
+  "menu_cut": "Eltondi",
+  "menu_copy": "Kopii",
+  "menu_paste": "Alglui",
+  "menu_select_all": "Elekti ĉion",
+  "menu_view": "Vido",
+  "menu_fullscreen": "Plenekrana reĝimo",
+  "menu_window": "Fenestro",
+  "menu_minimize": "Minimumigi",
+  "menu_zoom": "Zomi",
+  "menu_help": "Helpo"
+ }
+});

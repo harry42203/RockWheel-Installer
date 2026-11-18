@@ -1,0 +1,580 @@
+// RockWheel's window in da: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("da", {
+ "checkButton": "Tjek iPod",
+ "checking": "Tjekker…",
+ "fromFolder": "Installer fra en mappe…",
+ "optionsLink": "Indstillinger…",
+ "footChecks": "Søger efter nye versioner, når den åbnes",
+ "about": "Om",
+ "download": "Hentning på {mb} MB",
+ "searching": "Leder efter din iPod…",
+ "connectHead": "Tilslut din iPod",
+ "connectText": {
+  "mac": "Tilslut den med dens kabel. Med den originale firmware bør den dukke op i Finder; hvis ikke, så slå først brug som disk til for den i Finder.",
+  "windows": "Tilslut den med dens kabel. Med den originale firmware bør den dukke op i Stifinder; hvis ikke, så slå først \"Aktiver brug som disk\" til for den i iTunes."
+ },
+ "moreHead": "Der er tilsluttet mere end én iPod",
+ "moreText": "{n, plural, one {Der er tilsluttet # iPod. Lad kun den sidde, som du vil installere på.} other {Der er tilsluttet # iPods. Lad kun den sidde, som du vil installere på.}}",
+ "macHead": {
+  "mac": "Denne iPod er formateret til Mac",
+  "windows": "Denne iPod er ikke formateret til Windows"
+ },
+ "macText": {
+  "mac": "RockWheel skal bruge Windows-formatet (FAT32). For at skifte format skal iPod'en slettes: synkroniser den først, så forklarer README resten.",
+  "windows": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på denne pc: så bliver den formateret med FAT32 og slettet. Synkroniser den først, og installer derefter RockWheel."
+ },
+ "macLink": "Sådan skifter du format",
+ "noVolumeHead": "iPod'ens musikenhed mangler",
+ "noVolumeText": {
+  "mac": "Mac'en ser iPod'en, men har ikke monteret dens musikenhed. Vent et øjeblik, eller tag den ud og tilslut den igen.",
+  "windows": "Windows ser iPod'en, men har ikke givet den et drevbogstav. Måske er den formateret til Mac: \"Tjek iPod\" vil vise det."
+ },
+ "cantReadText": {
+  "mac": "RockWheel fik ikke lov til at læse iPod'en. Giv lov i Systemindstillinger › Anonymitet og sikkerhed › Arkiver og mapper › Flytbare enheder.",
+  "windows": "RockWheel kunne ikke læse iPod'ens drev."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} ledig}}",
+ "gb": "{n} GB",
+ "noDevice": "Ingen iPod",
+ "onYourIpod": "På din iPod",
+ "latest": "Nyeste",
+ "available": "Tilgængelig",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Kun original firmware",
+ "kindDev": "Udviklerversion",
+ "kindUnfinished": "Opdatering ikke færdig",
+ "kindOther": "Firmware til en anden afspiller ({target})",
+ "noRockWheel": "Ingen",
+ "versionUnknown": "Ukendt",
+ "latestUnknown": "—",
+ "latestOffline": "Kunne ikke tjekke",
+ "latestChecking": "Tjekker…",
+ "offers": {
+  "install": "RockWheel {to} kan installeres. Din musik bliver på iPod'en. Det gør den originale firmware også.",
+  "rockbox": "Rockbox. Dens indstillinger ville blive gemt i en mappe ved navn .rockbox-old.",
+  "update": "Opdatering {from} → {to} tilgængelig. Dine indstillinger, dit bibliotek og dine afspilningstal forbliver, som de er.",
+  "up_to_date": "Opdateret: {version} er den nyeste version.",
+  "newer": "{version} er nyere end den nyeste udgivne version, {latest}.",
+  "development_build": "En udviklerversion: der tilbydes ingen version til den af sig selv.",
+  "unknown_version": "RockWheel, men dens version kan ikke læses.",
+  "no_release": "",
+  "not_supported": "Denne iPod understøttes ikke: RockWheel kører kun på iPod Video (5. og 5.5. generation).",
+  "finish": "Opdateringen til {to} blev ikke færdig. Indtil den gør, starter iPod'en sin tidligere version."
+ },
+ "go": {
+  "install": "Installer RockWheel {to}",
+  "update": "Opdater til {to}",
+  "reinstall": "Geninstaller {version}",
+  "finish": "Færdiggør opdateringen til {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS beder om din adgangskode for at læse iPod'ens disk. \"Tjek iPod\" skriver intet.",
+  "windows": "Windows beder om din tilladelse for at læse iPod'ens disk. \"Tjek iPod\" skriver intet."
+ },
+ "goNote": {
+  "mac": "macOS beder om din adgangskode én gang for at tjekke iPod'ens disk.",
+  "windows": "Windows beder om din tilladelse én gang for at tjekke iPod'ens disk."
+ },
+ "cancelledNote": "Annulleret. Intet blev ændret.",
+ "resultHead": "Resultater af tjekket",
+ "resultRaw": "Den fulde rapport",
+ "cancelled": "Tjekket blev annulleret. Intet blev læst.",
+ "failed": "Tjekket mislykkedes: {error}",
+ "rows": {
+  "model": "Model",
+  "format": "Format",
+  "bootloader": "Bootloader",
+  "partition": "Firmwarepartition",
+  "sector": "Sektorstørrelse",
+  "osos": "Firmwarens hovedbillede",
+  "next": "Næste billede",
+  "gap": "Plads efter bootloaderen",
+  "maxBoot": "Største bootloader på stedet",
+  "method": "Læst via",
+  "patcherError": "ipodpatcher",
+  "directError": "Direkte læsning",
+  "refused": "Afvist"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "En anden iPod (model {number})",
+ "formatWin": "Windows (FAT32), \"winpod\"",
+ "formatMac": "Mac (HFS+), \"macpod\"",
+ "bootloaderYes": "{name, select, none {Installeret, {n, plural, one {# byte} other {# byte}}} other {Installeret, {n, plural, one {# byte} other {# byte}} ({name})}}",
+ "bootloaderNo": "Ikke installeret",
+ "bootloaderUnknown": "Ukendt: disken kunne ikke læses",
+ "bytes": "{n, plural, one {# byte} other {# byte}}",
+ "osos": "ved {offset}, {length} lang, bootloader ved +{entry}",
+ "methods": {
+  "authopen": "macOS' authopen",
+  "direct": "en direkte læsning",
+  "helper": "hjælperen"
+ },
+ "run": {
+  "headUpdate": "Opdaterer til {version}",
+  "headFinish": "Færdiggør opdateringen til {version}",
+  "headFolder": "Installerer fra en mappe",
+  "sub": "Lad iPod'en være tilsluttet.",
+  "files": {
+   "now": "Henter {version}",
+   "nowFolder": "Tjekker filerne",
+   "done": "Hentet og tjekket",
+   "doneFolder": "Filer tjekket"
+  },
+  "ipod": {
+   "now": "Tjekker iPod'en",
+   "nowNote": {
+    "mac": "macOS beder om din adgangskode",
+    "windows": "Windows beder om tilladelse"
+   },
+   "done": "iPod tjekket",
+   "doneNote": "iPod Video, klar til opdateringen",
+   "doneNoteFirst": "iPod Video, klar til RockWheel"
+  },
+  "prepare": {
+   "now": "Gør iPod'en klar til at starte RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows beder om tilladelse igen"
+   },
+   "done": "iPod klar til at starte RockWheel",
+   "doneNote": "iPod'ens egen firmware bliver også"
+  },
+  "copy": "Kopierer RockWheel {version}",
+  "check": "Tjekker kopien",
+  "eject": {
+   "mac": "Skubber ud",
+   "windows": "Fjerner sikkert"
+  },
+  "filesOf": "{total, plural, one {{done} af # fil} other {{done} af # filer}}",
+  "mbOf": "{done} af {total} MB",
+  "stop": "Stop",
+  "stopping": "Stopper efter denne fil…"
+ },
+ "done": {
+  "head": "RockWheel {version} er på din iPod",
+  "ejected": {
+   "mac": "iPod'en er skubbet ud.",
+   "windows": "iPod'en er fjernet sikkert."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPod'en kunne ikke skubbes ud. Skub den ud i Finder, før du tager den ud.} other {iPod'en kunne ikke skubbes ud: {by} bruger den. Skub den ud i Finder, før du tager den ud.}}",
+   "windows": "{by, select, none {iPod'en kunne ikke fjernes sikkert. Fjern den fra Stifinder, før du tager den ud.} other {iPod'en kunne ikke fjernes sikkert: {by} bruger den. Fjern den fra Stifinder, før du tager den ud.}}"
+  },
+  "notEjected": {
+   "mac": "Skub iPod'en ud i Finder, før du tager den ud.",
+   "windows": "Fjern iPod'en sikkert i Stifinder, før du tager den ud."
+  },
+  "next": "Tag iPod'en ud. Den genstarter selv i {version}.",
+  "firstSteps": {
+   "mac": [
+    "Tag iPod'en ud. Hvis den ikke genstarter af sig selv, så hold Menu og midterknappen nede, indtil den gør.",
+    "Tilslut den igen. Den vises i Finder som en iPod: synkroniser din musik derfra. Vælg ikke Gendan i Finder: det sletter iPod'en og fjerner RockWheel.",
+    "Tag den ud. Biblioteket indlæses, mens statuslinjen kører."
+   ],
+   "windows": [
+    "Tag iPod'en ud. Hvis den ikke genstarter af sig selv, så hold Menu og midterknappen nede, indtil den gør.",
+    "Tilslut den igen. Den vises i iTunes som en iPod: synkroniser din musik derfra. Vælg ikke Gendan i iTunes: det sletter iPod'en og fjerner RockWheel.",
+    "Tag den ud. Biblioteket indlæses, mens statuslinjen kører."
+   ]
+  },
+  "firstNote": "For i stedet at starte den originale firmware, fx til video, skal du slå Hold-knappen til, mens den starter.",
+  "rewritten": "{n, plural, one {# fil blev skrevet to gange: den første kopi blev ikke læst ens.} other {# filer blev skrevet to gange: den første kopi blev ikke læst ens.}}",
+  "gamesMissing": "Disse filer har ikke de ekstra spil, så spillene blev ladt, som de var.",
+  "button": "Færdig"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod'en skal have {short_mb} MB mere ledig plads",
+   "text": {
+    "mac": "Frigør lidt plads (fjern nogle album i Finder), og prøv igen. Intet er ændret på iPod'en.",
+    "windows": "Frigør lidt plads (fjern nogle album i iTunes), og prøv igen. Intet er ændret på iPod'en."
+   }
+  },
+  "download": {
+   "head": "RockWheel kunne ikke hentes",
+   "text": "Tjek internetforbindelsen, og tryk på Fortsæt."
+  },
+  "damaged": {
+   "head": "Det hentede er beskadiget",
+   "text": "Kontrolsummerne passer ikke, så intet blev kopieret. Prøv igen senere."
+  },
+  "unknown_bootloader": {
+   "head": "Bootloaderen er ikke den forventede",
+   "text": "Versionens bootloader er ikke en, som denne app kender. Intet blev kopieret."
+  },
+  "missing": {
+   "head": "rockbox.zip er ikke i den mappe",
+   "text": "Vælg en RockWheel-versionsmappe eller en byggemappe med rockbox.zip i."
+  },
+  "archive": {
+   "head": "Filerne kan ikke læses",
+   "text": "rockbox.zip er beskadiget eller er ikke RockWheel til iPod Video. Intet blev kopieret."
+  },
+  "files": {
+   "head": "Filerne kan ikke læses",
+   "text": "Kopier rapporten til en fejlrapport."
+  },
+  "no_ipod": {
+   "head": "iPod'en er ikke tilsluttet",
+   "text": "Tilslut den, og tryk på Fortsæt."
+  },
+  "no_volume": {
+   "head": "iPod'ens musikenhed mangler",
+   "text": "Vent et øjeblik, eller tag iPod'en ud og tilslut den igen, og tryk så på Fortsæt."
+  },
+  "more_than_one": {
+   "head": "Der er tilsluttet mere end én iPod",
+   "text": "Lad kun den sidde, som du vil installere på."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Denne iPod er formateret til Mac",
+    "windows": "Denne iPod er ikke formateret til Windows"
+   },
+   "text": {
+    "mac": "RockWheel skal bruge Windows-formatet (FAT32). At skifte det sletter iPod'en: README forklarer hvordan. Intet blev ændret.",
+    "windows": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på denne pc: så bliver den formateret med FAT32 og slettet. Intet blev ændret."
+   }
+  },
+  "other_model": {
+   "head": "Denne iPod har firmware til en anden afspiller",
+   "text": "RockWheel kører kun på iPod Video (5. og 5.5. generation)."
+  },
+  "not_video": {
+   "head": "Dette er ikke en iPod Video",
+   "text": "RockWheel kører kun på iPod Video (5. og 5.5. generation). Intet blev ændret."
+  },
+  "unreadable": {
+   "head": "iPod'en kan ikke læses",
+   "text": "Tilslut den igen, og tryk på Fortsæt."
+  },
+  "not_allowed": {
+   "head": "Adgangskoden blev ikke godkendt",
+   "text": "Der skal en administrators adgangskode til for at læse og forberede iPod'ens disk. Intet blev ændret."
+  },
+  "no_bootloader_file": {
+   "head": "Disse filer kan ikke gøre en ny iPod klar",
+   "text": "En første installation skal bruge versionens bootloader-ipodvideo.ipod. Vælg en versionsmappe, eller installer den nyeste version. Intet blev ændret."
+  },
+  "no_room_bootloader": {
+   "head": "iPod'ens firmware har ikke plads til RockWheels start",
+   "text": "Dens firmwarepartition er usædvanligt opbygget. Kopier rapporten til en fejlrapport. Intet blev ændret."
+  },
+  "prepare_refused": {
+   "head": "iPod'en kan ikke gøres klar",
+   "text": "Dens firmware er ikke opbygget som forventet. Kopier rapporten til en fejlrapport. Intet blev ændret."
+  },
+  "backup": {
+   "head": "RockWheel kunne ikke gemme en sikkerhedskopi",
+   "text": "Den gemmer først en kopi af det, den ændrer, på denne computer, og det kunne den ikke. Intet blev ændret."
+  },
+  "unmount": {
+   "head": "iPod'en er i brug",
+   "text": "{by, select, none {Luk alle vinduer på iPod'en, og tryk på Fortsæt. Intet blev ændret.} other {{by} bruger iPod'en. Afslut programmet, og tryk på Fortsæt. Intet blev ændret.}}"
+  },
+  "rolled_back": {
+   "head": "iPod'en kunne ikke gøres klar",
+   "text": "Det skrevne blev ikke læst ens, så RockWheel satte iPod'en tilbage, som den var. Tilslut den igen, og tryk på Fortsæt for at prøve igen."
+  },
+  "restore_failed": {
+   "head": "iPod'en blev efterladt halvt klargjort",
+   "text": {
+    "mac": "RockWheel har gemt det, den ændrede, på denne computer. Tilslut iPod'en igen, og tryk på Fortsæt: den færdiggør eller fortryder først ændringen. Hvis iPod'en ikke starter i mellemtiden, virker dens disktilstand stadig: hold midterknappen og Play nede, mens den genstarter.",
+    "windows": "Tilslut iPod'en igen, og tryk på Fortsæt: RockWheel gør den klar igen fra begyndelsen. Hvis iPod'en ikke starter i mellemtiden, virker dens disktilstand stadig: hold midterknappen og Play nede, mens den genstarter."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel kunne ikke gemme sin sikkerhedskopi",
+   "text": "iPod'ens sikkerhedskopi kunne ikke kopieres til appens egen mappe, så den blev liggende, hvor rapporten siger. Kopier rapporten til en fejlrapport."
+  },
+  "fda_refused": {
+   "head": "macOS afviser stadig iPod'ens disk",
+   "text": "Fuld diskadgang er slået til, og macOS lod stadig ikke RockWheel nå iPod'ens disk. Kopier rapporten til en fejlrapport. Intet blev ændret."
+  },
+  "prepare_failed": {
+   "head": "iPod'en kunne ikke gøres klar",
+   "text": "Intet er ændret på iPod'en. Detaljer viser hvorfor; tryk på Fortsæt for at prøve igen, og kopier rapporten, hvis det sker igen."
+  },
+  "check_unknown": {
+   "head": "iPod'ens disk kunne ikke læses",
+   "text": "Tilslut iPod'en igen, og tryk på Fortsæt. Intet blev ændret."
+  },
+  "check_failed": {
+   "head": "iPod'en kunne ikke tjekkes",
+   "text": "Tilslut iPod'en igen, og tryk på Fortsæt. Intet blev ændret."
+  },
+  "ipod_changed": {
+   "head": "iPod'en er skiftet",
+   "text": "Tilslut kun den iPod, du startede med, og tryk på Fortsæt."
+  },
+  "write": {
+   "head": "Kopieringen stoppede",
+   "text": "Tilslut iPod'en igen, og tryk på Fortsæt: opdateringen fortsætter herfra. Indtil da starter iPod'en sin tidligere version."
+  },
+  "full": {
+   "head": "iPod'en er fuld",
+   "text": "Frigør lidt plads, og tryk på Fortsæt. Indtil da starter iPod'en sin tidligere version."
+  },
+  "read": {
+   "head": "Kopien kunne ikke læses igen",
+   "text": "Tilslut iPod'en igen, og tryk på Fortsæt for at tjekke den igen."
+  },
+  "remount": {
+   "head": "Kopien kunne ikke tjekkes",
+   "text": "{by, select, none {Luk alle Finder-vinduer på iPod'en, og tryk på Fortsæt.} other {{by} bruger iPod'en. Afslut programmet, og tryk på Fortsæt.}}"
+  },
+  "mismatch": {
+   "head": "Kopien passede ikke, to gange",
+   "text": "En fil blev læst anderledes, efter at den blev skrevet igen. iPod'en har måske et diskproblem: kopier rapporten til en fejlrapport, og tryk så på Fortsæt for at prøve én gang til."
+  },
+  "generic": {
+   "head": "Noget gik galt",
+   "text": "Kopier rapporten til en fejlrapport."
+  }
+ },
+ "stopped": {
+  "head": "Stoppet",
+  "text": "Opdateringen er ikke færdig. Indtil den er, starter iPod'en sin tidligere version. Appen tilbyder at gøre den færdig næste gang.",
+  "textEarly": "Intet er ændret på iPod'en."
+ },
+ "copyReport": "Kopier rapport",
+ "copied": "Kopieret",
+ "continueButton": "Fortsæt",
+ "finishButton": "Færdiggør opdateringen",
+ "back": "Tilbage",
+ "details": "Detaljer",
+ "fda": {
+  "head": "Giv RockWheel adgang til iPod'ens disk",
+  "text": "macOS lod ikke RockWheel læse eller forberede iPod'ens disk, selv med din adgangskode. Den skal have fuld diskadgang én gang:",
+  "steps": [
+   "Åbn Systemindstillinger › Anonymitet og sikkerhed › Fuld diskadgang.",
+   "Slå RockWheel til. Hvis den ikke er på listen, så tilføj den med +: den ligger i Programmer.",
+   "Hvis macOS beder om at afslutte RockWheel, så lad den gøre det, og åbn den igen.",
+   "Tryk på Prøv igen."
+  ],
+  "open": "Åbn Anonymitet og sikkerhed",
+  "again": "Prøv igen",
+  "note": "RockWheel bruger den kun til iPod'ens disk. Du kan slå adgangen fra igen bagefter."
+ },
+ "options": {
+  "head": "Indstillinger",
+  "done": "Færdig",
+  "games": {
+   "title": "Ekstra spil",
+   "text": "Otte spil fra Rockbox i Ekstra › Spil, holdt opdateret med hver opdatering.",
+   "pendingOn": "De ekstra spil tilføjes, når du installerer eller opdaterer.",
+   "pendingOff": "De ekstra spil fjernes, når du installerer eller opdaterer.",
+   "noIpod": "Tilslut iPod'en for at vælge."
+  },
+  "folders": {
+   "title": "Playlistemapper",
+   "text": {
+    "mac": "Finder synkroniserer ikke playlistemapper til denne iPod. Hent dem over fra Musik, så vises de efter din næste synkronisering.",
+    "windows": "iTunes synkroniserer ikke playlistemapper til denne iPod. Hent dem over fra iTunes, så vises de efter din næste synkronisering."
+   },
+   "more": {
+    "mac": "Har du ændret dine mapper? Hent dem over igen. Kun mappernes navne og hvilke playlister der er i dem, kommer på iPod'en, og intet forlader denne Mac.",
+    "windows": "Har du ændret dine mapper? Hent dem over igen. Kun mappernes navne og hvilke playlister der er i dem, kommer på iPod'en, og intet forlader denne pc."
+   },
+   "hint": {
+    "mac": "macOS spørger én gang, om RockWheel må læse dine playlister i Musik.",
+    "windows": "Det kræver iTunes fra Apples websted: den fra Microsoft Store kan ikke læses."
+   },
+   "go": {
+    "mac": "Hent over fra Musik",
+    "windows": "Hent over fra iTunes"
+   },
+   "reading": {
+    "mac": "Læser dine playlister i Musik…",
+    "windows": "Læser dine playlister i iTunes…"
+   },
+   "done": "{folders, plural, one {# mappe med {playlists, plural, one {# playliste} other {# playlister}} i kom på iPod'en. Den vises efter din næste synkronisering.} other {# mapper med {playlists, plural, one {# playliste} other {# playlister}} i kom på iPod'en. De vises efter din næste synkronisering.}}",
+   "none": {
+    "mac": "Musik har ingen playlistemapper, så intet blev skrevet: iPod'en beholder de mapper, den har. Hvis Musik lige er åbnet, så vent til dit bibliotek er indlæst, og prøv igen.",
+    "windows": "iTunes har ingen playlistemapper, så intet blev skrevet: iPod'en beholder de mapper, den har. Hvis iTunes lige er åbnet, så vent til dit bibliotek er indlæst, og prøv igen."
+   },
+   "needsRockWheel": "Installer RockWheel først: mapperne lægges i dens egen mappe på iPod'en.",
+   "openAutomation": "Åbn Anonymitet og sikkerhed",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel må ikke læse Musik. Slå Musik til under RockWheel i Systemindstillinger › Anonymitet og sikkerhed › Automatisering, og prøv igen. Intet blev skrevet.",
+     "windows": "iTunes afviste. Intet blev skrevet."
+    },
+    "no_answer": {
+     "mac": "Musik svarede ikke. Åbn Musik, luk eventuelle vinduer, den viser, og prøv igen. Intet blev skrevet.",
+     "windows": "iTunes svarede ikke. Åbn iTunes, luk eventuelle vinduer, den viser, og prøv igen. Intet blev skrevet."
+    },
+    "no_itunes": "iTunes kunne ikke nås. Installer iTunes fra Apples websted (den fra Microsoft Store kan ikke læses), åbn den én gang, og prøv igen. Intet blev skrevet.",
+    "unreadable": {
+     "mac": "Musiks svar kunne ikke læses. Intet blev skrevet.",
+     "windows": "iTunes' svar kunne ikke læses. Intet blev skrevet."
+    },
+    "failed": {
+     "mac": "Læsning af playlisterne i Musik mislykkedes. Intet blev skrevet.",
+     "windows": "Læsning af playlisterne i iTunes mislykkedes. Intet blev skrevet."
+    },
+    "no_rockwheel": "Installer RockWheel først: mapperne lægges i dens egen mappe på iPod'en. Intet blev skrevet.",
+    "no_ipod": "Tilslut iPod'en, og prøv igen. Intet blev skrevet.",
+    "more_than_one": "Der er tilsluttet mere end én iPod. Lad kun én sidde, og prøv igen. Intet blev skrevet.",
+    "mac_formatted": "Denne iPod skal først have Windows-formatet (FAT32). Intet blev skrevet.",
+    "no_volume": "iPod'ens musikenhed mangler. Vent et øjeblik, og prøv igen. Intet blev skrevet.",
+    "ipod_changed": "iPod'en skiftede, mens playlisterne blev læst. Tilslut den igen, og prøv igen. Intet blev skrevet.",
+    "write": "Mapperne kunne ikke skrives til iPod'en. Tilslut den igen, og hent dem over igen.",
+    "generic": "Noget gik galt. Intet blev skrevet."
+   }
+  },
+  "covers": {
+   "title": "Genopbyg synkroniserede covere",
+   "text": "Ved næste synkronisering laver computeren alle covere igen, med skarpe til hovedmenuen.",
+   "hint": "På iPod'en: Indstillinger › Genopbyg synkroniserede covere, og synkroniser så."
+  },
+  "extcovers": {
+   "title": "Covere til sange tilføjet uden synkronisering",
+   "text": {
+    "mac": "Til sange, du selv har kopieret over på iPod'en. Denne Mac laver deres covere langt hurtigere, end iPod'en kan, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
+    "windows": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere langt hurtigere, end iPod'en kan, også PNG og progressive JPEG, som iPod'en ikke selv kan vise."
+   },
+   "hint": "Billederne kommer fra selve sangene eller fra cover.jpg eller folder.jpg ved siden af dem.",
+   "go": "Lav covere",
+   "stop": "Stop",
+   "stopping": "Stopper…",
+   "reading": "Læser sangene på iPod'en…",
+   "readingCount": "Læser sangene på iPod'en… {done} af {total}",
+   "making": "Laver covere… {done} af {total}",
+   "writing": "Skriver coverne til iPod'en…",
+   "done": "{n, plural, one {# cover kom over på iPod'en.} other {# covere kom over på iPod'en.}}",
+   "leftOut": "{n, plural, one {# var der ikke plads til: iPod'en laver det selv, hvis den kan.} other {# var der ikke plads til: iPod'en laver selv dem, den kan.}}",
+   "clashing": "{n, plural, one {# billede er overladt til iPod'en: det begynder og slutter som et andet, og iPod'en ville forveksle dem.} other {# billeder er overladt til iPod'en: hvert begynder og slutter som et andet, og iPod'en ville forveksle dem.}}",
+   "undecodable": "{n, plural, one {# billede kunne ikke læses.} other {# billeder kunne ikke læses.}}",
+   "eject": "Skub den ud, så vises de, når den har opdateret sit bibliotek.",
+   "noSongs": "Denne iPod har ingen sange tilføjet uden synkronisering.",
+   "noPictures": "Ingen af sangene tilføjet uden synkronisering har et billede, hverken i sangen eller ved siden af.",
+   "allKnown": "iPod'en har allerede coverne til alle sange tilføjet uden synkronisering.",
+   "knownRest": "Resten har iPod'en allerede.",
+   "unreadable": "Billederne i disse sange kunne ikke læses. Intet blev skrevet.",
+   "noRoom": "Der er ikke plads på iPod'en til coverne. Frigør noget plads, og prøv igen. Intet blev skrevet.",
+   "stopped": "Stoppet. Intet blev skrevet.",
+   "needsRockWheel": "Installer RockWheel først: coverne lægges i dens egen mappe på iPod'en.",
+   "errors": {
+    "older": "Opdater RockWheel først: versionen på denne iPod tager ikke covere fra computeren. Intet blev skrevet.",
+    "read": "Sangene på iPod'en kunne ikke læses. Tilslut den igen, og prøv igen. Intet blev skrevet.",
+    "not_allowed": "macOS lader ikke RockWheel læse iPod'en: tillad det i Systemindstillinger › Anonymitet og sikkerhed › Filer og mapper › RockWheel › Flytbare enheder. Intet blev skrevet.",
+    "not_allowed_old": "macOS lader ikke RockWheel læse iPod'en: tillad det i Systemindstillinger › Sikkerhed og anonymitet › Anonymitet › Filer og mapper › RockWheel › Flytbare enheder. Intet blev skrevet.",
+    "write": "Coverne kunne ikke skrives til iPod'en. Tilslut den igen, og prøv igen."
+   }
+  },
+  "language": {
+   "title": "Sprog",
+   "automatic": "Automatisk: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Send mine afspilninger til Last.fm",
+  "text": {
+   "mac": "Når du tilslutter en iPod med RockWheel, går de sange, den har spillet, til din Last.fm-konto. Mens det er slået til, viser et symbol i menulinjen det.",
+   "windows": "Når du tilslutter en iPod med RockWheel, går de sange, den har spillet, til din Last.fm-konto. Mens det er slået til, viser et ikon i meddelelsesområdet det."
+  },
+  "signingIn": "Tillad RockWheel på Last.fm’s side i din browser, og kom så tilbage hertil.",
+  "openPage": "Åbn siden igen",
+  "cancel": "Annuller",
+  "signInFailed": "Login lykkedes ikke: {error}",
+  "failed": "Afsendelsen lykkedes ikke: {error}",
+  "loginFailed": "Start ved login kunne ikke ændres: {error}",
+  "moveFirst": "Flyt først RockWheel til mappen Programmer: Last.fm-hjælperen starter ved login fra der, hvor RockWheel ligger.",
+  "move": "Flyt til Programmer",
+  "moveFailed": "RockWheel kunne ikke flyttes: {error}",
+  "moveDenied": "macOS lod ikke RockWheel ændre kopien i mappen Programmer. Træk selv RockWheel derhen, eller tillad det i Systemindstillinger › Anonymitet og sikkerhed › Appadministration, og prøv igen.",
+  "moveNotYours": "Kopien af RockWheel i mappen Programmer tilhører en anden bruger eller macOS, så denne kan ikke erstatte den. Træk selv RockWheel derhen: Finder beder om din adgangskode.",
+  "logKept": "iPoddens log kunne ikke tømmes, så dens afspilninger tjekkes igen næste gang; intet sendes to gange.",
+  "signedIn": "Logget ind som {name}",
+  "signOut": "Log ud af Last.fm",
+  "atLogin": "Start ved login",
+  "notify": "Giv besked efter hver afsendelse",
+  "stopped": "Afsendelsen er stoppet: intet sendes, før du starter den her eller logger ind igen.",
+  "start": "Start",
+  "signInAgain": "Log ind igen",
+  "waitingPlays": "{n, plural, one {# afspilning venter på næste afsendelse.} other {# afspilninger venter på næste afsendelse.}}",
+  "tooOld": "{n, plural, one {# afspilning var ældre end to uger, og det tager Last.fm ikke imod.} other {# afspilninger var ældre end to uger, og det tager Last.fm ikke imod.}}",
+  "ahead": "{n, plural, one {# afspilning er dateret mere end en dag efter denne computers ur: iPoddens ur gik nok forkert.} other {# afspilninger er dateret mere end en dag efter denne computers ur: iPoddens ur gik nok forkert.}}",
+  "review": "Se dem…",
+  "aheadSheet": {
+   "head": "Afspilninger dateret i fremtiden",
+   "text": "Denne computers ur siger {now} ({zone}). iPodden registrerede disse afspilninger mere end en dag senere, så Last.fm ville ikke tage imod dem: de venter i iPoddens log.",
+   "logged": "Registreret",
+   "song": "Sang",
+   "setAside": "Læg dem til side",
+   "keep": "Vent stadig",
+   "note": "Afspilninger lagt til side sendes ikke, og en kopi bliver på denne computer. Indstil derefter iPoddens ur.",
+   "needsIpod": "Tilslut iPodden for at lægge dem til side."
+  },
+  "agent": {
+   "waiting": "Venter på en iPod",
+   "sending": "Sender afspilninger til Last.fm…",
+   "sent": "{n, plural, one {Sendte # afspilning, {when}} other {Sendte # afspilninger, {when}}}",
+   "nothing": "Intet nyt at sende, {when}",
+   "allSent": "Ingen nye afspilninger: alt er allerede sendt (tjekket {when})",
+   "when": "{day, select, today {i dag kl. {time}} yesterday {i går kl. {time}} other {{date} kl. {time}}}",
+   "notSignedIn": "Log ind på Last.fm i RockWheel",
+   "signInAgain": "Last.fm beder dig logge ind igen",
+   "network": "Kunne ikke nå Last.fm: prøver igen senere",
+   "dailyLimit": "Last.fm’s daglige grænse er nået: resten sendes i morgen",
+   "noApi": "Denne version kan ikke sende til Last.fm",
+   "failed": "Afsendelsen lykkedes ikke: se RockWheel",
+   "sendNow": "Send nu",
+   "open": "Åbn RockWheel…",
+   "atLogin": "Start ved login",
+   "quit": "Afslut",
+   "notifySent": "{n, plural, one {Sendte # afspilning til Last.fm} other {Sendte # afspilninger til Last.fm}}",
+   "notifySignIn": "Last.fm beder dig logge ind igen: åbn RockWheel",
+   "notifyAllSent": "Ingen nye afspilninger: alt er allerede sendt til Last.fm",
+   "busy": "RockWheel er i gang med iPodden: prøv igen om et minut",
+   "noIpod": "Der er ikke tilsluttet nogen iPod med RockWheel",
+   "unreadable": "iPoddens log kunne ikke læses: prøv igen om et øjeblik",
+   "notAllowed": "macOS lader ikke RockWheel Last.fm læse iPod'en: tillad det i Systemindstillinger › Anonymitet og sikkerhed › Filer og mapper › RockWheel Last.fm › Flytbare enheder",
+   "notAllowedOld": "macOS lader ikke RockWheel Last.fm læse iPod'en: tillad det i Systemindstillinger › Sikkerhed og anonymitet › Anonymitet › Filer og mapper › RockWheel Last.fm › Flytbare enheder"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Appversion {version}",
+  "line": "{version} · {system}",
+  "licence": "Fri software: du må dele og ændre den under GNU General Public License, version 3 eller senere. Dens kildekode er under GPL version 2 eller senere; appen er bygget med Tauris vinduesbibliotek, som er under Apache License 2.0, så appen som helhed er under version 3 eller senere.",
+  "network": "Når den åbnes, spørger den GitHub én gang om den nyeste RockWheel-version, og den henter kun den versions filer. Intet om dig, denne computer eller din iPod bliver sendt. Med “Send mine afspilninger til Last.fm” slået til går de sange, din iPod har spillet, til din Last.fm-konto.",
+  "close": "Luk"
+ },
+ "system": {
+  "prompt_check": "RockWheel vil læse din iPods disk for at se, hvilken firmware den starter.",
+  "prompt_install": "RockWheel vil tjekke din iPods disk og gøre den klar til at starte RockWheel.",
+  "prompt_prepare": "RockWheel vil gøre din iPods disk klar til at starte RockWheel.",
+  "prompt_admin_read": "RockWheel vil læse din iPods disk direkte.",
+  "prompt_admin_prepare": "RockWheel vil gøre din iPods disk klar til at starte RockWheel.",
+  "picker_title": "Vælg en RockWheel-versionsmappe eller en byggemappe med rockbox.zip",
+  "plist_apple_events": "RockWheel læser dine playlistemapper fra Musik for at vise dem på din iPod.",
+  "plist_removable_volumes": "RockWheel læser, hvilken version af dens firmware der er på din iPod.",
+  "menu_about": "Om RockWheel",
+  "menu_services": "Tjenester",
+  "menu_hide": "Skjul RockWheel",
+  "menu_hide_others": "Skjul andre",
+  "menu_show_all": "Vis alle",
+  "menu_quit": "Afslut RockWheel",
+  "menu_file": "Arkiv",
+  "menu_close_window": "Luk vindue",
+  "menu_edit": "Rediger",
+  "menu_undo": "Fortryd",
+  "menu_redo": "Annuller fortryd",
+  "menu_cut": "Klip",
+  "menu_copy": "Kopier",
+  "menu_paste": "Indsæt",
+  "menu_select_all": "Vælg alt",
+  "menu_view": "Vis",
+  "menu_fullscreen": "Start fuld skærm",
+  "menu_window": "Vindue",
+  "menu_minimize": "Minimer",
+  "menu_zoom": "Zoom",
+  "menu_help": "Hjælp"
+ }
+});

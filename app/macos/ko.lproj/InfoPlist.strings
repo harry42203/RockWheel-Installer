@@ -1,0 +1,3 @@
+/* RockWheel: made by scripts/make-infoplist-strings.py from app/ui/i18n/ko.js */
+"NSAppleEventsUsageDescription" = "RockWheel이 iPod에 표시하기 위해 음악 앱에서 플레이리스트 폴더를 읽습니다.";
+"NSRemovableVolumesUsageDescription" = "RockWheel이 iPod에 있는 펌웨어 버전을 읽습니다.";

@@ -261,7 +261,7 @@ fn flow(cx: &mut Ctx, src: Src, asked: Option<GamesChoice>, stop: &AtomicBool, c
                     cx.progress("files", p.done, p.total.unwrap_or(0), (0, 0));
                 }
             };
-            source::fetch_release(&source::Http, rw_core::release::FIRMWARE_REPO, &tag, &cache, stop, &mut each)
+            source::fetch_release(&source::Http, &crate::origin(), &tag, &cache, stop, &mut each)
                 .map_err(source_stop)?
         }
         Src::Folder(p) => source::from_folder(&p).map_err(source_stop)?,

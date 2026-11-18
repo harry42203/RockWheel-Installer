@@ -19,8 +19,8 @@ pub struct Report {
     pub details: Vec<(String, String)>,
 }
 
-/// The system's name and version, without anything that identifies it
-pub fn system() -> String {
+/// macOS's version ("15.6.1"), from the kernel: None elsewhere, or unknown
+pub fn macos_version() -> Option<String> {
     #[cfg(target_os = "macos")]
     {
         let mut buf = [0u8; 64];
@@ -30,11 +30,25 @@ pub fn system() -> String {
         let ok = unsafe {
             libc::sysctlbyname(name.as_ptr(), buf.as_mut_ptr().cast(), &mut len, std::ptr::null_mut(), 0)
         } == 0;
-        let v = if ok {
-            String::from_utf8_lossy(&buf[..len.saturating_sub(1)]).into_owned()
-        } else {
-            "?".into()
-        };
+        ok.then(|| String::from_utf8_lossy(&buf[..len.saturating_sub(1)]).into_owned())
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        None
+    }
+}
+
+/// macOS's major version: 13 and later have System Settings, 11 and 12
+/// System Preferences, and their privacy panes are named after them
+pub fn macos_major() -> Option<u32> {
+    macos_version()?.split('.').next()?.parse().ok()
+}
+
+/// The system's name and version, without anything that identifies it
+pub fn system() -> String {
+    #[cfg(target_os = "macos")]
+    {
+        let v = macos_version().unwrap_or_else(|| "?".into());
         format!("macOS {v} ({})", std::env::consts::ARCH)
     }
     #[cfg(not(target_os = "macos"))]
@@ -105,6 +119,14 @@ impl Report {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_macos_major_version() {
+        #[cfg(target_os = "macos")]
+        assert!(macos_major().is_some_and(|m| m >= 11), "{:?}", macos_version());
+        #[cfg(not(target_os = "macos"))]
+        assert_eq!(macos_major(), None);
+    }
 
     #[test]
     fn scrubs_paths_and_names() {

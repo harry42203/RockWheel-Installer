@@ -1,0 +1,580 @@
+// RockWheel's window in lt: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("lt", {
+ "checkButton": "Tikrinti iPod",
+ "checking": "Tikrinama…",
+ "fromFolder": "Įdiegti iš aplanko…",
+ "optionsLink": "Parinktys…",
+ "footChecks": "Atidarant ieško naujų versijų",
+ "about": "Apie",
+ "download": "Atsisiuntimas {mb} MB",
+ "searching": "Ieškoma jūsų iPod…",
+ "connectHead": "Prijunkite savo iPod",
+ "connectText": {
+  "mac": "Prijunkite jį laidu. Su originalia programine įranga jis turėtų atsirasti programoje Finder; jei neatsiranda, pirmiausia programoje Finder įjunkite jo naudojimą kaip disko.",
+  "windows": "Prijunkite jį laidu. Su originalia programine įranga jis turėtų atsirasti failų naršyklėje; jei neatsiranda, pirmiausia programoje iTunes jam įjunkite „Įgalinti disko naudojimą“."
+ },
+ "moreHead": "Prijungtas daugiau nei vienas iPod",
+ "moreText": "{n, plural, one {Prijungtas # iPod. Palikite prijungtą tik tą, į kurį diegiate.} few {Prijungti # iPod. Palikite prijungtą tik tą, į kurį diegiate.} many {Prijungta # iPod. Palikite prijungtą tik tą, į kurį diegiate.} other {Prijungta # iPod. Palikite prijungtą tik tą, į kurį diegiate.}}",
+ "macHead": {
+  "mac": "Šis iPod suformatuotas „Mac“ kompiuteriui",
+  "windows": "Šis iPod nesuformatuotas „Windows“ sistemai"
+ },
+ "macText": {
+  "mac": "RockWheel reikia „Windows“ formato (FAT32). Norint pakeisti formatą, iPod reikia ištrinti: pirmiausia jį sinchronizuokite, o likusią dalį paaiškina README.",
+  "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Pirmiausia jį sinchronizuokite, tada įdiekite RockWheel."
+ },
+ "macLink": "Kaip pakeisti formatą",
+ "noVolumeHead": "Nėra iPod muzikos tomo",
+ "noVolumeText": {
+  "mac": "„Mac“ mato iPod, bet neprijungė jo muzikos tomo. Palaukite akimirką arba atjunkite jį ir prijunkite iš naujo.",
+  "windows": "„Windows“ mato iPod, bet nepriskyrė jam disko raidės. Galbūt jis suformatuotas „Mac“ kompiuteriui: „Tikrinti iPod“ tai parodys."
+ },
+ "cantReadText": {
+  "mac": "RockWheel neleista skaityti iPod. Leiskite tai: Sistemos nuostatos › Privatumas ir sauga › Failai ir aplankai › Keičiamieji tomai.",
+  "windows": "RockWheel nepavyko nuskaityti iPod disko."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · laisva {free}}}",
+ "gb": "{n} GB",
+ "noDevice": "Nėra iPod",
+ "onYourIpod": "Jūsų iPod",
+ "latest": "Naujausia",
+ "available": "Yra",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Tik originali programinė įranga",
+ "kindDev": "Kūrimo versija",
+ "kindUnfinished": "Atnaujinimas nebaigtas",
+ "kindOther": "Programinė įranga kitam grotuvui ({target})",
+ "noRockWheel": "Nėra",
+ "versionUnknown": "Nežinoma",
+ "latestUnknown": "—",
+ "latestOffline": "Nepavyko patikrinti",
+ "latestChecking": "Tikrinama…",
+ "offers": {
+  "install": "Galima įdiegti RockWheel {to}. Jūsų muzika lieka iPod, originali programinė įranga taip pat.",
+  "rockbox": "Rockbox. Jo nuostatos būtų išsaugotos aplanke pavadinimu .rockbox-old.",
+  "update": "Yra atnaujinimas {from} → {to}. Jūsų nuostatos, biblioteka ir perklausų skaičiai lieka tokie, kokie yra.",
+  "up_to_date": "Naujausia: {version} yra naujausia versija.",
+  "newer": "{version} naujesnė už naujausią išleistą versiją {latest}.",
+  "development_build": "Kūrimo versija: jai pačiai savaime nesiūloma jokia versija.",
+  "unknown_version": "RockWheel, bet jo versijos nepavyksta nuskaityti.",
+  "no_release": "",
+  "not_supported": "Šis iPod nepalaikomas: RockWheel veikia tik iPod Video (5 ir 5,5 kartos).",
+  "finish": "Atnaujinimas į {to} nebaigtas. Iki tol iPod paleidžia ankstesnę savo versiją."
+ },
+ "go": {
+  "install": "Įdiegti RockWheel {to}",
+  "update": "Atnaujinti į {to}",
+  "reinstall": "Įdiegti {version} iš naujo",
+  "finish": "Baigti atnaujinimą į {to}"
+ },
+ "passwordNote": {
+  "mac": "„macOS“ paprašys jūsų slaptažodžio, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo.",
+  "windows": "„Windows“ paprašys jūsų leidimo, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo."
+ },
+ "goNote": {
+  "mac": "„macOS“ vieną kartą paprašys jūsų slaptažodžio, kad patikrintų iPod diską.",
+  "windows": "„Windows“ vieną kartą paprašys jūsų leidimo, kad patikrintų iPod diską."
+ },
+ "cancelledNote": "Atšaukta. Niekas nepakeista.",
+ "resultHead": "Tikrinimo rezultatai",
+ "resultRaw": "Visa ataskaita",
+ "cancelled": "Tikrinimas atšauktas. Niekas nenuskaityta.",
+ "failed": "Tikrinimas nepavyko: {error}",
+ "rows": {
+  "model": "Modelis",
+  "format": "Formatas",
+  "bootloader": "Paleidyklė",
+  "partition": "Programinės įrangos skaidinys",
+  "sector": "Sektoriaus dydis",
+  "osos": "Pagrindinis programinės įrangos atvaizdas",
+  "next": "Kitas atvaizdas",
+  "gap": "Vieta po paleidyklės",
+  "maxBoot": "Didžiausia vietoje telpanti paleidyklė",
+  "method": "Nuskaityta per",
+  "patcherError": "ipodpatcher",
+  "directError": "Tiesioginis nuskaitymas",
+  "refused": "Atsisakyta"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Kitas iPod (modelis {number})",
+ "formatWin": "Windows (FAT32), „winpod“",
+ "formatMac": "Mac (HFS+), „macpod“",
+ "bootloaderYes": "{name, select, none {Įdiegta, {n, plural, one {# baitas} few {# baitai} many {# baito} other {# baitų}}} other {Įdiegta, {n, plural, one {# baitas} few {# baitai} many {# baito} other {# baitų}} ({name})}}",
+ "bootloaderNo": "Neįdiegta",
+ "bootloaderUnknown": "Nežinoma: disko nepavyko nuskaityti",
+ "bytes": "{n, plural, one {# baitas} few {# baitai} many {# baito} other {# baitų}}",
+ "osos": "ties {offset}, ilgis {length}, paleidyklė ties +{entry}",
+ "methods": {
+  "authopen": "„macOS“ authopen",
+  "direct": "tiesioginis nuskaitymas",
+  "helper": "pagalbinė programa"
+ },
+ "run": {
+  "headUpdate": "Atnaujinama į {version}",
+  "headFinish": "Baigiamas atnaujinimas į {version}",
+  "headFolder": "Diegiama iš aplanko",
+  "sub": "Neatjunkite iPod.",
+  "files": {
+   "now": "Atsisiunčiama {version}",
+   "nowFolder": "Tikrinami failai",
+   "done": "Atsisiųsta ir patikrinta",
+   "doneFolder": "Failai patikrinti"
+  },
+  "ipod": {
+   "now": "Tikrinamas iPod",
+   "nowNote": {
+    "mac": "„macOS“ prašo jūsų slaptažodžio",
+    "windows": "„Windows“ prašo leidimo"
+   },
+   "done": "iPod patikrintas",
+   "doneNote": "iPod Video, paruoštas atnaujinimui",
+   "doneNoteFirst": "iPod Video, paruoštas RockWheel"
+  },
+  "prepare": {
+   "now": "iPod ruošiamas paleisti RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "„Windows“ vėl prašo leidimo"
+   },
+   "done": "iPod paruoštas paleisti RockWheel",
+   "doneNote": "Paties iPod programinė įranga taip pat lieka"
+  },
+  "copy": "Kopijuojama RockWheel {version}",
+  "check": "Tikrinama kopija",
+  "eject": {
+   "mac": "Išstumiama",
+   "windows": "Saugiai šalinama"
+  },
+  "filesOf": "{total, plural, one {{done} iš # failo} few {{done} iš # failų} many {{done} iš # failo} other {{done} iš # failų}}",
+  "mbOf": "{done} iš {total} MB",
+  "stop": "Stabdyti",
+  "stopping": "Sustos po šio failo…"
+ },
+ "done": {
+  "head": "RockWheel {version} yra jūsų iPod",
+  "ejected": {
+   "mac": "iPod išstumtas.",
+   "windows": "iPod saugiai pašalintas."
+  },
+  "busy": {
+   "mac": "{by, select, none {iPod nepavyko išstumti. Išstumkite jį programoje Finder prieš atjungdami.} other {iPod nepavyko išstumti: jį naudoja {by}. Išstumkite jį programoje Finder prieš atjungdami.}}",
+   "windows": "{by, select, none {iPod nepavyko saugiai pašalinti. Pašalinkite jį failų naršyklėje prieš atjungdami.} other {iPod nepavyko saugiai pašalinti: jį naudoja {by}. Pašalinkite jį failų naršyklėje prieš atjungdami.}}"
+  },
+  "notEjected": {
+   "mac": "Išstumkite iPod programoje Finder prieš atjungdami.",
+   "windows": "Saugiai pašalinkite iPod failų naršyklėje prieš atjungdami."
+  },
+  "next": "Atjunkite iPod. Jis pats persikraus su {version}.",
+  "firstSteps": {
+   "mac": [
+    "Atjunkite iPod. Jei jis pats nepersikrauna, laikykite paspaudę Menu ir vidurinį mygtuką, kol persikraus.",
+    "Prijunkite jį vėl. Programoje Finder jis rodomas kaip iPod: sinchronizuokite muziką iš ten. Nesirinkite programoje Finder Atkurti: tai ištrina iPod ir pašalina RockWheel.",
+    "Atjunkite jį. Biblioteka įkeliama, kol slenka eigos juosta."
+   ],
+   "windows": [
+    "Atjunkite iPod. Jei jis pats nepersikrauna, laikykite paspaudę Menu ir vidurinį mygtuką, kol persikraus.",
+    "Prijunkite jį vėl. Programoje iTunes jis rodomas kaip iPod: sinchronizuokite muziką iš ten. Nesirinkite programoje iTunes Atkurti: tai ištrina iPod ir pašalina RockWheel.",
+    "Atjunkite jį. Biblioteka įkeliama, kol slenka eigos juosta."
+   ]
+  },
+  "firstNote": "Jei vietoj to norite paleisti originalią programinę įrangą, pavyzdžiui, vaizdo įrašams, paleidimo metu įjunkite jungiklį Hold.",
+  "rewritten": "{n, plural, one {# failas įrašytas du kartus: pirmoji kopija nenusiskaitė taip pat.} few {# failai įrašyti du kartus: pirmoji kopija nenusiskaitė taip pat.} many {# failo įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.} other {# failų įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.}}",
+  "gamesMissing": "Šiuose failuose nėra papildomų žaidimų, todėl žaidimai liko tokie, kokie buvo.",
+  "button": "Atlikta"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod reikia dar {short_mb} MB laisvos vietos",
+   "text": {
+    "mac": "Atlaisvinkite šiek tiek vietos (pašalinkite kelis albumus programoje Finder) ir bandykite dar kartą. iPod niekas nepakeista.",
+    "windows": "Atlaisvinkite šiek tiek vietos (pašalinkite kelis albumus programoje iTunes) ir bandykite dar kartą. iPod niekas nepakeista."
+   }
+  },
+  "download": {
+   "head": "Nepavyko atsisiųsti RockWheel",
+   "text": "Patikrinkite interneto ryšį ir paspauskite Tęsti."
+  },
+  "damaged": {
+   "head": "Atsisiuntimas sugadintas",
+   "text": "Jo kontrolinės sumos nesutampa, todėl niekas nenukopijuota. Bandykite vėliau."
+  },
+  "unknown_bootloader": {
+   "head": "Paleidyklė ne ta, kurios tikėtasi",
+   "text": "Versijos paleidyklė nėra iš tų, kurias žino ši programa. Niekas nenukopijuota."
+  },
+  "missing": {
+   "head": "Tame aplanke nėra rockbox.zip",
+   "text": "Pasirinkite RockWheel versijos aplanką arba kompiliavimo aplanką su rockbox.zip."
+  },
+  "archive": {
+   "head": "Failų negalima nuskaityti",
+   "text": "rockbox.zip sugadintas arba nėra RockWheel, skirta iPod Video. Niekas nenukopijuota."
+  },
+  "files": {
+   "head": "Failų negalima nuskaityti",
+   "text": "Nukopijuokite ataskaitą ir praneškite apie problemą."
+  },
+  "no_ipod": {
+   "head": "iPod neprijungtas",
+   "text": "Prijunkite jį ir paspauskite Tęsti."
+  },
+  "no_volume": {
+   "head": "Nėra iPod muzikos tomo",
+   "text": "Palaukite akimirką arba atjunkite iPod ir prijunkite iš naujo, tada paspauskite Tęsti."
+  },
+  "more_than_one": {
+   "head": "Prijungtas daugiau nei vienas iPod",
+   "text": "Palikite prijungtą tik tą, į kurį diegiate."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Šis iPod suformatuotas „Mac“ kompiuteriui",
+    "windows": "Šis iPod nesuformatuotas „Windows“ sistemai"
+   },
+   "text": {
+    "mac": "RockWheel reikia „Windows“ formato (FAT32). Jį pakeitus iPod ištrinamas: README paaiškina kaip. Niekas nepakeista.",
+    "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Niekas nepakeista."
+   }
+  },
+  "other_model": {
+   "head": "Šiame iPod yra programinė įranga kitam grotuvui",
+   "text": "RockWheel veikia tik iPod Video (5 ir 5,5 kartos)."
+  },
+  "not_video": {
+   "head": "Tai ne iPod Video",
+   "text": "RockWheel veikia tik iPod Video (5 ir 5,5 kartos). Niekas nepakeista."
+  },
+  "unreadable": {
+   "head": "iPod negalima nuskaityti",
+   "text": "Prijunkite jį iš naujo ir paspauskite Tęsti."
+  },
+  "not_allowed": {
+   "head": "Slaptažodis nepriimtas",
+   "text": "iPod diskui nuskaityti ir paruošti reikia administratoriaus slaptažodžio. Niekas nepakeista."
+  },
+  "no_bootloader_file": {
+   "head": "Šiais failais negalima paruošti naujo iPod",
+   "text": "Pirmam įdiegimui reikia versijos failo bootloader-ipodvideo.ipod. Pasirinkite versijos aplanką arba įdiekite naujausią versiją. Niekas nepakeista."
+  },
+  "no_room_bootloader": {
+   "head": "iPod programinėje įrangoje nėra vietos RockWheel paleidimui",
+   "text": "Jo programinės įrangos skaidinys išdėstytas neįprastai. Nukopijuokite ataskaitą ir praneškite apie problemą. Niekas nepakeista."
+  },
+  "prepare_refused": {
+   "head": "iPod negalima paruošti",
+   "text": "Jo programinė įranga išdėstyta ne taip, kaip tikėtasi. Nukopijuokite ataskaitą ir praneškite apie problemą. Niekas nepakeista."
+  },
+  "backup": {
+   "head": "RockWheel nepavyko išsaugoti atsarginės kopijos",
+   "text": "Pirmiausia jis šiame kompiuteryje išsaugo to, ką keičia, kopiją, ir tai nepavyko. Niekas nepakeista."
+  },
+  "unmount": {
+   "head": "iPod naudojamas",
+   "text": "{by, select, none {Uždarykite visus iPod atidarytus langus ir paspauskite Tęsti. Niekas nepakeista.} other {iPod naudoja {by}. Uždarykite jį ir paspauskite Tęsti. Niekas nepakeista.}}"
+  },
+  "rolled_back": {
+   "head": "iPod nepavyko paruošti",
+   "text": "Tai, kas įrašyta, nenusiskaitė taip pat, todėl RockWheel grąžino iPod į buvusią būseną. Prijunkite jį iš naujo ir paspauskite Tęsti, kad bandytumėte dar kartą."
+  },
+  "restore_failed": {
+   "head": "iPod liko pusiau paruoštas",
+   "text": {
+    "mac": "RockWheel šiame kompiuteryje išsaugojo tai, ką pakeitė. Prijunkite iPod iš naujo ir paspauskite Tęsti: pirmiausia jis baigs arba atšauks pakeitimą. Jei iPod tuo metu nepasileidžia, jo disko režimas vis tiek veikia: persikrovimo metu laikykite paspaudę vidurinį mygtuką ir Play.",
+    "windows": "Prijunkite iPod iš naujo ir paspauskite Tęsti: RockWheel jį paruoš iš naujo nuo pradžių. Jei iPod tuo metu nepasileidžia, jo disko režimas vis tiek veikia: persikrovimo metu laikykite paspaudę vidurinį mygtuką ir Play."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel nepavyko išsaugoti savo atsarginės kopijos",
+   "text": "iPod atsarginės kopijos nepavyko nukopijuoti į programos aplanką, todėl ji liko ten, kur nurodo ataskaita. Nukopijuokite ataskaitą ir praneškite apie problemą."
+  },
+  "fda_refused": {
+   "head": "„macOS“ vis dar atmeta iPod diską",
+   "text": "Visa prieiga prie disko įjungta, tačiau „macOS“ vis tiek neleido RockWheel pasiekti iPod disko. Nukopijuokite ataskaitą ir praneškite apie problemą. Niekas nepakeista."
+  },
+  "prepare_failed": {
+   "head": "iPod nepavyko paruošti",
+   "text": "iPod niekas nepakeista. Išsami informacija nurodo priežastį; paspauskite Tęsti, kad bandytumėte dar kartą, ir nukopijuokite ataskaitą, jei tai pasikartos."
+  },
+  "check_unknown": {
+   "head": "Nepavyko nuskaityti iPod disko",
+   "text": "Prijunkite iPod iš naujo ir paspauskite Tęsti. Niekas nepakeista."
+  },
+  "check_failed": {
+   "head": "Nepavyko patikrinti iPod",
+   "text": "Prijunkite iPod iš naujo ir paspauskite Tęsti. Niekas nepakeista."
+  },
+  "ipod_changed": {
+   "head": "iPod pasikeitė",
+   "text": "Prijunkite tik tą iPod, su kuriuo pradėjote, ir paspauskite Tęsti."
+  },
+  "write": {
+   "head": "Kopijavimas sustojo",
+   "text": "Prijunkite iPod iš naujo ir paspauskite Tęsti: atnaujinimas tęsis nuo čia. Iki tol iPod paleidžia ankstesnę savo versiją."
+  },
+  "full": {
+   "head": "iPod pilnas",
+   "text": "Atlaisvinkite šiek tiek vietos ir paspauskite Tęsti. Iki tol iPod paleidžia ankstesnę savo versiją."
+  },
+  "read": {
+   "head": "Kopijos nepavyko nuskaityti atgal",
+   "text": "Prijunkite iPod iš naujo ir paspauskite Tęsti, kad ją patikrintumėte dar kartą."
+  },
+  "remount": {
+   "head": "Kopijos nepavyko patikrinti",
+   "text": "{by, select, none {Uždarykite visus iPod atidarytus Finder langus ir paspauskite Tęsti.} other {iPod naudoja {by}. Uždarykite jį ir paspauskite Tęsti.}}"
+  },
+  "mismatch": {
+   "head": "Kopija du kartus nesutapo",
+   "text": "Failas po pakartotinio įrašymo nusiskaitė kitaip. iPod diske gali būti problema: nukopijuokite ataskaitą ir praneškite apie problemą, tada paspauskite Tęsti, kad bandytumėte dar kartą."
+  },
+  "generic": {
+   "head": "Kažkas nepavyko",
+   "text": "Nukopijuokite ataskaitą ir praneškite apie problemą."
+  }
+ },
+ "stopped": {
+  "head": "Sustabdyta",
+  "text": "Atnaujinimas nebaigtas. Iki tol iPod paleidžia ankstesnę savo versiją. Kitą kartą programa pasiūlys jį baigti.",
+  "textEarly": "iPod niekas nepakeista."
+ },
+ "copyReport": "Kopijuoti ataskaitą",
+ "copied": "Nukopijuota",
+ "continueButton": "Tęsti",
+ "finishButton": "Baigti atnaujinimą",
+ "back": "Atgal",
+ "details": "Išsami informacija",
+ "fda": {
+  "head": "Leiskite RockWheel pasiekti iPod diską",
+  "text": "„macOS“ neleido RockWheel nuskaityti ar paruošti iPod disko net su jūsų slaptažodžiu. Jam vieną kartą reikia visos prieigos prie disko:",
+  "steps": [
+   "Atidarykite Sistemos nuostatos › Privatumas ir sauga › Visa prieiga prie disko.",
+   "Įjunkite RockWheel. Jei jo sąraše nėra, pridėkite jį mygtuku +: jis yra aplanke Programos.",
+   "Jei „macOS“ paprašys uždaryti RockWheel, leiskite ir atidarykite jį vėl.",
+   "Paspauskite Bandyti dar kartą."
+  ],
+  "open": "Atidaryti nuostatas",
+  "again": "Bandyti dar kartą",
+  "note": "RockWheel ją naudoja tik iPod diskui. Vėliau prieigą galite vėl išjungti."
+ },
+ "options": {
+  "head": "Parinktys",
+  "done": "Atlikta",
+  "games": {
+   "title": "Papildomi žaidimai",
+   "text": "Aštuoni Rockbox žaidimai skiltyje Papildomai › Žaidimai, atnaujinami su kiekvienu atnaujinimu.",
+   "pendingOn": "Papildomi žaidimai bus pridėti diegiant arba atnaujinant.",
+   "pendingOff": "Papildomi žaidimai bus pašalinti diegiant arba atnaujinant.",
+   "noIpod": "Norėdami pasirinkti, prijunkite iPod."
+  },
+  "folders": {
+   "title": "Grojaraščių aplankai",
+   "text": {
+    "mac": "Finder nesinchronizuoja grojaraščių aplankų su šiuo iPod. Perkelkite juos iš Music, ir jie atsiras po kito sinchronizavimo.",
+    "windows": "iTunes nesinchronizuoja grojaraščių aplankų su šiuo iPod. Perkelkite juos iš iTunes, ir jie atsiras po kito sinchronizavimo."
+   },
+   "more": {
+    "mac": "Pakeitėte aplankus? Perkelkite juos dar kartą. Į iPod keliauja tik aplankų pavadinimai ir tai, kurie grojaraščiai juose yra, ir niekas nepalieka šio „Mac“ kompiuterio.",
+    "windows": "Pakeitėte aplankus? Perkelkite juos dar kartą. Į iPod keliauja tik aplankų pavadinimai ir tai, kurie grojaraščiai juose yra, ir niekas nepalieka šio kompiuterio."
+   },
+   "hint": {
+    "mac": "„macOS“ vieną kartą paklaus, ar RockWheel gali skaityti jūsų grojaraščius programoje Music.",
+    "windows": "Reikia iTunes iš „Apple“ svetainės: „Microsoft Store“ versijos negalima nuskaityti."
+   },
+   "go": {
+    "mac": "Perkelti iš Music",
+    "windows": "Perkelti iš iTunes"
+   },
+   "reading": {
+    "mac": "Skaitomi jūsų grojaraščiai programoje Music…",
+    "windows": "Skaitomi jūsų grojaraščiai programoje iTunes…"
+   },
+   "done": "{folders, plural, one {# aplankas su {playlists, plural, one {# grojaraščiu} few {# grojaraščiais} many {# grojaraščio} other {# grojaraščių}} perkeltas į iPod. Jis atsiras po kito sinchronizavimo.} few {# aplankai su {playlists, plural, one {# grojaraščiu} few {# grojaraščiais} many {# grojaraščio} other {# grojaraščių}} perkelti į iPod. Jie atsiras po kito sinchronizavimo.} many {# aplanko su {playlists, plural, one {# grojaraščiu} few {# grojaraščiais} many {# grojaraščio} other {# grojaraščių}} perkelta į iPod. Jie atsiras po kito sinchronizavimo.} other {# aplankų su {playlists, plural, one {# grojaraščiu} few {# grojaraščiais} many {# grojaraščio} other {# grojaraščių}} perkelta į iPod. Jie atsiras po kito sinchronizavimo.}}",
+   "none": {
+    "mac": "Programoje Music nėra grojaraščių aplankų, todėl niekas neįrašyta: iPod pasilieka turimus aplankus. Jei Music ką tik atidaryta, palaukite, kol įsikels biblioteka, ir bandykite dar kartą.",
+    "windows": "Programoje iTunes nėra grojaraščių aplankų, todėl niekas neįrašyta: iPod pasilieka turimus aplankus. Jei iTunes ką tik atidaryta, palaukite, kol įsikels biblioteka, ir bandykite dar kartą."
+   },
+   "needsRockWheel": "Pirmiausia įdiekite RockWheel: aplankai keliauja į jo paties aplanką iPod.",
+   "openAutomation": "Atidaryti nuostatas",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel neleista skaityti Music. Skiltyje Sistemos nuostatos › Privatumas ir sauga › Automatizavimas įjunkite Music po RockWheel ir bandykite dar kartą. Niekas neįrašyta.",
+     "windows": "iTunes atsisakė. Niekas neįrašyta."
+    },
+    "no_answer": {
+     "mac": "Music neatsakė. Atidarykite Music, uždarykite visus jos rodomus langus ir bandykite dar kartą. Niekas neįrašyta.",
+     "windows": "iTunes neatsakė. Atidarykite iTunes, uždarykite visus jos rodomus langus ir bandykite dar kartą. Niekas neįrašyta."
+    },
+    "no_itunes": "Nepavyko pasiekti iTunes. Įdiekite iTunes iš „Apple“ svetainės („Microsoft Store“ versijos negalima nuskaityti), vieną kartą ją atidarykite ir bandykite dar kartą. Niekas neįrašyta.",
+    "unreadable": {
+     "mac": "Nepavyko nuskaityti Music atsakymo. Niekas neįrašyta.",
+     "windows": "Nepavyko nuskaityti iTunes atsakymo. Niekas neįrašyta."
+    },
+    "failed": {
+     "mac": "Nepavyko nuskaityti grojaraščių programoje Music. Niekas neįrašyta.",
+     "windows": "Nepavyko nuskaityti grojaraščių programoje iTunes. Niekas neįrašyta."
+    },
+    "no_rockwheel": "Pirmiausia įdiekite RockWheel: aplankai keliauja į jo paties aplanką iPod. Niekas neįrašyta.",
+    "no_ipod": "Prijunkite iPod ir bandykite dar kartą. Niekas neįrašyta.",
+    "more_than_one": "Prijungtas daugiau nei vienas iPod. Palikite tik vieną ir bandykite dar kartą. Niekas neįrašyta.",
+    "mac_formatted": "Šiam iPod pirmiausia reikia „Windows“ formato (FAT32). Niekas neįrašyta.",
+    "no_volume": "Nėra iPod muzikos tomo. Palaukite akimirką ir bandykite dar kartą. Niekas neįrašyta.",
+    "ipod_changed": "Skaitant grojaraščius iPod pasikeitė. Prijunkite jį iš naujo ir bandykite dar kartą. Niekas neįrašyta.",
+    "write": "Nepavyko įrašyti aplankų į iPod. Prijunkite jį iš naujo ir perkelkite juos dar kartą.",
+    "generic": "Kažkas nepavyko. Niekas neįrašyta."
+   }
+  },
+  "covers": {
+   "title": "Perkurti sinchronizuotus viršelius",
+   "text": "Per kitą sinchronizavimą kompiuteris iš naujo sukuria visus viršelius, ryškius pagrindiniam meniu.",
+   "hint": "iPod: Nuostatos › Perkurti sinchronizuotus viršelius, tada sinchronizuokite."
+  },
+  "extcovers": {
+   "title": "Viršeliai be sinchronizavimo pridėtoms dainoms",
+   "text": {
+    "mac": "Dainoms, kurias į iPod nukopijavote patys. Šis „Mac“ kompiuteris jų viršelius sukuria daug greičiau nei iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
+    "windows": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris jų viršelius sukuria daug greičiau nei iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo."
+   },
+   "hint": "Paveikslėliai imami iš pačių dainų arba iš šalia esančių cover.jpg ar folder.jpg.",
+   "go": "Kurti viršelius",
+   "stop": "Stabdyti",
+   "stopping": "Stabdoma…",
+   "reading": "Skaitomos iPod dainos…",
+   "readingCount": "Skaitomos iPod dainos… {done} iš {total}",
+   "making": "Kuriami viršeliai… {done} iš {total}",
+   "writing": "Viršeliai įrašomi į iPod…",
+   "done": "{n, plural, one {# viršelis nukeliavo į iPod.} few {# viršeliai nukeliavo į iPod.} many {# viršelio nukeliavo į iPod.} other {# viršelių nukeliavo į iPod.}}",
+   "leftOut": "{n, plural, one {# netilpo: iPod jį sukurs pats, jei galės.} few {# netilpo: iPod pats sukurs tuos, kuriuos galės.} many {# netilpo: iPod pats sukurs tuos, kuriuos galės.} other {# netilpo: iPod pats sukurs tuos, kuriuos galės.}}",
+   "clashing": "{n, plural, one {# paveikslėlis paliktas iPod: jis prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} few {# paveikslėliai palikti iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} many {# paveikslėlio palikta iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} other {# paveikslėlių palikta iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.}}",
+   "undecodable": "{n, plural, one {Nepavyko perskaityti # paveikslėlio.} few {Nepavyko perskaityti # paveikslėlių.} many {Nepavyko perskaityti # paveikslėlio.} other {Nepavyko perskaityti # paveikslėlių.}}",
+   "eject": "Išimkite jį, ir viršeliai atsiras, kai iPod atnaujins savo biblioteką.",
+   "noSongs": "Šiame iPod nėra be sinchronizavimo pridėtų dainų.",
+   "noPictures": "Nė viena be sinchronizavimo pridėta daina neturi paveikslėlio – nei viduje, nei šalia.",
+   "allKnown": "iPod jau turi visų be sinchronizavimo pridėtų dainų viršelius.",
+   "knownRest": "Kitus iPod jau turi.",
+   "unreadable": "Nepavyko perskaityti šių dainų paveikslėlių. Niekas neįrašyta.",
+   "noRoom": "iPod nėra vietos viršeliams. Atlaisvinkite vietos ir bandykite dar kartą. Niekas neįrašyta.",
+   "stopped": "Sustabdyta. Niekas neįrašyta.",
+   "needsRockWheel": "Pirmiausia įdiekite RockWheel: viršeliai keliauja į jo paties aplanką iPod.",
+   "errors": {
+    "older": "Pirmiausia atnaujinkite RockWheel: šio iPod versija nepriima viršelių iš kompiuterio. Niekas neįrašyta.",
+    "read": "Nepavyko perskaityti iPod dainų. Prijunkite jį iš naujo ir bandykite dar kartą. Niekas neįrašyta.",
+    "not_allowed": "macOS neleidžia RockWheel skaityti iPod: leiskite tai Sistemos nuostatos › Privatumas ir sauga › Failai ir aplankai › RockWheel › Keičiamieji tomai. Niekas neįrašyta.",
+    "not_allowed_old": "macOS neleidžia RockWheel skaityti iPod: leiskite tai Sistemos nuostatos › Sauga ir privatumas › Privatumas › Failai ir aplankai › RockWheel › Keičiamieji tomai. Niekas neįrašyta.",
+    "write": "Nepavyko įrašyti viršelių į iPod. Prijunkite jį iš naujo ir bandykite dar kartą."
+   }
+  },
+  "language": {
+   "title": "Kalba",
+   "automatic": "Automatiškai: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Siųsti mano klausymus į Last.fm",
+  "text": {
+   "mac": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma meniu juostoje.",
+   "windows": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma pranešimų srityje."
+  },
+  "signingIn": "Leiskite RockWheel Last.fm puslapyje naršyklėje, tada grįžkite čia.",
+  "openPage": "Atverti puslapį dar kartą",
+  "cancel": "Atšaukti",
+  "signInFailed": "Prisijungti nepavyko: {error}",
+  "failed": "Išsiųsti nepavyko: {error}",
+  "loginFailed": "Paleidimo prisijungus pakeisti nepavyko: {error}",
+  "moveFirst": "Pirmiausia perkelkite RockWheel į aplanką Programos: Last.fm pagalbininkas prisijungus paleidžiamas iš ten, kur yra RockWheel.",
+  "move": "Perkelti į Programas",
+  "moveFailed": "RockWheel perkelti nepavyko: {error}",
+  "moveDenied": "macOS neleido RockWheel pakeisti kopijos aplanke Programos. Nutempkite RockWheel ten patys arba leiskite tai Sistemos nuostatos › Privatumas ir sauga › Programų valdymas, tada bandykite dar kartą.",
+  "moveNotYours": "RockWheel kopija aplanke Programos priklauso kitam naudotojui arba macOS, todėl ši jos pakeisti negali. Nutempkite RockWheel ten patys: Finder paprašys jūsų slaptažodžio.",
+  "logKept": "iPod žurnalo išvalyti nepavyko, todėl jo klausymai kitą kartą bus tikrinami iš naujo; niekas nebus išsiųsta du kartus.",
+  "signedIn": "Prisijungta kaip {name}",
+  "signOut": "Atsijungti nuo Last.fm",
+  "atLogin": "Paleisti prisijungus",
+  "notify": "Pranešti po kiekvieno siuntimo",
+  "stopped": "Siuntimas sustabdytas: nieko nesiunčiama, kol jo čia nepaleisite arba vėl neprisijungsite.",
+  "start": "Paleisti",
+  "signInAgain": "Prisijungti iš naujo",
+  "waitingPlays": "{n, plural, one {# klausymas laukia kito siuntimo.} few {# klausymai laukia kito siuntimo.} many {# klausymo laukia kito siuntimo.} other {# klausymų laukia kito siuntimo.}}",
+  "tooOld": "{n, plural, one {# klausymas buvo senesnis nei dvi savaitės, o tokių Last.fm nepriima.} few {# klausymai buvo senesni nei dvi savaitės, o tokių Last.fm nepriima.} many {# klausymo buvo senesni nei dvi savaitės, o tokių Last.fm nepriima.} other {# klausymų buvo senesni nei dvi savaitės, o tokių Last.fm nepriima.}}",
+  "ahead": "{n, plural, one {# klausymo data daugiau nei diena lenkia šio kompiuterio laikrodį: iPod laikrodis turbūt rodė neteisingai.} few {# klausymų datos daugiau nei diena lenkia šio kompiuterio laikrodį: iPod laikrodis turbūt rodė neteisingai.} many {# klausymo datos daugiau nei diena lenkia šio kompiuterio laikrodį: iPod laikrodis turbūt rodė neteisingai.} other {# klausymų datos daugiau nei diena lenkia šio kompiuterio laikrodį: iPod laikrodis turbūt rodė neteisingai.}}",
+  "review": "Peržiūrėti…",
+  "aheadSheet": {
+   "head": "Klausymai su ateities data",
+   "text": "Šio kompiuterio laikrodis rodo {now} ({zone}). iPod šiuos klausymus užrašė daugiau nei diena vėliau, todėl Last.fm jų nepriimtų: jie laukia iPod žurnale.",
+   "logged": "Užrašyta",
+   "song": "Daina",
+   "setAside": "Atidėti",
+   "keep": "Laukti toliau",
+   "note": "Atidėti klausymai nesiunčiami, o jų kopija lieka šiame kompiuteryje. Tada nustatykite iPod laikrodį.",
+   "needsIpod": "Prijunkite iPod, kad juos atidėtumėte."
+  },
+  "agent": {
+   "waiting": "Laukiama iPod",
+   "sending": "Klausymai siunčiami į Last.fm…",
+   "sent": "{n, plural, one {Išsiųstas # klausymas, {when}} few {Išsiųsti # klausymai, {when}} many {Išsiųsta # klausymo, {when}} other {Išsiųsta # klausymų, {when}}}",
+   "nothing": "Nėra nieko naujo siųsti, {when}",
+   "allSent": "Naujų klausymų nėra: viskas jau išsiųsta (patikrinta {when})",
+   "when": "{day, select, today {šiandien {time}} yesterday {vakar {time}} other {{date} {time}}}",
+   "notSignedIn": "Prisijunkite prie Last.fm per RockWheel",
+   "signInAgain": "Last.fm prašo prisijungti iš naujo",
+   "network": "Nepavyko pasiekti Last.fm: bus bandoma vėliau",
+   "dailyLimit": "Pasiekta Last.fm dienos riba: likusieji rytoj",
+   "noApi": "Ši versija negali siųsti į Last.fm",
+   "failed": "Išsiųsti nepavyko: žr. RockWheel",
+   "sendNow": "Siųsti dabar",
+   "open": "Atverti RockWheel…",
+   "atLogin": "Paleisti prisijungus",
+   "quit": "Baigti",
+   "notifySent": "{n, plural, one {Į Last.fm išsiųstas # klausymas} few {Į Last.fm išsiųsti # klausymai} many {Į Last.fm išsiųsta # klausymo} other {Į Last.fm išsiųsta # klausymų}}",
+   "notifySignIn": "Last.fm prašo prisijungti iš naujo: atverkite RockWheel",
+   "notifyAllSent": "Naujų klausymų nėra: viskas jau išsiųsta į Last.fm",
+   "busy": "RockWheel dirba su iPod: bandykite dar kartą po minutės",
+   "noIpod": "Neprijungtas joks iPod su RockWheel",
+   "unreadable": "iPod žurnalo perskaityti nepavyko: bandykite dar kartą po akimirkos",
+   "notAllowed": "macOS neleidžia RockWheel Last.fm skaityti iPod: leiskite tai Sistemos nuostatos › Privatumas ir sauga › Failai ir aplankai › RockWheel Last.fm › Keičiamieji tomai",
+   "notAllowedOld": "macOS neleidžia RockWheel Last.fm skaityti iPod: leiskite tai Sistemos nuostatos › Sauga ir privatumas › Privatumas › Failai ir aplankai › RockWheel Last.fm › Keičiamieji tomai"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Programos versija {version}",
+  "line": "{version} · {system}",
+  "licence": "Laisvoji programinė įranga: galite ją platinti ir keisti pagal GNU General Public License 3 arba vėlesnę versiją. Jos pirminis kodas yra pagal GPL 2 arba vėlesnę versiją; programa sukurta su „Tauri“ langų biblioteka, kuri yra pagal Apache License 2.0, todėl visa programa yra pagal 3 arba vėlesnę versiją.",
+  "network": "Atidarant ji vieną kartą paklausia GitHub apie naujausią RockWheel versiją ir atsisiunčia tik tos versijos failus. Niekas apie jus, šį kompiuterį ar jūsų iPod nesiunčiama. Kai įjungta „Siųsti mano klausymus į Last.fm“, jūsų iPod grotos dainos keliauja į jūsų Last.fm paskyrą.",
+  "close": "Uždaryti"
+ },
+ "system": {
+  "prompt_check": "RockWheel nori nuskaityti jūsų iPod diską, kad pamatytų, kurią programinę įrangą jis paleidžia.",
+  "prompt_install": "RockWheel nori patikrinti jūsų iPod diską ir paruošti jį paleisti RockWheel.",
+  "prompt_prepare": "RockWheel nori paruošti jūsų iPod diską paleisti RockWheel.",
+  "prompt_admin_read": "RockWheel nori tiesiogiai nuskaityti jūsų iPod diską.",
+  "prompt_admin_prepare": "RockWheel nori paruošti jūsų iPod diską paleisti RockWheel.",
+  "picker_title": "Pasirinkite RockWheel versijos aplanką arba kompiliavimo aplanką su rockbox.zip",
+  "plist_apple_events": "RockWheel nuskaito jūsų grojaraščių aplankus iš Music, kad parodytų juos jūsų iPod.",
+  "plist_removable_volumes": "RockWheel nuskaito, kuri jo programinės įrangos versija yra jūsų iPod.",
+  "menu_about": "Apie RockWheel",
+  "menu_services": "Paslaugos",
+  "menu_hide": "Slėpti RockWheel",
+  "menu_hide_others": "Slėpti kitus",
+  "menu_show_all": "Rodyti viską",
+  "menu_quit": "Išeiti iš RockWheel",
+  "menu_file": "Failas",
+  "menu_close_window": "Uždaryti langą",
+  "menu_edit": "Redaguoti",
+  "menu_undo": "Anuliuoti",
+  "menu_redo": "Pakartoti",
+  "menu_cut": "Iškirpti",
+  "menu_copy": "Kopijuoti",
+  "menu_paste": "Įklijuoti",
+  "menu_select_all": "Pažymėti viską",
+  "menu_view": "Rodinys",
+  "menu_fullscreen": "Visas ekranas",
+  "menu_window": "Langas",
+  "menu_minimize": "Sumažinti",
+  "menu_zoom": "Mastelis",
+  "menu_help": "Žinynas"
+ }
+});

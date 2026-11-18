@@ -1,0 +1,58 @@
+[package]
+name = "rw-lastfm-agent"
+description = "RockWheel Installer's Last.fm helper: a menu bar (Mac) or notification-area (Windows) icon that sends a RockWheel iPod's plays when it is connected"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "rw_agent"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rw-lastfm-agent"
+path = "src/bin/rw-lastfm-agent.rs"
+
+[dependencies]
+rw-lastfm = { path = "../lastfm" }
+# find_ipods, the RockWheel marker and the iPod's serial number: no network,
+# no authopen
+rw-core = { path = "../core", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+# The computer's zone, for "today" and "yesterday" (rw-lastfm's own zone code)
+jiff = "0.2"
+# The program's build id in helper.json
+sha2 = "0.10"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The run loop, the status item and its menu: the crates Tauri itself uses
+tao = { version = "0.37", default-features = false }
+tray-icon = { version = "0.25", default-features = false }
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSDate", "NSDateFormatter", "NSLocale", "NSFormatter", "NSError", "NSObject", "NSBundle"] }
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "UNUserNotificationCenter", "UNNotificationContent", "UNNotificationRequest", "UNNotificationTrigger", "UNNotificationSettings"] }
+block2 = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_FileSystem",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+# Windows: the program's icon and its name in Task Manager's Startup list
+tauri-winres = "0.3"

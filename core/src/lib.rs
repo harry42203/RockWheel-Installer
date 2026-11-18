@@ -8,13 +8,18 @@
 //! - The copy and its check: [`archive`], [`volume`], [`install`]; then
 //!   [`eject`].
 //! - Playlist folders from Music or iTunes: [`folders`].
-//! - Which iPod a volume belongs to, for the device card: [`sysinfo`].
+//! - Which iPod a volume belongs to, and its name, for the device card:
+//!   [`sysinfo`], [`itunesdb`].
+//! - Covers for the songs outside Finder, made for the firmware to take:
+//!   [`covers`].
 
 pub mod archive;
 #[cfg(all(target_os = "macos", feature = "authopen"))]
 pub mod authopen;
 pub mod bootloaders;
 pub mod bootwrite;
+#[cfg(feature = "covers")]
+pub mod covers;
 pub mod diskinfo;
 pub mod discover;
 pub mod eject;
@@ -22,6 +27,7 @@ pub mod folders;
 pub mod fwpart;
 pub mod inspect;
 pub mod install;
+pub mod itunesdb;
 #[cfg(target_os = "macos")]
 pub mod mac_volume;
 pub mod patcher;

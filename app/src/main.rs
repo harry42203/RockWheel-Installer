@@ -7,14 +7,20 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod covers;
 mod elevate;
 mod flow;
+mod lastfm;
+#[cfg(target_os = "macos")]
+mod menu;
 mod prepare;
+mod texts;
 
 use rw_core::inspect::{Platform, Summary};
 use rw_core::release::{self, Latest};
 use rw_core::install::GamesChoice;
 use rw_core::state::{decide, offer, read_games, read_installed, GamesFound, IpodDisk, IpodState, Offer};
+use rw_core::itunesdb::read_name;
 use rw_core::sysinfo::{read_family, Family};
 use rw_core::version::Version;
 use serde::Serialize;
@@ -29,16 +35,16 @@ use tauri::{AppHandle, Emitter, Manager, State};
 struct Last(Mutex<Option<Seen>>);
 
 /// The disks discovery gave, the state they made, and what the volume says
-/// of the extra games and of the iPod's family
-type Seen = (Vec<IpodDisk>, IpodState, Option<GamesFound>, Option<Family>);
+/// of the extra games, of the iPod's family and of its name
+type Seen = (Vec<IpodDisk>, IpodState, Option<GamesFound>, Option<Family>, Option<String>);
 
 /// The run in progress, if any: its Stop flag
 #[derive(Default)]
-struct Running(Mutex<Option<Arc<AtomicBool>>>);
+pub(crate) struct Running(pub(crate) Mutex<Option<Arc<AtomicBool>>>);
 
 /// Playlist folders are being brought over: no run starts meanwhile
 #[derive(Default)]
-struct BringingFolders(AtomicBool);
+pub(crate) struct BringingFolders(pub(crate) AtomicBool);
 
 #[derive(Serialize)]
 struct StateView {
@@ -49,6 +55,8 @@ struct StateView {
     games: Option<GamesFound>,
     /// The iPod's family from its SysInfoExtended, for the device card
     model: Option<Family>,
+    /// The iPod's name from its iTunesDB, for the device card
+    name: Option<String>,
     /// A run is going on: the window shows its screen, not the main one
     running: bool,
 }
@@ -108,58 +116,126 @@ async fn ipod_state(
     let kept = {
         let guard = last.0.lock().unwrap();
         match &*guard {
-            Some((disks, state, games, model)) if !reread && same_disks(disks, &found) => Some((state.clone(), *games, *model)),
+            Some((disks, state, games, model, name)) if !reread && same_disks(disks, &found) => {
+                Some((state.clone(), *games, *model, name.clone()))
+            }
             _ => None,
         }
     };
-    let (state, games, model) = match kept {
-        Some((mut s, games, model)) => {
+    let (state, games, model, name) = match kept {
+        Some((mut s, games, model, name)) => {
             // free space is cheap to ask again; the volume isn't read
             if let (IpodState::One { ipod, .. }, Some(new)) = (&mut s, found.first()) {
                 ipod.free_bytes = new.free_bytes;
             }
-            (s, games, model)
+            (s, games, model, name)
         }
         None => {
             let disks = found.clone();
-            let (s, games, model) = tauri::async_runtime::spawn_blocking(move || {
+            let (s, games, model, name) = tauri::async_runtime::spawn_blocking(move || {
                 let s = decide(disks, read_installed);
                 let games = match &s {
                     IpodState::One { ipod, .. } => ipod.mount_point.as_deref().map(read_games),
                     _ => None,
                 };
                 // any mounted volume: a Mac-formatted iPod's too
-                let model = match &s {
+                let mount = match &s {
                     IpodState::One { ipod, .. } | IpodState::MacFormatted { ipod } | IpodState::NoMusicVolume { ipod } => {
-                        ipod.mount_point.as_deref().and_then(read_family)
+                        ipod.mount_point.as_deref()
                     }
                     _ => None,
                 };
-                (s, games, model)
+                let model = mount.and_then(read_family);
+                let name = mount.and_then(read_name);
+                (s, games, model, name)
             })
             .await
             .map_err(|e| e.to_string())?;
-            *last.0.lock().unwrap() = Some((found, s.clone(), games, model));
-            (s, games, model)
+            *last.0.lock().unwrap() = Some((found, s.clone(), games, model, name.clone()));
+            (s, games, model, name)
         }
     };
     let latest = latest.as_deref().and_then(Version::parse);
     let offer = match &state {
-        IpodState::One { installed, .. } => Some(offer(installed, latest.as_ref())),
+        IpodState::One { installed, .. } => Some(offer_for(installed, latest.as_ref())),
         _ => None,
     };
-    Ok(StateView { platform: platform_name(), state, offer, games, model, running: busy })
+    Ok(StateView { platform: platform_name(), state, offer, games, model, name, running: busy })
 }
 
+/// The downloads and the latest release's answer. A test build keeps its
+/// own, so that a served test release and GitHub's never share a cache.
 pub(crate) fn cache_dir(app: &AppHandle) -> Result<PathBuf, String> {
-    app.path().app_cache_dir().map_err(|e| e.to_string())
+    let dir = app.path().app_cache_dir().map_err(|e| e.to_string())?;
+    Ok(match cache_dir_name() {
+        Some(sub) => dir.join(sub),
+        None => dir,
+    })
+}
+
+fn cache_dir_name() -> Option<&'static str> {
+    cfg!(feature = "test-release-source").then_some("test-release-source")
+}
+
+/// Where releases come from: GitHub. A build with the test-release-source
+/// feature (never a release) takes them from RW_TEST_RELEASES, an http
+/// address, or http://127.0.0.1:8765 (README, "A test build with a local
+/// release").
+pub(crate) fn origin() -> release::Origin {
+    #[cfg(feature = "test-release-source")]
+    {
+        release::Origin::Local(test_base(std::env::var("RW_TEST_RELEASES").ok().as_deref()))
+    }
+    #[cfg(not(feature = "test-release-source"))]
+    {
+        release::GITHUB
+    }
+}
+
+#[cfg(feature = "test-release-source")]
+const TEST_BASE: &str = "http://127.0.0.1:8765";
+
+/// An http(s) address with nothing after its path, without its last `/`;
+/// else the default
+#[cfg(feature = "test-release-source")]
+fn test_base(asked: Option<&str>) -> String {
+    let ok = |a: &str| {
+        (a.starts_with("http://") || a.starts_with("https://")) && a.len() < 200 && a.bytes().all(|b| b.is_ascii_graphic() && b != b'?' && b != b'#')
+    };
+    match asked.map(|a| a.trim().trim_end_matches('/')) {
+        Some(a) if ok(a) => a.to_string(),
+        _ => TEST_BASE.to_string(),
+    }
+}
+
+/// A test build's release address, for the window to say so; None in a
+/// real build
+#[tauri::command]
+fn test_source() -> Option<String> {
+    match origin() {
+        release::Origin::GitHub(_) => None,
+        #[cfg(feature = "test-release-source")]
+        release::Origin::Local(base) => Some(base),
+    }
+}
+
+/// A test build offers the served release to a development build (an
+/// ipod-native one, as the owner's iPods have), so that the online update
+/// can be tried on such an iPod; a real build offers it nothing
+fn offer_for(installed: &rw_core::state::Installed, latest: Option<&Version>) -> Offer {
+    let o = offer(installed, latest);
+    #[cfg(feature = "test-release-source")]
+    if let (Offer::DevelopmentBuild { raw }, Some(l)) = (&o, latest) {
+        return Offer::Update { from: raw.clone(), to: l.to_string() };
+    }
+    o
 }
 
 #[tauri::command]
 async fn latest_release(app: AppHandle) -> Result<Latest, String> {
     let cache = cache_dir(&app)?.join("latest-release.json");
     tauri::async_runtime::spawn_blocking(move || {
-        release::latest(release::FIRMWARE_REPO, &cache, release::now(), &release::Http::default())
+        release::latest(&origin(), &cache, release::now(), &release::Http::default())
     })
     .await
     .map_err(|e| e.to_string())?
@@ -176,6 +252,9 @@ pub(crate) enum CheckResult {
     #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     NeedsFullDiskAccess { detail: String },
     Failed { error: String },
+    /// Nothing to check: the window says why in its language, by this code
+    /// (its errors' heads: no_ipod, more_than_one)
+    Refused { code: &'static str },
 }
 
 /// "Check iPod": reads the one iPod discovery finds now. The window doesn't
@@ -195,8 +274,8 @@ async fn check_ipod(app: AppHandle, after_fda: bool) -> Result<CheckResult, Stri
         };
         match found.as_slice() {
             [one] => check_disk(&base, hwnd, one, after_fda),
-            [] => CheckResult::Failed { error: "no iPod connected".into() },
-            _ => CheckResult::Failed { error: "more than one iPod connected".into() },
+            [] => CheckResult::Refused { code: "no_ipod" },
+            _ => CheckResult::Refused { code: "more_than_one" },
         }
     })
     .await
@@ -220,8 +299,8 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
     {
         let _ = (base, hwnd);
         use rw_core::authopen::{inspect, CheckError, OpenError, Via};
-        let prompt = "RockWheel wants to read your iPod's disk, to see which firmware it starts.";
-        match inspect(&ipod.disk, ipod.disk_bytes, prompt) {
+        let prompt = texts::text("prompt_check", "RockWheel wants to read your iPod’s disk, to see which firmware it starts.");
+        match inspect(&ipod.disk, ipod.disk_bytes, &prompt) {
             Ok((info, via)) => {
                 let method = if via == Via::Direct { "direct" } else { "authopen" };
                 let mut summary = Summary::from_disk_info(&ipod.disk, &info, method);
@@ -318,13 +397,16 @@ fn start_install(
         // cleared however the run ends; a panic only in a debug build, since
         // a release build aborts on one (Cargo.toml, panic = "abort")
         let _done = Done(app.clone());
+        // the Last.fm helper doesn't send while the iPod is being written:
+        // a send that finds this held tries again a minute later
+        let _lastfm = rw_agent::files::data_dir().and_then(|d| rw_agent::files::hold_runs(&d));
         flow::run(&app, src, games, &stop, check_only, after_fda, hwnd);
     });
     Ok(())
 }
 
 /// At the end of a run: no run is going on, and the volume is read again
-struct Done(AppHandle);
+pub(crate) struct Done(pub(crate) AppHandle);
 
 impl Drop for Done {
     fn drop(&mut self) {
@@ -335,9 +417,13 @@ impl Drop for Done {
             *l.0.lock().unwrap_or_else(|p| p.into_inner()) = None;
         }
         if std::thread::panicking() {
+            // to whichever run it was: the window listens only to its own
             let _ = self.0.emit("install", serde_json::json!({
                 "kind": "failed", "step": "files", "code": "generic", "detail": "the app stopped unexpectedly",
                 "can_continue": false, "check_only": false, "report": "the run's thread panicked"
+            }));
+            let _ = self.0.emit("covers", serde_json::json!({
+                "kind": "failed", "code": "generic", "detail": "the app stopped unexpectedly"
             }));
         }
     }
@@ -359,7 +445,7 @@ async fn pick_folder(app: AppHandle) -> Result<Option<String>, String> {
     tauri::async_runtime::spawn_blocking(move || {
         app.dialog()
             .file()
-            .set_title("Choose a RockWheel release folder, or a build folder with rockbox.zip")
+            .set_title(texts::text("picker_title", "Choose a RockWheel release folder, or a build folder with rockbox.zip"))
             .blocking_pick_folder()
             .and_then(|p| p.into_path().ok())
             .map(|p| p.to_string_lossy().into_owned())
@@ -396,10 +482,21 @@ fn open_url(url: &str) -> Result<(), String> {
     {
         std::process::Command::new("/usr/bin/open").arg(url).spawn().map(|_| ()).map_err(|e| e.to_string())
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // CREATE_NO_WINDOW: no console flashes up
+        std::process::Command::new("rundll32")
+            .args(["url.dll,FileProtocolHandler", url])
+            .creation_flags(0x0800_0000)
+            .spawn()
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
     {
         let _ = url;
-        Err("only on a Mac".into())
+        Err("not on this system".into())
     }
 }
 
@@ -487,6 +584,26 @@ fn bring_folders_now(resources: Option<&std::path::Path>) -> FoldersResult {
     }
 }
 
+/// The system's preferred languages, for the window's catalog
+#[tauri::command]
+fn system_languages() -> Vec<String> {
+    texts::system_languages()
+}
+
+/// The window's language for the texts the Rust side shows (texts.rs), and
+/// on a Mac the menu bar in it. A sync command: it runs on the main thread,
+/// where macOS's menus are made.
+#[tauri::command]
+fn set_texts(app: AppHandle, texts: std::collections::HashMap<String, String>) {
+    texts::set(texts);
+    #[cfg(target_os = "macos")]
+    if let Err(e) = menu::apply(&app) {
+        eprintln!("the menu bar couldn't be built: {e}");
+    }
+    #[cfg(not(target_os = "macos"))]
+    let _ = app;
+}
+
 #[derive(Serialize)]
 struct About {
     version: &'static str,
@@ -503,7 +620,13 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .manage(Last::default())
         .manage(Running::default())
+        .manage(covers::CoversStop::default())
         .manage(BringingFolders::default())
+        .manage(lastfm::SigningIn::default())
+        .setup(|_| {
+            std::thread::spawn(lastfm::start_if_due);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             ipod_state,
             latest_release,
@@ -514,8 +637,63 @@ fn main() {
             open_privacy_settings,
             open_help,
             bring_folders,
-            about
+            covers::start_covers,
+            covers::stop_covers,
+            system_languages,
+            set_texts,
+            test_source,
+            about,
+            lastfm::lastfm_state,
+            lastfm::lastfm_set,
+            lastfm::lastfm_start,
+            lastfm::lastfm_texts,
+            lastfm::lastfm_sign_in,
+            lastfm::lastfm_cancel_sign_in,
+            lastfm::lastfm_sign_out,
+            lastfm::lastfm_set_aside,
+            lastfm::lastfm_open_page,
+            lastfm::lastfm_move_to_applications
         ])
         .run(tauri::generate_context!())
         .expect("error while running the app");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rw_core::state::Installed;
+    use rw_core::version::VersionKind;
+
+    fn dev() -> Installed {
+        Installed::RockWheel { version: Some(VersionKind::Development { raw: "cf470a2529-261116".into() }) }
+    }
+
+    /// A build without the test feature asks GitHub only, and offers a
+    /// development build nothing
+    #[test]
+    #[cfg(not(feature = "test-release-source"))]
+    fn a_real_build_asks_github_only() {
+        std::env::set_var("RW_TEST_RELEASES", "http://127.0.0.1:1");
+        assert_eq!(origin(), release::GITHUB);
+        assert_eq!(test_source(), None);
+        assert!(matches!(offer_for(&dev(), Version::parse("1.4.2").as_ref()), Offer::DevelopmentBuild { .. }));
+        assert_eq!(cache_dir_name(), None);
+    }
+
+    #[test]
+    #[cfg(feature = "test-release-source")]
+    fn a_test_build_asks_the_served_folder() {
+        assert_eq!(test_base(None), "http://127.0.0.1:8765");
+        assert_eq!(test_base(Some("http://192.168.1.20:8765/")), "http://192.168.1.20:8765");
+        for bad in ["ftp://x", "file:///tmp", "http://x/?a", "http://a b", ""] {
+            assert_eq!(test_base(Some(bad)), "http://127.0.0.1:8765", "{bad}");
+        }
+        match offer_for(&dev(), Version::parse("1.4.2").as_ref()) {
+            Offer::Update { from, to } => assert_eq!((from.as_str(), to.as_str()), ("cf470a2529-261116", "1.4.2")),
+            o => panic!("{o:?}"),
+        }
+        // with no release served, still nothing
+        assert!(matches!(offer_for(&dev(), None), Offer::DevelopmentBuild { .. }));
+        assert_eq!(cache_dir_name(), Some("test-release-source"));
+    }
 }

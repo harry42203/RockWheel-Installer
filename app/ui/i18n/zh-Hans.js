@@ -1,0 +1,580 @@
+// RockWheel's window in zh-Hans: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("zh-Hans", {
+ "checkButton": "检查 iPod",
+ "checking": "正在检查…",
+ "fromFolder": "从文件夹安装…",
+ "optionsLink": "选项…",
+ "footChecks": "打开时检查新版本",
+ "about": "关于",
+ "download": "下载 {mb} MB",
+ "searching": "正在查找你的 iPod…",
+ "connectHead": "连接你的 iPod",
+ "connectText": {
+  "mac": "用数据线连接它。使用原厂固件时，它应出现在“访达”中；如果没有，请先在“访达”中为它启用磁盘使用。",
+  "windows": "用数据线连接它。使用原厂固件时，它应出现在文件资源管理器中；如果没有，请先在 iTunes 中为它打开“启用磁盘使用”。"
+ },
+ "moreHead": "连接了不止一台 iPod",
+ "moreText": "{n, plural, other {连接了 # 台 iPod。请只保留要安装的那一台。}}",
+ "macHead": {
+  "mac": "这台 iPod 已格式化为 Mac 格式",
+  "windows": "这台 iPod 未格式化为 Windows 格式"
+ },
+ "macText": {
+  "mac": "RockWheel 需要 Windows 格式（FAT32）。更改格式需要抹掉 iPod：请先同步它，其余步骤见 README。",
+  "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。请先同步它，然后安装 RockWheel。"
+ },
+ "macLink": "如何更改格式",
+ "noVolumeHead": "找不到 iPod 的音乐宗卷",
+ "noVolumeText": {
+  "mac": "Mac 能看到 iPod，但没有装载它的音乐宗卷。请稍等片刻，或拔下后重新连接。",
+  "windows": "Windows 能看到 iPod，但没有给它分配驱动器号。它可能是 Mac 格式：“检查 iPod”会告诉你。"
+ },
+ "cantReadText": {
+  "mac": "RockWheel 未获准读取 iPod。请在“系统设置” › “隐私与安全性” › “文件和文件夹” › “可移除的宗卷”中允许。",
+  "windows": "RockWheel 无法读取 iPod 的驱动器。"
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · 可用 {free}}}",
+ "gb": "{n} GB",
+ "noDevice": "没有 iPod",
+ "onYourIpod": "你的 iPod 上",
+ "latest": "最新",
+ "available": "可用",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "仅原厂固件",
+ "kindDev": "开发版本",
+ "kindUnfinished": "更新未完成",
+ "kindOther": "其他播放器的固件（{target}）",
+ "noRockWheel": "无",
+ "versionUnknown": "未知",
+ "latestUnknown": "—",
+ "latestOffline": "无法检查",
+ "latestChecking": "正在检查…",
+ "offers": {
+  "install": "可以安装 RockWheel {to}。你的音乐会保留在 iPod 上，原厂固件也会保留。",
+  "rockbox": "Rockbox。它的设置会保存在名为 .rockbox-old 的文件夹中。",
+  "update": "有可用更新 {from} → {to}。你的设置、资料库和播放次数保持不变。",
+  "up_to_date": "已是最新：{version} 是最新版本。",
+  "newer": "{version} 比最新发布的版本 {latest} 更新。",
+  "development_build": "开发版本：不会单独为它提供版本。",
+  "unknown_version": "RockWheel，但无法读取其版本。",
+  "no_release": "",
+  "not_supported": "不支持这台 iPod：RockWheel 只能在 iPod Video（第 5 代和第 5.5 代）上运行。",
+  "finish": "更新到 {to} 未完成。完成之前，iPod 会启动之前的版本。"
+ },
+ "go": {
+  "install": "安装 RockWheel {to}",
+  "update": "更新到 {to}",
+  "reinstall": "重新安装 {version}",
+  "finish": "完成更新到 {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS 会要求输入你的密码以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。",
+  "windows": "Windows 会请求你的许可以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。"
+ },
+ "goNote": {
+  "mac": "macOS 会要求输入一次你的密码，以检查 iPod 的磁盘。",
+  "windows": "Windows 会请求一次你的许可，以检查 iPod 的磁盘。"
+ },
+ "cancelledNote": "已取消。没有更改任何内容。",
+ "resultHead": "检查结果",
+ "resultRaw": "完整报告",
+ "cancelled": "检查已取消。没有读取任何内容。",
+ "failed": "检查失败：{error}",
+ "rows": {
+  "model": "型号",
+  "format": "格式",
+  "bootloader": "引导程序",
+  "partition": "固件分区",
+  "sector": "扇区大小",
+  "osos": "主固件映像",
+  "next": "下一个映像",
+  "gap": "引导程序后的空间",
+  "maxBoot": "原位可容纳的最大引导程序",
+  "method": "读取方式",
+  "patcherError": "ipodpatcher",
+  "directError": "直接读取",
+  "refused": "已拒绝"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "另一款 iPod（型号 {number}）",
+ "formatWin": "Windows（FAT32），“winpod”",
+ "formatMac": "Mac（HFS+），“macpod”",
+ "bootloaderYes": "{name, select, none {已安装，{n, plural, other {# 字节}}} other {已安装，{n, plural, other {# 字节}}（{name}）}}",
+ "bootloaderNo": "未安装",
+ "bootloaderUnknown": "未知：无法读取磁盘",
+ "bytes": "{n, plural, other {# 字节}}",
+ "osos": "位于 {offset}，长度 {length}，引导程序位于 +{entry}",
+ "methods": {
+  "authopen": "macOS 的 authopen",
+  "direct": "直接读取",
+  "helper": "辅助程序"
+ },
+ "run": {
+  "headUpdate": "正在更新到 {version}",
+  "headFinish": "正在完成更新到 {version}",
+  "headFolder": "正在从文件夹安装",
+  "sub": "请保持 iPod 连接。",
+  "files": {
+   "now": "正在下载 {version}",
+   "nowFolder": "正在检查文件",
+   "done": "已下载并检查",
+   "doneFolder": "文件已检查"
+  },
+  "ipod": {
+   "now": "正在检查 iPod",
+   "nowNote": {
+    "mac": "macOS 正在要求输入你的密码",
+    "windows": "Windows 正在请求许可"
+   },
+   "done": "iPod 已检查",
+   "doneNote": "iPod Video，已准备好更新",
+   "doneNoteFirst": "iPod Video，已准备好安装 RockWheel"
+  },
+  "prepare": {
+   "now": "正在准备 iPod 以启动 RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows 再次请求许可"
+   },
+   "done": "iPod 已准备好启动 RockWheel",
+   "doneNote": "iPod 自带的固件也会保留"
+  },
+  "copy": "正在拷贝 RockWheel {version}",
+  "check": "正在检查拷贝",
+  "eject": {
+   "mac": "正在推出",
+   "windows": "正在安全删除"
+  },
+  "filesOf": "{total, plural, other {{done} / # 个文件}}",
+  "mbOf": "{done} / {total} MB",
+  "stop": "停止",
+  "stopping": "将在这个文件之后停止…"
+ },
+ "done": {
+  "head": "RockWheel {version} 已在你的 iPod 上",
+  "ejected": {
+   "mac": "iPod 已推出。",
+   "windows": "iPod 已安全删除。"
+  },
+  "busy": {
+   "mac": "{by, select, none {无法推出 iPod。拔下之前，请在“访达”中推出它。} other {无法推出 iPod：{by} 正在使用它。拔下之前，请在“访达”中推出它。}}",
+   "windows": "{by, select, none {无法安全删除 iPod。拔下之前，请在文件资源管理器中将其删除。} other {无法安全删除 iPod：{by} 正在使用它。拔下之前，请在文件资源管理器中将其删除。}}"
+  },
+  "notEjected": {
+   "mac": "拔下之前，请在“访达”中推出 iPod。",
+   "windows": "拔下之前，请在文件资源管理器中安全删除 iPod。"
+  },
+  "next": "拔下 iPod。它会自动重新启动到 {version}。",
+  "firstSteps": {
+   "mac": [
+    "拔下 iPod。如果它没有自动重新启动，请按住 Menu 和中央按钮，直到它重新启动。",
+    "重新连接它。它会在“访达”中显示为 iPod：从那里同步你的音乐。不要在“访达”中选择“恢复”：那会抹掉 iPod 并移除 RockWheel。",
+    "拔下它。进度条运行时会载入资料库。"
+   ],
+   "windows": [
+    "拔下 iPod。如果它没有自动重新启动，请按住 Menu 和中央按钮，直到它重新启动。",
+    "重新连接它。它会在 iTunes 中显示为 iPod：从那里同步你的音乐。不要在 iTunes 中选择“恢复”：那会抹掉 iPod 并移除 RockWheel。",
+    "拔下它。进度条运行时会载入资料库。"
+   ]
+  },
+  "firstNote": "如果要改为启动原厂固件（例如为了视频），请在启动时打开 Hold 开关。",
+  "rewritten": "{n, plural, other {有 # 个文件写入了两次：第一次的拷贝读回时不一致。}}",
+  "gamesMissing": "这些文件不含额外游戏，因此游戏保持原样。",
+  "button": "完成"
+ },
+ "errors": {
+  "no_room": {
+   "head": "iPod 还需要 {short_mb} MB 可用空间",
+   "text": {
+    "mac": "请释放一些空间（在“访达”中移除几张专辑），然后重试。iPod 上没有更改任何内容。",
+    "windows": "请释放一些空间（在 iTunes 中移除几张专辑），然后重试。iPod 上没有更改任何内容。"
+   }
+  },
+  "download": {
+   "head": "无法下载 RockWheel",
+   "text": "请检查互联网连接，然后按“继续”。"
+  },
+  "damaged": {
+   "head": "下载的文件已损坏",
+   "text": "校验和不匹配，因此没有拷贝任何内容。请稍后重试。"
+  },
+  "unknown_bootloader": {
+   "head": "引导程序不是预期的那个",
+   "text": "这个版本的引导程序不是本应用认识的。没有拷贝任何内容。"
+  },
+  "missing": {
+   "head": "那个文件夹中没有 rockbox.zip",
+   "text": "请选择 RockWheel 的版本文件夹，或包含 rockbox.zip 的构建文件夹。"
+  },
+  "archive": {
+   "head": "无法读取这些文件",
+   "text": "rockbox.zip 已损坏，或不是适用于 iPod Video 的 RockWheel。没有拷贝任何内容。"
+  },
+  "files": {
+   "head": "无法读取这些文件",
+   "text": "请拷贝报告以提交问题。"
+  },
+  "no_ipod": {
+   "head": "iPod 未连接",
+   "text": "请连接它，然后按“继续”。"
+  },
+  "no_volume": {
+   "head": "找不到 iPod 的音乐宗卷",
+   "text": "请稍等片刻，或拔下 iPod 后重新连接，然后按“继续”。"
+  },
+  "more_than_one": {
+   "head": "连接了不止一台 iPod",
+   "text": "请只保留要安装的那一台。"
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "这台 iPod 已格式化为 Mac 格式",
+    "windows": "这台 iPod 未格式化为 Windows 格式"
+   },
+   "text": {
+    "mac": "RockWheel 需要 Windows 格式（FAT32）。更改格式会抹掉 iPod：README 中有说明。没有更改任何内容。",
+    "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。没有更改任何内容。"
+   }
+  },
+  "other_model": {
+   "head": "这台 iPod 装有其他播放器的固件",
+   "text": "RockWheel 只能在 iPod Video（第 5 代和第 5.5 代）上运行。"
+  },
+  "not_video": {
+   "head": "这不是 iPod Video",
+   "text": "RockWheel 只能在 iPod Video（第 5 代和第 5.5 代）上运行。没有更改任何内容。"
+  },
+  "unreadable": {
+   "head": "无法读取 iPod",
+   "text": "请重新连接它，然后按“继续”。"
+  },
+  "not_allowed": {
+   "head": "密码未被接受",
+   "text": "读取和准备 iPod 的磁盘需要管理员密码。没有更改任何内容。"
+  },
+  "no_bootloader_file": {
+   "head": "这些文件无法准备新的 iPod",
+   "text": "首次安装需要版本中的 bootloader-ipodvideo.ipod。请选择版本文件夹，或安装最新版本。没有更改任何内容。"
+  },
+  "no_room_bootloader": {
+   "head": "iPod 的固件没有空间放置 RockWheel 的启动部分",
+   "text": "它的固件分区布局不寻常。请拷贝报告以提交问题。没有更改任何内容。"
+  },
+  "prepare_refused": {
+   "head": "无法准备 iPod",
+   "text": "它的固件布局与预期不符。请拷贝报告以提交问题。没有更改任何内容。"
+  },
+  "backup": {
+   "head": "RockWheel 无法保留备份",
+   "text": "它会先在这台电脑上保留一份所更改内容的拷贝，但没能做到。没有更改任何内容。"
+  },
+  "unmount": {
+   "head": "iPod 正在使用中",
+   "text": "{by, select, none {请关闭 iPod 上打开的所有窗口，然后按“继续”。没有更改任何内容。} other {{by} 正在使用 iPod。请退出它，然后按“继续”。没有更改任何内容。}}"
+  },
+  "rolled_back": {
+   "head": "无法准备 iPod",
+   "text": "写入的内容读回时不一致，因此 RockWheel 已将 iPod 恢复原样。请重新连接它，然后按“继续”重试。"
+  },
+  "restore_failed": {
+   "head": "iPod 只准备了一半",
+   "text": {
+    "mac": "RockWheel 已在这台电脑上保留了它更改的内容。请重新连接 iPod 并按“继续”：它会先完成或撤销这次更改。如果在此期间 iPod 无法启动，它的磁盘模式仍然可用：在它重新启动时按住中央按钮和 Play。",
+    "windows": "请重新连接 iPod 并按“继续”：RockWheel 会从头重新准备它。如果在此期间 iPod 无法启动，它的磁盘模式仍然可用：在它重新启动时按住中央按钮和 Play。"
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel 无法保留它的备份",
+   "text": "iPod 的备份无法拷贝到应用自己的文件夹中，因此留在了报告所说的位置。请拷贝报告以提交问题。"
+  },
+  "fda_refused": {
+   "head": "macOS 仍然拒绝访问 iPod 的磁盘",
+   "text": "“完全磁盘访问权限”已打开，但 macOS 仍不允许 RockWheel 访问 iPod 的磁盘。请拷贝报告以提交问题。没有更改任何内容。"
+  },
+  "prepare_failed": {
+   "head": "无法准备 iPod",
+   "text": "iPod 上没有更改任何内容。“详细信息”中说明了原因；按“继续”重试，如果再次发生，请拷贝报告。"
+  },
+  "check_unknown": {
+   "head": "无法读取 iPod 的磁盘",
+   "text": "请重新连接 iPod，然后按“继续”。没有更改任何内容。"
+  },
+  "check_failed": {
+   "head": "无法检查 iPod",
+   "text": "请重新连接 iPod，然后按“继续”。没有更改任何内容。"
+  },
+  "ipod_changed": {
+   "head": "iPod 已更换",
+   "text": "请只连接你开始时使用的那台 iPod，然后按“继续”。"
+  },
+  "write": {
+   "head": "拷贝已停止",
+   "text": "请重新连接 iPod 并按“继续”：更新会从这里继续。在此之前，iPod 会启动之前的版本。"
+  },
+  "full": {
+   "head": "iPod 已满",
+   "text": "请释放一些空间，然后按“继续”。在此之前，iPod 会启动之前的版本。"
+  },
+  "read": {
+   "head": "无法读回拷贝",
+   "text": "请重新连接 iPod，然后按“继续”再次检查。"
+  },
+  "remount": {
+   "head": "无法检查拷贝",
+   "text": "{by, select, none {请关闭 iPod 上打开的所有“访达”窗口，然后按“继续”。} other {{by} 正在使用 iPod。请退出它，然后按“继续”。}}"
+  },
+  "mismatch": {
+   "head": "拷贝两次都不一致",
+   "text": "一个文件重新写入后读回时仍不一致。iPod 的磁盘可能有问题：请拷贝报告以提交问题，然后按“继续”再试一次。"
+  },
+  "generic": {
+   "head": "出了点问题",
+   "text": "请拷贝报告以提交问题。"
+  }
+ },
+ "stopped": {
+  "head": "已停止",
+  "text": "更新尚未完成。完成之前，iPod 会启动之前的版本。下次应用会提议完成它。",
+  "textEarly": "iPod 上没有更改任何内容。"
+ },
+ "copyReport": "拷贝报告",
+ "copied": "已拷贝",
+ "continueButton": "继续",
+ "finishButton": "完成更新",
+ "back": "返回",
+ "details": "详细信息",
+ "fda": {
+  "head": "允许 RockWheel 访问 iPod 的磁盘",
+  "text": "即使输入了你的密码，macOS 也不允许 RockWheel 读取或准备 iPod 的磁盘。它需要一次“完全磁盘访问权限”：",
+  "steps": [
+   "打开“系统设置” › “隐私与安全性” › “完全磁盘访问权限”。",
+   "打开 RockWheel。如果它不在列表中，请用 + 添加：它在“应用程序”中。",
+   "如果 macOS 要求退出 RockWheel，请允许，然后再次打开它。",
+   "按“重试”。"
+  ],
+  "open": "打开系统设置",
+  "again": "重试",
+  "note": "RockWheel 只将它用于 iPod 的磁盘。之后你可以再次关闭此权限。"
+ },
+ "options": {
+  "head": "选项",
+  "done": "完成",
+  "games": {
+   "title": "额外游戏",
+   "text": "来自 Rockbox 的八款游戏，位于“附加功能” › “游戏”，每次更新都会保持最新。",
+   "pendingOn": "安装或更新时会添加额外游戏。",
+   "pendingOff": "安装或更新时会移除额外游戏。",
+   "noIpod": "请连接 iPod 以进行选择。"
+  },
+  "folders": {
+   "title": "播放列表文件夹",
+   "text": {
+    "mac": "“访达”不会将播放列表文件夹同步到这台 iPod。请从“音乐”中带过来，它们会在下次同步后出现。",
+    "windows": "iTunes 不会将播放列表文件夹同步到这台 iPod。请从 iTunes 中带过来，它们会在下次同步后出现。"
+   },
+   "more": {
+    "mac": "更改了文件夹？请再带过来一次。只有文件夹的名称及其中包含哪些播放列表会传到 iPod，没有任何内容会离开这台 Mac。",
+    "windows": "更改了文件夹？请再带过来一次。只有文件夹的名称及其中包含哪些播放列表会传到 iPod，没有任何内容会离开这台电脑。"
+   },
+   "hint": {
+    "mac": "macOS 会询问一次是否允许 RockWheel 读取你在“音乐”中的播放列表。",
+    "windows": "需要从 Apple 网站下载的 iTunes：Microsoft Store 中的版本无法读取。"
+   },
+   "go": {
+    "mac": "从“音乐”带过来",
+    "windows": "从 iTunes 带过来"
+   },
+   "reading": {
+    "mac": "正在读取你在“音乐”中的播放列表…",
+    "windows": "正在读取你在 iTunes 中的播放列表…"
+   },
+   "done": "{folders, plural, other {已将 # 个文件夹（共含 {playlists, plural, other {# 个播放列表}}）传到 iPod。它们会在下次同步后出现。}}",
+   "none": {
+    "mac": "“音乐”中没有播放列表文件夹，因此没有写入任何内容：iPod 保留它已有的文件夹。如果“音乐”刚刚打开，请等资料库载入后重试。",
+    "windows": "iTunes 中没有播放列表文件夹，因此没有写入任何内容：iPod 保留它已有的文件夹。如果 iTunes 刚刚打开，请等资料库载入后重试。"
+   },
+   "needsRockWheel": "请先安装 RockWheel：这些文件夹会放入 iPod 上它自己的文件夹中。",
+   "openAutomation": "打开系统设置",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel 未获准读取“音乐”。请在“系统设置” › “隐私与安全性” › “自动化”中，打开 RockWheel 下的“音乐”，然后重试。没有写入任何内容。",
+     "windows": "iTunes 拒绝了请求。没有写入任何内容。"
+    },
+    "no_answer": {
+     "mac": "“音乐”没有响应。请打开“音乐”，关闭它显示的任何窗口，然后重试。没有写入任何内容。",
+     "windows": "iTunes 没有响应。请打开 iTunes，关闭它显示的任何窗口，然后重试。没有写入任何内容。"
+    },
+    "no_itunes": "无法连接 iTunes。请从 Apple 网站安装 iTunes（Microsoft Store 中的版本无法读取），打开它一次，然后重试。没有写入任何内容。",
+    "unreadable": {
+     "mac": "无法读取“音乐”的回复。没有写入任何内容。",
+     "windows": "无法读取 iTunes 的回复。没有写入任何内容。"
+    },
+    "failed": {
+     "mac": "读取“音乐”中的播放列表失败。没有写入任何内容。",
+     "windows": "读取 iTunes 中的播放列表失败。没有写入任何内容。"
+    },
+    "no_rockwheel": "请先安装 RockWheel：这些文件夹会放入 iPod 上它自己的文件夹中。没有写入任何内容。",
+    "no_ipod": "请连接 iPod，然后重试。没有写入任何内容。",
+    "more_than_one": "连接了不止一台 iPod。请只保留一台，然后重试。没有写入任何内容。",
+    "mac_formatted": "这台 iPod 需要先使用 Windows 格式（FAT32）。没有写入任何内容。",
+    "no_volume": "找不到 iPod 的音乐宗卷。请稍等片刻，然后重试。没有写入任何内容。",
+    "ipod_changed": "读取播放列表时 iPod 发生了变化。请重新连接它，然后重试。没有写入任何内容。",
+    "write": "无法将文件夹写入 iPod。请重新连接它，然后再带过来一次。",
+    "generic": "出了点问题。没有写入任何内容。"
+   }
+  },
+  "covers": {
+   "title": "重建同步的封面",
+   "text": "下次同步时，电脑会重新制作所有封面，并为主菜单提供清晰的封面。",
+   "hint": "在 iPod 上：“设置” › “重建同步的封面”，然后同步。"
+  },
+  "extcovers": {
+   "title": "未经同步添加的歌曲的封面",
+   "text": {
+    "mac": "用于你自己拷贝到 iPod 的歌曲。这台 Mac 制作封面比 iPod 快得多，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。",
+    "windows": "用于你自己拷贝到 iPod 的歌曲。这台电脑制作封面比 iPod 快得多，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。"
+   },
+   "hint": "图片来自歌曲本身，或来自歌曲旁边的 cover.jpg 或 folder.jpg。",
+   "go": "制作封面",
+   "stop": "停止",
+   "stopping": "正在停止…",
+   "reading": "正在读取 iPod 上的歌曲…",
+   "readingCount": "正在读取 iPod 上的歌曲… {done}/{total}",
+   "making": "正在制作封面… {done}/{total}",
+   "writing": "正在将封面写入 iPod…",
+   "done": "{n, plural, other {已将 # 个封面写入 iPod。}}",
+   "leftOut": "{n, plural, other {有 # 个放不下：iPod 会自己制作它能制作的。}}",
+   "clashing": "{n, plural, other {有 # 张图片留给 iPod 自己制作：每张的开头和结尾都与另一张相同，iPod 会把它们弄混。}}",
+   "undecodable": "{n, plural, other {有 # 张图片无法读取。}}",
+   "eject": "推出 iPod，它更新资料库后封面就会出现。",
+   "noSongs": "这台 iPod 上没有未经同步添加的歌曲。",
+   "noPictures": "未经同步添加的歌曲都没有图片，歌曲里和旁边都没有。",
+   "allKnown": "iPod 已经有所有未经同步添加的歌曲的封面。",
+   "knownRest": "其余的 iPod 已经有了。",
+   "unreadable": "无法读取这些歌曲的图片。没有写入任何内容。",
+   "noRoom": "iPod 上没有空间放封面。请腾出一些空间后再试。没有写入任何内容。",
+   "stopped": "已停止。没有写入任何内容。",
+   "needsRockWheel": "请先安装 RockWheel：封面会放入 iPod 上它自己的文件夹中。",
+   "errors": {
+    "older": "请先更新 RockWheel：这台 iPod 上的版本不接受来自电脑的封面。没有写入任何内容。",
+    "read": "无法读取 iPod 上的歌曲。请重新连接它，然后再试。没有写入任何内容。",
+    "not_allowed": "macOS 不允许 RockWheel 读取 iPod：请在“系统设置” › “隐私与安全性” › “文件和文件夹” › “RockWheel” › “可移除的宗卷”中允许。没有写入任何内容。",
+    "not_allowed_old": "macOS 不允许 RockWheel 读取 iPod：请在“系统偏好设置” › “安全性与隐私” › “隐私” › “文件和文件夹” › “RockWheel” › “可移除的宗卷”中允许。没有写入任何内容。",
+    "write": "无法将封面写入 iPod。请重新连接它，然后再试。"
+   }
+  },
+  "language": {
+   "title": "语言",
+   "automatic": "自动：{language}"
+  }
+ },
+ "lastfm": {
+  "send": "将我的播放记录发送到 Last.fm",
+  "text": {
+   "mac": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 Last.fm 账户。开启期间，菜单栏中会显示一个图标。",
+   "windows": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 Last.fm 账户。开启期间，通知区域中会显示一个图标。"
+  },
+  "signingIn": "请在浏览器中的 Last.fm 页面上允许 RockWheel，然后回到这里。",
+  "openPage": "再次打开页面",
+  "cancel": "取消",
+  "signInFailed": "登录失败：{error}",
+  "failed": "发送失败：{error}",
+  "loginFailed": "无法更改登录时启动：{error}",
+  "moveFirst": "请先将 RockWheel 移到“应用程序”文件夹：Last.fm 助手会在登录时从 RockWheel 所在的位置启动。",
+  "move": "移到“应用程序”",
+  "moveFailed": "无法移动 RockWheel：{error}",
+  "moveDenied": "macOS 不允许 RockWheel 更改“应用程序”文件夹中的副本。请自己将 RockWheel 拖到那里，或在“系统设置” › “隐私与安全性” › “App 管理”中允许，然后再试一次。",
+  "moveNotYours": "“应用程序”文件夹中的 RockWheel 副本属于其他用户或 macOS，这个副本无法替换它。请自己将 RockWheel 拖到那里：“访达”会要求输入你的密码。",
+  "logKept": "无法清空 iPod 的日志，因此下次会再次检查其中的播放记录；不会重复发送。",
+  "signedIn": "已登录为 {name}",
+  "signOut": "退出 Last.fm",
+  "atLogin": "登录时启动",
+  "notify": "每次发送后通知我",
+  "stopped": "发送已停止：在你从这里启动或重新登录前，不会发送任何内容。",
+  "start": "启动",
+  "signInAgain": "重新登录",
+  "waitingPlays": "{n, plural, other {# 条播放记录等待下次发送。}}",
+  "tooOld": "{n, plural, other {# 条播放记录超过两周，Last.fm 不接受。}}",
+  "ahead": "{n, plural, other {# 条播放记录的日期比这台电脑的时钟晚一天以上：iPod 的时钟可能有误。}}",
+  "review": "查看…",
+  "aheadSheet": {
+   "head": "日期在未来的播放记录",
+   "text": "这台电脑的时钟显示 {now}（{zone}）。iPod 记录的这些播放时间晚了一天以上，所以 Last.fm 不会接受：它们留在 iPod 的日志中等待。",
+   "logged": "记录时间",
+   "song": "歌曲",
+   "setAside": "放到一边",
+   "keep": "继续等待",
+   "note": "放到一边的记录不会发送，副本会保留在这台电脑上。然后请设置 iPod 的时钟。",
+   "needsIpod": "请连接 iPod 以将它们放到一边。"
+  },
+  "agent": {
+   "waiting": "正在等待 iPod",
+   "sending": "正在发送播放记录到 Last.fm…",
+   "sent": "{n, plural, other {{when}已发送 # 条}}",
+   "nothing": "{when}：没有新的可发送",
+   "allSent": "没有新的播放记录：全部已发送（{when}检查）",
+   "when": "{day, select, today {今天 {time}} yesterday {昨天 {time}} other {{date} {time}}}",
+   "notSignedIn": "请在 RockWheel 中登录 Last.fm",
+   "signInAgain": "Last.fm 要求重新登录",
+   "network": "无法连接 Last.fm：稍后重试",
+   "dailyLimit": "已达到 Last.fm 每日上限：其余的明天发送",
+   "noApi": "此版本无法发送到 Last.fm",
+   "failed": "发送失败：请查看 RockWheel",
+   "sendNow": "立即发送",
+   "open": "打开 RockWheel…",
+   "atLogin": "登录时启动",
+   "quit": "退出",
+   "notifySent": "{n, plural, other {已向 Last.fm 发送 # 条播放记录}}",
+   "notifySignIn": "Last.fm 要求重新登录：请打开 RockWheel",
+   "notifyAllSent": "没有新的播放记录：已全部发送到 Last.fm",
+   "busy": "RockWheel 正在处理 iPod：请一分钟后再试",
+   "noIpod": "没有连接装有 RockWheel 的 iPod",
+   "unreadable": "无法读取 iPod 的日志：请稍后再试",
+   "notAllowed": "macOS 不允许 RockWheel Last.fm 读取 iPod：请在“系统设置” › “隐私与安全性” › “文件和文件夹” › “RockWheel Last.fm” › “可移除的宗卷”中允许",
+   "notAllowedOld": "macOS 不允许 RockWheel Last.fm 读取 iPod：请在“系统偏好设置” › “安全性与隐私” › “隐私” › “文件和文件夹” › “RockWheel Last.fm” › “可移除的宗卷”中允许"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "应用版本 {version}",
+  "line": "{version} · {system}",
+  "licence": "自由软件：你可以根据 GNU 通用公共许可证第 3 版或更高版本分享和修改它。它的源代码采用 GPL 第 2 版或更高版本；本应用使用 Tauri 的窗口库构建，该库采用 Apache 许可证 2.0，因此本应用整体采用第 3 版或更高版本。",
+  "network": "打开时，它会向 GitHub 询问一次最新的 RockWheel 版本，并且只下载该版本的文件。不会发送任何关于你、这台电脑或你的 iPod 的信息。开启“将我的播放记录发送到 Last.fm”后，iPod 播放过的歌曲会发送到你的 Last.fm 账户。",
+  "close": "关闭"
+ },
+ "system": {
+  "prompt_check": "RockWheel 想要读取你的 iPod 的磁盘，以查看它启动的是哪个固件。",
+  "prompt_install": "RockWheel 想要检查你的 iPod 的磁盘，并准备让它启动 RockWheel。",
+  "prompt_prepare": "RockWheel 想要准备你的 iPod 的磁盘，让它启动 RockWheel。",
+  "prompt_admin_read": "RockWheel 想要直接读取你的 iPod 的磁盘。",
+  "prompt_admin_prepare": "RockWheel 想要准备你的 iPod 的磁盘，让它启动 RockWheel。",
+  "picker_title": "选择 RockWheel 的版本文件夹，或包含 rockbox.zip 的构建文件夹",
+  "plist_apple_events": "RockWheel 会从“音乐”读取你的播放列表文件夹，以便在你的 iPod 上显示它们。",
+  "plist_removable_volumes": "RockWheel 会读取你的 iPod 上装有哪个版本的固件。",
+  "menu_about": "关于 RockWheel",
+  "menu_services": "服务",
+  "menu_hide": "隐藏 RockWheel",
+  "menu_hide_others": "隐藏其他",
+  "menu_show_all": "全部显示",
+  "menu_quit": "退出 RockWheel",
+  "menu_file": "文件",
+  "menu_close_window": "关闭窗口",
+  "menu_edit": "编辑",
+  "menu_undo": "撤销",
+  "menu_redo": "重做",
+  "menu_cut": "剪切",
+  "menu_copy": "拷贝",
+  "menu_paste": "粘贴",
+  "menu_select_all": "全选",
+  "menu_view": "显示",
+  "menu_fullscreen": "进入全屏幕",
+  "menu_window": "窗口",
+  "menu_minimize": "最小化",
+  "menu_zoom": "缩放",
+  "menu_help": "帮助"
+ }
+});

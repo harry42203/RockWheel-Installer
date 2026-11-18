@@ -1,0 +1,580 @@
+// RockWheel's window in es: its catalog (i18n.js explains the format).
+// The object given to I18N.add is strict JSON: the tests read it as such.
+"use strict";
+I18N.add("es", {
+ "checkButton": "Comprobar iPod",
+ "checking": "Comprobando…",
+ "fromFolder": "Instalar desde una carpeta…",
+ "optionsLink": "Opciones…",
+ "footChecks": "Busca nuevas versiones al abrirse",
+ "about": "Acerca de",
+ "download": "Descarga de {mb} MB",
+ "searching": "Buscando tu iPod…",
+ "connectHead": "Conecta tu iPod",
+ "connectText": {
+  "mac": "Conéctalo con su cable. Con el firmware original debería aparecer en el Finder; si no aparece, activa primero su uso como disco en el Finder.",
+  "windows": "Conéctalo con su cable. Con el firmware original debería aparecer en el Explorador de archivos; si no aparece, activa primero «Activar uso como disco» para él en iTunes."
+ },
+ "moreHead": "Hay más de un iPod conectado",
+ "moreText": "{n, plural, one {Hay # iPod conectado. Deja conectado solo aquel en el que vas a instalar.} many {Hay # de iPods conectados. Deja conectado solo aquel en el que vas a instalar.} other {Hay # iPods conectados. Deja conectado solo aquel en el que vas a instalar.}}",
+ "macHead": {
+  "mac": "Este iPod está formateado para Mac",
+  "windows": "Este iPod no está formateado para Windows"
+ },
+ "macText": {
+  "mac": "RockWheel necesita el formato de Windows (FAT32). Para cambiar el formato hay que borrar el iPod: sincronízalo primero; el README explica el resto.",
+  "windows": "RockWheel necesita el formato de Windows (FAT32). Restaura el iPod en iTunes en este PC: así queda en FAT32, pero se borra. Sincronízalo primero y luego instala RockWheel."
+ },
+ "macLink": "Cómo cambiar el formato",
+ "noVolumeHead": "No está el volumen de música del iPod",
+ "noVolumeText": {
+  "mac": "El Mac ve el iPod, pero no ha montado su volumen de música. Espera un momento, o desconéctalo y vuelve a conectarlo.",
+  "windows": "Windows ve el iPod, pero no le ha dado letra de unidad. Puede que esté formateado para Mac: «Comprobar iPod» lo dirá."
+ },
+ "cantReadText": {
+  "mac": "RockWheel no tiene permiso para leer el iPod. Permítelo en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas › Volúmenes extraíbles.",
+  "windows": "RockWheel no ha podido leer la unidad del iPod."
+ },
+ "deviceName": "iPod",
+ "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libres}}",
+ "gb": "{n} GB",
+ "noDevice": "Ningún iPod",
+ "onYourIpod": "En tu iPod",
+ "latest": "La más reciente",
+ "available": "Disponible",
+ "kindRockWheel": "RockWheel",
+ "kindRockbox": "Rockbox",
+ "kindStock": "Solo el firmware original",
+ "kindDev": "Versión de desarrollo",
+ "kindUnfinished": "Actualización sin terminar",
+ "kindOther": "Firmware para otro reproductor ({target})",
+ "noRockWheel": "Ninguno",
+ "versionUnknown": "Desconocida",
+ "latestUnknown": "—",
+ "latestOffline": "No se pudo comprobar",
+ "latestChecking": "Comprobando…",
+ "offers": {
+  "install": "Se puede instalar RockWheel {to}. Tu música se queda en el iPod, y el firmware original también.",
+  "rockbox": "Rockbox. Sus ajustes se guardarían en una carpeta llamada .rockbox-old.",
+  "update": "Actualización {from} → {to} disponible. Tus ajustes, tu biblioteca y tus reproducciones se quedan como están.",
+  "up_to_date": "Al día: {version} es la versión más reciente.",
+  "newer": "{version} es más reciente que la última versión publicada, {latest}.",
+  "development_build": "Una versión de desarrollo: no se le ofrece ninguna versión por sí sola.",
+  "unknown_version": "RockWheel, pero no se puede leer su versión.",
+  "no_release": "",
+  "not_supported": "Este iPod no es compatible: RockWheel solo funciona en el iPod Video (5.ª y 5.5.ª generación).",
+  "finish": "La actualización a {to} no terminó. Hasta que termine, el iPod arranca su versión anterior."
+ },
+ "go": {
+  "install": "Instalar RockWheel {to}",
+  "update": "Actualizar a {to}",
+  "reinstall": "Reinstalar {version}",
+  "finish": "Terminar la actualización a {to}"
+ },
+ "passwordNote": {
+  "mac": "macOS te pide la contraseña para leer el disco del iPod. «Comprobar iPod» no escribe nada.",
+  "windows": "Windows te pide permiso para leer el disco del iPod. «Comprobar iPod» no escribe nada."
+ },
+ "goNote": {
+  "mac": "macOS te pide la contraseña una vez, para comprobar el disco del iPod.",
+  "windows": "Windows te pide permiso una vez, para comprobar el disco del iPod."
+ },
+ "cancelledNote": "Cancelado. No se ha cambiado nada.",
+ "resultHead": "Resultados de la comprobación",
+ "resultRaw": "El informe completo",
+ "cancelled": "Se canceló la comprobación. No se ha leído nada.",
+ "failed": "La comprobación ha fallado: {error}",
+ "rows": {
+  "model": "Modelo",
+  "format": "Formato",
+  "bootloader": "Cargador de arranque",
+  "partition": "Partición del firmware",
+  "sector": "Tamaño de sector",
+  "osos": "Imagen principal del firmware",
+  "next": "Imagen siguiente",
+  "gap": "Espacio tras el cargador de arranque",
+  "maxBoot": "Mayor cargador de arranque en su sitio",
+  "method": "Leído mediante",
+  "patcherError": "ipodpatcher",
+  "directError": "Lectura directa",
+  "refused": "Rechazado"
+ },
+ "modelVideo": "iPod Video",
+ "modelOther": "Otro iPod (modelo {number})",
+ "formatWin": "Windows (FAT32), «winpod»",
+ "formatMac": "Mac (HFS+), «macpod»",
+ "bootloaderYes": "{name, select, none {Instalado, {n, plural, one {# byte} many {# de bytes} other {# bytes}}} other {Instalado, {n, plural, one {# byte} many {# de bytes} other {# bytes}} ({name})}}",
+ "bootloaderNo": "No instalado",
+ "bootloaderUnknown": "Desconocido: no se pudo leer el disco",
+ "bytes": "{n, plural, one {# byte} many {# de bytes} other {# bytes}}",
+ "osos": "en {offset}, de {length}, cargador en +{entry}",
+ "methods": {
+  "authopen": "authopen de macOS",
+  "direct": "una lectura directa",
+  "helper": "el asistente"
+ },
+ "run": {
+  "headUpdate": "Actualizando a {version}",
+  "headFinish": "Terminando la actualización a {version}",
+  "headFolder": "Instalando desde una carpeta",
+  "sub": "Mantén el iPod conectado.",
+  "files": {
+   "now": "Descargando {version}",
+   "nowFolder": "Comprobando los archivos",
+   "done": "Descargado y comprobado",
+   "doneFolder": "Archivos comprobados"
+  },
+  "ipod": {
+   "now": "Comprobando el iPod",
+   "nowNote": {
+    "mac": "macOS te pide la contraseña",
+    "windows": "Windows te pide permiso"
+   },
+   "done": "iPod comprobado",
+   "doneNote": "iPod Video, listo para la actualización",
+   "doneNoteFirst": "iPod Video, listo para RockWheel"
+  },
+  "prepare": {
+   "now": "Preparando el iPod para arrancar RockWheel",
+   "nowNote": {
+    "mac": "",
+    "windows": "Windows vuelve a pedirte permiso"
+   },
+   "done": "iPod listo para arrancar RockWheel",
+   "doneNote": "El firmware propio del iPod también se queda"
+  },
+  "copy": "Copiando RockWheel {version}",
+  "check": "Comprobando la copia",
+  "eject": {
+   "mac": "Expulsando",
+   "windows": "Quitando de forma segura"
+  },
+  "filesOf": "{total, plural, one {{done} de # archivo} many {{done} de # de archivos} other {{done} de # archivos}}",
+  "mbOf": "{done} de {total} MB",
+  "stop": "Detener",
+  "stopping": "Deteniéndose tras este archivo…"
+ },
+ "done": {
+  "head": "RockWheel {version} está en tu iPod",
+  "ejected": {
+   "mac": "El iPod se ha expulsado.",
+   "windows": "El iPod se ha quitado de forma segura."
+  },
+  "busy": {
+   "mac": "{by, select, none {No se pudo expulsar el iPod. Expúlsalo en el Finder antes de desconectarlo.} other {No se pudo expulsar el iPod: lo está usando {by}. Expúlsalo en el Finder antes de desconectarlo.}}",
+   "windows": "{by, select, none {No se pudo quitar el iPod de forma segura. Quítalo desde el Explorador de archivos antes de desconectarlo.} other {No se pudo quitar el iPod de forma segura: lo está usando {by}. Quítalo desde el Explorador de archivos antes de desconectarlo.}}"
+  },
+  "notEjected": {
+   "mac": "Expulsa el iPod en el Finder antes de desconectarlo.",
+   "windows": "Quita el iPod de forma segura en el Explorador de archivos antes de desconectarlo."
+  },
+  "next": "Desconecta el iPod. Se reiniciará solo con {version}.",
+  "firstSteps": {
+   "mac": [
+    "Desconecta el iPod. Si no se reinicia solo, mantén pulsados Menu y el botón central hasta que lo haga.",
+    "Vuelve a conectarlo. Aparece en el Finder como un iPod: sincroniza tu música desde ahí. No elijas Restaurar en el Finder: borra el iPod y quita RockWheel.",
+    "Desconéctalo. La biblioteca se carga mientras avanza la barra de progreso."
+   ],
+   "windows": [
+    "Desconecta el iPod. Si no se reinicia solo, mantén pulsados Menu y el botón central hasta que lo haga.",
+    "Vuelve a conectarlo. Aparece en iTunes como un iPod: sincroniza tu música desde ahí. No elijas Restaurar en iTunes: borra el iPod y quita RockWheel.",
+    "Desconéctalo. La biblioteca se carga mientras avanza la barra de progreso."
+   ]
+  },
+  "firstNote": "Para arrancar el firmware original, por ejemplo para vídeo, activa el interruptor Hold mientras arranca.",
+  "rewritten": "{n, plural, one {Se escribió # archivo dos veces: la primera copia no se leyó igual.} many {Se escribieron # de archivos dos veces: la primera copia no se leyó igual.} other {Se escribieron # archivos dos veces: la primera copia no se leyó igual.}}",
+  "gamesMissing": "Estos archivos no traen los juegos extra, así que los juegos se han dejado como estaban.",
+  "button": "Hecho"
+ },
+ "errors": {
+  "no_room": {
+   "head": "El iPod necesita {short_mb} MB más de espacio libre",
+   "text": {
+    "mac": "Libera algo de espacio (quita unos álbumes en el Finder) y vuelve a intentarlo. No se ha cambiado nada en el iPod.",
+    "windows": "Libera algo de espacio (quita unos álbumes en iTunes) y vuelve a intentarlo. No se ha cambiado nada en el iPod."
+   }
+  },
+  "download": {
+   "head": "No se pudo descargar RockWheel",
+   "text": "Comprueba la conexión a internet y pulsa Continuar."
+  },
+  "damaged": {
+   "head": "La descarga está dañada",
+   "text": "Sus sumas de verificación no coinciden, así que no se ha copiado nada. Vuelve a intentarlo más tarde."
+  },
+  "unknown_bootloader": {
+   "head": "El cargador de arranque no es el esperado",
+   "text": "El cargador de arranque de esta versión no es uno que esta app conozca. No se ha copiado nada."
+  },
+  "missing": {
+   "head": "rockbox.zip no está en esa carpeta",
+   "text": "Elige una carpeta de una versión de RockWheel, o una carpeta de compilación con rockbox.zip."
+  },
+  "archive": {
+   "head": "No se pueden leer los archivos",
+   "text": "rockbox.zip está dañado o no es RockWheel para el iPod Video. No se ha copiado nada."
+  },
+  "files": {
+   "head": "No se pueden leer los archivos",
+   "text": "Copia el informe para una incidencia."
+  },
+  "no_ipod": {
+   "head": "El iPod no está conectado",
+   "text": "Conéctalo y pulsa Continuar."
+  },
+  "no_volume": {
+   "head": "No está el volumen de música del iPod",
+   "text": "Espera un momento, o desconecta el iPod y vuelve a conectarlo; luego pulsa Continuar."
+  },
+  "more_than_one": {
+   "head": "Hay más de un iPod conectado",
+   "text": "Deja conectado solo aquel en el que vas a instalar."
+  },
+  "mac_formatted": {
+   "head": {
+    "mac": "Este iPod está formateado para Mac",
+    "windows": "Este iPod no está formateado para Windows"
+   },
+   "text": {
+    "mac": "RockWheel necesita el formato de Windows (FAT32). Cambiarlo borra el iPod: el README explica cómo. No se ha cambiado nada.",
+    "windows": "RockWheel necesita el formato de Windows (FAT32). Restaura el iPod en iTunes en este PC: así queda en FAT32, pero se borra. No se ha cambiado nada."
+   }
+  },
+  "other_model": {
+   "head": "Este iPod tiene firmware para otro reproductor",
+   "text": "RockWheel solo funciona en el iPod Video (5.ª y 5.5.ª generación)."
+  },
+  "not_video": {
+   "head": "Esto no es un iPod Video",
+   "text": "RockWheel solo funciona en el iPod Video (5.ª y 5.5.ª generación). No se ha cambiado nada."
+  },
+  "unreadable": {
+   "head": "No se puede leer el iPod",
+   "text": "Vuelve a conectarlo y pulsa Continuar."
+  },
+  "not_allowed": {
+   "head": "No se aceptó la contraseña",
+   "text": "Hace falta la contraseña de un administrador para leer y preparar el disco del iPod. No se ha cambiado nada."
+  },
+  "no_bootloader_file": {
+   "head": "Estos archivos no pueden preparar un iPod nuevo",
+   "text": "Una primera instalación necesita el bootloader-ipodvideo.ipod de la versión. Elige una carpeta de una versión, o instala la versión más reciente. No se ha cambiado nada."
+  },
+  "no_room_bootloader": {
+   "head": "El firmware del iPod no tiene sitio para el arranque de RockWheel",
+   "text": "Su partición de firmware está organizada de forma poco habitual. Copia el informe para una incidencia. No se ha cambiado nada."
+  },
+  "prepare_refused": {
+   "head": "No se puede preparar el iPod",
+   "text": "Su firmware no está organizado como se esperaba. Copia el informe para una incidencia. No se ha cambiado nada."
+  },
+  "backup": {
+   "head": "RockWheel no pudo guardar una copia de seguridad",
+   "text": "Primero guarda en este ordenador una copia de lo que cambia, y no pudo hacerlo. No se ha cambiado nada."
+  },
+  "unmount": {
+   "head": "El iPod está en uso",
+   "text": "{by, select, none {Cierra cualquier ventana abierta en el iPod y pulsa Continuar. No se ha cambiado nada.} other {{by} está usando el iPod. Ciérralo y pulsa Continuar. No se ha cambiado nada.}}"
+  },
+  "rolled_back": {
+   "head": "No se pudo preparar el iPod",
+   "text": "Lo escrito no se leyó igual, así que RockWheel dejó el iPod como estaba. Vuelve a conectarlo y pulsa Continuar para intentarlo de nuevo."
+  },
+  "restore_failed": {
+   "head": "El iPod quedó a medio preparar",
+   "text": {
+    "mac": "RockWheel guardó en este ordenador lo que cambió. Vuelve a conectar el iPod y pulsa Continuar: primero termina o deshace el cambio. Si mientras tanto el iPod no arranca, su modo disco sigue funcionando: mantén pulsados el botón central y Play mientras se reinicia.",
+    "windows": "Vuelve a conectar el iPod y pulsa Continuar: RockWheel lo prepara de nuevo desde el principio. Si mientras tanto el iPod no arranca, su modo disco sigue funcionando: mantén pulsados el botón central y Play mientras se reinicia."
+   }
+  },
+  "backup_copy": {
+   "head": "RockWheel no pudo guardar su copia de seguridad",
+   "text": "La copia de seguridad del iPod no se pudo copiar a la carpeta propia de la app, así que se quedó donde dice el informe. Copia el informe para una incidencia."
+  },
+  "fda_refused": {
+   "head": "macOS sigue rechazando el disco del iPod",
+   "text": "El acceso total al disco está activado, y aun así macOS no dejó que RockWheel llegara al disco del iPod. Copia el informe para una incidencia. No se ha cambiado nada."
+  },
+  "prepare_failed": {
+   "head": "No se pudo preparar el iPod",
+   "text": "No se ha cambiado nada en el iPod. Los detalles dicen por qué; pulsa Continuar para intentarlo de nuevo y copia el informe si vuelve a pasar."
+  },
+  "check_unknown": {
+   "head": "No se pudo leer el disco del iPod",
+   "text": "Vuelve a conectar el iPod y pulsa Continuar. No se ha cambiado nada."
+  },
+  "check_failed": {
+   "head": "No se pudo comprobar el iPod",
+   "text": "Vuelve a conectar el iPod y pulsa Continuar. No se ha cambiado nada."
+  },
+  "ipod_changed": {
+   "head": "El iPod ha cambiado",
+   "text": "Conecta solo el iPod con el que empezaste y pulsa Continuar."
+  },
+  "write": {
+   "head": "La copia se ha detenido",
+   "text": "Vuelve a conectar el iPod y pulsa Continuar: la actualización sigue desde aquí. Hasta entonces el iPod arranca su versión anterior."
+  },
+  "full": {
+   "head": "El iPod está lleno",
+   "text": "Libera algo de espacio y pulsa Continuar. Hasta entonces el iPod arranca su versión anterior."
+  },
+  "read": {
+   "head": "No se pudo volver a leer la copia",
+   "text": "Vuelve a conectar el iPod y pulsa Continuar para comprobarla de nuevo."
+  },
+  "remount": {
+   "head": "No se pudo comprobar la copia",
+   "text": "{by, select, none {Cierra cualquier ventana del Finder abierta en el iPod y pulsa Continuar.} other {{by} está usando el iPod. Ciérralo y pulsa Continuar.}}"
+  },
+  "mismatch": {
+   "head": "La copia no coincidió, dos veces",
+   "text": "Un archivo se leyó distinto después de volver a escribirlo. Puede que el iPod tenga un problema de disco: copia el informe para una incidencia y luego pulsa Continuar para intentarlo una vez más."
+  },
+  "generic": {
+   "head": "Algo ha salido mal",
+   "text": "Copia el informe para una incidencia."
+  }
+ },
+ "stopped": {
+  "head": "Detenido",
+  "text": "La actualización no ha terminado. Hasta que termine, el iPod arranca su versión anterior. La app te ofrecerá terminarla la próxima vez.",
+  "textEarly": "No se ha cambiado nada en el iPod."
+ },
+ "copyReport": "Copiar informe",
+ "copied": "Copiado",
+ "continueButton": "Continuar",
+ "finishButton": "Terminar la actualización",
+ "back": "Atrás",
+ "details": "Detalles",
+ "fda": {
+  "head": "Permite que RockWheel llegue al disco del iPod",
+  "text": "macOS no dejó que RockWheel leyera ni preparara el disco del iPod, ni siquiera con tu contraseña. Necesita el acceso total al disco una vez:",
+  "steps": [
+   "Abre Ajustes del Sistema › Privacidad y seguridad › Acceso total al disco.",
+   "Activa RockWheel. Si no está en la lista, añádelo con +: está en Aplicaciones.",
+   "Si macOS te pide salir de RockWheel, acepta y vuelve a abrirlo.",
+   "Pulsa Reintentar."
+  ],
+  "open": "Abrir Privacidad y seguridad",
+  "again": "Reintentar",
+  "note": "RockWheel solo lo usa para el disco del iPod. Después puedes volver a desactivar el acceso."
+ },
+ "options": {
+  "head": "Opciones",
+  "done": "Hecho",
+  "games": {
+   "title": "Juegos extra",
+   "text": "Ocho juegos de Rockbox en Extras › Juegos, al día con cada actualización.",
+   "pendingOn": "Los juegos extra se añaden al instalar o actualizar.",
+   "pendingOff": "Los juegos extra se quitan al instalar o actualizar.",
+   "noIpod": "Conecta el iPod para elegir."
+  },
+  "folders": {
+   "title": "Carpetas de listas",
+   "text": {
+    "mac": "El Finder no sincroniza las carpetas de listas con este iPod. Pásalas desde Música y aparecerán tras tu próxima sincronización.",
+    "windows": "iTunes no sincroniza las carpetas de listas con este iPod. Pásalas desde iTunes y aparecerán tras tu próxima sincronización."
+   },
+   "more": {
+    "mac": "¿Has cambiado tus carpetas? Vuelve a pasarlas. Al iPod solo van los nombres de las carpetas y qué listas hay en ellas, y nada sale de este Mac.",
+    "windows": "¿Has cambiado tus carpetas? Vuelve a pasarlas. Al iPod solo van los nombres de las carpetas y qué listas hay en ellas, y nada sale de este PC."
+   },
+   "hint": {
+    "mac": "macOS te pregunta una vez si RockWheel puede leer tus listas en Música.",
+    "windows": "Hace falta el iTunes de la web de Apple: el de Microsoft Store no se puede leer."
+   },
+   "go": {
+    "mac": "Pasar desde Música",
+    "windows": "Pasar desde iTunes"
+   },
+   "reading": {
+    "mac": "Leyendo tus listas en Música…",
+    "windows": "Leyendo tus listas en iTunes…"
+   },
+   "done": "{folders, plural, one {Se pasó al iPod # carpeta con {playlists, plural, one {# lista} many {# de listas} other {# listas}}. Aparecerá tras tu próxima sincronización.} many {Se pasaron al iPod # de carpetas con {playlists, plural, one {# lista} many {# de listas} other {# listas}}. Aparecerán tras tu próxima sincronización.} other {Se pasaron al iPod # carpetas con {playlists, plural, one {# lista} many {# de listas} other {# listas}}. Aparecerán tras tu próxima sincronización.}}",
+   "none": {
+    "mac": "Música no tiene carpetas de listas, así que no se ha escrito nada: el iPod conserva las carpetas que tiene. Si Música se acaba de abrir, espera a que se cargue tu biblioteca y vuelve a intentarlo.",
+    "windows": "iTunes no tiene carpetas de listas, así que no se ha escrito nada: el iPod conserva las carpetas que tiene. Si iTunes se acaba de abrir, espera a que se cargue tu biblioteca y vuelve a intentarlo."
+   },
+   "needsRockWheel": "Instala RockWheel primero: las carpetas van a su propia carpeta en el iPod.",
+   "openAutomation": "Abrir Privacidad y seguridad",
+   "errors": {
+    "not_allowed": {
+     "mac": "RockWheel no tiene permiso para leer Música. En Ajustes del Sistema › Privacidad y seguridad › Automatización, activa Música bajo RockWheel y vuelve a intentarlo. No se ha escrito nada.",
+     "windows": "iTunes lo ha rechazado. No se ha escrito nada."
+    },
+    "no_answer": {
+     "mac": "Música no ha respondido. Abre Música, cierra cualquier ventana que muestre y vuelve a intentarlo. No se ha escrito nada.",
+     "windows": "iTunes no ha respondido. Abre iTunes, cierra cualquier ventana que muestre y vuelve a intentarlo. No se ha escrito nada."
+    },
+    "no_itunes": "No se pudo contactar con iTunes. Instala iTunes desde la web de Apple (el de Microsoft Store no se puede leer), ábrelo una vez y vuelve a intentarlo. No se ha escrito nada.",
+    "unreadable": {
+     "mac": "No se pudo leer la respuesta de Música. No se ha escrito nada.",
+     "windows": "No se pudo leer la respuesta de iTunes. No se ha escrito nada."
+    },
+    "failed": {
+     "mac": "Falló la lectura de las listas en Música. No se ha escrito nada.",
+     "windows": "Falló la lectura de las listas en iTunes. No se ha escrito nada."
+    },
+    "no_rockwheel": "Instala RockWheel primero: las carpetas van a su propia carpeta en el iPod. No se ha escrito nada.",
+    "no_ipod": "Conecta el iPod y vuelve a intentarlo. No se ha escrito nada.",
+    "more_than_one": "Hay más de un iPod conectado. Deja solo uno y vuelve a intentarlo. No se ha escrito nada.",
+    "mac_formatted": "Este iPod necesita primero el formato de Windows (FAT32). No se ha escrito nada.",
+    "no_volume": "No está el volumen de música del iPod. Espera un momento y vuelve a intentarlo. No se ha escrito nada.",
+    "ipod_changed": "El iPod cambió mientras se leían las listas. Vuelve a conectarlo y vuelve a intentarlo. No se ha escrito nada.",
+    "write": "No se pudieron escribir las carpetas en el iPod. Vuelve a conectarlo y vuelve a pasarlas.",
+    "generic": "Algo ha salido mal. No se ha escrito nada."
+   }
+  },
+  "covers": {
+   "title": "Rehacer portadas sincronizadas",
+   "text": "En la próxima sincronización, el ordenador vuelve a crear todas las portadas, nítidas para el menú principal.",
+   "hint": "En el iPod: Ajustes › Rehacer portadas sincronizadas, y luego sincroniza."
+  },
+  "extcovers": {
+   "title": "Portadas para canciones añadidas sin sincronizar",
+   "text": {
+    "mac": "Para las canciones que copiaste tú al iPod. Este Mac hace sus portadas mucho más rápido que el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
+    "windows": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas mucho más rápido que el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo."
+   },
+   "hint": "Las imágenes salen de las propias canciones, o de cover.jpg o folder.jpg junto a ellas.",
+   "go": "Hacer portadas",
+   "stop": "Detener",
+   "stopping": "Deteniendo…",
+   "reading": "Leyendo las canciones del iPod…",
+   "readingCount": "Leyendo las canciones del iPod… {done} de {total}",
+   "making": "Haciendo portadas… {done} de {total}",
+   "writing": "Escribiendo las portadas en el iPod…",
+   "done": "{n, plural, one {# portada ha ido al iPod.} many {# portadas han ido al iPod.} other {# portadas han ido al iPod.}}",
+   "leftOut": "{n, plural, one {# no cabía: el iPod la hace él mismo si puede.} many {# no cabían: el iPod hace él mismo las que puede.} other {# no cabían: el iPod hace él mismo las que puede.}}",
+   "clashing": "{n, plural, one {# imagen se ha dejado para el iPod: empieza y acaba como otra, y el iPod las confundiría.} many {# imágenes se han dejado para el iPod: cada una empieza y acaba como otra, y el iPod las confundiría.} other {# imágenes se han dejado para el iPod: cada una empieza y acaba como otra, y el iPod las confundiría.}}",
+   "undecodable": "{n, plural, one {No se pudo leer # imagen.} many {No se pudieron leer # imágenes.} other {No se pudieron leer # imágenes.}}",
+   "eject": "Expúlsalo y aparecerán cuando haya actualizado su biblioteca.",
+   "noSongs": "Este iPod no tiene canciones añadidas sin sincronizar.",
+   "noPictures": "Ninguna de las canciones añadidas sin sincronizar tiene imagen, ni en la canción ni a su lado.",
+   "allKnown": "El iPod ya tiene las portadas de todas las canciones añadidas sin sincronizar.",
+   "knownRest": "Las demás ya las tiene el iPod.",
+   "unreadable": "No se pudieron leer las imágenes de estas canciones. No se ha escrito nada.",
+   "noRoom": "No hay espacio en el iPod para las portadas. Libera espacio y vuelve a intentarlo. No se ha escrito nada.",
+   "stopped": "Detenido. No se ha escrito nada.",
+   "needsRockWheel": "Instala RockWheel primero: las portadas van a su propia carpeta en el iPod.",
+   "errors": {
+    "older": "Actualiza RockWheel primero: la versión de este iPod no acepta portadas del ordenador. No se ha escrito nada.",
+    "read": "No se pudieron leer las canciones del iPod. Vuelve a conectarlo y vuelve a intentarlo. No se ha escrito nada.",
+    "not_allowed": "macOS no deja que RockWheel lea el iPod: permítelo en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas › RockWheel › Volúmenes extraíbles. No se ha escrito nada.",
+    "not_allowed_old": "macOS no deja que RockWheel lea el iPod: permítelo en Preferencias del Sistema › Seguridad y privacidad › Privacidad › Archivos y carpetas › RockWheel › Volúmenes extraíbles. No se ha escrito nada.",
+    "write": "No se pudieron escribir las portadas en el iPod. Vuelve a conectarlo y vuelve a intentarlo."
+   }
+  },
+  "language": {
+   "title": "Idioma",
+   "automatic": "Automático: {language}"
+  }
+ },
+ "lastfm": {
+  "send": "Enviar mis reproducciones a Last.fm",
+  "text": {
+   "mac": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de Last.fm. Mientras esté activado, lo indica un icono en la barra de menús.",
+   "windows": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de Last.fm. Mientras esté activado, lo indica un icono en el área de notificación."
+  },
+  "signingIn": "Permite RockWheel en la página de Last.fm en tu navegador y luego vuelve aquí.",
+  "openPage": "Volver a abrir la página",
+  "cancel": "Cancelar",
+  "signInFailed": "No se pudo iniciar sesión: {error}",
+  "failed": "No se pudo enviar: {error}",
+  "loginFailed": "No se pudo cambiar el inicio al iniciar sesión: {error}",
+  "moveFirst": "Primero mueve RockWheel a la carpeta Aplicaciones: el ayudante de Last.fm se abre al iniciar sesión desde donde esté RockWheel.",
+  "move": "Mover a Aplicaciones",
+  "moveFailed": "No se pudo mover RockWheel: {error}",
+  "moveDenied": "macOS no ha dejado que RockWheel cambie la copia de la carpeta Aplicaciones. Arrastra RockWheel allí tú mismo, o permítelo en Ajustes del Sistema › Privacidad y seguridad › Gestión de apps, y vuelve a intentarlo.",
+  "moveNotYours": "La copia de RockWheel de la carpeta Aplicaciones es de otro usuario o de macOS, así que esta no puede sustituirla. Arrastra RockWheel allí tú mismo: el Finder te pedirá la contraseña.",
+  "logKept": "No se pudo vaciar el registro del iPod, así que sus reproducciones se comprobarán de nuevo la próxima vez; ninguna se envía dos veces.",
+  "signedIn": "Sesión iniciada como {name}",
+  "signOut": "Cerrar sesión en Last.fm",
+  "atLogin": "Abrir al iniciar sesión",
+  "notify": "Avisarme después de cada envío",
+  "stopped": "El envío está detenido: no se envía nada hasta que lo inicies aquí o vuelvas a iniciar sesión.",
+  "start": "Iniciar",
+  "signInAgain": "Volver a iniciar sesión",
+  "waitingPlays": "{n, plural, one {# reproducción espera al próximo envío.} many {# de reproducciones esperan al próximo envío.} other {# reproducciones esperan al próximo envío.}}",
+  "tooOld": "{n, plural, one {# reproducción tenía más de dos semanas, y Last.fm no la acepta.} many {# de reproducciones tenían más de dos semanas, y Last.fm no las acepta.} other {# reproducciones tenían más de dos semanas, y Last.fm no las acepta.}}",
+  "ahead": "{n, plural, one {# reproducción tiene fecha más de un día por delante del reloj de este ordenador: seguramente el reloj del iPod estaba mal.} many {# de reproducciones tienen fecha más de un día por delante del reloj de este ordenador: seguramente el reloj del iPod estaba mal.} other {# reproducciones tienen fecha más de un día por delante del reloj de este ordenador: seguramente el reloj del iPod estaba mal.}}",
+  "review": "Revisar…",
+  "aheadSheet": {
+   "head": "Reproducciones con fecha futura",
+   "text": "El reloj de este ordenador marca {now} ({zone}). El iPod registró estas reproducciones más de un día después, así que Last.fm no las aceptaría: esperan en el registro del iPod.",
+   "logged": "Registrada",
+   "song": "Canción",
+   "setAside": "Apartarlas",
+   "keep": "Seguir esperando",
+   "note": "Las apartadas no se envían, y queda una copia en este ordenador. Después, pon en hora el reloj del iPod.",
+   "needsIpod": "Conecta el iPod para apartarlas."
+  },
+  "agent": {
+   "waiting": "Esperando un iPod",
+   "sending": "Enviando reproducciones a Last.fm…",
+   "sent": "{n, plural, one {Enviada # reproducción, {when}} many {Enviadas # de reproducciones, {when}} other {Enviadas # reproducciones, {when}}}",
+   "nothing": "Nada nuevo que enviar, {when}",
+   "allSent": "No hay reproducciones nuevas: ya se envió todo (comprobado {when})",
+   "when": "{day, select, today {hoy a las {time}} yesterday {ayer a las {time}} other {el {date} a las {time}}}",
+   "notSignedIn": "Inicia sesión en Last.fm desde RockWheel",
+   "signInAgain": "Last.fm pide que vuelvas a iniciar sesión",
+   "network": "No se pudo conectar con Last.fm: se volverá a intentar",
+   "dailyLimit": "Se alcanzó el límite diario de Last.fm: el resto, mañana",
+   "noApi": "Esta versión no puede enviar a Last.fm",
+   "failed": "No se pudo enviar: consulta RockWheel",
+   "sendNow": "Enviar ahora",
+   "open": "Abrir RockWheel…",
+   "atLogin": "Abrir al iniciar sesión",
+   "quit": "Salir",
+   "notifySent": "{n, plural, one {Se envió # reproducción a Last.fm} many {Se enviaron # de reproducciones a Last.fm} other {Se enviaron # reproducciones a Last.fm}}",
+   "notifySignIn": "Last.fm pide que vuelvas a iniciar sesión: abre RockWheel",
+   "notifyAllSent": "No hay reproducciones nuevas: ya se envió todo a Last.fm",
+   "busy": "RockWheel está ocupado con el iPod: vuelve a intentarlo en un minuto",
+   "noIpod": "No hay ningún iPod con RockWheel conectado",
+   "unreadable": "No se pudo leer el registro del iPod: vuelve a intentarlo en un momento",
+   "notAllowed": "macOS no deja que RockWheel Last.fm lea el iPod: permítelo en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas › RockWheel Last.fm › Volúmenes extraíbles",
+   "notAllowedOld": "macOS no deja que RockWheel Last.fm lea el iPod: permítelo en Preferencias del Sistema › Seguridad y privacidad › Privacidad › Archivos y carpetas › RockWheel Last.fm › Volúmenes extraíbles"
+  }
+ },
+ "aboutText": {
+  "title": "RockWheel",
+  "version": "Versión de la app {version}",
+  "line": "{version} · {system}",
+  "licence": "Software libre: puedes compartirlo y modificarlo bajo la Licencia Pública General de GNU, versión 3 o posterior. Su código fuente está bajo la GPL versión 2 o posterior; la app se compila con la biblioteca de ventanas de Tauri, que está bajo la Licencia Apache 2.0, así que la app en su conjunto está bajo la versión 3 o posterior.",
+  "network": "Al abrirse, pregunta una vez a GitHub cuál es la versión más reciente de RockWheel, y solo descarga los archivos de esa versión. No se envía nada sobre ti, este ordenador o tu iPod. Con «Enviar mis reproducciones a Last.fm» activado, las canciones que ha reproducido tu iPod van a tu cuenta de Last.fm.",
+  "close": "Cerrar"
+ },
+ "system": {
+  "prompt_check": "RockWheel quiere leer el disco de tu iPod para ver qué firmware arranca.",
+  "prompt_install": "RockWheel quiere comprobar el disco de tu iPod y prepararlo para arrancar RockWheel.",
+  "prompt_prepare": "RockWheel quiere preparar el disco de tu iPod para arrancar RockWheel.",
+  "prompt_admin_read": "RockWheel quiere leer directamente el disco de tu iPod.",
+  "prompt_admin_prepare": "RockWheel quiere preparar el disco de tu iPod para arrancar RockWheel.",
+  "picker_title": "Elige una carpeta de una versión de RockWheel, o una carpeta de compilación con rockbox.zip",
+  "plist_apple_events": "RockWheel lee tus carpetas de listas en Música para mostrarlas en tu iPod.",
+  "plist_removable_volumes": "RockWheel lee qué versión de su firmware hay en tu iPod.",
+  "menu_about": "Acerca de RockWheel",
+  "menu_services": "Servicios",
+  "menu_hide": "Ocultar RockWheel",
+  "menu_hide_others": "Ocultar otros",
+  "menu_show_all": "Mostrar todo",
+  "menu_quit": "Salir de RockWheel",
+  "menu_file": "Archivo",
+  "menu_close_window": "Cerrar ventana",
+  "menu_edit": "Edición",
+  "menu_undo": "Deshacer",
+  "menu_redo": "Rehacer",
+  "menu_cut": "Cortar",
+  "menu_copy": "Copiar",
+  "menu_paste": "Pegar",
+  "menu_select_all": "Seleccionar todo",
+  "menu_view": "Visualización",
+  "menu_fullscreen": "Entrar en pantalla completa",
+  "menu_window": "Ventana",
+  "menu_minimize": "Minimizar",
+  "menu_zoom": "Zoom",
+  "menu_help": "Ayuda"
+ }
+});
