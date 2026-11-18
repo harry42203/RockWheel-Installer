@@ -241,7 +241,7 @@ function releaseAsset() {
 }
 
 // An offer of the latest release, whose files have no firmware for this
-// iPod's model (a release before 1.5 has none for the photo). A release
+// iPod's model (a release before 2.0 has none for the photo). A release
 // that lists no files at all says nothing either way.
 function noBuild(offer) {
   const rel = latest && latest.release;
@@ -598,7 +598,7 @@ function gamesOnIpod() {
 }
 
 // The latest release has extra games for this iPod's model: false only when
-// it lists its files and they have none for it (a release before 1.5 has
+// it lists its files and they have none for it (a release before 2.0 has
 // none for the photo)
 function releaseHasGames() {
   const rel = latest && latest.release;

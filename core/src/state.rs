@@ -383,7 +383,7 @@ mod tests {
             installed_from(Some(&info("1.4.1", "ipodnano2g")), true),
             Installed::OtherModel { target: "ipodnano2g".into() }
         );
-        // the photo's, since 1.5: RockWheel or Rockbox like the Video's
+        // the photo's, since 2.0: RockWheel or Rockbox like the Video's
         assert_eq!(
             installed_from(Some(&info("0c02f94422M-261115", "ipodcolor")), true),
             Installed::RockWheel { version: Some(VersionKind::classify("0c02f94422M-261115")) }

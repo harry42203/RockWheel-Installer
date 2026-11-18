@@ -1,7 +1,7 @@
 # RockWheel, the app
 
 The RockWheel app (this repository, RockWheel-Installer) is a window that installs and updates [RockWheel](https://github.com/ssarkisy/RockWheel)
-on an iPod Video or, since 1.5, an iPod photo, for macOS and Windows. It finds the iPod, shows the installed
+on an iPod Video or, since 2.0, an iPod photo, for macOS and Windows. It finds the iPod, shows the installed
 and the latest version, checks the iPod's disk, and updates RockWheel on an
 iPod that already starts it: the release by its exact tag (or a folder), the
 room check, the copy, a check of the copy read back from the iPod, and the
@@ -72,7 +72,7 @@ once per new release of them:
 
 This copies them into `vendor/ipodpatcher/` and `vendor/bootloader/` and
 writes their SHA-256 into each folder's `SHA256SUMS`. A release folder
-without the photo's bootloader (before 1.5) leaves the vendored one as it is.
+without the photo's bootloader (before 2.0) leaves the vendored one as it is.
 A bundle build refuses files that don't match the record, and needs both
 bootloaders. rw-core builds them in; each is also checked against
 `core/src/bootloaders.rs`'s table for its model wherever it is used.

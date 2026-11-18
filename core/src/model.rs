@@ -1,5 +1,5 @@
 //! The iPods RockWheel runs on: the iPod Video (5th and 5.5th generation)
-//! and, since 1.5, the iPod photo (4th generation with a colour screen, the
+//! and, since 2.0, the iPod photo (4th generation with a colour screen, the
 //! iPod color). Everything that differs between them is here: the target
 //! the firmware names, the model number in the firmware partition, the
 //! `.ipod` file's header, the release's file names, and how a volume tells
