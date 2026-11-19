@@ -308,10 +308,6 @@ I18N.add("fi", {
    "head": "Nämä tiedostot eivät voi valmistella uutta iPodia",
    "text": "Ensiasennus tarvitsee version käynnistyslataimen tälle iPodille. Valitse versiokansio tai asenna uusin versio. Mitään ei muutettu."
   },
-  "no_room_bootloader": {
-   "head": "iPodin laiteohjelmistossa ei ole tilaa RockWheelin käynnistykselle",
-   "text": "Sen laiteohjelmistoosio on jaettu epätavallisesti. Kopioi raportti issueta varten. Mitään ei muutettu."
-  },
   "prepare_refused": {
    "head": "iPodia ei voi valmistella",
    "text": "Sen laiteohjelmistoa ei ole jaettu odotetusti. Kopioi raportti issueta varten. Mitään ei muutettu."
@@ -323,9 +319,20 @@ I18N.add("fi", {
     "windows": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen iTunesissa tai Apple Devicesissa järjestää sen uudelleen. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; synkronoi sen jälkeen musiikkisi uudelleen. Asenna sitten RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Viimeisin asennus keskeytyi",
+   "text": {
+    "mac": "Tämän tietokoneen kopio siitä, mitä asennus muutti, on vioittunut tai puuttuu, joten RockWheel ei voi viedä sitä loppuun eikä perua sitä. iPodin laiteohjelmisto voi olla puoliksi muutettu: palauta iPod Finderissa (valitse se ja osoita Palauta iPod; se tyhjentää sen) ja asenna sitten RockWheel.",
+    "windows": "Tämän tietokoneen kopio siitä, mitä asennus muutti, on vioittunut tai puuttuu, joten RockWheel ei voi viedä sitä loppuun eikä perua sitä. iPodin laiteohjelmisto voi olla puoliksi muutettu: palauta iPod iTunesissa tai Apple Devicesissa (se tyhjentää sen) ja asenna sitten RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel ei voinut tehdä varmuuskopiota",
    "text": "Se tallentaa ensin tälle tietokoneelle kopion siitä, mitä muuttaa, eikä se onnistunut. Mitään ei muutettu."
+  },
+  "backup_room": {
+   "head": "Tällä tietokoneella ei ole tilaa varmuuskopiolle",
+   "text": "Ennen kuin RockWheel muuttaa iPodia, se tallentaa tälle tietokoneelle kopion siitä, mitä muuttaa, ja siihen tarvitaan {short_mb} Mt vapaata tilaa. Vapauta tilaa ja paina Jatka. Mitään ei muutettu."
   },
   "unmount": {
    "head": "iPod on käytössä",

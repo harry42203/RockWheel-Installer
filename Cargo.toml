@@ -13,6 +13,11 @@ rust-version = "1.88"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
+# The tests hash tens of MB (bootwrite's moves above 16 MiB): SHA-256
+# optimised in the debug and test builds too
+[profile.dev.package.sha2]
+opt-level = 3
+
 [profile.release]
 # A small download matters more than build time here
 opt-level = "s"

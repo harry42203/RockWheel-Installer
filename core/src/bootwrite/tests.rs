@@ -872,13 +872,14 @@ fn moves_it_refuses() {
     img[l.fw_start() + 0x10a] = 2;
     let e = plan(&mut MemDisk(img), 512, None, &photo_ours(), Policy::Replaceable).unwrap_err();
     assert!(matches!(e, BootError::Unusual(_)), "{e}");
-    // more than 16 MB to move
+    // more than 16 MB to move is a move like any other (version 3's), as
+    // long as it ends inside the partition
     let mut big = crate::fwpart::read_layout(&mut MemDisk(build(&Layout::photo_stock(), None, 213)), 512).unwrap();
-    big.images[1].len = MAX_MOVE as u32;
+    big.images[1].len = MAX_MOVE as u32 * 4;
     big.fw_size = 1 << 30;
-    assert!(matches!(move_for(&big, 0x4d0600 + 1, 0), Err(BootError::TooMuchToMove { .. })));
-    big.images[1].len = MAX_MOVE as u32 - 2048;
     assert!(matches!(move_for(&big, 0x4d0600 + 1, 0), Ok(Some(_))));
+    big.fw_size = 0x4d0600 + MAX_MOVE * 4;
+    assert!(matches!(move_for(&big, 0x4d0600 + 1, 0), Err(BootError::NoRoom { .. })));
 }
 
 #[test]
@@ -1209,4 +1210,549 @@ fn a_wrong_osos_checksum_is_refused() {
     img[dir + 28] ^= 1;
     let e = plan(&mut MemDisk(img), 512, None, &photo_ours(), Policy::Replaceable).unwrap_err();
     assert!(matches!(e, BootError::Unusual(ref w) if w.contains("checksum")), "{e}");
+}
+
+// ---- Moves above MAX_MOVE: version 3, moved.bin beside the JSON
+
+/// The bootloader of the big layouts: at 2048 one that runs past RSRC (as
+/// `a_bigger_bootloader_moves_rsrc_and_aupd`), at 512 the usual size
+fn big_ours(sector: u32) -> BootFile {
+    let len = if sector == 2048 { 60_000 } else { 51_988 };
+    parse_ipod_file(&ipod_file(&bootloader(len, 51))).unwrap()
+}
+
+fn big_known(sector: u32) -> impl Fn(&str) -> bool {
+    let sha = big_ours(sector).payload_sha256;
+    move |s: &str| s == sha
+}
+
+/// A big layout's disk and its version-3 plan, kept with its moved.bin
+fn big_kept(sector: u32, seed: u64, name: &str) -> (Vec<u8>, Plan, Kept, PathBuf) {
+    let img = build(&Layout::big(sector), None, seed);
+    let mut d = MemDisk(img.clone());
+    let p = plan(&mut d, sector, None, &big_ours(sector), Policy::Replaceable).unwrap();
+    let dir = scratch(&format!("bootwrite-big-{name}-{sector}"));
+    let k = keep_from_disk(&p, &dir.join("backup"), &mut d).unwrap();
+    (img, p, k, dir)
+}
+
+/// Every byte outside the regions and the moved images' new place is as it was
+fn only_v3_changed(before: &[u8], after: &[u8], p: &Plan) {
+    let m = p.moved.as_ref().unwrap();
+    let mut spans: Vec<(usize, usize)> = p.regions.iter().map(|r| (r.offset as usize, r.offset as usize + r.new.len())).collect();
+    spans.push((m.offset as usize, (m.offset + m.len) as usize));
+    let inside = |i: usize| spans.iter().any(|&(a, b)| (a..b).contains(&i));
+    assert!((0..before.len()).filter(|&i| before[i] != after[i]).all(inside), "a byte changed outside");
+}
+
+#[test]
+fn a_move_above_16_mb_keeps_its_bytes_once_in_a_binary_file() {
+    for sector in [512u32, 2048] {
+        let (img, p, k, dir) = big_kept(sector, 300 + sector as u64, "plan");
+        let l = Layout::big(sector);
+        assert_eq!((p.version, p.regions.len()), (3, 2), "{sector}");
+        let m = p.moved.as_ref().unwrap();
+        assert!(m.len > MAX_MOVE, "{sector}: {} bytes", m.len);
+        assert_eq!(m.bytes, m.len + p.delta as u64);
+        assert_eq!(m.offset, l.fw_start() as u64 + l.images[1].dev_offset as u64 + p.delta as u64);
+        // the files: moved.bin once, binary; the JSON small
+        let back = dir.join("backup");
+        assert_eq!(std::fs::metadata(back.join(MOVED_FILE)).unwrap().len(), m.bytes);
+        let json = std::fs::metadata(back.join("backup.json")).unwrap().len();
+        assert!(json < 600_000, "{sector}: {json}");
+        let src = m.offset - p.delta as u64;
+        assert!(std::fs::read(back.join(MOVED_FILE)).unwrap() == img[src as usize..(src + m.bytes) as usize]);
+        assert_eq!(load(&back).unwrap(), p);
+        // the write
+        let mut d = MemDisk(img.clone());
+        write(&mut d, &p, None, &k).unwrap();
+        only_v3_changed(&img, &d.0, &p);
+        // every image after OSOS is where the directory now says, the same bytes
+        let after = crate::fwpart::read_layout(&mut d, sector).unwrap();
+        for (i, im) in l.images.iter().enumerate().skip(1) {
+            let was = l.fw_offset() + im.dev_offset as usize;
+            let now = l.fw_offset() + after.images[i].dev_offset as usize;
+            assert_eq!(after.images[i].dev_offset, im.dev_offset + p.delta, "{sector}: image {i}");
+            assert!(d.0[now..now + im.len as usize] == img[was..was + im.len as usize], "{sector}: image {i}'s bytes");
+        }
+        let info = crate::diskinfo::read(&mut d, sector, None).unwrap();
+        assert_eq!(crate::diskinfo::readiness(&info), crate::diskinfo::Readiness::Ready);
+        assert_eq!(state(&mut d, &load(&back).unwrap()).unwrap(), State::New);
+        // a copy of the backup elsewhere (the helper's into the app's) reads the same
+        let copy = dir.join("copy");
+        let c = keep_copy(&p, &copy, &back).unwrap();
+        assert_eq!(load(c.dir()).unwrap(), p);
+        assert!(std::fs::read(copy.join(MOVED_FILE)).unwrap() == std::fs::read(back.join(MOVED_FILE)).unwrap());
+        // and `keep` of a loaded plan copies from where it was loaded
+        let again = dir.join("again");
+        keep(&load(&copy).unwrap(), &again).unwrap();
+        assert_eq!(load(&again).unwrap(), p);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+/// A fresh plan's moved bytes come from the disk, held to the plan's hashes:
+/// one changed since isn't kept; nor is a plan with no moved.bin to copy
+#[test]
+fn a_big_backup_is_the_disk_s_bytes() {
+    let img = build(&Layout::big(512), None, 310);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &big_ours(512), Policy::Replaceable).unwrap();
+    let dir = scratch("bootwrite-big-changed");
+    let mut changed = img.clone();
+    let m = p.moved.as_ref().unwrap();
+    changed[(m.offset + m.len / 2) as usize] ^= 1;
+    assert!(keep_from_disk(&p, &dir.join("a"), &mut MemDisk(changed)).is_err());
+    assert!(load(&dir.join("a")).is_err(), "no JSON without its moved.bin");
+    assert!(keep(&p, &dir.join("b")).is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// moved.bin damaged or gone: nothing is written, and a pending backup of it
+/// is damaged, never put back or planned over
+#[test]
+fn a_big_backup_s_moved_bin_must_be_as_kept() {
+    let (img, p, k, dir) = big_kept(512, 320, "damaged");
+    let back = dir.join("backup");
+    let file = back.join(MOVED_FILE);
+    let good = std::fs::read(&file).unwrap();
+    let mut bad = good.clone();
+    bad[good.len() - 10] ^= 1;
+    std::fs::write(&file, &bad).unwrap();
+    let mut d = MemDisk(img.clone());
+    assert!(matches!(write(&mut d, &p, None, &k), Err(WriteError::Backup(_))));
+    assert!(d.0 == img, "written");
+    let loaded = load(&back).unwrap();
+    assert!(matches!(recovery_with(&mut d, &loaded, None, &big_known(512)), Recovery::Damaged { .. }));
+    assert!(restore_with(&mut d, &loaded, None, &big_known(512)).is_err());
+    std::fs::remove_file(&file).unwrap();
+    assert!(matches!(recovery_with(&mut d, &loaded, None, &big_known(512)), Recovery::Damaged { .. }));
+    let s = settle_pending(&mut d, &loaded, None, p.volume_serial().unwrap());
+    assert_eq!((s.outcome.as_str(), s.status), ("damaged", None));
+    assert!(d.0 == img, "written");
+    // another disk's damaged backup is only not this disk's
+    let other = build(&Layout::big(512), None, 321);
+    assert_eq!(recovery_with(&mut MemDisk(other), &loaded, None, &big_known(512)), Recovery::NotThisDisk);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The cable out at each chunk of a big move (as one ends, and halfway into
+/// the next), in the bootloader's sectors and the directory's: reconnected,
+/// the kept backup puts the disk back to the original or leaves it new,
+/// byte for byte
+#[test]
+fn a_cut_at_every_chunk_of_a_big_move() {
+    for sector in [512u32, 2048] {
+        let (img, p, k, dir) = big_kept(sector, 330 + sector as u64, "cuts");
+        let known = big_known(sector);
+        let m = p.moved.as_ref().unwrap();
+        let mut clean = MemDisk(img.clone());
+        write(&mut clean, &p, None, &k).unwrap();
+        let new_img = clean.0;
+        // the move goes from its end a CHUNK at a time: its writes end at
+        // the CHUNK boundaries counted from the end
+        let mut points = Vec::new();
+        let mut done = 0u64;
+        while done < m.len {
+            points.extend([done, done + CHUNK.min(m.len - done) / 2]);
+            done += CHUNK.min(m.len - done);
+        }
+        for r in &p.regions {
+            let n = r.new.len() as u64;
+            points.extend([done, done + 1, done + n / 2, done + n - 1]);
+            done += n;
+        }
+        points.push(done);
+        let back = load(&dir.join("backup")).unwrap();
+        for &at in &points {
+            let mut d = Faulty::new(img.clone());
+            d.cut_after = Some(at);
+            let res = write(&mut d, &p, None, &k);
+            d.cut = false;
+            d.cut_after = None;
+            let after_cut = state(&mut d, &back).unwrap();
+            let r = restore_with(&mut d, &back, None, &known).unwrap();
+            let fin = if d.d.0 == img { "original" } else if d.d.0 == new_img { "new" } else { "NEITHER" };
+            let why = format!("{sector}: cut after {at}: {:?}, {after_cut:?}, {r:?}, {fin}", res.err());
+            match after_cut {
+                State::Original => assert_eq!(fin, "original", "{why}"),
+                State::New => assert_eq!(fin, "new", "{why}"),
+                State::Mixed => assert_eq!((r, fin), (Restored::PutBack, "original"), "{why}"),
+                State::Foreign => panic!("{why}"),
+            }
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+/// A read-back that fails after the move makes the writer put everything
+/// back; the cable out during that, in the directory, the bootloader's
+/// sectors or the moved images, leaves what the next run puts back
+#[test]
+fn a_cut_during_the_putting_back_of_a_big_move() {
+    for sector in [512u32, 2048] {
+        let (img, p, k, dir) = big_kept(sector, 340 + sector as u64, "cutback");
+        let m = p.moved.as_ref().unwrap();
+        let (boot, dirr) = (&p.regions[0], &p.regions[1]);
+        let written = m.len + boot.new.len() as u64 + dirr.new.len() as u64;
+        // into the putting back: the directory, the bootloader's sectors, the
+        // moved images' first and a later chunk
+        for into in [100, dirr.new.len() as u64 + 100, written - m.len + 10, written - m.len + 3 * CHUNK + 7] {
+            let mut d = Faulty::new(img.clone());
+            d.garble_read_at = Some((dirr.offset, 1));
+            d.cut_after = Some(written + into);
+            let e = write(&mut d, &p, None, &k).unwrap_err();
+            assert!(matches!(e, WriteError::RestoreFailed { .. }), "{sector} {into}: {e}");
+            d.cut = false;
+            d.cut_after = None;
+            let back = load(&dir.join("backup")).unwrap();
+            let r = restore_with(&mut d, &back, None, &big_known(sector)).unwrap();
+            assert!(matches!(r, Restored::PutBack | Restored::WasNew), "{sector} {into}: {r:?}");
+            if r == Restored::PutBack {
+                assert!(d.d.0 == img, "{sector} {into}: not the original");
+            }
+        }
+        // and a mismatch with no cut is put back whole
+        let mut d = Faulty::new(img.clone());
+        d.garble_write_at = Some(m.offset + m.len - CHUNK);
+        assert!(matches!(write(&mut d, &p, None, &k), Err(WriteError::RolledBack(_))));
+        assert!(d.d.0 == img);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+/// A big move's plan, planted or stale: a fresh disk that isn't the plan's,
+/// moved.bin's bytes not the disk's, or the regions changed
+#[test]
+fn a_stale_or_planted_big_move_writes_nothing() {
+    let (img, _p, _k, dir) = big_kept(512, 350, "planted");
+    let known = big_known(512);
+    let back = load(&dir.join("backup")).unwrap();
+    check_plan_with(&mut MemDisk(img.clone()), &back, None, &known).unwrap();
+    // a byte of the moved images changed on the disk since, where they are
+    // (the bootloader's sectors start over image 1 here) or where they go:
+    // neither the old bytes nor the new, so the iPod changed, and nothing
+    // is written
+    let m = back.moved.as_ref().unwrap();
+    let src = (m.offset - back.delta as u64) as usize;
+    for at in [src + 10, (m.offset + m.len / 2) as usize] {
+        let mut changed = img.clone();
+        changed[at] ^= 1;
+        let mut d = MemDisk(changed.clone());
+        assert!(matches!(recovery_with(&mut d, &back, None, &known), Recovery::Stale { .. }), "{at:#x}");
+        assert!(restore_with(&mut d, &back, None, &known).is_err());
+        assert!(d.0 == changed, "{at:#x}: written");
+    }
+    // the moved images claimed elsewhere, or a version-2 plan's size
+    let mut q = back.clone();
+    q.moved.as_mut().unwrap().offset += 512;
+    assert!(check_plan_with(&mut MemDisk(img.clone()), &q, None, &known).is_err());
+    let mut q = back.clone();
+    q.moved.as_mut().unwrap().len = MAX_MOVE;
+    assert!(check_plan_with(&mut MemDisk(img.clone()), &q, None, &known).is_err());
+    // a bootloader region whose old bytes aren't moved.bin's where they overlap
+    let mut q = back.clone();
+    let b = q.regions[0].old.len() - 1;
+    q.regions[0].old[b] ^= 1;
+    assert!(check_plan_with(&mut MemDisk(img.clone()), &q, None, &known).is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The helper's first install of a big move keeps moved.bin in its folder;
+/// the app's pending copy of it settles the next run
+#[test]
+fn the_helpers_big_first_install_and_its_pending_backup() {
+    // settle_pending takes the app's own table: the Video's bootloader built
+    // in (a checkout without vendor/bootloader has none to test with)
+    let Some(boot) = crate::bootloaders::embedded(Model::Video).map(|b| known_file(b).unwrap()) else {
+        eprintln!("no Video bootloader built in: skipped");
+        return;
+    };
+    let img = build(&Layout::big(512), None, 360);
+    let serial = plan(&mut MemDisk(img.clone()), 512, None, &boot, Policy::Replaceable).unwrap().volume_serial().unwrap();
+    let run = scratch("helper-big");
+    let mut d = MemDisk(img.clone());
+    let o = first_install(&mut d, 512, None, &boot, serial, &run);
+    assert_eq!(o.outcome, "written", "{:?}", o.detail);
+    let p = o.plan.unwrap();
+    assert!(p.moved.is_some());
+    assert_eq!(status(&run).as_deref(), Some("done"));
+    // finished: the record stays, the moved images' copy goes
+    assert!(!run.join(MOVED_FILE).exists());
+    assert!(!run.join(format!("{MOVED_FILE}.tmp")).exists());
+    assert_eq!(load(&run).unwrap(), p);
+    // the app keeps the finished write's record only
+    let record = scratch("helper-big-record");
+    keep_record(&p, &record, "done").unwrap();
+    assert!(!record.join(MOVED_FILE).exists());
+    assert_eq!((status(&record).as_deref(), load(&record).unwrap()), (Some("done"), p.clone()));
+    assert!(keep_record(&p, &record, "writing").is_err(), "a pending backup is kept whole");
+    // a write the helper couldn't finish or undo leaves its backup whole
+    // (status writing), and the app copies it into its folder
+    let cut_run = scratch("helper-big-cut");
+    keep_from_disk(&p, &cut_run, &mut MemDisk(img.clone())).unwrap();
+    let app = scratch("helper-big-app");
+    keep_copy(&p, &app, &cut_run).unwrap();
+    // a cut write: the pending backup, handed back, puts the disk back
+    let mut cut = d.0.clone();
+    let m = p.moved.as_ref().unwrap();
+    let src = (m.offset - p.delta as u64) as usize;
+    cut[m.offset as usize..(m.offset + m.len) as usize].copy_from_slice(&img[src..src + m.len as usize]);
+    let dir_r = &p.regions[1];
+    cut[dir_r.offset as usize..dir_r.offset as usize + dir_r.old.len()].copy_from_slice(&dir_r.old);
+    let boot_r = &p.regions[0];
+    cut[boot_r.offset as usize..boot_r.offset as usize + boot_r.old.len()].copy_from_slice(&boot_r.old);
+    // only the top two chunks moved
+    let top = (m.offset + m.len - 2 * CHUNK) as usize;
+    cut[m.offset as usize..top].copy_from_slice(&img[m.offset as usize..top]);
+    let pending = scratch("helper-big-pending");
+    keep(&load(&app).unwrap(), &pending).unwrap();
+    let mut d = MemDisk(cut);
+    let s = settle_pending(&mut d, &load(&pending).unwrap(), None, serial);
+    assert_eq!((s.outcome.as_str(), s.status.as_deref()), ("put_back", Some("restored")), "{s:?}");
+    assert!(d.0 == img);
+    // restored: its moved images' copy goes too
+    set_status(&pending, "restored").unwrap();
+    assert!(!pending.join(MOVED_FILE).exists());
+    for dir in [run, record, cut_run, app, pending] {
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+/// A big backup whose moved.bin is gone: a write that had finished (its
+/// bootloader's sectors and directory new, which come after the move) is
+/// settled as done, nothing written; any other state is damaged, nothing
+/// written either (review 1, P4)
+#[test]
+fn a_finished_big_write_without_its_moved_bin_is_done() {
+    let (img, p, k, dir) = big_kept(512, 390, "gone");
+    let mut d = MemDisk(img.clone());
+    write(&mut d, &p, None, &k).unwrap();
+    let new_img = d.0.clone();
+    let back = dir.join("backup");
+    std::fs::remove_file(back.join(MOVED_FILE)).unwrap();
+    let loaded = load(&back).unwrap();
+    let known = big_known(512);
+    assert_eq!(recovery_with(&mut d, &loaded, None, &known), Recovery::Settle { status: "done".into() });
+    assert_eq!(restore_with(&mut d, &loaded, None, &known), Ok(Restored::WasNew));
+    assert!(d.0 == new_img);
+    // the directory put back first, then cut: damaged, and the helper writes nothing
+    let mut half = new_img.clone();
+    let r = &p.regions[1];
+    half[r.offset as usize..r.offset as usize + r.old.len()].copy_from_slice(&r.old);
+    let mut d = MemDisk(half.clone());
+    assert!(matches!(recovery_with(&mut d, &loaded, None, &known), Recovery::Damaged { .. }));
+    let s = settle_pending(&mut d, &loaded, None, p.volume_serial().unwrap());
+    assert_eq!((s.outcome.as_str(), s.status), ("damaged", None));
+    assert!(d.0 == half);
+    assert!(check_moved(&loaded).is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The moved images are old below and new above, a CHUNK at most between:
+/// any other mix isn't a cut's, and nothing is put back (review 1, P12)
+#[test]
+fn a_big_move_s_bytes_must_be_old_below_and_new_above() {
+    let (img, p, k, dir) = big_kept(512, 395, "shape");
+    let back = load(&dir.join("backup")).unwrap();
+    let known = big_known(512);
+    let m = back.moved.as_ref().unwrap();
+    let mut clean = MemDisk(img.clone());
+    write(&mut clean, &p, None, &k).unwrap();
+    let new_img = clean.0;
+    let at = |off: u64| (m.offset + off) as usize;
+    // the top three chunks new, the rest old: a cut's
+    let mut cut = img.clone();
+    let top = at(m.len - 3 * CHUNK);
+    cut[top..at(m.len)].copy_from_slice(&new_img[top..at(m.len)]);
+    let mut d = MemDisk(cut.clone());
+    assert_eq!(recovery_with(&mut d, &back, None, &known), Recovery::PutBack);
+    // a new chunk low down and an old one high up: not a cut's
+    let mut odd = img.clone();
+    odd[at(0)..at(CHUNK)].copy_from_slice(&new_img[at(0)..at(CHUNK)]);
+    let mut d = MemDisk(odd.clone());
+    assert!(matches!(recovery_with(&mut d, &back, None, &known), Recovery::Stale { .. }));
+    assert!(restore_with(&mut d, &back, None, &known).is_err());
+    assert!(d.0 == odd, "written");
+    // mixed sectors within less than a CHUNK, the old below: a cut's
+    let mut torn = img.clone();
+    let mid = at(m.len / 2);
+    torn[mid..at(m.len)].copy_from_slice(&new_img[mid..at(m.len)]);
+    let ss = 512;
+    torn[mid + 4 * ss..mid + 5 * ss].copy_from_slice(&img[mid + 4 * ss..mid + 5 * ss]);
+    let mut d = MemDisk(torn);
+    assert_eq!(recovery_with(&mut d, &back, None, &known), Recovery::PutBack);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A keep that fails leaves no temporary moved.bin behind (review 1, P11)
+#[test]
+fn a_failed_big_keep_leaves_nothing() {
+    let img = build(&Layout::big(512), None, 396);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &big_ours(512), Policy::Replaceable).unwrap();
+    let dir = scratch("bootwrite-big-tmp");
+    let mut changed = img.clone();
+    let m = p.moved.as_ref().unwrap();
+    changed[(m.offset + m.len - 10) as usize] ^= 1;
+    assert!(keep_from_disk(&p, &dir, &mut MemDisk(changed)).is_err());
+    assert!(!dir.join(MOVED_FILE).exists() && !dir.join(format!("{MOVED_FILE}.tmp")).exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// No room on the computer for a big backup: nothing is kept or written,
+/// and the helper asks for room for its copy and the app's
+#[test]
+fn no_room_on_the_computer_for_a_big_backup() {
+    let img = build(&Layout::big(512), None, 370);
+    let p = plan(&mut MemDisk(img.clone()), 512, None, &big_ours(512), Policy::Replaceable).unwrap();
+    let need = room_needed(&p);
+    assert_eq!(need, p.moved.as_ref().unwrap().bytes + ROOM_MARGIN);
+    let dir = scratch("bootwrite-big-room");
+    FREE.with(|f| f.set(Some(need - 1)));
+    let e = keep_from_disk(&p, &dir.join("a"), &mut MemDisk(img.clone())).err().unwrap();
+    assert_eq!(e.kind(), io::ErrorKind::StorageFull, "{e}");
+    assert!(!dir.join("a").join(MOVED_FILE).exists());
+    let mut d = MemDisk(img.clone());
+    let o = first_install(&mut d, 512, None, &big_ours(512), p.volume_serial().unwrap(), &dir.join("b"));
+    assert_eq!((o.outcome.as_str(), o.needed_mb), ("backup_room", Some(mb(2 * need))), "{:?}", o.detail);
+    assert!(d.0 == img, "written");
+    // enough for one copy only isn't enough for the helper
+    FREE.with(|f| f.set(Some(need)));
+    keep_from_disk(&p, &dir.join("c"), &mut MemDisk(img.clone())).unwrap();
+    assert_eq!(first_install(&mut d, 512, None, &big_ours(512), p.volume_serial().unwrap(), &dir.join("d")).outcome, "backup_room");
+    FREE.with(|f| f.set(Some(2 * need)));
+    assert_eq!(first_install(&mut d, 512, None, &big_ours(512), p.volume_serial().unwrap(), &dir.join("e")).outcome, "written");
+    FREE.with(|f| f.set(None));
+    // a version-2 or version-1 backup asks for nothing
+    let (_, small) = stock_owner(371);
+    let q = plan(&mut MemDisk(small), 2048, None, &ours(), Policy::FirstInstallOnly).unwrap();
+    assert_eq!(room_needed(&q), 0);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A big move that doesn't fit the partition: no room, as ipodpatcher
+/// wouldn't check
+#[test]
+fn a_big_move_past_the_partition_has_no_room() {
+    let mut l = Layout::big(512);
+    // the moved bytes end 49,664 bytes past the images' end
+    let end = (l.fw_offset() - l.fw_start()) as u64 + l.images.last().map(|i| i.dev_offset as u64 + i.len as u64).unwrap();
+    l.fw_sectors = (end / 512) as u32 + 50;
+    let e = plan(&mut MemDisk(build(&l, None, 380)), 512, None, &big_ours(512), Policy::Replaceable).unwrap_err();
+    assert!(matches!(e, BootError::NoRoom { .. }), "{e}");
+}
+
+/// A disk whose `fail`-th read fails (counting from 0), once
+struct ReadFails {
+    d: MemDisk,
+    reads: usize,
+    fail: usize,
+}
+
+impl SectorRead for ReadFails {
+    fn read_at(&mut self, offset: u64, buf: &mut [u8]) -> io::Result<()> {
+        let n = self.reads;
+        self.reads += 1;
+        if n == self.fail {
+            return Err(io::Error::other("the iPod went away"));
+        }
+        self.d.read_at(offset, buf)
+    }
+}
+
+impl SectorWrite for ReadFails {
+    fn write_at(&mut self, offset: u64, buf: &[u8]) -> io::Result<usize> {
+        self.d.write_at(offset, buf)
+    }
+    fn sync(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+/// A read error anywhere while deciding about a half-moved disk decides
+/// nothing: retry, nothing written, the backup pending and whole; then a
+/// read without errors puts it back (review 2, R2)
+#[test]
+fn a_read_error_while_deciding_is_a_retry() {
+    let (img, p, _k, dir) = big_kept(512, 397, "retry");
+    let back = dir.join("backup");
+    let plan_back = load(&back).unwrap();
+    let known = big_known(512);
+    let m = plan_back.moved.as_ref().unwrap();
+    // half moved: the top three chunks went
+    let mut clean = MemDisk(img.clone());
+    let k2 = keep_from_disk(&p, &dir.join("other"), &mut MemDisk(img.clone())).unwrap();
+    write(&mut clean, &p, None, &k2).unwrap();
+    let mut half = img.clone();
+    let top = (m.offset + m.len - 3 * CHUNK) as usize;
+    let end = (m.offset + m.len) as usize;
+    half[top..end].copy_from_slice(&clean.0[top..end]);
+    // every read the decision makes, failing in turn
+    let mut fail = 0;
+    loop {
+        let mut d = ReadFails { d: MemDisk(half.clone()), reads: 0, fail };
+        match recovery_with(&mut d, &plan_back, None, &known) {
+            Recovery::Retry { why } => {
+                assert!(why.contains("went away"), "{why}");
+                let mut h = ReadFails { d: MemDisk(half.clone()), reads: 0, fail };
+                assert!(restore_with(&mut h, &plan_back, None, &known).is_err());
+                assert!(h.d.0 == half, "read {fail}: written");
+            }
+            r => {
+                // past the last read: the decision, made with every read
+                assert!(fail > 0 && d.reads <= fail, "read {fail}: {r:?}");
+                assert_eq!(r, Recovery::PutBack);
+                break;
+            }
+        }
+        fail += 1;
+    }
+    // the helper's settling (the app's own table) the same: the disk's first read failing
+    let mut h = ReadFails { d: MemDisk(half.clone()), reads: 0, fail: 0 };
+    let s = settle_pending(&mut h, &plan_back, None, p.volume_serial().unwrap());
+    assert_eq!((s.outcome.as_str(), s.status), ("retry", None));
+    assert!(h.d.0 == half);
+    assert!(back.join(MOVED_FILE).is_file() && pending(&dir).contains(&back));
+    // a stale backup keeps its moved images too; a settled one doesn't
+    set_status(&back, "stale").unwrap();
+    assert!(back.join(MOVED_FILE).is_file());
+    set_status(&back, "unused").unwrap();
+    assert!(!back.join(MOVED_FILE).exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A pending backup whose moved.bin is damaged goes to the helper as its
+/// JSON only (Windows, review 2, R3): a finished write is settled done,
+/// anything else damaged, nothing written either way
+#[test]
+fn a_damaged_backup_handed_over_without_its_moved_bin() {
+    let (img, p, k, dir) = big_kept(512, 398, "handover");
+    let mut d = MemDisk(img.clone());
+    write(&mut d, &p, None, &k).unwrap();
+    let finished = d.0.clone();
+    let back = load(&dir.join("backup")).unwrap();
+    let to = dir.join("pending");
+    keep_without_moved(&back, &to).unwrap();
+    assert!(!to.join(MOVED_FILE).exists());
+    assert_eq!(status(&to).as_deref(), Some("writing"));
+    let handed = load(&to).unwrap();
+    assert_eq!(handed, back);
+    // the real table: this test's bootloader isn't in it, so only the
+    // first decision (finished or not), made before the table, is checked
+    let serial = p.volume_serial().unwrap();
+    let mut f = MemDisk(finished.clone());
+    let s = settle_pending(&mut f, &handed, None, serial);
+    assert_eq!((s.outcome.as_str(), s.status.as_deref()), ("settled", Some("done")), "{s:?}");
+    assert!(f.0 == finished);
+    let mut half = finished.clone();
+    let r = &p.regions[1];
+    half[r.offset as usize..r.offset as usize + r.old.len()].copy_from_slice(&r.old);
+    let mut h = MemDisk(half.clone());
+    let s = settle_pending(&mut h, &handed, None, serial);
+    assert_eq!((s.outcome.as_str(), s.status), ("damaged", None));
+    assert!(h.0 == half);
+    // a record keeps the status first and never counts as pending
+    let rec = dir.join("record");
+    keep_record(&back, &rec, "restored").unwrap();
+    assert!(!pending(&dir).contains(&rec));
+    std::fs::remove_dir_all(dir).unwrap();
 }

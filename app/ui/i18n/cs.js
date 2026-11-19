@@ -308,10 +308,6 @@ I18N.add("cs", {
    "head": "Tyto soubory nemohou připravit nový iPod",
    "text": "První instalace potřebuje zavaděč z verze pro tento iPod. Vyberte složku verze, nebo nainstalujte nejnovější verzi. Nic se nezměnilo."
   },
-  "no_room_bootloader": {
-   "head": "Firmware iPodu nemá místo pro start RockWheel",
-   "text": "Jeho oddíl firmwaru je uspořádaný neobvykle. Zkopírujte zprávu do hlášení problému. Nic se nezměnilo."
-  },
   "prepare_refused": {
    "head": "iPod nelze připravit",
    "text": "Jeho firmware není uspořádaný podle očekávání. Zkopírujte zprávu do hlášení problému. Nic se nezměnilo."
@@ -323,9 +319,20 @@ I18N.add("cs", {
     "windows": "Jeho oddíl firmwaru je uspořádaný tak, že ho instalátor nedokáže bezpečně změnit, a proto se nic nezměnilo. Obnovení iPodu v iTunes nebo Apple Devices ho uspořádá znovu. Tím se iPod vymaže a odstraní se změny, které v jeho softwaru od Applu udělaly jiné aplikace; potom hudbu znovu synchronizujte. Pak nainstalujte RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Poslední instalace byla přerušena",
+   "text": {
+    "mac": "Kopie toho, co ta instalace změnila, je na tomto počítači poškozená nebo chybí, takže ji RockWheel nemůže dokončit ani vrátit. Firmware iPodu může být napůl změněný: obnovte iPod ve Finderu (vyberte ho a klikněte na Obnovit iPod; tím se vymaže) a pak nainstalujte RockWheel.",
+    "windows": "Kopie toho, co ta instalace změnila, je na tomto počítači poškozená nebo chybí, takže ji RockWheel nemůže dokončit ani vrátit. Firmware iPodu může být napůl změněný: obnovte iPod v iTunes nebo Apple Devices (tím se vymaže) a pak nainstalujte RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nemohl uložit zálohu",
    "text": "Nejdřív na tomto počítači uloží kopii toho, co mění, a to se nepodařilo. Nic se nezměnilo."
+  },
+  "backup_room": {
+   "head": "Na tomto počítači není místo pro zálohu",
+   "text": "Než RockWheel iPod změní, uloží na tomto počítači kopii toho, co mění, a k tomu potřebuje {short_mb} MB volného místa. Uvolněte trochu místa a stiskněte Pokračovat. Nic se nezměnilo."
   },
   "unmount": {
    "head": "iPod se používá",

@@ -308,10 +308,6 @@ I18N.add("it", {
    "head": "Questi file non possono preparare un nuovo iPod",
    "text": "Una prima installazione richiede il bootloader della versione per questo iPod. Scegli la cartella di una versione, o installa la versione più recente. Non è stato modificato nulla."
   },
-  "no_room_bootloader": {
-   "head": "Il firmware dell’iPod non ha spazio per l’avvio di RockWheel",
-   "text": "La sua partizione del firmware è organizzata in modo insolito. Copia il rapporto per segnalare il problema. Non è stato modificato nulla."
-  },
   "prepare_refused": {
    "head": "Impossibile preparare l’iPod",
    "text": "Il suo firmware non è organizzato come previsto. Copia il rapporto per segnalare il problema. Non è stato modificato nulla."
@@ -323,9 +319,20 @@ I18N.add("it", {
     "windows": "La sua partizione del firmware è organizzata in un modo che il programma di installazione non può cambiare in sicurezza, quindi non è stato modificato nulla. Ripristinare l’iPod in iTunes o in Apple Devices la riorganizza. Questo inizializza l’iPod e rimuove le modifiche che altre app hanno fatto al software di Apple che contiene; poi sincronizza di nuovo la tua musica. Quindi installa RockWheel."
    }
   },
+  "cut_short": {
+   "head": "L’ultima installazione si è interrotta",
+   "text": {
+    "mac": "La copia su questo computer di ciò che quell’installazione ha modificato è danneggiata o manca, quindi RockWheel non può completarla né annullarla. Il firmware dell’iPod potrebbe essere modificato a metà: ripristina l’iPod nel Finder (selezionalo e fai clic su Ripristina iPod; questo lo inizializza), poi installa RockWheel.",
+    "windows": "La copia su questo computer di ciò che quell’installazione ha modificato è danneggiata o manca, quindi RockWheel non può completarla né annullarla. Il firmware dell’iPod potrebbe essere modificato a metà: ripristina l’iPod in iTunes o in Apple Devices (questo lo inizializza), poi installa RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel non è riuscito a conservare un backup",
    "text": "Prima conserva su questo computer una copia di ciò che modifica, e non ci è riuscito. Non è stato modificato nulla."
+  },
+  "backup_room": {
+   "head": "Su questo computer non c’è spazio per il backup",
+   "text": "Prima di modificare l’iPod, RockWheel conserva su questo computer una copia di ciò che modifica, e per questo servono {short_mb} MB liberi. Libera un po’ di spazio e premi Continua. Non è stato modificato nulla."
   },
   "unmount": {
    "head": "L’iPod è in uso",

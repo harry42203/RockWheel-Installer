@@ -308,10 +308,6 @@ I18N.add("lt", {
    "head": "Šiais failais negalima paruošti naujo iPod",
    "text": "Pirmam įdiegimui reikia versijos paleidyklės, skirtos šiam iPod. Pasirinkite versijos aplanką arba įdiekite naujausią versiją. Niekas nepakeista."
   },
-  "no_room_bootloader": {
-   "head": "iPod programinėje įrangoje nėra vietos RockWheel paleidimui",
-   "text": "Jo programinės įrangos skaidinys išdėstytas neįprastai. Nukopijuokite ataskaitą ir praneškite apie problemą. Niekas nepakeista."
-  },
   "prepare_refused": {
    "head": "iPod negalima paruošti",
    "text": "Jo programinė įranga išdėstyta ne taip, kaip tikėtasi. Nukopijuokite ataskaitą ir praneškite apie problemą. Niekas nepakeista."
@@ -323,9 +319,20 @@ I18N.add("lt", {
     "windows": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod programoje iTunes arba Apple Devices jis sutvarkomas iš naujo. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl sinchronizuokite muziką. Tada įdiekite RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Paskutinis diegimas nutrūko",
+   "text": {
+    "mac": "Šio kompiuterio kopija to, ką tas diegimas pakeitė, sugadinta arba jos nėra, todėl RockWheel negali jo nei užbaigti, nei atšaukti. iPod programinė įranga gali būti pakeista tik iš dalies: atkurkite iPod Finder (pasirinkite jį ir spustelėkite Atkurti iPod; tai jį ištrina), tada įdiekite RockWheel.",
+    "windows": "Šio kompiuterio kopija to, ką tas diegimas pakeitė, sugadinta arba jos nėra, todėl RockWheel negali jo nei užbaigti, nei atšaukti. iPod programinė įranga gali būti pakeista tik iš dalies: atkurkite iPod programoje iTunes arba Apple Devices (tai jį ištrina), tada įdiekite RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nepavyko išsaugoti atsarginės kopijos",
    "text": "Pirmiausia jis šiame kompiuteryje išsaugo to, ką keičia, kopiją, ir tai nepavyko. Niekas nepakeista."
+  },
+  "backup_room": {
+   "head": "Šiame kompiuteryje nėra vietos atsarginei kopijai",
+   "text": "Prieš keisdama iPod, RockWheel šiame kompiuteryje išsaugo to, ką keičia, kopiją, ir tam reikia {short_mb} MB laisvos vietos. Atlaisvinkite vietos ir spauskite Tęsti. Niekas nepakeista."
   },
   "unmount": {
    "head": "iPod naudojamas",

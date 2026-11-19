@@ -308,10 +308,6 @@ I18N.add("is", {
    "head": "Þessar skrár geta ekki undirbúið nýjan iPod",
    "text": "Fyrsta uppsetning þarf ræsiforrit útgáfunnar fyrir þennan iPod. Veldu útgáfumöppu, eða settu upp nýjustu útgáfuna. Engu var breytt."
   },
-  "no_room_bootloader": {
-   "head": "Fastbúnaður iPodsins hefur ekki pláss fyrir ræsingu RockWheel",
-   "text": "Disksneið fastbúnaðarins er óvenjulega skipulögð. Afritaðu skýrsluna til að tilkynna vandann. Engu var breytt."
-  },
   "prepare_refused": {
    "head": "Ekki er hægt að undirbúa iPodinn",
    "text": "Fastbúnaður hans er ekki skipulagður eins og búist var við. Afritaðu skýrsluna til að tilkynna vandann. Engu var breytt."
@@ -323,9 +319,20 @@ I18N.add("is", {
     "windows": "Disksneið fastbúnaðarins er skipulögð þannig að uppsetningarforritið getur ekki breytt henni örugglega, svo engu var breytt. Endurheimt iPodsins í iTunes eða Apple Devices skipuleggur hana aftur. Það eyðir öllu af iPodinum og fjarlægir breytingar sem önnur forrit gerðu á hugbúnaði Apple á honum; samstilltu svo tónlistina þína aftur. Settu síðan upp RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Síðasta uppsetning var rofin",
+   "text": {
+    "mac": "Afrit þessarar tölvu af því sem sú uppsetning breytti er skemmt eða vantar, svo RockWheel getur hvorki lokið henni né afturkallað hana. Fastbúnaður iPodsins gæti verið hálfbreyttur: endurheimtu iPodinn í Finder (veldu hann og smelltu á Endurheimta iPod; það eyðir öllu af honum) og settu svo upp RockWheel.",
+    "windows": "Afrit þessarar tölvu af því sem sú uppsetning breytti er skemmt eða vantar, svo RockWheel getur hvorki lokið henni né afturkallað hana. Fastbúnaður iPodsins gæti verið hálfbreyttur: endurheimtu iPodinn í iTunes eða Apple Devices (það eyðir öllu af honum) og settu svo upp RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel gat ekki geymt öryggisafrit",
    "text": "Það geymir fyrst á þessari tölvu afrit af því sem það breytir, og gat það ekki. Engu var breytt."
+  },
+  "backup_room": {
+   "head": "Það er ekki pláss fyrir öryggisafritið á þessari tölvu",
+   "text": "Áður en RockWheel breytir iPodinum geymir það á þessari tölvu afrit af því sem það breytir, og til þess þarf {short_mb} MB laust pláss. Losaðu um pláss og ýttu á Halda áfram. Engu var breytt."
   },
   "unmount": {
    "head": "iPodinn er í notkun",

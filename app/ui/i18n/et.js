@@ -308,10 +308,6 @@ I18N.add("et", {
    "head": "Need failid ei saa uut iPodi ette valmistada",
    "text": "Esmapaigaldus vajab väljalaske alglaadurit selle iPodi jaoks. Vali väljalaske kaust või paigalda uusim väljalase. Midagi ei muudetud."
   },
-  "no_room_bootloader": {
-   "head": "iPodi püsivaras pole ruumi RockWheeli käivitusele",
-   "text": "Selle püsivara partitsioon on ebatavaliselt paigutatud. Kopeeri aruanne probleemist teatamiseks. Midagi ei muudetud."
-  },
   "prepare_refused": {
    "head": "iPodi ei saa ette valmistada",
    "text": "Selle püsivara pole paigutatud nii, nagu oodati. Kopeeri aruanne probleemist teatamiseks. Midagi ei muudetud."
@@ -323,9 +319,20 @@ I18N.add("et", {
     "windows": "Selle püsivara partitsioon on korraldatud nii, et paigaldaja ei saa seda turvaliselt muuta, seega midagi ei muudetud. iPodi taastamine iTunesis või Apple Devicesis korraldab selle uuesti. See kustutab iPodi ja eemaldab muudatused, mida teised rakendused tegid selle Apple'i tarkvaras; sünkrooni seejärel oma muusika uuesti. Siis paigalda RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Viimane paigaldamine katkes",
+   "text": {
+    "mac": "Selle arvuti koopia sellest, mida see paigaldamine muutis, on rikutud või puudub, seega ei saa RockWheel seda lõpetada ega tagasi võtta. iPodi püsivara võib olla poolenisti muudetud: taasta iPod Finderis (vali see ja klõpsa Taasta iPod; see kustutab selle) ja paigalda siis RockWheel.",
+    "windows": "Selle arvuti koopia sellest, mida see paigaldamine muutis, on rikutud või puudub, seega ei saa RockWheel seda lõpetada ega tagasi võtta. iPodi püsivara võib olla poolenisti muudetud: taasta iPod iTunesis või Apple Devicesis (see kustutab selle) ja paigalda siis RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel ei saanud varukoopiat säilitada",
    "text": "See säilitab esmalt selles arvutis koopia sellest, mida muudab, ega saanud seda teha. Midagi ei muudetud."
+  },
+  "backup_room": {
+   "head": "Selles arvutis pole varukoopia jaoks ruumi",
+   "text": "Enne iPodi muutmist säilitab RockWheel selles arvutis koopia sellest, mida muudab, ja selleks on vaja {short_mb} MB vaba ruumi. Vabasta veidi ruumi ja vajuta Jätka. Midagi ei muudetud."
   },
   "unmount": {
    "head": "iPod on kasutusel",

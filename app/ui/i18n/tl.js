@@ -308,10 +308,6 @@ I18N.add("tl", {
    "head": "Hindi kayang ihanda ng mga file na ito ang bagong iPod",
    "text": "Kailangan ng unang install ang bootloader ng release para sa iPod na ito. Pumili ng release folder, o i-install ang pinakabagong release. Walang binago."
   },
-  "no_room_bootloader": {
-   "head": "Walang puwang sa firmware ng iPod para sa pagbukas ng RockWheel",
-   "text": "Kakaiba ang ayos ng partition ng firmware nito. Kopyahin ang ulat para sa isang issue. Walang binago."
-  },
   "prepare_refused": {
    "head": "Hindi maihanda ang iPod",
    "text": "Hindi inaasahan ang ayos ng firmware nito. Kopyahin ang ulat para sa isang issue. Walang binago."
@@ -323,9 +319,20 @@ I18N.add("tl", {
     "windows": "Ang partition ng firmware nito ay nakaayos sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Ang pag-restore ng iPod sa iTunes o Apple Devices ay muling nag-aayos nito. Binubura nito ang iPod at inaalis ang mga pagbabagong ginawa ng ibang app sa software ng Apple nito; pagkatapos, i-sync muli ang iyong musika. Saka i-install ang RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Naputol ang huling pag-install",
+   "text": {
+    "mac": "Sira o nawawala ang kopya sa computer na ito ng binago ng pag-install na iyon, kaya hindi ito matatapos o maibabalik ng RockWheel. Maaaring kalahati lang ang nabago sa firmware ng iPod: i-restore ang iPod sa Finder (piliin ito at i-click ang Restore iPod; buburahin nito ito), saka i-install ang RockWheel.",
+    "windows": "Sira o nawawala ang kopya sa computer na ito ng binago ng pag-install na iyon, kaya hindi ito matatapos o maibabalik ng RockWheel. Maaaring kalahati lang ang nabago sa firmware ng iPod: i-restore ang iPod sa iTunes o Apple Devices (buburahin nito ito), saka i-install ang RockWheel."
+   }
+  },
   "backup": {
    "head": "Hindi makapagtabi ng backup ang RockWheel",
    "text": "Nagtatabi muna ito sa computer na ito ng kopya ng babaguhin nito, at hindi ito nagawa. Walang binago."
+  },
+  "backup_room": {
+   "head": "Walang puwang para sa backup sa computer na ito",
+   "text": "Bago baguhin ang iPod, nagtatabi ang RockWheel sa computer na ito ng kopya ng babaguhin nito, at kailangan nito ng {short_mb} MB na bakanteng espasyo. Magbakante ng kaunting espasyo at pindutin ang Magpatuloy. Walang binago."
   },
   "unmount": {
    "head": "Ginagamit ang iPod",

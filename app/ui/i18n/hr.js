@@ -308,10 +308,6 @@ I18N.add("hr", {
    "head": "Ove datoteke ne mogu pripremiti novi iPod",
    "text": "Prva instalacija treba bootloader iz izdanja za ovaj iPod. Odaberite mapu izdanja ili instalirajte najnovije izdanje. Ništa nije promijenjeno."
   },
-  "no_room_bootloader": {
-   "head": "Firmver iPoda nema mjesta za pokretanje RockWheela",
-   "text": "Njegova particija firmvera neobično je raspoređena. Kopirajte izvješće za prijavu problema. Ništa nije promijenjeno."
-  },
   "prepare_refused": {
    "head": "iPod se ne može pripremiti",
    "text": "Njegov firmver nije raspoređen kako se očekuje. Kopirajte izvješće za prijavu problema. Ništa nije promijenjeno."
@@ -323,9 +319,20 @@ I18N.add("hr", {
     "windows": "Njegova particija firmvera uređena je tako da je instalacijski program ne može sigurno promijeniti, pa ništa nije promijenjeno. Vraćanje iPoda u iTunesu ili Apple Devicesu ponovno je uređuje. To briše iPod i uklanja promjene koje su druge aplikacije napravile u Appleovu softveru na njemu; zatim ponovno sinkronizirajte glazbu. Onda instalirajte RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Posljednja instalacija je prekinuta",
+   "text": {
+    "mac": "Kopija onoga što je ta instalacija promijenila na ovom je računalu oštećena ili nedostaje, pa je RockWheel ne može ni dovršiti ni poništiti. Firmver iPoda možda je napola promijenjen: vratite iPod u Finderu (odaberite ga i kliknite Vrati iPod; to ga briše), zatim instalirajte RockWheel.",
+    "windows": "Kopija onoga što je ta instalacija promijenila na ovom je računalu oštećena ili nedostaje, pa je RockWheel ne može ni dovršiti ni poništiti. Firmver iPoda možda je napola promijenjen: vratite iPod u iTunesu ili Apple Devicesu (to ga briše), zatim instalirajte RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nije mogao sačuvati sigurnosnu kopiju",
    "text": "Najprije na ovom računalu čuva kopiju onoga što mijenja, a to nije uspjelo. Ništa nije promijenjeno."
+  },
+  "backup_room": {
+   "head": "Na ovom računalu nema mjesta za sigurnosnu kopiju",
+   "text": "Prije nego što promijeni iPod, RockWheel na ovom računalu čuva kopiju onoga što mijenja, a za to treba {short_mb} MB slobodnog prostora. Oslobodite malo prostora i pritisnite Nastavi. Ništa nije promijenjeno."
   },
   "unmount": {
    "head": "iPod je u upotrebi",

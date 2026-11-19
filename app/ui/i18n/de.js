@@ -308,10 +308,6 @@ I18N.add("de", {
    "head": "Diese Dateien können keinen neuen iPod vorbereiten",
    "text": "Eine Erstinstallation braucht den Bootloader der Version für diesen iPod. Wählen Sie einen Versionsordner oder installieren Sie die neueste Version. Nichts wurde geändert."
   },
-  "no_room_bootloader": {
-   "head": "In der Firmware des iPod ist kein Platz für den Start von RockWheel",
-   "text": "Seine Firmwarepartition ist ungewöhnlich aufgeteilt. Kopieren Sie den Bericht für ein Issue. Nichts wurde geändert."
-  },
   "prepare_refused": {
    "head": "Der iPod kann nicht vorbereitet werden",
    "text": "Seine Firmware ist nicht wie erwartet aufgeteilt. Kopieren Sie den Bericht für ein Issue. Nichts wurde geändert."
@@ -323,9 +319,20 @@ I18N.add("de", {
     "windows": "Seine Firmwarepartition ist so angelegt, dass das Installationsprogramm sie nicht sicher ändern kann, deshalb wurde nichts geändert. Wenn Sie den iPod in iTunes oder Apple Devices wiederherstellen, wird sie neu angelegt. Das löscht den iPod und entfernt Änderungen, die andere Apps an Apples Software darauf vorgenommen haben; synchronisieren Sie Ihre Musik danach erneut. Installieren Sie dann RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Die letzte Installation wurde unterbrochen",
+   "text": {
+    "mac": "Die Kopie dessen, was diese Installation geändert hat, ist auf diesem Computer beschädigt oder fehlt, deshalb kann RockWheel sie weder abschließen noch rückgängig machen. Die Firmware des iPods ist vielleicht halb geändert: Stellen Sie den iPod im Finder wieder her (auswählen und auf „iPod wiederherstellen“ klicken; das löscht ihn) und installieren Sie dann RockWheel.",
+    "windows": "Die Kopie dessen, was diese Installation geändert hat, ist auf diesem Computer beschädigt oder fehlt, deshalb kann RockWheel sie weder abschließen noch rückgängig machen. Die Firmware des iPods ist vielleicht halb geändert: Stellen Sie den iPod in iTunes oder Apple Devices wieder her (das löscht ihn) und installieren Sie dann RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel konnte keine Sicherung anlegen",
    "text": "Es legt zuerst auf diesem Computer eine Kopie dessen an, was es ändert, und das ging nicht. Nichts wurde geändert."
+  },
+  "backup_room": {
+   "head": "Auf diesem Computer ist kein Platz für die Sicherung",
+   "text": "Bevor RockWheel den iPod ändert, legt es auf diesem Computer eine Kopie dessen an, was es ändert, und dafür braucht es {short_mb} MB freien Speicher. Schaffen Sie etwas Platz und drücken Sie „Fortfahren“. Nichts wurde geändert."
   },
   "unmount": {
    "head": "Der iPod wird verwendet",

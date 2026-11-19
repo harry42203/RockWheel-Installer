@@ -308,10 +308,6 @@ I18N.add("gl", {
    "head": "Estes ficheiros non poden preparar un iPod novo",
    "text": "Unha primeira instalación necesita o bootloader da versión para este iPod. Escolle o cartafol dunha versión, ou instala a versión máis recente. Non se cambiou nada."
   },
-  "no_room_bootloader": {
-   "head": "O firmware do iPod non ten sitio para o arranque de RockWheel",
-   "text": "A súa partición de firmware está organizada dun xeito pouco habitual. Copia o informe para unha incidencia. Non se cambiou nada."
-  },
   "prepare_refused": {
    "head": "Non se pode preparar o iPod",
    "text": "O seu firmware non está organizado como se esperaba. Copia o informe para unha incidencia. Non se cambiou nada."
@@ -323,9 +319,20 @@ I18N.add("gl", {
     "windows": "A súa partición do firmware está organizada dun xeito que o instalador non pode cambiar con seguridade, así que non se cambiou nada. Restaurar o iPod no iTunes ou en Apple Devices volve organizala. Iso borra o iPod e quita os cambios que outras apps fixeron no seu software de Apple; despois volve sincronizar a túa música. Logo instala RockWheel."
    }
   },
+  "cut_short": {
+   "head": "A última instalación interrompeuse",
+   "text": {
+    "mac": "A copia deste ordenador do que cambiou esa instalación está danada ou falta, así que RockWheel non a pode rematar nin desfacer. O firmware do iPod pode ter quedado a medio cambiar: restaura o iPod no Finder (selecciónao e fai clic en Restaurar iPod; iso bórrao) e despois instala RockWheel.",
+    "windows": "A copia deste ordenador do que cambiou esa instalación está danada ou falta, así que RockWheel non a pode rematar nin desfacer. O firmware do iPod pode ter quedado a medio cambiar: restaura o iPod no iTunes ou en Apple Devices (iso bórrao) e despois instala RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel non puido gardar unha copia de seguranza",
    "text": "Primeiro garda neste ordenador unha copia do que cambia, e non puido facelo. Non se cambiou nada."
+  },
+  "backup_room": {
+   "head": "Non hai espazo para a copia de seguranza neste ordenador",
+   "text": "Antes de cambiar o iPod, RockWheel garda neste ordenador unha copia do que cambia, e para iso precisa {short_mb} MB libres. Libera algo de espazo e preme Continuar. Non se cambiou nada."
   },
   "unmount": {
    "head": "O iPod está en uso",

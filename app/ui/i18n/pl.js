@@ -308,10 +308,6 @@ I18N.add("pl", {
    "head": "Te pliki nie mogą przygotować nowego iPoda",
    "text": "Pierwsza instalacja wymaga bootloadera z wersji dla tego iPoda. Wybierz folder wersji albo zainstaluj najnowszą wersję. Nic nie zostało zmienione."
   },
-  "no_room_bootloader": {
-   "head": "Oprogramowanie iPoda nie ma miejsca na start RockWheel",
-   "text": "Jego partycja oprogramowania jest nietypowo ułożona. Skopiuj raport, aby zgłosić problem. Nic nie zostało zmienione."
-  },
   "prepare_refused": {
    "head": "Nie można przygotować iPoda",
    "text": "Jego oprogramowanie nie jest ułożone tak, jak oczekiwano. Skopiuj raport, aby zgłosić problem. Nic nie zostało zmienione."
@@ -323,9 +319,20 @@ I18N.add("pl", {
     "windows": "Jego partycja oprogramowania jest ułożona tak, że instalator nie może jej bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w iTunes lub Apple Devices układa ją od nowa. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w jego oprogramowaniu Apple; potem ponownie zsynchronizuj muzykę. Następnie zainstaluj RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Ostatnia instalacja została przerwana",
+   "text": {
+    "mac": "Kopia na tym komputerze tego, co ta instalacja zmieniła, jest uszkodzona lub jej brak, więc RockWheel nie może jej dokończyć ani cofnąć. Oprogramowanie iPoda może być zmienione tylko w połowie: odtwórz iPoda w Finderze (zaznacz go i kliknij Odtwórz iPoda; to go wymaże), a potem zainstaluj RockWheel.",
+    "windows": "Kopia na tym komputerze tego, co ta instalacja zmieniła, jest uszkodzona lub jej brak, więc RockWheel nie może jej dokończyć ani cofnąć. Oprogramowanie iPoda może być zmienione tylko w połowie: odtwórz iPoda w iTunes lub Apple Devices (to go wymaże), a potem zainstaluj RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nie mógł zachować kopii zapasowej",
    "text": "Najpierw zachowuje na tym komputerze kopię tego, co zmienia, i nie udało mu się. Nic nie zostało zmienione."
+  },
+  "backup_room": {
+   "head": "Na tym komputerze nie ma miejsca na kopię zapasową",
+   "text": "Zanim RockWheel zmieni iPoda, zachowuje na tym komputerze kopię tego, co zmienia, i potrzebuje do tego {short_mb} MB wolnego miejsca. Zwolnij trochę miejsca i naciśnij Dalej. Nic nie zostało zmienione."
   },
   "unmount": {
    "head": "iPod jest używany",

@@ -308,10 +308,6 @@ I18N.add("nl", {
    "head": "Met deze bestanden kan geen nieuwe iPod voorbereid worden",
    "text": "Een eerste installatie heeft de bootloader van de versie voor deze iPod nodig. Kies een versiemap, of installeer de nieuwste versie. Er is niets gewijzigd."
   },
-  "no_room_bootloader": {
-   "head": "De firmware van de iPod heeft geen ruimte voor de start van RockWheel",
-   "text": "De firmwarepartitie is ongebruikelijk ingedeeld. Kopieer het rapport voor een probleemmelding. Er is niets gewijzigd."
-  },
   "prepare_refused": {
    "head": "De iPod kan niet voorbereid worden",
    "text": "De firmware is niet ingedeeld zoals verwacht. Kopieer het rapport voor een probleemmelding. Er is niets gewijzigd."
@@ -323,9 +319,20 @@ I18N.add("nl", {
     "windows": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als je de iPod in iTunes of Apple Devices terugzet, wordt die opnieuw ingedeeld. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; synchroniseer daarna je muziek opnieuw. Installeer dan RockWheel."
    }
   },
+  "cut_short": {
+   "head": "De laatste installatie is afgebroken",
+   "text": {
+    "mac": "De kopie op deze computer van wat die installatie wijzigde, is beschadigd of ontbreekt, dus RockWheel kan die niet afmaken of ongedaan maken. De firmware van de iPod is misschien half gewijzigd: zet de iPod terug in de Finder (selecteer hem en klik op ‘Zet iPod terug’; dat wist hem) en installeer daarna RockWheel.",
+    "windows": "De kopie op deze computer van wat die installatie wijzigde, is beschadigd of ontbreekt, dus RockWheel kan die niet afmaken of ongedaan maken. De firmware van de iPod is misschien half gewijzigd: zet de iPod terug in iTunes of Apple Devices (dat wist hem) en installeer daarna RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel kon geen reservekopie bewaren",
    "text": "Het bewaart eerst op deze computer een kopie van wat het wijzigt, en dat lukte niet. Er is niets gewijzigd."
+  },
+  "backup_room": {
+   "head": "Er is geen ruimte voor de reservekopie op deze computer",
+   "text": "Voordat RockWheel de iPod wijzigt, bewaart het op deze computer een kopie van wat het wijzigt, en daarvoor is {short_mb} MB vrije ruimte nodig. Maak wat ruimte vrij en druk op Ga door. Er is niets gewijzigd."
   },
   "unmount": {
    "head": "De iPod is in gebruik",

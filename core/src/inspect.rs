@@ -17,7 +17,7 @@ pub const RESULT_FILE: &str = "result.json";
 /// The app's pending backup in add-bootloader's launch folder: the files
 /// rw_core::bootwrite::keep writes, and nothing else
 pub const PENDING_DIR: &str = "pending";
-pub const PENDING_FILES: [&str; 3] = ["backup.json", "backup.json.sha256", "status"];
+pub const PENDING_FILES: [&str; 4] = ["backup.json", "backup.json.sha256", "status", crate::bootwrite::MOVED_FILE];
 pub const RUN_DIR_PREFIX: &str = "rw-run-";
 
 /// What the helper can do
@@ -322,7 +322,10 @@ pub struct Summary {
     /// The disk was read and isn't laid out as an iPod Video's or photo's
     #[serde(default)]
     pub not_an_ipods: bool,
-    /// When the layout isn't an iPod's, sector 0's table: for the report
+    /// The firmware images (fwpart::images_text) and, when the layout isn't
+    /// an iPod's, sector 0's table: for the report
+    #[serde(default)]
+    pub images: Option<String>,
     #[serde(default)]
     pub table: Option<String>,
 }
@@ -383,6 +386,7 @@ impl Summary {
             bootloader_known: known,
             bootloader_sha256: sha,
             method: Some(method.to_string()),
+            images: Some(crate::fwpart::images_text(&i.images)),
             ..Default::default()
         }
     }
@@ -451,6 +455,17 @@ pub fn summarize(json: &str) -> Result<Summary, String> {
         bootloader_sha256: s("/direct/bootloader/sha256"),
         method: Some("helper".into()),
         not_an_ipods: v.pointer("/direct/not_an_ipods").and_then(|x| x.as_bool()).unwrap_or(false),
+        images: v.pointer("/direct/layout/images").and_then(|x| x.as_array()).map(|a| {
+            a.iter()
+                .map(|i| {
+                    let kind = i.get("kind").and_then(|k| k.as_str()).unwrap_or("?");
+                    let at = i.get("dev_offset").and_then(|k| k.as_u64()).unwrap_or(0);
+                    let len = i.get("len").and_then(|k| k.as_u64()).unwrap_or(0);
+                    format!("{kind} {at:#x}+{len}")
+                })
+                .collect::<Vec<_>>()
+                .join(", ")
+        }),
         table: s("/direct/table"),
     })
 }

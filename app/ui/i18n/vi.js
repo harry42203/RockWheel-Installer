@@ -308,10 +308,6 @@ I18N.add("vi", {
    "head": "Các tệp này không thể chuẩn bị iPod mới",
    "text": "Lần cài đặt đầu tiên cần bộ nạp khởi động của phiên bản cho iPod này. Hãy chọn thư mục phiên bản, hoặc cài đặt phiên bản mới nhất. Không có gì thay đổi."
   },
-  "no_room_bootloader": {
-   "head": "Firmware của iPod không còn chỗ cho phần khởi động của RockWheel",
-   "text": "Phân vùng firmware của nó được sắp xếp bất thường. Hãy sao chép báo cáo để gửi báo lỗi. Không có gì thay đổi."
-  },
   "prepare_refused": {
    "head": "Không chuẩn bị được iPod",
    "text": "Firmware của nó không được sắp xếp như mong đợi. Hãy sao chép báo cáo để gửi báo lỗi. Không có gì thay đổi."
@@ -323,9 +319,20 @@ I18N.add("vi", {
     "windows": "Phân vùng firmware của nó được sắp xếp theo cách mà trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong iTunes hoặc Apple Devices sẽ sắp xếp lại. Việc này xóa iPod và gỡ những thay đổi mà các ứng dụng khác đã làm với phần mềm của Apple trên đó; sau đó hãy đồng bộ lại nhạc. Rồi cài đặt RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Lần cài đặt trước đã bị ngắt giữa chừng",
+   "text": {
+    "mac": "Bản sao trên máy tính này của những gì lần cài đặt đó đã thay đổi bị hỏng hoặc không còn, nên RockWheel không thể hoàn tất hay hoàn tác nó. Firmware của iPod có thể chỉ mới thay đổi một nửa: hãy khôi phục iPod trong Finder (chọn iPod và bấm Khôi phục iPod; việc này xóa nó), rồi cài đặt RockWheel.",
+    "windows": "Bản sao trên máy tính này của những gì lần cài đặt đó đã thay đổi bị hỏng hoặc không còn, nên RockWheel không thể hoàn tất hay hoàn tác nó. Firmware của iPod có thể chỉ mới thay đổi một nửa: hãy khôi phục iPod trong iTunes hoặc Apple Devices (việc này xóa nó), rồi cài đặt RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel không giữ được bản sao lưu",
    "text": "Trước tiên nó giữ trên máy tính này một bản sao những gì nó thay đổi, và đã không làm được. Không có gì thay đổi."
+  },
+  "backup_room": {
+   "head": "Máy tính này không còn chỗ cho bản sao lưu",
+   "text": "Trước khi thay đổi iPod, RockWheel giữ trên máy tính này một bản sao những gì nó thay đổi, và việc đó cần {short_mb} MB trống. Hãy giải phóng một ít dung lượng rồi bấm Tiếp tục. Không có gì thay đổi."
   },
   "unmount": {
    "head": "iPod đang được sử dụng",

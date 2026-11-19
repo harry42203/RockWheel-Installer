@@ -308,10 +308,6 @@ I18N.add("zh-Hans", {
    "head": "这些文件无法准备新的 iPod",
    "text": "首次安装需要版本中适用于这台 iPod 的引导程序。请选择版本文件夹，或安装最新版本。没有更改任何内容。"
   },
-  "no_room_bootloader": {
-   "head": "iPod 的固件没有空间放置 RockWheel 的启动部分",
-   "text": "它的固件分区布局不寻常。请拷贝报告以提交问题。没有更改任何内容。"
-  },
   "prepare_refused": {
    "head": "无法准备 iPod",
    "text": "它的固件布局与预期不符。请拷贝报告以提交问题。没有更改任何内容。"
@@ -323,9 +319,20 @@ I18N.add("zh-Hans", {
     "windows": "它的固件分区的布局方式无法被安装器安全地更改，因此没有更改任何内容。在 iTunes 或 Apple Devices 中恢复 iPod 会重新布局。这会抹掉 iPod，并移除其他 App 对它上面的 Apple 软件所做的更改；之后请重新同步你的音乐。然后安装 RockWheel。"
    }
   },
+  "cut_short": {
+   "head": "上次安装被中断",
+   "text": {
+    "mac": "这台电脑上保留的那次安装所更改内容的拷贝已损坏或丢失，因此 RockWheel 无法完成或撤销它。iPod 的固件可能只更改了一半：请在“访达”中恢复 iPod（选择它并点按“恢复 iPod”；这会将它抹掉），然后安装 RockWheel。",
+    "windows": "这台电脑上保留的那次安装所更改内容的拷贝已损坏或丢失，因此 RockWheel 无法完成或撤销它。iPod 的固件可能只更改了一半：请在 iTunes 或 Apple Devices 中恢复 iPod（这会将它抹掉），然后安装 RockWheel。"
+   }
+  },
   "backup": {
    "head": "RockWheel 无法保留备份",
    "text": "它会先在这台电脑上保留一份所更改内容的拷贝，但没能做到。没有更改任何内容。"
+  },
+  "backup_room": {
+   "head": "这台电脑上没有空间存放备份",
+   "text": "在更改 iPod 之前，RockWheel 会先在这台电脑上保留一份所更改内容的拷贝，这需要 {short_mb} MB 可用空间。请腾出一些空间，然后按“继续”。没有更改任何内容。"
   },
   "unmount": {
    "head": "iPod 正在使用中",

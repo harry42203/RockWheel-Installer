@@ -308,10 +308,6 @@ I18N.add("hu", {
    "head": "Ezekkel a fájlokkal nem lehet új iPodot előkészíteni",
    "text": "Az első telepítéshez a kiadás ehhez az iPodhoz való bootloadere kell. Válasszon kiadásmappát, vagy telepítse a legújabb kiadást. Semmi sem változott."
   },
-  "no_room_bootloader": {
-   "head": "Az iPod firmware-jében nincs hely a RockWheel indításához",
-   "text": "A firmware-partíciója szokatlanul van felosztva. Másolja ki a jelentést a hibabejelentéshez. Semmi sem változott."
-  },
   "prepare_refused": {
    "head": "Az iPod nem készíthető elő",
    "text": "A firmware-je nem a várt módon van felosztva. Másolja ki a jelentést a hibabejelentéshez. Semmi sem változott."
@@ -323,9 +319,20 @@ I18N.add("hu", {
     "windows": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot az iTunesban vagy az Apple Devicesban, az újra elrendezi. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána szinkronizálja újra a zenéit. Ezután telepítse a RockWheelt."
    }
   },
+  "cut_short": {
+   "head": "Az utolsó telepítés félbeszakadt",
+   "text": {
+    "mac": "Ennek a számítógépnek a másolata arról, amit az a telepítés módosított, sérült vagy hiányzik, ezért a RockWheel nem tudja sem befejezni, sem visszavonni. Lehet, hogy az iPod firmware-e félig módosult: állítsa vissza az iPodot a Finderben (jelölje ki, és kattintson az iPod visszaállítása gombra; ez törli), majd telepítse a RockWheelt.",
+    "windows": "Ennek a számítógépnek a másolata arról, amit az a telepítés módosított, sérült vagy hiányzik, ezért a RockWheel nem tudja sem befejezni, sem visszavonni. Lehet, hogy az iPod firmware-e félig módosult: állítsa vissza az iPodot az iTunesban vagy az Apple Devicesban (ez törli), majd telepítse a RockWheelt."
+   }
+  },
   "backup": {
    "head": "A RockWheel nem tudott biztonsági másolatot őrizni",
    "text": "Előbb ezen a számítógépen másolatot őriz arról, amit módosít, de ez nem sikerült. Semmi sem változott."
+  },
+  "backup_room": {
+   "head": "Ezen a számítógépen nincs hely a biztonsági másolatnak",
+   "text": "Mielőtt módosítaná az iPodot, a RockWheel ezen a számítógépen másolatot őriz arról, amit módosít, és ehhez {short_mb} MB szabad hely kell. Szabadítson fel egy kis helyet, és nyomja meg a Folytatás gombot. Semmi sem változott."
   },
   "unmount": {
    "head": "Az iPod használatban van",

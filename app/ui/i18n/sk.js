@@ -308,10 +308,6 @@ I18N.add("sk", {
    "head": "Tieto súbory nemôžu pripraviť nový iPod",
    "text": "Prvá inštalácia potrebuje zavádzač z verzie pre tento iPod. Vyberte priečinok verzie alebo nainštalujte najnovšiu verziu. Nič sa nezmenilo."
   },
-  "no_room_bootloader": {
-   "head": "Firmvér iPodu nemá miesto na štart RockWheel",
-   "text": "Jeho oddiel firmvéru je usporiadaný nezvyčajne. Skopírujte správu na nahlásenie problému. Nič sa nezmenilo."
-  },
   "prepare_refused": {
    "head": "iPod sa nedá pripraviť",
    "text": "Jeho firmvér nie je usporiadaný podľa očakávania. Skopírujte správu na nahlásenie problému. Nič sa nezmenilo."
@@ -323,9 +319,20 @@ I18N.add("sk", {
     "windows": "Jeho oddiel firmvéru je usporiadaný tak, že ho inštalátor nedokáže bezpečne zmeniť, a preto sa nič nezmenilo. Obnovenie iPodu v iTunes alebo Apple Devices ho usporiada znova. Tým sa iPod vymaže a odstránia sa zmeny, ktoré v jeho softvéri od Apple urobili iné aplikácie; potom hudbu znova synchronizujte. Potom nainštalujte RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Posledná inštalácia sa prerušila",
+   "text": {
+    "mac": "Kópia toho, čo tá inštalácia zmenila, je na tomto počítači poškodená alebo chýba, takže ju RockWheel nemôže dokončiť ani vrátiť. Firmvér iPodu môže byť zmenený len napoly: obnovte iPod vo Finderi (vyberte ho a kliknite na Obnoviť iPod; tým sa vymaže) a potom nainštalujte RockWheel.",
+    "windows": "Kópia toho, čo tá inštalácia zmenila, je na tomto počítači poškodená alebo chýba, takže ju RockWheel nemôže dokončiť ani vrátiť. Firmvér iPodu môže byť zmenený len napoly: obnovte iPod v iTunes alebo Apple Devices (tým sa vymaže) a potom nainštalujte RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nemohol uložiť zálohu",
    "text": "Najprv na tomto počítači uloží kópiu toho, čo mení, a to sa nepodarilo. Nič sa nezmenilo."
+  },
+  "backup_room": {
+   "head": "Na tomto počítači nie je miesto na zálohu",
+   "text": "Skôr ako RockWheel iPod zmení, uloží na tomto počítači kópiu toho, čo mení, a na to potrebuje {short_mb} MB voľného miesta. Uvoľnite trochu miesta a stlačte Pokračovať. Nič sa nezmenilo."
   },
   "unmount": {
    "head": "iPod sa používa",

@@ -308,10 +308,6 @@ I18N.add("ca", {
    "head": "Aquests fitxers no poden preparar un iPod nou",
    "text": "Una primera instal·lació necessita el bootloader de la versió per a aquest iPod. Trieu la carpeta d’una versió, o instal·leu la versió més recent. No s’ha canviat res."
   },
-  "no_room_bootloader": {
-   "head": "El microprogramari de l’iPod no té espai per a l’arrencada de RockWheel",
-   "text": "La partició del microprogramari està organitzada d’una manera poc habitual. Copieu l’informe per obrir una incidència. No s’ha canviat res."
-  },
   "prepare_refused": {
    "head": "No es pot preparar l’iPod",
    "text": "El microprogramari no està organitzat com s’esperava. Copieu l’informe per obrir una incidència. No s’ha canviat res."
@@ -323,9 +319,20 @@ I18N.add("ca", {
     "windows": "La partició del microprogramari està organitzada de manera que l’instal·lador no la pot canviar amb seguretat, i per això no s’ha canviat res. Restaurar l’iPod a l’iTunes o a Apple Devices la torna a organitzar. Això esborra l’iPod i elimina els canvis que altres aplicacions han fet al programari d’Apple que té; després torneu a sincronitzar la música. Llavors instal·leu el RockWheel."
    }
   },
+  "cut_short": {
+   "head": "La darrera instal·lació es va interrompre",
+   "text": {
+    "mac": "La còpia d’aquest ordinador del que va canviar aquella instal·lació està malmesa o falta, i el RockWheel no la pot acabar ni desfer. El microprogramari de l’iPod pot haver quedat mig canviat: restaureu l’iPod al Finder (seleccioneu-lo i feu clic a Restaura l’iPod; això l’esborra) i després instal·leu el RockWheel.",
+    "windows": "La còpia d’aquest ordinador del que va canviar aquella instal·lació està malmesa o falta, i el RockWheel no la pot acabar ni desfer. El microprogramari de l’iPod pot haver quedat mig canviat: restaureu l’iPod a l’iTunes o a Apple Devices (això l’esborra) i després instal·leu el RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel no ha pogut guardar una còpia de seguretat",
    "text": "Primer guarda en aquest ordinador una còpia del que canvia, i no ho ha pogut fer. No s’ha canviat res."
+  },
+  "backup_room": {
+   "head": "No hi ha espai per a la còpia de seguretat en aquest ordinador",
+   "text": "Abans de canviar l’iPod, el RockWheel guarda en aquest ordinador una còpia del que canvia, i per a això calen {short_mb} MB lliures. Allibereu espai i premeu Continua. No s’ha canviat res."
   },
   "unmount": {
    "head": "L’iPod s’està fent servir",

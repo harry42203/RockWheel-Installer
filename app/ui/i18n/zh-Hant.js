@@ -308,10 +308,6 @@ I18N.add("zh-Hant", {
    "head": "這些檔案無法準備新的 iPod",
    "text": "首次安裝需要版本中適用於這部 iPod 的開機載入程式。請選擇版本檔案夾，或安裝最新版本。未更改任何內容。"
   },
-  "no_room_bootloader": {
-   "head": "iPod 的韌體沒有空間放置 RockWheel 的啟動部分",
-   "text": "它的韌體分割區配置不尋常。請拷貝報告以回報問題。未更改任何內容。"
-  },
   "prepare_refused": {
    "head": "無法準備 iPod",
    "text": "它的韌體配置與預期不符。請拷貝報告以回報問題。未更改任何內容。"
@@ -323,9 +319,20 @@ I18N.add("zh-Hant", {
     "windows": "它的韌體分割區的配置方式無法被安裝程式安全地更改，因此未更改任何內容。在 iTunes 或 Apple Devices 中回復 iPod 會重新配置。這會抹除 iPod，並移除其他 App 對它上面的 Apple 軟體所做的更改；之後請重新同步你的音樂。然後安裝 RockWheel。"
    }
   },
+  "cut_short": {
+   "head": "上次安裝被中斷",
+   "text": {
+    "mac": "這台電腦上保留的那次安裝所更改內容的拷貝已損毀或遺失，因此 RockWheel 無法完成或復原它。iPod 的韌體可能只更改了一半：請在 Finder 中回復 iPod（選擇它並按一下「回復 iPod」；這會將它抹除），然後安裝 RockWheel。",
+    "windows": "這台電腦上保留的那次安裝所更改內容的拷貝已損毀或遺失，因此 RockWheel 無法完成或復原它。iPod 的韌體可能只更改了一半：請在 iTunes 或 Apple Devices 中回復 iPod（這會將它抹除），然後安裝 RockWheel。"
+   }
+  },
   "backup": {
    "head": "RockWheel 無法保留備份",
    "text": "它會先在這台電腦上保留一份所更改內容的拷貝，但未能做到。未更改任何內容。"
+  },
+  "backup_room": {
+   "head": "這台電腦上沒有空間存放備份",
+   "text": "在更改 iPod 之前，RockWheel 會先在這台電腦上保留一份所更改內容的拷貝，這需要 {short_mb} MB 可用空間。請騰出一些空間，然後按「繼續」。未更改任何內容。"
   },
   "unmount": {
    "head": "iPod 正在使用中",

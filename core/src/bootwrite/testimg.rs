@@ -54,7 +54,6 @@ impl Layout {
 
     /// A 5th generation with 512-byte sectors (the 30 GB Video): OSOS at
     /// 0x4400, the directory at 0x4200, RSRC at 0x640000
-    #[cfg_attr(not(unix), allow(dead_code))]
     pub fn sector512(osos_len: u32, entry: u32) -> Layout {
         Layout {
             sector: 512,
@@ -86,6 +85,35 @@ impl Layout {
                 Image { tag: b"dpua", dev_offset: aupd, len: PHOTO_AUPD_LEN, entry_offset: 0, vers: PHOTO_VERS },
             ],
         }
+    }
+
+    /// A Video another tool laid out, with a big image after the stock
+    /// ones, so that a first install moves more than MAX_MOVE (16 MiB):
+    /// at 2048-byte sectors the owner's with a 20 MiB OSBK after AUPD, the
+    /// moved bytes about 26 MiB; at 512 the 5th generation's with an 18 MiB
+    /// one after HIBE and an OSOS that leaves 3 KB before RSRC, about 22 MiB.
+    /// The partitions are 40 and 35 MB.
+    pub fn big(sector: u32) -> Layout {
+        let mut l = if sector == 2048 { Layout::owner(0x736000 - 1000, 0) } else { Layout::sector512(0x63b000, 0) };
+        let last = *l.images.last().unwrap();
+        let at = (last.dev_offset + last.len).div_ceil(sector) * sector;
+        l.images.push(Image { tag: b"kbso", dev_offset: at, len: if sector == 2048 { 20 << 20 } else { 18 << 20 }, entry_offset: 0, vers: 0x0001_0000 });
+        l.fw_sectors = if sector == 2048 { 20_000 } else { 70_000 };
+        l
+    }
+
+    /// A Video as iPodFirm (a tool that patches Apple's firmware) leaves
+    /// one whose OSOS grew past Apple's: OSOS `osos_len` long, RSRC moved
+    /// into the free space after the last image, AUPD and HIBE where they
+    /// were. Its directory then lists RSRC first though it is last on the
+    /// disk. The owner's Video's layout otherwise (2048-byte sectors).
+    pub fn modded(osos_len: u32) -> Layout {
+        let mut l = Layout::owner(osos_len, 0);
+        let rsrc = l.images[1];
+        l.images.push(Image { tag: b"ebih", dev_offset: 0xe00000, len: 0x200000, entry_offset: 0, vers: 0x0001_0000 });
+        l.images[1] = Image { dev_offset: 0x1000000, ..rsrc };
+        l.fw_sectors = 12_000;
+        l
     }
 
     /// Apple's 1.0 on the photo, no bootloader

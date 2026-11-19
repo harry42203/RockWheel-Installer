@@ -308,10 +308,6 @@ I18N.add("lv", {
    "head": "Ar šiem failiem nevar sagatavot jaunu iPod",
    "text": "Pirmajai instalēšanai vajadzīgs versijas sāknēšanas ielādētājs šim iPod. Izvēlieties versijas mapi vai instalējiet jaunāko versiju. Nekas netika mainīts."
   },
-  "no_room_bootloader": {
-   "head": "iPod programmaparatūrā nav vietas RockWheel startam",
-   "text": "Tās programmaparatūras nodalījums ir neparasti sakārtots. Nokopējiet pārskatu, lai ziņotu par problēmu. Nekas netika mainīts."
-  },
   "prepare_refused": {
    "head": "iPod nevar sagatavot",
    "text": "Tā programmaparatūra nav sakārtota, kā gaidīts. Nokopējiet pārskatu, lai ziņotu par problēmu. Nekas netika mainīts."
@@ -323,9 +319,20 @@ I18N.add("lv", {
     "windows": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. Atjaunojot iPod programmā iTunes vai Apple Devices, tas tiek sakārtots no jauna. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam vēlreiz sinhronizējiet mūziku. Tad instalējiet RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Pēdējā instalēšana tika pārtraukta",
+   "text": {
+    "mac": "Šī datora kopija tam, ko šī instalēšana mainīja, ir bojāta vai trūkst, tāpēc RockWheel to nevar ne pabeigt, ne atsaukt. iPod programmaparatūra var būt mainīta tikai daļēji: atjaunojiet iPod programmā Finder (atlasiet to un noklikšķiniet uz Atjaunot iPod; tas to izdzēš), pēc tam instalējiet RockWheel.",
+    "windows": "Šī datora kopija tam, ko šī instalēšana mainīja, ir bojāta vai trūkst, tāpēc RockWheel to nevar ne pabeigt, ne atsaukt. iPod programmaparatūra var būt mainīta tikai daļēji: atjaunojiet iPod programmā iTunes vai Apple Devices (tas to izdzēš), pēc tam instalējiet RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nevarēja saglabāt rezerves kopiju",
    "text": "Tas vispirms saglabā šajā datorā kopiju tam, ko maina, un tas neizdevās. Nekas netika mainīts."
+  },
+  "backup_room": {
+   "head": "Šajā datorā nav vietas dublējumkopijai",
+   "text": "Pirms mainīt iPod, RockWheel šajā datorā saglabā kopiju tam, ko maina, un tam vajag {short_mb} MB brīvas vietas. Atbrīvojiet vietu un nospiediet Turpināt. Nekas netika mainīts."
   },
   "unmount": {
    "head": "iPod tiek izmantots",

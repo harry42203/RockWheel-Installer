@@ -308,10 +308,6 @@ I18N.add("sl", {
    "head": "Te datoteke ne morejo pripraviti novega iPoda",
    "text": "Prva namestitev potrebuje zagonski nalagalnik iz izdaje za ta iPod. Izberite mapo izdaje ali namestite najnovejšo izdajo. Nič ni bilo spremenjeno."
   },
-  "no_room_bootloader": {
-   "head": "Strojna programska oprema iPoda nima prostora za zagon RockWheel",
-   "text": "Njen razdelek je nenavadno razporejen. Kopirajte poročilo za prijavo težave. Nič ni bilo spremenjeno."
-  },
   "prepare_refused": {
    "head": "iPoda ni mogoče pripraviti",
    "text": "Njegova strojna programska oprema ni razporejena, kot je pričakovano. Kopirajte poročilo za prijavo težave. Nič ni bilo spremenjeno."
@@ -323,9 +319,20 @@ I18N.add("sl", {
     "windows": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v iTunes ali Apple Devices ga uredi na novo. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato znova sinhronizirajte glasbo. Potem namestite RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Zadnja namestitev je bila prekinjena",
+   "text": {
+    "mac": "Kopija tega, kar je ta namestitev spremenila, je na tem računalniku poškodovana ali manjka, zato je RockWheel ne more ne dokončati ne razveljaviti. Strojna programska oprema iPoda je morda le napol spremenjena: obnovite iPod v Finderju (izberite ga in kliknite Obnovi iPod; to ga izbriše), nato namestite RockWheel.",
+    "windows": "Kopija tega, kar je ta namestitev spremenila, je na tem računalniku poškodovana ali manjka, zato je RockWheel ne more ne dokončati ne razveljaviti. Strojna programska oprema iPoda je morda le napol spremenjena: obnovite iPod v iTunes ali Apple Devices (to ga izbriše), nato namestite RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel ni mogel shraniti varnostne kopije",
    "text": "Najprej na tem računalniku shrani kopijo tega, kar spreminja, in tega ni mogel. Nič ni bilo spremenjeno."
+  },
+  "backup_room": {
+   "head": "Na tem računalniku ni prostora za varnostno kopijo",
+   "text": "Preden RockWheel spremeni iPod, na tem računalniku shrani kopijo tega, kar spreminja, za to pa potrebuje {short_mb} MB prostora. Sprostite nekaj prostora in pritisnite Nadaljuj. Nič ni bilo spremenjeno."
   },
   "unmount": {
    "head": "iPod je v uporabi",

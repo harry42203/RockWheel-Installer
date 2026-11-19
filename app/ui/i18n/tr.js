@@ -308,10 +308,6 @@ I18N.add("tr", {
    "head": "Bu dosyalar yeni bir iPod'u hazırlayamaz",
    "text": "İlk yükleme için sürümün bu iPod'a ait önyükleyicisi gerekir. Bir sürüm klasörü seçin ya da en yeni sürümü yükleyin. Hiçbir şey değişmedi."
   },
-  "no_room_bootloader": {
-   "head": "iPod'un yazılımında RockWheel'in başlangıcı için yer yok",
-   "text": "Yazılım bölümü alışılmadık şekilde düzenlenmiş. Sorunu bildirmek için raporu kopyalayın. Hiçbir şey değişmedi."
-  },
   "prepare_refused": {
    "head": "iPod hazırlanamıyor",
    "text": "Yazılımı beklendiği gibi düzenlenmemiş. Sorunu bildirmek için raporu kopyalayın. Hiçbir şey değişmedi."
@@ -323,9 +319,20 @@ I18N.add("tr", {
     "windows": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u iTunes'ta ya da Apple Devices'ta geri yüklemek onu yeniden düzenler. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden eşzamanlayın. Sonra RockWheel'i yükleyin."
    }
   },
+  "cut_short": {
+   "head": "Son yükleme yarıda kesildi",
+   "text": {
+    "mac": "O yüklemenin değiştirdiklerinin bu bilgisayardaki kopyası bozuk ya da yok; bu yüzden RockWheel onu ne bitirebilir ne geri alabilir. iPod'un yazılımı yarı yarıya değişmiş olabilir: iPod'u Finder'da geri yükleyin (iPod'u seçip iPod'u Geri Yükle'yi tıklayın; bu onu siler), sonra RockWheel'i yükleyin.",
+    "windows": "O yüklemenin değiştirdiklerinin bu bilgisayardaki kopyası bozuk ya da yok; bu yüzden RockWheel onu ne bitirebilir ne geri alabilir. iPod'un yazılımı yarı yarıya değişmiş olabilir: iPod'u iTunes'ta ya da Apple Devices'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin."
+   }
+  },
   "backup": {
    "head": "RockWheel yedek tutamadı",
    "text": "Değiştirdiği şeyin bir kopyasını önce bu bilgisayarda tutar ve bunu yapamadı. Hiçbir şey değişmedi."
+  },
+  "backup_room": {
+   "head": "Bu bilgisayarda yedek için yer yok",
+   "text": "RockWheel iPod'u değiştirmeden önce değiştirdiği şeyin bir kopyasını bu bilgisayarda tutar ve bunun için {short_mb} MB boş alan gerekir. Biraz yer açıp Devam'a basın. Hiçbir şey değişmedi."
   },
   "unmount": {
    "head": "iPod kullanımda",

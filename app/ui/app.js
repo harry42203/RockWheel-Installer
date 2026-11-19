@@ -1166,8 +1166,8 @@ const ERASE_OWN = ["erase_failed", "erase_half", "format_failed", "erase_not_see
 // the iPod is as it was: after an erase they would be untrue
 const SAYS_UNCHANGED = [
   "no_room", "damaged", "unknown_bootloader", "no_build", "archive", "mac_formatted", "not_supported", "old_firmware",
-  "not_allowed", "no_bootloader_file", "no_room_bootloader", "restore_ipod", "not_supported_layout", "prepare_refused",
-  "backup", "unmount", "rolled_back", "fda_refused", "prepare_failed", "check_unknown", "check_failed",
+  "not_allowed", "no_bootloader_file", "restore_ipod", "not_supported_layout", "prepare_refused", "backup", "backup_room",
+  "unmount", "rolled_back", "fda_refused", "prepare_failed", "check_unknown", "check_failed",
 ];
 
 // A failure's text once the iPod is erased: its own, with "Nothing was

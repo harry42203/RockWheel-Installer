@@ -308,10 +308,6 @@ I18N.add("nb", {
    "head": "Disse filene kan ikke klargjøre en ny iPod",
    "text": "En første installasjon trenger versjonens oppstartslaster for denne iPod-en. Velg en versjonsmappe, eller installer den nyeste versjonen. Ingenting ble endret."
   },
-  "no_room_bootloader": {
-   "head": "Fastvaren til iPod-en har ikke plass til oppstarten av RockWheel",
-   "text": "Fastvarepartisjonen er uvanlig ordnet. Kopier rapporten til en feilrapport. Ingenting ble endret."
-  },
   "prepare_refused": {
    "head": "iPod-en kan ikke klargjøres",
    "text": "Fastvaren er ikke ordnet som forventet. Kopier rapporten til en feilrapport. Ingenting ble endret."
@@ -323,9 +319,20 @@ I18N.add("nb", {
     "windows": "Fastvarepartisjonen er ordnet på en måte installasjonsprogrammet ikke trygt kan endre, så ingenting ble endret. Når du gjenoppretter iPod-en i iTunes eller Apple Devices, blir den ordnet på nytt. Det sletter iPod-en og fjerner endringer andre apper har gjort i Apples programvare på den; synkroniser musikken din på nytt etterpå. Installer så RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Den siste installeringen ble avbrutt",
+   "text": {
+    "mac": "Denne datamaskinens kopi av det installeringen endret, er skadet eller mangler, så RockWheel kan verken fullføre eller angre den. Fastvaren på iPod-en kan være halvveis endret: Gjenopprett iPod-en i Finder (velg den og klikk på Gjenopprett iPod; det sletter den), og installer deretter RockWheel.",
+    "windows": "Denne datamaskinens kopi av det installeringen endret, er skadet eller mangler, så RockWheel kan verken fullføre eller angre den. Fastvaren på iPod-en kan være halvveis endret: Gjenopprett iPod-en i iTunes eller Apple Devices (det sletter den), og installer deretter RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel kunne ikke ta vare på en sikkerhetskopi",
    "text": "Den tar først vare på en kopi av det den endrer, på denne datamaskinen, og det klarte den ikke. Ingenting ble endret."
+  },
+  "backup_room": {
+   "head": "Det er ikke plass til sikkerhetskopien på denne datamaskinen",
+   "text": "Før RockWheel endrer iPod-en, tar den vare på en kopi av det den endrer, på denne datamaskinen, og det krever {short_mb} MB ledig plass. Frigjør litt plass og trykk på Fortsett. Ingenting ble endret."
   },
   "unmount": {
    "head": "iPod-en er i bruk",

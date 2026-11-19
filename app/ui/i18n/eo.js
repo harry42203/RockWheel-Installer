@@ -308,10 +308,6 @@ I18N.add("eo", {
    "head": "Ĉi tiuj dosieroj ne povas prepari novan iPod-on",
    "text": "Unua instalo bezonas la startigilon de la eldono por ĉi tiu iPod. Elektu dosierujon de eldono, aŭ instalu la plej novan eldonon. Nenio ŝanĝiĝis."
   },
-  "no_room_bootloader": {
-   "head": "La mikroprogramo de la iPod ne havas lokon por la starto de RockWheel",
-   "text": "Ĝia subdisko de mikroprogramo estas nekutime aranĝita. Kopiu la raporton por cimraporto. Nenio ŝanĝiĝis."
-  },
   "prepare_refused": {
    "head": "La iPod ne prepareblas",
    "text": "Ĝia mikroprogramo ne estas aranĝita kiel atendite. Kopiu la raporton por cimraporto. Nenio ŝanĝiĝis."
@@ -323,9 +319,20 @@ I18N.add("eo", {
     "windows": "Ĝia subdisko de la mikroprogramo estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en iTunes aŭ Apple Devices aranĝas ĝin denove. Tio viŝas la iPod kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste denove sinkronigu vian muzikon. Tiam instalu RockWheel."
    }
   },
+  "cut_short": {
+   "head": "La lasta instalado estis interrompita",
+   "text": {
+    "mac": "La kopio en ĉi tiu komputilo de tio, kion tiu instalado ŝanĝis, estas difektita aŭ mankas, do RockWheel ne povas fini aŭ malfari ĝin. La mikroprogramo de la iPod eble estas duone ŝanĝita: restarigu la iPod en Finder (elektu ĝin kaj alklaku Restarigi iPod; tio viŝas ĝin), poste instalu RockWheel.",
+    "windows": "La kopio en ĉi tiu komputilo de tio, kion tiu instalado ŝanĝis, estas difektita aŭ mankas, do RockWheel ne povas fini aŭ malfari ĝin. La mikroprogramo de la iPod eble estas duone ŝanĝita: restarigu la iPod en iTunes aŭ Apple Devices (tio viŝas ĝin), poste instalu RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel ne povis konservi sekurkopion",
    "text": "Ĝi unue konservas en ĉi tiu komputilo kopion de tio, kion ĝi ŝanĝas, kaj ne povis. Nenio ŝanĝiĝis."
+  },
+  "backup_room": {
+   "head": "Mankas loko por la sekurkopio en ĉi tiu komputilo",
+   "text": "Antaŭ ol ŝanĝi la iPod, RockWheel konservas en ĉi tiu komputilo kopion de tio, kion ĝi ŝanĝas, kaj por tio necesas {short_mb} MB da libera spaco. Liberigu iom da spaco kaj premu Daŭrigi. Nenio ŝanĝiĝis."
   },
   "unmount": {
    "head": "La iPod estas uzata",

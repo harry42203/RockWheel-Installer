@@ -308,10 +308,6 @@ I18N.add("eu", {
    "head": "Fitxategi hauek ezin dute iPod berri bat prestatu",
    "text": "Lehen instalazio batek bertsioaren abio-kargatzailea behar du iPod honetarako. Aukeratu bertsio baten karpeta, edo instalatu azken bertsioa. Ez da ezer aldatu."
   },
-  "no_room_bootloader": {
-   "head": "iPodaren firmwareak ez du tokirik RockWheel-en abiorako",
-   "text": "Haren firmware-partizioa ohiz kanpoko moduan antolatuta dago. Kopiatu txostena arazo bat jakinarazteko. Ez da ezer aldatu."
-  },
   "prepare_refused": {
    "head": "Ezin da iPoda prestatu",
    "text": "Haren firmwarea ez dago espero bezala antolatuta. Kopiatu txostena arazo bat jakinarazteko. Ez da ezer aldatu."
@@ -323,9 +319,20 @@ I18N.add("eu", {
     "windows": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a iTunes-en edo Apple Devices-en leheneratzeak berriro antolatzen du. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero sinkronizatu berriro zure musika. Ondoren instalatu RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Azken instalazioa eten egin zen",
+   "text": {
+    "mac": "Instalazio horrek aldatu zuenaren kopia hondatuta dago edo falta da ordenagailu honetan; beraz, RockWheel-ek ezin du amaitu edo desegin. iPod-aren firmwarea erdi aldatuta egon daiteke: leheneratu iPod-a Finder-en (hautatu eta egin klik Leheneratu iPod-a aukeran; horrek ezabatu egiten du), eta gero instalatu RockWheel.",
+    "windows": "Instalazio horrek aldatu zuenaren kopia hondatuta dago edo falta da ordenagailu honetan; beraz, RockWheel-ek ezin du amaitu edo desegin. iPod-aren firmwarea erdi aldatuta egon daiteke: leheneratu iPod-a iTunes-en edo Apple Devices-en (horrek ezabatu egiten du), eta gero instalatu RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel-ek ezin izan du babeskopiarik gorde",
    "text": "Aldatzen duenaren kopia bat gordetzen du lehenik ordenagailu honetan, eta ezin izan du. Ez da ezer aldatu."
+  },
+  "backup_room": {
+   "head": "Ez dago babeskopiarako lekurik ordenagailu honetan",
+   "text": "iPod-a aldatu aurretik, RockWheel-ek aldatzen duenaren kopia bat gordetzen du ordenagailu honetan, eta horretarako {short_mb} MB libre behar ditu. Askatu leku pixka bat eta sakatu Jarraitu. Ez da ezer aldatu."
   },
   "unmount": {
    "head": "iPoda erabiltzen ari dira",

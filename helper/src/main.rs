@@ -201,7 +201,9 @@ fn inspect(disk: Disk) -> Report {
 /// 1. the disk is one discovery calls an external iPod;
 /// 2. a pending backup of the app's, if it gave one, settled first
 ///    (rw_core::bootwrite::settle_pending: only for this volume's serial,
-///    and only as the backup checks out against the disk);
+///    and only as the backup checks out against the disk); when it couldn't
+///    be put back, its moved images are damaged, or the disk couldn't be
+///    read meanwhile, nothing more;
 /// 3. the disk's model and bootloader: one it keeps, written "kept";
 /// 4. the built-in file for that model, in the table (never a file from the
 ///    user's folder);
@@ -236,7 +238,10 @@ fn add_bootloader(disk: Disk, serial: u32) -> Report {
     let (sector, bytes) = (dev.sector_size(), dev.bytes());
     if let Some(p) = pending {
         let s = bootwrite::settle_pending(&mut dev, &p, bytes, serial);
-        let failed = s.outcome == "put_back_failed";
+        // not put back, a backup that can't be, or a disk that couldn't be
+        // read meanwhile: nothing more is written to a disk that may be half
+        // changed
+        let failed = matches!(s.outcome.as_str(), "put_back_failed" | "damaged" | "retry");
         report.settled = Some(s);
         if failed {
             drop(dev);
@@ -268,7 +273,7 @@ fn add_bootloader(disk: Disk, serial: u32) -> Report {
         }
         // settled into a disk with its bootloader in: nothing to write
         (Readiness::Ready, _) => {
-            report.write = Some(bootwrite::HelperOutcome { outcome: "kept".into(), detail: None, plan: None });
+            report.write = Some(bootwrite::HelperOutcome { outcome: "kept".into(), ..Default::default() });
         }
         (r, _) => report.refused = Some(format!("the disk isn't one to write to: {r:?}")),
     }

@@ -308,10 +308,6 @@ I18N.add("en-US", {
    "head": "These files can’t prepare a new iPod",
    "text": "A first install needs the release’s bootloader for this iPod. Choose a release folder, or install the latest release. Nothing was changed."
   },
-  "no_room_bootloader": {
-   "head": "The iPod’s firmware has no room for RockWheel’s start",
-   "text": "Its firmware partition is laid out unusually. Copy the report for an issue. Nothing was changed."
-  },
   "prepare_refused": {
    "head": "The iPod can’t be prepared",
    "text": "Its firmware isn’t laid out as expected. Copy the report for an issue. Nothing was changed."
@@ -323,9 +319,20 @@ I18N.add("en-US", {
     "windows": "Its firmware partition is laid out in a way the installer can’t safely change, so nothing was changed. Restoring the iPod in iTunes or Apple Devices lays it out again. That erases the iPod and removes changes other apps made to Apple’s software on it; sync your music again afterwards. Then install RockWheel."
    }
   },
+  "cut_short": {
+   "head": "The last install was cut short",
+   "text": {
+    "mac": "This computer’s copy of what that install changed is damaged or missing, so RockWheel can’t finish or undo it. The iPod’s firmware may be half changed: restore the iPod in Finder (select it and click Restore iPod; that erases it), then install RockWheel.",
+    "windows": "This computer’s copy of what that install changed is damaged or missing, so RockWheel can’t finish or undo it. The iPod’s firmware may be half changed: restore the iPod in iTunes or Apple Devices (that erases it), then install RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel couldn’t keep a backup",
    "text": "It keeps a copy of what it changes on this computer first, and couldn’t. Nothing was changed."
+  },
+  "backup_room": {
+   "head": "There isn’t room for the backup on this computer",
+   "text": "Before it changes the iPod, RockWheel keeps a copy of what it changes on this computer, and that needs {short_mb} MB free. Free up some space and press Continue. Nothing was changed."
   },
   "unmount": {
    "head": "The iPod is in use",

@@ -308,10 +308,6 @@ I18N.add("da", {
    "head": "Disse filer kan ikke gøre en ny iPod klar",
    "text": "En første installation skal bruge versionens bootloader til denne iPod. Vælg en versionsmappe, eller installer den nyeste version. Intet blev ændret."
   },
-  "no_room_bootloader": {
-   "head": "iPod'ens firmware har ikke plads til RockWheels start",
-   "text": "Dens firmwarepartition er usædvanligt opbygget. Kopier rapporten til en fejlrapport. Intet blev ændret."
-  },
   "prepare_refused": {
    "head": "iPod'en kan ikke gøres klar",
    "text": "Dens firmware er ikke opbygget som forventet. Kopier rapporten til en fejlrapport. Intet blev ændret."
@@ -323,9 +319,20 @@ I18N.add("da", {
     "windows": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i iTunes eller Apple Devices, indrettes den igen. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; synkroniser din musik igen bagefter. Installer derefter RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Den sidste installation blev afbrudt",
+   "text": {
+    "mac": "Denne computers kopi af det, installationen ændrede, er beskadiget eller mangler, så RockWheel kan ikke gøre den færdig eller fortryde den. iPod'ens firmware kan være halvt ændret: Gendan iPod'en i Finder (vælg den, og klik på Gendan iPod; det sletter den), og installer derefter RockWheel.",
+    "windows": "Denne computers kopi af det, installationen ændrede, er beskadiget eller mangler, så RockWheel kan ikke gøre den færdig eller fortryde den. iPod'ens firmware kan være halvt ændret: Gendan iPod'en i iTunes eller Apple Devices (det sletter den), og installer derefter RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel kunne ikke gemme en sikkerhedskopi",
    "text": "Den gemmer først en kopi af det, den ændrer, på denne computer, og det kunne den ikke. Intet blev ændret."
+  },
+  "backup_room": {
+   "head": "Der er ikke plads til sikkerhedskopien på denne computer",
+   "text": "Før RockWheel ændrer iPod'en, gemmer den en kopi af det, den ændrer, på denne computer, og det kræver {short_mb} MB ledig plads. Frigør noget plads, og tryk på Fortsæt. Intet blev ændret."
   },
   "unmount": {
    "head": "iPod'en er i brug",

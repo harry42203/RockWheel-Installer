@@ -85,16 +85,45 @@ fn boot_file(files: &Files) -> Result<BootFile, Stop> {
     bootwrite::known_file(&bytes).map_err(|e| fail("prepare", "unknown_bootloader", e.to_string()))
 }
 
+/// Why the bootloader's plan refused, before anything was written. A
+/// firmware partition without room, or laid out otherwise than ipodpatcher
+/// expects (another tool's, often), is told to be restored with Apple's
+/// software, which lays it out afresh.
 #[cfg(target_os = "macos")]
 fn plan_stop(e: bootwrite::BootError) -> Stop {
+    use bootwrite::BootError as B;
     match e {
-        bootwrite::BootError::NoRoom { .. } | bootwrite::BootError::TooBig | bootwrite::BootError::TooMuchToMove { .. } => {
-            fail("prepare", "no_room_bootloader", e.to_string())
-        }
-        bootwrite::BootError::Read(_) => fail_continue("prepare", "check_failed", e.to_string(), false),
-        bootwrite::BootError::OldFirmware { has, needs } => Stop::OldFirmware { has, needs },
+        B::NoRoom { .. } | B::TooBig | B::Unusual(_) => fail("prepare", "restore_ipod", e.to_string()),
+        B::NotSupported => fail("prepare", "not_supported", e.to_string()),
+        B::Read(_) => fail_continue("prepare", "check_failed", e.to_string(), false),
+        B::OldFirmware { has, needs } => Stop::OldFirmware { has, needs },
         _ => fail("prepare", "prepare_refused", e.to_string()),
     }
+}
+
+/// The computer hasn't room for the backup: Continue once some is freed
+pub(crate) fn backup_room(need: u64, detail: String) -> Stop {
+    let mut st = fail_continue("prepare", "backup_room", detail, false);
+    if let Stop::Failed { short_mb, .. } = &mut st {
+        *short_mb = Some(bootwrite::mb(need));
+    }
+    st
+}
+
+/// Keeping the backup failed: for want of room on the computer, or else
+fn keep_stop(e: std::io::Error, need: u64) -> Stop {
+    if e.kind() == std::io::ErrorKind::StorageFull {
+        backup_room(need, e.to_string())
+    } else {
+        fail("prepare", "backup", e.to_string())
+    }
+}
+
+/// A backup of this disk's whose moved images can't be read as kept: an
+/// earlier write was cut, the iPod may be half changed, and only Apple's
+/// restore lays it out again
+fn damaged_stop(dir: &Path, why: &str) -> Stop {
+    fail("prepare", "cut_short", format!("the backup in {} can't be used: {why}", dir.display()))
 }
 
 /// Waits for the iPod's music volume to be mounted again
@@ -114,17 +143,22 @@ fn wait_for_volume(disk: &str) -> Result<IpodDisk, Stop> {
     }
 }
 
-/// A helper's plan, kept with the app's backups: `keep` reads it back, so a
+/// A helper's plan, kept with the app's backups, a version-3 one's
+/// moved.bin copied from the helper's folder `from` when its write may not
+/// have finished (only the record otherwise): `keep` reads it back, so a
 /// copy that didn't take is an error
-fn store(plan: &Plan, data: &Path, status: &str) -> Result<PathBuf, String> {
+fn store(plan: &Plan, data: &Path, status: &str, from: &Path) -> Result<PathBuf, String> {
     let root = backups(data);
     let stamp = rw_core::install::stamp();
     let dir = (0..100)
         .map(|i| root.join(if i == 0 { format!("{stamp}-helper") } else { format!("{stamp}-helper-{i}") }))
         .find(|d| !d.exists())
         .ok_or("no free folder name")?;
-    bootwrite::keep(plan, &dir).map_err(|e| e.to_string())?;
-    bootwrite::set_status(&dir, status).map_err(|e| e.to_string())?;
+    if status == "writing" {
+        bootwrite::keep_copy(plan, &dir, from).map_err(|e| e.to_string())?;
+    } else {
+        bootwrite::keep_record(plan, &dir, status).map_err(|e| e.to_string())?;
+    }
     Ok(dir)
 }
 
@@ -147,7 +181,19 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
     let run = crate::elevate::RunDir::create(cache).map_err(|e| fail("prepare", "prepare_failed", e.to_string()))?;
     if let Some(dir) = pending {
         let plan = bootwrite::load(dir).map_err(|e| fail("prepare", "backup", e.to_string()))?;
-        bootwrite::keep(&plan, &run.path().join(PENDING_DIR)).map_err(|e| fail("prepare", "backup", e.to_string()))?;
+        // a version-3 backup whose moved images aren't as kept goes over
+        // without them: the helper can still tell a write that had
+        // finished, and else says it is damaged
+        let to = run.path().join(PENDING_DIR);
+        match bootwrite::check_moved(&plan) {
+            Ok(()) => {
+                bootwrite::keep(&plan, &to).map_err(|e| keep_stop(e, bootwrite::room_needed(&plan)))?;
+            }
+            Err(why) => {
+                cx.details.push(("Recovery".into(), format!("{}: handed over without its moved images ({why})", dir.display())));
+                bootwrite::keep_without_moved(&plan, &to).map_err(|e| fail("prepare", "backup", e.to_string()))?;
+            }
+        }
     }
     let serial = format!("{serial:08x}");
     let outcome = crate::elevate::run_elevated(&helper, run.path(), &["add-bootloader", &ipod.disk, &serial], hwnd);
@@ -166,6 +212,7 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
             outcome: "restore_failed".into(),
             detail: Some(format!("the helper ended without a report ({})", describe(&outcome))),
             plan: Some(plan),
+            needed_mb: None,
         },
         (None, None) => {
             return Err(fail_continue(
@@ -178,6 +225,7 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
     };
     cx.details.push(("Helper".into(), format!("{} {:?} {:?}", w.outcome, w.detail, report.as_ref().and_then(|r| r.refused.clone()))));
     // the pending backup first: its new status, kept with the app's backups
+    let mut settled_stop = None;
     if let (Some(dir), Some(s)) = (pending, report.as_ref().and_then(|r| r.settled.clone())) {
         cx.details.push(("Recovery".into(), format!("{}: {} {:?}", dir.display(), s.outcome, s.detail)));
         if let Some(status) = &s.status {
@@ -185,9 +233,16 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
                 .map_err(|e| fail("prepare", "backup", format!("couldn't set {}'s status to {status}: {e}", dir.display())))?;
         }
         if s.outcome == "put_back_failed" {
-            return Err(fail_continue("prepare", "restore_failed", s.detail.unwrap_or_default(), false));
+            settled_stop = Some(fail_continue("prepare", "restore_failed", s.detail.unwrap_or_default(), false));
+        } else if s.outcome == "damaged" {
+            settled_stop = Some(damaged_stop(dir, s.detail.as_deref().unwrap_or_default()));
+        } else if s.outcome == "retry" {
+            settled_stop = Some(fail_continue("prepare", "check_failed", s.detail.unwrap_or_default(), false));
         }
     }
+    // then any plan the helper kept (it writes none after a pending backup
+    // that stops the run, but a backup in the launch folder is never left
+    // behind)
     if let Some(plan) = &w.plan {
         let status = match w.outcome.as_str() {
             "written" => "done",
@@ -195,7 +250,7 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
             "restore_failed" => "writing",
             _ => "unused",
         };
-        match store(plan, data, status) {
+        match store(plan, data, status, run.path()) {
             Ok(dir) => cx.details.push(("Backup".into(), dir.display().to_string())),
             Err(e) => {
                 // the launch folder holds the only copy: it stays
@@ -209,6 +264,9 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
             }
         }
     }
+    if let Some(st) = settled_stop {
+        return Err(st);
+    }
     if let Some(r) = report.as_ref().and_then(|r| r.refused.clone()) {
         return Err(fail("prepare", "prepare_refused", r));
     }
@@ -217,6 +275,9 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
         "written" => Ok(true),
         "kept" => Ok(false),
         "rolled_back" => Err(fail_continue("prepare", "rolled_back", detail, false)),
+        "backup_room" => Err(backup_room(w.needed_mb.unwrap_or(0) * 1_000_000, detail)),
+        "restore_ipod" => Err(fail("prepare", "restore_ipod", detail)),
+        "not_supported" => Err(fail("prepare", "not_supported", detail)),
         "restore_failed" => Err(fail_continue("prepare", "restore_failed", detail, false)),
         "refused" => Err(fail("prepare", "prepare_refused", detail)),
         _ => Err(fail_continue("prepare", "prepare_failed", describe(&outcome), false)),
@@ -275,6 +336,9 @@ pub(crate) fn check_and_prepare(
             CheckResult::Refused { code } => return Err(fail_continue("ipod", code, code, false)),
         };
         cx.details.push(("Disk check".into(), format!("{summary:?}")));
+        if let Some(images) = &summary.images {
+            cx.details.push(("Firmware images".into(), images.clone()));
+        }
         // read, and not laid out as an iPod Video's or photo's
         if summary.not_an_ipods {
             let said = rw_core::model::said(ipod.usb_product, ipod.mount_point.as_deref());
@@ -326,7 +390,7 @@ fn readiness_stop(r: Option<Readiness>, why: Option<String>) -> Stop {
         Some(Readiness::NotSupported) => fail("ipod", "not_supported", "neither an iPod Video nor an iPod photo"),
         Some(Readiness::OldFirmware { has, needs }) => Stop::OldFirmware { has, needs },
         Some(Readiness::MacFormatted) => fail("ipod", "mac_formatted", "macpod"),
-        Some(Readiness::Unusual) => fail("ipod", "check_unknown", "the firmware directory isn't laid out as ipodpatcher expects"),
+        Some(Readiness::Unusual) => fail("ipod", "restore_ipod", "the firmware directory isn't laid out as ipodpatcher expects"),
         _ => fail_continue("ipod", "check_unknown", why.unwrap_or_default(), false),
     }
 }
@@ -423,6 +487,9 @@ mod mac {
                     settle(&dir, "stale")?;
                 }
                 Recovery::Settle { status } => settle(&dir, &status)?,
+                Recovery::Damaged { why } => return Err(damaged_stop(&dir, &why)),
+                // a read error: nothing decided, the backup stays pending
+                Recovery::Retry { why } => return Err(fail_continue("prepare", "check_failed", why, false)),
                 Recovery::PutBack => {
                     cx.details.push(("Recovery".into(), format!("{} put back", dir.display())));
                     cx.step("prepare", "now", None);
@@ -662,6 +729,7 @@ mod mac {
             (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda, &said))?;
         }
         cx.details.push(("Disk check".into(), format!("via {:?}: {:?} {:?} {:?}", rd.via, info.scheme, info.model, info.bootloader)));
+        cx.details.push(("Firmware images".into(), rw_core::fwpart::images_text(&info.images)));
         // the files must be for the disk's model before anything is written
         if let Some(m) = info.model {
             if m != files.model {
@@ -707,9 +775,9 @@ mod mac {
         let boot = boot_file(files)?;
         let (sector, bytes) = (rd.sector, rd.bytes);
         let plan = bootwrite::plan(&mut rd, sector, bytes, &boot, bootwrite::Policy::Replaceable).map_err(plan_stop)?;
-        drop(rd);
         let dir = backups(data).join(rw_core::install::stamp());
-        let kept = bootwrite::keep(&plan, &dir).map_err(|e| fail("prepare", "backup", e.to_string()))?;
+        let kept = bootwrite::keep_from_disk(&plan, &dir, &mut rd).map_err(|e| keep_stop(e, bootwrite::room_needed(&plan)))?;
+        drop(rd);
         cx.details.push(("Backup".into(), format!("{} ({})", kept.dir().display(), kept.sha256())));
 
         let r = match with_writer(&mut s, &ipod.disk, |w| {
@@ -795,6 +863,27 @@ mod mac {
             assert_eq!((of(&st), erased), (("ipod_changed", true), false));
             let (st, erased) = helper_stop("not_the_same_disk", "x".into()).unwrap_err();
             assert_eq!((of(&st), erased), (("ipod_changed", true), false));
+        }
+
+        /// A firmware partition without room or laid out otherwise is to be
+        /// restored with Apple's software; a computer without room for a
+        /// big backup says how much it needs, with Continue
+        #[test]
+        fn what_a_refused_plan_says() {
+            use bootwrite::BootError as B;
+            for e in [B::NoRoom { end: 2, next: 1 }, B::TooBig, B::Unusual("images would move, and the images aren't in order".into())] {
+                assert_eq!(of(&plan_stop(e)), ("restore_ipod", false));
+            }
+            assert_eq!(of(&plan_stop(B::NotSupported)), ("not_supported", false));
+            assert_eq!(of(&plan_stop(B::Read("x".into()))), ("check_failed", true));
+            let st = keep_stop(std::io::Error::new(std::io::ErrorKind::StorageFull, "full"), 140_000_001);
+            match st {
+                Stop::Failed { code, can_continue, short_mb, .. } => assert_eq!((code.as_str(), can_continue, short_mb), ("backup_room", true, Some(141))),
+                _ => panic!("not a failure"),
+            }
+            assert_eq!(of(&keep_stop(std::io::Error::other("x"), 0)), ("backup", false));
+            // a backup of a cut write that can't be used: its own words, not "nothing was changed"
+            assert_eq!(of(&damaged_stop(Path::new("/b"), "moved.bin isn't there")), ("cut_short", false));
         }
 
         /// The helper's outcomes: a disk it couldn't open is told as busy or

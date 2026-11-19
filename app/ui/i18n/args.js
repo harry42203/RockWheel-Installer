@@ -115,6 +115,9 @@ I18N.args({
  "errors.remount.text": [
   "@"
  ],
+ "errors.backup_room.text": [
+  "@"
+ ],
  "options.folders.done": [
   "folders",
   "playlists"

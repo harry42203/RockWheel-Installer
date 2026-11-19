@@ -61,7 +61,7 @@ fn writer(name: &str, img: &[u8], sector: u32, file: &[u8], policy: Policy) -> R
     let mut d = MemDisk(img.to_vec());
     let p = plan(&mut d, sector, None, &f, policy).map_err(|e| e.to_string())?;
     let dir = scratch(&format!("oracle-ours-{name}"));
-    let k = keep(&p, &dir).unwrap();
+    let k = keep_from_disk(&p, &dir, &mut d).unwrap();
     let r = write(&mut d, &p, None, &k).map_err(|e| e.to_string());
     fs::remove_dir_all(&dir).unwrap();
     r.map(|()| d.0)
@@ -152,6 +152,69 @@ fn a_bigger_bootloader_moves_rsrc_and_aupd() {
     let dir = l.fw_start() + 0x4200;
     let rsrc_after = u32::from_le_bytes(out[dir + 40 + 12..dir + 40 + 16].try_into().unwrap());
     assert_eq!(rsrc_after, 0x748000 + 4 * 2048);
+}
+
+/// More than MAX_MOVE (16 MiB) to move, at both sector sizes: the writer's
+/// version 3 (a CHUNK at a time from the end) gives ipodpatcher's image,
+/// but for the bootloader's padding. ipodpatcher moves through its 8 MB
+/// buffer, then puts OSOS and the bootloader in the same buffer and writes
+/// it to the sector's end: when more than `entryOffset + length` moved, the
+/// padding is what its last diskmove chunks left there, bytes of the moved
+/// images. The writer's are
+/// zeros. Neither is in the image's length or its checksum.
+#[test]
+fn a_move_above_16_mb_is_ipodpatchers_but_for_the_padding() {
+    for (sector, len) in [(512u32, 51_988usize), (2048, 60_000)] {
+        let name = format!("big-{sector}");
+        let img = build(&Layout::big(sector), None, 400 + sector as u64);
+        let file = ipod_file(&bootloader(len, 51));
+        let p = plan(&mut MemDisk(img.clone()), sector, None, &parse_ipod_file(&file).unwrap(), Policy::FirstInstallOnly).unwrap();
+        let m = p.moved.clone().unwrap();
+        assert!(m.len > MAX_MOVE, "{sector}");
+        let theirs = ipodpatcher(&name, &img, sector, &file, false);
+        assert_eq!(theirs.code, 0, "{name}: {}", theirs.stderr);
+        assert!(theirs.stderr.contains("Moving images"), "{}", theirs.stderr);
+        let ours = writer(&name, &img, sector, &file, Policy::FirstInstallOnly).unwrap();
+        let boot = &p.regions[0];
+        let (pad0, pad1) = (boot.offset as usize + len, boot.offset as usize + boot.new.len());
+        let diff: Vec<usize> = (0..ours.len()).filter(|&i| ours[i] != theirs.image[i]).collect();
+        assert!(diff.iter().all(|&i| (pad0..pad1).contains(&i)), "{name}: a difference outside the padding, first at {:#x}", diff[0]);
+        assert!(ours[pad0..pad1].iter().all(|&b| b == 0));
+        // ipodpatcher's: its buffer at the padding's offsets in OSOS, as its
+        // last chunk (the remainder, at the moved bytes' start) or the one
+        // before it left it
+        let src = (m.offset - p.delta as u64) as usize;
+        let r = match m.len as usize % BUFFER_SIZE as usize {
+            0 => BUFFER_SIZE as usize,
+            r => r,
+        };
+        let osos = boot.offset as usize - p.entry_offset as usize;
+        for (i, &b) in theirs.image.iter().enumerate().take(pad1).skip(pad0) {
+            let o = i - osos;
+            let left = if o < r { img[src + o] } else { img[src + r + o] };
+            assert_eq!(b, left, "{name}: padding at {i:#x}");
+        }
+    }
+}
+
+/// iPodFirm's layout (its OSOS grown into RSRC's old place, RSRC moved
+/// after the last image, the directory no longer in the disk's order):
+/// nothing needs to move, and both write the same bootloader; an OSOS so big
+/// that the bootloader would end past 8 MB both refuse
+#[test]
+fn a_modded_firmware_s_layout() {
+    for osos_len in [0x736800u32, 0x7a0000, 0x7f0000] {
+        let img = build(&Layout::modded(osos_len), None, 420);
+        let p = plan(&mut MemDisk(img.clone()), 2048, None, &parse_ipod_file(&our_file()).unwrap(), Policy::FirstInstallOnly).unwrap();
+        assert_eq!(p.delta, 0, "{osos_len:#x}");
+        same(&format!("modded-{osos_len:x}"), &img, 2048, &our_file(), Policy::FirstInstallOnly);
+    }
+    let img = build(&Layout::modded(0x7f6000), None, 421);
+    let e = plan(&mut MemDisk(img.clone()), 2048, None, &parse_ipod_file(&our_file()).unwrap(), Policy::FirstInstallOnly).unwrap_err();
+    assert_eq!(e, BootError::TooBig);
+    let theirs = ipodpatcher("modded-big", &img, 2048, &our_file(), false);
+    assert_ne!(theirs.code, 0);
+    assert!(theirs.image == img, "ipodpatcher wrote");
 }
 
 #[test]

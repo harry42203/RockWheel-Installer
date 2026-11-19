@@ -48,6 +48,8 @@ pub struct DiskInfo {
     pub bootloader: Bootloader,
     /// The whole disk, when the device said
     pub disk_bytes: Option<u64>,
+    /// The firmware partition's images, as its directory lists them
+    pub images: Vec<crate::fwpart::Image>,
 }
 
 impl DiskInfo {
@@ -148,6 +150,7 @@ pub fn read_with(r: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>, 
         gap,
         bootloader,
         disk_bytes,
+        images: l.images.clone(),
     })
 }
 

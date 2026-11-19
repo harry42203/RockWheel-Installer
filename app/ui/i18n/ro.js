@@ -308,10 +308,6 @@ I18N.add("ro", {
    "head": "Aceste fișiere nu pot pregăti un iPod nou",
    "text": "O primă instalare are nevoie de bootloaderul versiunii pentru acest iPod. Alege dosarul unei versiuni sau instalează cea mai nouă versiune. Nu s-a schimbat nimic."
   },
-  "no_room_bootloader": {
-   "head": "Firmware-ul iPodului nu are loc pentru pornirea RockWheel",
-   "text": "Partiția sa de firmware este organizată neobișnuit. Copiază raportul pentru a semnala problema. Nu s-a schimbat nimic."
-  },
   "prepare_refused": {
    "head": "iPodul nu poate fi pregătit",
    "text": "Firmware-ul său nu este organizat cum se așteaptă. Copiază raportul pentru a semnala problema. Nu s-a schimbat nimic."
@@ -323,9 +319,20 @@ I18N.add("ro", {
     "windows": "Partiția firmware-ului său este organizată într-un fel pe care programul de instalare nu-l poate schimba în siguranță, așa că nu s-a schimbat nimic. Restaurarea iPodului în iTunes sau în Apple Devices o organizează din nou. Asta șterge iPodul și elimină modificările pe care alte aplicații le-au făcut în software-ul Apple de pe el; apoi sincronizează-ți din nou muzica. După aceea instalează RockWheel."
    }
   },
+  "cut_short": {
+   "head": "Ultima instalare a fost întreruptă",
+   "text": {
+    "mac": "Copia de pe acest computer a ceea ce a schimbat instalarea aceea este deteriorată sau lipsește, așa că RockWheel nu o poate termina sau anula. Firmware-ul iPodului poate fi schimbat doar pe jumătate: restaurează iPodul în Finder (selectează-l și fă clic pe Restaurează iPodul; asta îl șterge), apoi instalează RockWheel.",
+    "windows": "Copia de pe acest computer a ceea ce a schimbat instalarea aceea este deteriorată sau lipsește, așa că RockWheel nu o poate termina sau anula. Firmware-ul iPodului poate fi schimbat doar pe jumătate: restaurează iPodul în iTunes sau în Apple Devices (asta îl șterge), apoi instalează RockWheel."
+   }
+  },
   "backup": {
    "head": "RockWheel nu a putut păstra o copie de rezervă",
    "text": "Mai întâi păstrează pe acest computer o copie a ceea ce schimbă, și nu a putut. Nu s-a schimbat nimic."
+  },
+  "backup_room": {
+   "head": "Nu este loc pentru copia de rezervă pe acest computer",
+   "text": "Înainte să schimbe iPodul, RockWheel păstrează pe acest computer o copie a ceea ce schimbă, iar pentru asta are nevoie de {short_mb} MB liberi. Eliberează puțin spațiu și apasă Continuă. Nu s-a schimbat nimic."
   },
   "unmount": {
    "head": "iPodul este folosit",

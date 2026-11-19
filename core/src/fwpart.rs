@@ -166,6 +166,15 @@ pub fn table_text(r: &mut impl SectorRead, sector_size: u32) -> Option<String> {
     }
 }
 
+/// The images, for a report: type, devOffset and length of each
+pub fn images_text(images: &[Image]) -> String {
+    images
+        .iter()
+        .map(|i| format!("{} {:#x}+{}", serde_json::to_value(i.kind).ok().and_then(|v| v.as_str().map(str::to_string)).unwrap_or_default(), i.dev_offset, i.len))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
 fn read(r: &mut impl SectorRead, offset: u64, len: usize) -> Result<Vec<u8>, LayoutError> {
     let mut buf = vec![0u8; len];
     r.read_at(offset, &mut buf).map_err(|e| LayoutError::Read(e.to_string()))?;
@@ -661,6 +670,8 @@ mod tests {
         let mut r: &[u8] = &img.data;
         let t = table_text(&mut r, 512).unwrap();
         assert!(t.starts_with("DOS, 0: type 0x00 start 63 size 160587; 1: type 0x0b start 160650"), "{t}");
+        let l = layout(&img).unwrap();
+        assert_eq!(images_text(&l.images), "osos 0x4400+6458132, rsrc 0x640000+1966080, aupd 0x820000+1064960, hibe 0x924000+1376256");
         // a classic-like table, FAT32 first: read, and not an iPod Video's or photo's
         let mut fat = img.data.clone();
         fat[0x1be + 4] = 0x0b;
