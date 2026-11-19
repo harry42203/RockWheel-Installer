@@ -236,9 +236,10 @@ Offline, or any failure of the check, says nothing.
 The updater's key pair is its own (`cargo tauri signer generate`), not the
 Developer ID: the private key stays off the repository and is named by
 `RW_UPDATER_KEY` (its password in `RW_UPDATER_KEY_PASSWORD`) when signing. Its
-public key goes into tauri.conf.json in place of
-`RW-UPDATER-PUBKEY-PLACEHOLDER`; until then `cargo xtask build` refuses a
-release.
+public key is in tauri.conf.json (minisign key ID 82CBC0A367856CB4). A build
+of your own needs a key pair of its own: put its public key there in place of
+this one; with `RW-UPDATER-PUBKEY-PLACEHOLDER` there, `cargo xtask build`
+refuses a release.
 
 The app's releases are RockWheel's releases. Every firmware release carries
 the app's four files, none of them in a SHA256SUMS: `RockWheel-mac.dmg` and

@@ -836,9 +836,13 @@ mod tests {
         }
         assert!(!release_refusals(&release, true, &real, false).is_empty(), "the test key");
         assert!(!release_refusals(&release, true, &real, true).is_empty(), "the test key, local");
-        // the placeholder, the repository's own configuration as it is
+        // the placeholder: refused, but for a local build
+        let placeholder = conf(&format!("{PUBKEY_PLACEHOLDER}: the release key's public key goes here"));
+        assert!(release_refusals(&release, false, &placeholder, false).iter().any(|w| w.contains("placeholder")));
+        assert_eq!(release_refusals(&release, false, &placeholder, true), Vec::<String>::new());
+        // the repository's own configuration, with the release key, passes
         let ours: serde_json::Value = serde_json::from_str(&fs::read_to_string(root().join("app/tauri.conf.json")).unwrap()).unwrap();
-        assert!(release_refusals(&release, false, &ours, false).iter().any(|w| w.contains("placeholder")));
+        assert_eq!(release_refusals(&release, false, &ours, false), Vec::<String>::new());
         assert_eq!(release_refusals(&release, false, &ours, true), Vec::<String>::new());
         // the test configuration in the repository is refused as such
         assert!(!release_refusals(&a(&["--config", "app/tauri.test.json"]), false, &ours, true).is_empty());

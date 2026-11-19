@@ -9,7 +9,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "RW-UPDATER-PUBKEY-PLACEHOLDER: the release key's public key goes here (README, Updates)",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgyQ0JDMEEzNjc4NTZDQjQKUldTMGJJVm5vOERMZ2hka0F2V2Vsa0R0dmFVNS9nOVlHRjJvS0h0SGFoQ0hOTXBEY1l4V3ZPNnYK",
       "requireSignedVersion": true,
       "endpoints": ["https://github.com/ssarkisy/RockWheel/releases/latest/download/latest.json"]
     }
