@@ -498,8 +498,8 @@ I18N.add("en-GB", {
   "extcovers": {
    "title": "Covers for songs added without syncing",
    "text": {
-    "mac": "For songs you copied onto the iPod yourself. This Mac makes their covers far faster than the iPod can, including PNG and progressive JPEG ones the iPod can’t show on its own.",
-    "windows": "For songs you copied onto the iPod yourself. This PC makes their covers far faster than the iPod can, including PNG and progressive JPEG ones the iPod can’t show on its own."
+    "mac": "For songs you copied onto the iPod yourself. This Mac makes their covers so the iPod doesn’t have to, including PNG and progressive JPEG ones the iPod can’t show on its own.",
+    "windows": "For songs you copied onto the iPod yourself. This PC makes their covers so the iPod doesn’t have to, including PNG and progressive JPEG ones the iPod can’t show on its own."
    },
    "hint": "Pictures come from the songs themselves, or from cover.jpg or folder.jpg beside them.",
    "go": "Make Covers",

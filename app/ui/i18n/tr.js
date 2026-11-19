@@ -498,8 +498,8 @@ I18N.add("tr", {
   "extcovers": {
    "title": "Eşzamanlamadan eklenen şarkıların kapakları",
    "text": {
-    "mac": "iPod'a kendiniz kopyaladığınız şarkılar için. Bu Mac onların kapaklarını iPod'dan çok daha hızlı yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
-    "windows": "iPod'a kendiniz kopyaladığınız şarkılar için. Bu bilgisayar onların kapaklarını iPod'dan çok daha hızlı yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de."
+    "mac": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu Mac yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
+    "windows": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu bilgisayar yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de."
    },
    "hint": "Görüntüler şarkıların kendisinden ya da yanlarındaki cover.jpg veya folder.jpg dosyasından alınır.",
    "go": "Kapakları Yap",

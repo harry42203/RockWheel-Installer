@@ -498,8 +498,8 @@ I18N.add("de", {
   "extcovers": {
    "title": "Cover für ohne Synchronisierung hinzugefügte Titel",
    "text": {
-    "mac": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser Mac erstellt ihre Cover viel schneller als der iPod, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt.",
-    "windows": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser PC erstellt ihre Cover viel schneller als der iPod, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt."
+    "mac": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser Mac erstellt ihre Cover, damit der iPod es nicht tun muss, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt.",
+    "windows": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser PC erstellt ihre Cover, damit der iPod es nicht tun muss, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt."
    },
    "hint": "Die Bilder stammen aus den Titeln selbst oder aus cover.jpg oder folder.jpg daneben.",
    "go": "Cover erstellen",

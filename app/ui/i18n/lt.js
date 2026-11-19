@@ -498,8 +498,8 @@ I18N.add("lt", {
   "extcovers": {
    "title": "Viršeliai be sinchronizavimo pridėtoms dainoms",
    "text": {
-    "mac": "Dainoms, kurias į iPod nukopijavote patys. Šis „Mac“ kompiuteris jų viršelius sukuria daug greičiau nei iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
-    "windows": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris jų viršelius sukuria daug greičiau nei iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo."
+    "mac": "Dainoms, kurias į iPod nukopijavote patys. Šis „Mac“ kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
+    "windows": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo."
    },
    "hint": "Paveikslėliai imami iš pačių dainų arba iš šalia esančių cover.jpg ar folder.jpg.",
    "go": "Kurti viršelius",

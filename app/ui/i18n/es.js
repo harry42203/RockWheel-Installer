@@ -498,8 +498,8 @@ I18N.add("es", {
   "extcovers": {
    "title": "Portadas para canciones añadidas sin sincronizar",
    "text": {
-    "mac": "Para las canciones que copiaste tú al iPod. Este Mac hace sus portadas mucho más rápido que el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
-    "windows": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas mucho más rápido que el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo."
+    "mac": "Para las canciones que copiaste tú al iPod. Este Mac hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
+    "windows": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo."
    },
    "hint": "Las imágenes salen de las propias canciones, o de cover.jpg o folder.jpg junto a ellas.",
    "go": "Hacer portadas",

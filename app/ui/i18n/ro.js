@@ -498,8 +498,8 @@ I18N.add("ro", {
   "extcovers": {
    "title": "Coperte pentru melodiile adăugate fără sincronizare",
    "text": {
-    "mac": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest Mac le face copertele mult mai repede decât iPodul, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur.",
-    "windows": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest PC le face copertele mult mai repede decât iPodul, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur."
+    "mac": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest Mac le face copertele ca să nu trebuiască iPodul să le facă, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur.",
+    "windows": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest PC le face copertele ca să nu trebuiască iPodul să le facă, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur."
    },
    "hint": "Imaginile vin din melodiile însele sau din cover.jpg ori folder.jpg de lângă ele.",
    "go": "Fă copertele",

@@ -498,8 +498,8 @@ I18N.add("da", {
   "extcovers": {
    "title": "Covere til sange tilføjet uden synkronisering",
    "text": {
-    "mac": "Til sange, du selv har kopieret over på iPod'en. Denne Mac laver deres covere langt hurtigere, end iPod'en kan, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
-    "windows": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere langt hurtigere, end iPod'en kan, også PNG og progressive JPEG, som iPod'en ikke selv kan vise."
+    "mac": "Til sange, du selv har kopieret over på iPod'en. Denne Mac laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
+    "windows": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise."
    },
    "hint": "Billederne kommer fra selve sangene eller fra cover.jpg eller folder.jpg ved siden af dem.",
    "go": "Lav covere",

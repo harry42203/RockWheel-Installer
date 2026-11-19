@@ -498,8 +498,8 @@ I18N.add("it", {
   "extcovers": {
    "title": "Copertine per brani aggiunti senza sincronizzare",
    "text": {
-    "mac": "Per i brani che hai copiato tu sull’iPod. Questo Mac ne crea le copertine molto più in fretta dell’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra.",
-    "windows": "Per i brani che hai copiato tu sull’iPod. Questo PC ne crea le copertine molto più in fretta dell’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra."
+    "mac": "Per i brani che hai copiato tu sull’iPod. Questo Mac ne crea le copertine perché non debba farlo l’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra.",
+    "windows": "Per i brani che hai copiato tu sull’iPod. Questo PC ne crea le copertine perché non debba farlo l’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra."
    },
    "hint": "Le immagini vengono dai brani stessi, o da cover.jpg o folder.jpg accanto a loro.",
    "go": "Crea copertine",

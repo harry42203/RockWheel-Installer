@@ -30,8 +30,11 @@
 //!       `hdiutil convert`, which don't mount anything.
 //!
 //!   cargo xtask build [--local] <cargo tauri build's arguments>
-//!       The release build: `cargo tauri build`, which refuses what only a
-//!       test build may have: the test-release-source
+//!       The release build: `cargo tauri build` with the build account's
+//!       home folder (and CARGO_HOME, when it is elsewhere) remapped out of
+//!       every binary (rustc's --remap-path-prefix, in
+//!       CARGO_ENCODED_RUSTFLAGS, which the helpers' builds inherit). It
+//!       refuses what only a test build may have: the test-release-source
 //!       feature, app/tauri.test.json or any configuration that lets the
 //!       updater use http (the platform's own app/tauri.<os>.conf.json
 //!       included), a .test identifier, --all-features, a debug build,
@@ -540,6 +543,21 @@ fn check_artifact(path: &Path, local: bool) {
     eprintln!("xtask: {} checks out", path.display());
 }
 
+/// rustc's --remap-path-prefix for the home folder (`~`), and for
+/// CARGO_HOME when it is elsewhere: the crates' paths in panic locations
+/// then name no account. Later ones win where both match.
+fn remap_flags(home: Option<&str>, cargo_home: Option<&str>) -> Vec<String> {
+    let mut v = Vec::new();
+    let usable = |p: &str| p.len() > 1 && !p.contains('=');
+    if let Some(h) = home.filter(|h| usable(h)) {
+        v.push(format!("--remap-path-prefix={}=~", h.trim_end_matches(['/', '\\'])));
+    }
+    if let Some(c) = cargo_home.filter(|c| usable(c) && !home.is_some_and(|h| c.starts_with(h))) {
+        v.push(format!("--remap-path-prefix={}=/cargo-home", c.trim_end_matches(['/', '\\'])));
+    }
+    v
+}
+
 fn build(args: &[String]) {
     let (local, args) = match args.first().map(String::as_str) {
         Some("--local") => (true, &args[1..]),
@@ -563,10 +581,19 @@ fn build(args: &[String]) {
     if local {
         eprintln!("xtask: --local: this build can't install updates (the updater's public key is tauri.conf.json's)");
     }
+    let home = std::env::var("HOME").or_else(|_| std::env::var("USERPROFILE")).ok();
+    let cargo_home = std::env::var("CARGO_HOME").ok();
+    let mut flags: Vec<String> = match std::env::var("CARGO_ENCODED_RUSTFLAGS") {
+        Ok(f) if !f.is_empty() => f.split('\x1f').map(str::to_string).collect(),
+        _ => std::env::var("RUSTFLAGS").map(|f| f.split_whitespace().map(str::to_string).collect()).unwrap_or_default(),
+    };
+    flags.extend(remap_flags(home.as_deref(), cargo_home.as_deref()));
     run(Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()))
         .current_dir(root())
         .args(["tauri", "build"])
-        .args(args));
+        .args(args)
+        .env("CARGO_ENCODED_RUSTFLAGS", flags.join("\x1f"))
+        .env_remove("RUSTFLAGS"));
     check_built(target.as_deref(), local);
 }
 
@@ -853,6 +880,18 @@ mod tests {
         key.extend_from_slice(PUBKEY_PLACEHOLDER.as_bytes());
         assert!(!bundle_refusals(&key, false).is_empty());
         assert!(bundle_refusals(&key, true).is_empty());
+    }
+
+    #[test]
+    fn remaps_take_the_home_folder_out() {
+        assert_eq!(remap_flags(Some("/Users/alex"), None), vec!["--remap-path-prefix=/Users/alex=~"]);
+        assert_eq!(remap_flags(Some("/Users/alex/"), Some("/Users/alex/.cargo")), vec!["--remap-path-prefix=/Users/alex=~"]);
+        assert_eq!(
+            remap_flags(Some(r"C:\Users\Bob"), Some(r"D:\cargo")),
+            vec![r"--remap-path-prefix=C:\Users\Bob=~", r"--remap-path-prefix=D:\cargo=/cargo-home"]
+        );
+        assert_eq!(remap_flags(None, None), Vec::<String>::new());
+        assert_eq!(remap_flags(Some("/"), None), Vec::<String>::new());
     }
 
     /// The version a signature names, which the updater holds latest.json to

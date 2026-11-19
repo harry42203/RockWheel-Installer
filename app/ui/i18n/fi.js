@@ -498,8 +498,8 @@ I18N.add("fi", {
   "extcovers": {
    "title": "Kannet ilman synkronointia lisätyille kappaleille",
    "text": {
-    "mac": "Kappaleille, jotka kopioit iPodiin itse. Tämä Mac tekee niiden kannet paljon nopeammin kuin iPod, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
-    "windows": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet paljon nopeammin kuin iPod, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä."
+    "mac": "Kappaleille, jotka kopioit iPodiin itse. Tämä Mac tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
+    "windows": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä."
    },
    "hint": "Kuvat tulevat itse kappaleista tai niiden vieressä olevista tiedostoista cover.jpg ja folder.jpg.",
    "go": "Tee kannet",

@@ -498,8 +498,8 @@ I18N.add("eu", {
   "extcovers": {
    "title": "Sinkronizatu gabe gehitutako abestien azalak",
    "text": {
-    "mac": "Zuk zeuk iPodera kopiatutako abestietarako. Mac honek iPodak baino askoz azkarrago egiten ditu haien azalak, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
-    "windows": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek iPodak baino askoz azkarrago egiten ditu haien azalak, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere."
+    "mac": "Zuk zeuk iPodera kopiatutako abestietarako. Mac honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
+    "windows": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere."
    },
    "hint": "Irudiak abestietatik bertatik ateratzen dira, edo ondoko cover.jpg edo folder.jpg fitxategietatik.",
    "go": "Egin azalak",

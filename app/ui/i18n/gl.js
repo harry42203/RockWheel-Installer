@@ -498,8 +498,8 @@ I18N.add("gl", {
   "extcovers": {
    "title": "Capas para cancións engadidas sen sincronizar",
    "text": {
-    "mac": "Para as cancións que copiaches ti ao iPod. Este Mac fai as súas capas moito máis rápido ca o iPod, tamén as PNG e JPEG progresivas que o iPod non mostra por si só.",
-    "windows": "Para as cancións que copiaches ti ao iPod. Este PC fai as súas capas moito máis rápido ca o iPod, tamén as PNG e JPEG progresivas que o iPod non mostra por si só."
+    "mac": "Para as cancións que copiaches ti ao iPod. Este Mac fai as súas capas para que non as teña que facer o iPod, tamén as PNG e JPEG progresivas que o iPod non mostra por si só.",
+    "windows": "Para as cancións que copiaches ti ao iPod. Este PC fai as súas capas para que non as teña que facer o iPod, tamén as PNG e JPEG progresivas que o iPod non mostra por si só."
    },
    "hint": "As imaxes saen das propias cancións, ou de cover.jpg ou folder.jpg ao seu carón.",
    "go": "Facer capas",

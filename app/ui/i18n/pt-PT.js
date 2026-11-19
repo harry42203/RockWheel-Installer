@@ -498,8 +498,8 @@ I18N.add("pt-PT", {
   "extcovers": {
    "title": "Capas para músicas adicionadas sem sincronizar",
    "text": {
-    "mac": "Para as músicas que copiou para o iPod por si. Este Mac faz as capas delas muito mais depressa do que o iPod, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho.",
-    "windows": "Para as músicas que copiou para o iPod por si. Este PC faz as capas delas muito mais depressa do que o iPod, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho."
+    "mac": "Para as músicas que copiou para o iPod por si. Este Mac faz as capas delas para que o iPod não tenha de as fazer, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho.",
+    "windows": "Para as músicas que copiou para o iPod por si. Este PC faz as capas delas para que o iPod não tenha de as fazer, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho."
    },
    "hint": "As imagens vêm das próprias músicas, ou de cover.jpg ou folder.jpg ao lado delas.",
    "go": "Fazer capas",

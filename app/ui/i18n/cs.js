@@ -498,8 +498,8 @@ I18N.add("cs", {
   "extcovers": {
    "title": "Obaly pro skladby přidané bez synchronizace",
    "text": {
-    "mac": "Pro skladby, které jste na iPod nakopírovali sami. Tento Mac jim udělá obaly mnohem rychleji než iPod, i z PNG a progresivních JPEG, které iPod sám nezobrazí.",
-    "windows": "Pro skladby, které jste na iPod nakopírovali sami. Tento PC jim udělá obaly mnohem rychleji než iPod, i z PNG a progresivních JPEG, které iPod sám nezobrazí."
+    "mac": "Pro skladby, které jste na iPod nakopírovali sami. Tento Mac jim udělá obaly, aby to nemusel dělat iPod, i z PNG a progresivních JPEG, které iPod sám nezobrazí.",
+    "windows": "Pro skladby, které jste na iPod nakopírovali sami. Tento počítač jim udělá obaly, aby to nemusel dělat iPod, i z PNG a progresivních JPEG, které iPod sám nezobrazí."
    },
    "hint": "Obrázky se berou ze samotných skladeb nebo z cover.jpg či folder.jpg vedle nich.",
    "go": "Udělat obaly",

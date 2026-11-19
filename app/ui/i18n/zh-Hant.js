@@ -498,8 +498,8 @@ I18N.add("zh-Hant", {
   "extcovers": {
    "title": "未經同步加入的歌曲的封面",
    "text": {
-    "mac": "用於你自己拷貝到 iPod 的歌曲。這台 Mac 製作封面比 iPod 快得多，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。",
-    "windows": "用於你自己拷貝到 iPod 的歌曲。這台電腦製作封面比 iPod 快得多，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。"
+    "mac": "用於你自己拷貝到 iPod 的歌曲。這台 Mac 為它們製作封面，這樣 iPod 就不必自己做，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。",
+    "windows": "用於你自己拷貝到 iPod 的歌曲。這台電腦為它們製作封面，這樣 iPod 就不必自己做，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。"
    },
    "hint": "圖片來自歌曲本身，或來自歌曲旁邊的 cover.jpg 或 folder.jpg。",
    "go": "製作封面",

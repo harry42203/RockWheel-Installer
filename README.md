@@ -93,8 +93,11 @@ The Mac app, universal and ad-hoc signed, then its disk image:
     cargo xtask build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
     cargo xtask dmg
 
-`cargo xtask build` is `cargo tauri build` for a release. It refuses a test
-build's settings (the `test-release-source`
+`cargo xtask build` is `cargo tauri build` for a release: it remaps the build
+account's home folder (and `CARGO_HOME` when it is elsewhere) out of every
+binary (`--remap-path-prefix`, in `CARGO_ENCODED_RUSTFLAGS`, which the
+helpers' builds inherit), so the crates' paths in the binaries name no
+account. It refuses a test build's settings (the `test-release-source`
 feature or `--all-features`, `app/tauri.test.json` or any configuration,
 `app/tauri.<os>.conf.json` and `TAURI_CONFIG` included, that lets the updater
 use http or names a `.test` identifier, a debug build, `RW_UPDATER_TEST_PUBKEY`)

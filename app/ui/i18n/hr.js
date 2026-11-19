@@ -498,8 +498,8 @@ I18N.add("hr", {
   "extcovers": {
    "title": "Omoti za pjesme dodane bez sinkronizacije",
    "text": {
-    "mac": "Za pjesme koje ste sami kopirali na iPod. Ovaj Mac izrađuje njihove omote mnogo brže od iPoda, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje.",
-    "windows": "Za pjesme koje ste sami kopirali na iPod. Ovo računalo izrađuje njihove omote mnogo brže od iPoda, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje."
+    "mac": "Za pjesme koje ste sami kopirali na iPod. Ovaj Mac izrađuje njihove omote da ih iPod ne mora, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje.",
+    "windows": "Za pjesme koje ste sami kopirali na iPod. Ovo računalo izrađuje njihove omote da ih iPod ne mora, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje."
    },
    "hint": "Slike dolaze iz samih pjesama ili iz cover.jpg ili folder.jpg pokraj njih.",
    "go": "Izradi omote",

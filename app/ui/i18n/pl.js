@@ -498,8 +498,8 @@ I18N.add("pl", {
   "extcovers": {
    "title": "Okładki utworów dodanych bez synchronizacji",
    "text": {
-    "mac": "Dla utworów skopiowanych na iPoda samodzielnie. Ten Mac robi ich okładki dużo szybciej niż iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje.",
-    "windows": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki dużo szybciej niż iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje."
+    "mac": "Dla utworów skopiowanych na iPoda samodzielnie. Ten Mac robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje.",
+    "windows": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje."
    },
    "hint": "Obrazy pochodzą z samych utworów albo z plików cover.jpg lub folder.jpg obok nich.",
    "go": "Zrób okładki",

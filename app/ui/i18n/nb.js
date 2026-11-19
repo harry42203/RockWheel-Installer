@@ -498,8 +498,8 @@ I18N.add("nb", {
   "extcovers": {
    "title": "Omslag for sanger lagt til uten synkronisering",
    "text": {
-    "mac": "For sanger du har kopiert til iPod-en selv. Denne Macen lager omslagene deres mye raskere enn iPod-en kan, også fra PNG og progressiv JPEG som iPod-en ikke viser selv.",
-    "windows": "For sanger du har kopiert til iPod-en selv. Denne PC-en lager omslagene deres mye raskere enn iPod-en kan, også fra PNG og progressiv JPEG som iPod-en ikke viser selv."
+    "mac": "For sanger du har kopiert til iPod-en selv. Denne Macen lager omslagene deres så iPod-en slipper, også fra PNG og progressiv JPEG som iPod-en ikke viser selv.",
+    "windows": "For sanger du har kopiert til iPod-en selv. Denne PC-en lager omslagene deres så iPod-en slipper, også fra PNG og progressiv JPEG som iPod-en ikke viser selv."
    },
    "hint": "Bildene hentes fra selve sangene, eller fra cover.jpg eller folder.jpg ved siden av dem.",
    "go": "Lag omslag",

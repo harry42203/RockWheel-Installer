@@ -498,8 +498,8 @@ I18N.add("ca", {
   "extcovers": {
    "title": "Caràtules per a cançons afegides sense sincronitzar",
    "text": {
-    "mac": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest Mac en fa les caràtules molt més de pressa que l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
-    "windows": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules molt més de pressa que l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte."
+    "mac": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest Mac en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
+    "windows": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte."
    },
    "hint": "Les imatges surten de les mateixes cançons, o de cover.jpg o folder.jpg al seu costat.",
    "go": "Fes les caràtules",

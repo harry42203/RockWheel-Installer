@@ -498,8 +498,8 @@ I18N.add("hu", {
   "extcovers": {
    "title": "Borítók a szinkronizálás nélkül hozzáadott dalokhoz",
    "text": {
-    "mac": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a Mac sokkal gyorsabban elkészíti a borítóikat, mint az iPod, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
-    "windows": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a számítógép sokkal gyorsabban elkészíti a borítóikat, mint az iPod, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg."
+    "mac": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a Mac elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
+    "windows": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a PC elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg."
    },
    "hint": "A képek magukból a dalokból, illetve a mellettük lévő cover.jpg vagy folder.jpg fájlból származnak.",
    "go": "Borítók készítése",

@@ -498,8 +498,8 @@ I18N.add("nl-BE", {
   "extcovers": {
    "title": "Hoezen voor nummers die zonder synchronisatie zijn toegevoegd",
    "text": {
-    "mac": "Voor nummers die u zelf naar de iPod hebt gekopieerd. Deze Mac maakt hun hoezen veel sneller dan de iPod, ook uit PNG en progressieve JPEG die de iPod zelf niet toont.",
-    "windows": "Voor nummers die u zelf naar de iPod hebt gekopieerd. Deze pc maakt hun hoezen veel sneller dan de iPod, ook uit PNG en progressieve JPEG die de iPod zelf niet toont."
+    "mac": "Voor nummers die u zelf naar de iPod hebt gekopieerd. Deze Mac maakt hun hoezen zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont.",
+    "windows": "Voor nummers die u zelf naar de iPod hebt gekopieerd. Deze pc maakt hun hoezen zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont."
    },
    "hint": "De afbeeldingen komen uit de nummers zelf, of uit cover.jpg of folder.jpg ernaast.",
    "go": "Maak hoezen",

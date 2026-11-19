@@ -498,8 +498,8 @@ I18N.add("sl", {
   "extcovers": {
    "title": "Ovitki za skladbe, dodane brez sinhronizacije",
    "text": {
-    "mac": "Za skladbe, ki ste jih na iPod kopirali sami. Ta Mac naredi njihove ovitke veliko hitreje kot iPod, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
-    "windows": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke veliko hitreje kot iPod, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže."
+    "mac": "Za skladbe, ki ste jih na iPod kopirali sami. Ta Mac naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
+    "windows": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže."
    },
    "hint": "Slike so iz samih skladb ali iz cover.jpg ali folder.jpg poleg njih.",
    "go": "Naredi ovitke",

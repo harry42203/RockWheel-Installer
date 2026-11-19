@@ -498,8 +498,8 @@ I18N.add("lv", {
   "extcovers": {
    "title": "Vāki dziesmām, kas pievienotas bez sinhronizācijas",
    "text": {
-    "mac": "Dziesmām, ko pats nokopējāt uz iPod. Šis Mac dators izveido to vākus daudz ātrāk nekā iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
-    "windows": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus daudz ātrāk nekā iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda."
+    "mac": "Dziesmām, ko pats nokopējāt uz iPod. Šis Mac dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
+    "windows": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda."
    },
    "hint": "Attēli tiek ņemti no pašām dziesmām vai no blakus esošajiem cover.jpg vai folder.jpg.",
    "go": "Izveidot vākus",

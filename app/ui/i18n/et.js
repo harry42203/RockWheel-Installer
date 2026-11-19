@@ -498,8 +498,8 @@ I18N.add("et", {
   "extcovers": {
    "title": "Kaaned ilma sünkroonimata lisatud lugudele",
    "text": {
-    "mac": "Lugudele, mille kopeerisid iPodi ise. See Mac teeb nende kaaned palju kiiremini kui iPod, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita.",
-    "windows": "Lugudele, mille kopeerisid iPodi ise. See arvuti teeb nende kaaned palju kiiremini kui iPod, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita."
+    "mac": "Lugudele, mille kopeerisid iPodi ise. See Mac teeb nende kaaned, et iPod ei peaks seda tegema, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita.",
+    "windows": "Lugudele, mille kopeerisid iPodi ise. See arvuti teeb nende kaaned, et iPod ei peaks seda tegema, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita."
    },
    "hint": "Pildid tulevad lugudest endist või nende kõrval olevatest failidest cover.jpg ja folder.jpg.",
    "go": "Tee kaaned",

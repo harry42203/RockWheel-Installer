@@ -498,8 +498,8 @@ I18N.add("is", {
   "extcovers": {
    "title": "Umslög fyrir lög sem bætt var við án samstillingar",
    "text": {
-    "mac": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi Mac-tölva gerir umslög þeirra miklu hraðar en iPodinn getur, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur.",
-    "windows": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi tölva gerir umslög þeirra miklu hraðar en iPodinn getur, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur."
+    "mac": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi Mac-tölva gerir umslög þeirra svo iPodinn þurfi þess ekki, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur.",
+    "windows": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi tölva gerir umslög þeirra svo iPodinn þurfi þess ekki, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur."
    },
    "hint": "Myndirnar koma úr lögunum sjálfum, eða úr cover.jpg eða folder.jpg við hliðina á þeim.",
    "go": "Gera umslög",

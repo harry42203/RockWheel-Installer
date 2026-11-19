@@ -498,8 +498,8 @@ I18N.add("vi", {
   "extcovers": {
    "title": "Ảnh bìa cho bài hát thêm vào mà không đồng bộ",
    "text": {
-    "mac": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy Mac này tạo ảnh bìa cho chúng nhanh hơn iPod rất nhiều, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
-    "windows": "Dành cho những bài hát bạn tự sao chép vào iPod. PC này tạo ảnh bìa cho chúng nhanh hơn iPod rất nhiều, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được."
+    "mac": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy Mac này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
+    "windows": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy PC này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được."
    },
    "hint": "Hình được lấy từ chính bài hát, hoặc từ cover.jpg hay folder.jpg nằm cạnh bài hát.",
    "go": "Tạo ảnh bìa",

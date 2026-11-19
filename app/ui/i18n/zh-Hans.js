@@ -498,8 +498,8 @@ I18N.add("zh-Hans", {
   "extcovers": {
    "title": "未经同步添加的歌曲的封面",
    "text": {
-    "mac": "用于你自己拷贝到 iPod 的歌曲。这台 Mac 制作封面比 iPod 快得多，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。",
-    "windows": "用于你自己拷贝到 iPod 的歌曲。这台电脑制作封面比 iPod 快得多，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。"
+    "mac": "用于你自己拷贝到 iPod 的歌曲。这台 Mac 为它们制作封面，这样 iPod 就不必自己做，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。",
+    "windows": "用于你自己拷贝到 iPod 的歌曲。这台电脑为它们制作封面，这样 iPod 就不必自己做，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。"
    },
    "hint": "图片来自歌曲本身，或来自歌曲旁边的 cover.jpg 或 folder.jpg。",
    "go": "制作封面",

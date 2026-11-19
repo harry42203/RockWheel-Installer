@@ -498,8 +498,8 @@ I18N.add("tl", {
   "extcovers": {
    "title": "Mga pabalat para sa mga kantang idinagdag nang walang sync",
    "text": {
-    "mac": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Mas mabilis na gagawin ng Mac na ito ang mga pabalat nila kaysa sa iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
-    "windows": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Mas mabilis na gagawin ng PC na ito ang mga pabalat nila kaysa sa iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa."
+    "mac": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng Mac na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
+    "windows": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng PC na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa."
    },
    "hint": "Galing ang mga larawan sa mga kanta mismo, o sa cover.jpg o folder.jpg na katabi nila.",
    "go": "Gumawa ng pabalat",

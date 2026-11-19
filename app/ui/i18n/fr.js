@@ -498,8 +498,8 @@ I18N.add("fr", {
   "extcovers": {
    "title": "Pochettes des morceaux ajoutés sans synchronisation",
    "text": {
-    "mac": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce Mac fait leurs pochettes bien plus vite que l’iPod, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul.",
-    "windows": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes bien plus vite que l’iPod, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul."
+    "mac": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce Mac fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul.",
+    "windows": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul."
    },
    "hint": "Les images viennent des morceaux eux-mêmes, ou de cover.jpg ou folder.jpg à côté d’eux.",
    "go": "Faire les pochettes",

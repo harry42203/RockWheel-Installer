@@ -498,8 +498,8 @@ I18N.add("eo", {
   "extcovers": {
    "title": "Kovriloj por kantoj aldonitaj sen sinkronigo",
    "text": {
-    "mac": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu Mac faras iliajn kovrilojn multe pli rapide ol la iPod, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
-    "windows": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn multe pli rapide ol la iPod, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras."
+    "mac": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu Mac faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
+    "windows": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras."
    },
    "hint": "La bildoj venas el la kantoj mem, aŭ el cover.jpg aŭ folder.jpg apud ili.",
    "go": "Fari kovrilojn",
