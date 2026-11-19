@@ -605,12 +605,21 @@ I18N.add("eu", {
    "notAllowedOld": "macOS-k ez dio RockWheel Last.fm-i iPoda irakurtzen uzten: baimendu Sistemaren hobespenak › Segurtasuna eta pribatutasuna › Pribatutasuna › Fitxategiak eta karpetak › RockWheel Last.fm › Bolumen aldagarriak atalean"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel aplikazioaren {version} bertsioa atera da",
+  "button": "Eguneratu",
+  "downloading": "Eguneratzea deskargatzen… % {pct}",
+  "installing": "Eguneratzea instalatzen…",
+  "failed": "Eguneratzea ez da instalatu. RockWheel lehen bezala dago.",
+  "busy": "Amaitu abian dagoena, eta gero sakatu Eguneratu.",
+  "moveFirst": "Eraman RockWheel Aplikazioak karpetara lehenik: orain dagoen tokitik ezin du bere burua eguneratu."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Aplikazioaren bertsioa: {version}",
   "line": "{version} · {system}",
   "licence": "Software librea: partekatu eta alda dezakezu GNU Lizentzia Publiko Orokorraren 3. bertsioaren edo ondorengo baten arabera. Haren iturburu-kodea GPLren 2. bertsioaren edo ondorengo baten pean dago; aplikazioa Tauri-ren leiho-liburutegiarekin eraikitzen da, Apache 2.0 Lizentziaren pean dagoena; beraz, aplikazioa osotasunean 3. bertsioaren edo ondorengo baten pean dago.",
-  "network": "Irekitzean, behin galdetzen dio GitHub-i zein den RockWheel-en azken bertsioa, eta bertsio horren fitxategiak bakarrik deskargatzen ditu. Ez da ezer bidaltzen zuri, ordenagailu honi edo zure iPodari buruz. «Bidali nire erreprodukzioak Last.fm-ra» aktibatuta dagoenean, zure iPod-ak erreproduzitutako abestiak zure Last.fm kontura doaz.",
+  "network": "Irekitzean, GitHub-i galdetzen dio zein den RockWheel-en azken bertsioa eta aplikazio honen bertsio berriena. Bertsio horren fitxategiak bakarrik deskargatzen ditu, eta aplikazioaren bertsio berri bat Eguneratu aukeratzen duzunean. Ez da ezer bidaltzen zuri, ordenagailu honi edo zure iPodari buruz. «Bidali nire erreprodukzioak Last.fm-ra» aktibatuta dagoenean, zure iPod-ak erreproduzitutako abestiak zure Last.fm kontura doaz.",
   "close": "Itxi"
  },
  "system": {

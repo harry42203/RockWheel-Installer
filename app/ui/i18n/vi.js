@@ -605,12 +605,21 @@ I18N.add("vi", {
    "notAllowedOld": "macOS không cho RockWheel Last.fm đọc iPod: hãy cho phép trong Tùy chọn Hệ thống › Bảo mật & Quyền riêng tư › Quyền riêng tư › Tệp và thư mục › RockWheel Last.fm › Ổ đĩa di động"
   }
  },
+ "appUpdate": {
+  "available": "Đã có ứng dụng RockWheel {version}",
+  "button": "Cập nhật",
+  "downloading": "Đang tải bản cập nhật… {pct}%",
+  "installing": "Đang cài bản cập nhật…",
+  "failed": "Bản cập nhật chưa được cài. RockWheel vẫn như cũ.",
+  "busy": "Hãy hoàn tất việc đang chạy, rồi bấm Cập nhật.",
+  "moveFirst": "Trước hết hãy chuyển RockWheel vào thư mục Ứng dụng: ở chỗ hiện tại, nó không tự cập nhật được."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Phiên bản ứng dụng {version}",
   "line": "{version} · {system}",
   "licence": "Phần mềm tự do: bạn có thể chia sẻ và sửa đổi theo Giấy phép Công cộng GNU, phiên bản 3 hoặc mới hơn. Mã nguồn của nó theo GPL phiên bản 2 hoặc mới hơn; ứng dụng được xây dựng với thư viện cửa sổ của Tauri, vốn theo Giấy phép Apache 2.0, nên toàn bộ ứng dụng theo phiên bản 3 hoặc mới hơn.",
-  "network": "Khi mở, nó hỏi GitHub một lần về phiên bản RockWheel mới nhất, và chỉ tải về các tệp của phiên bản đó. Không gửi đi thông tin gì về bạn, máy tính này hay iPod của bạn. Khi bật “Gửi các bài tôi đã nghe lên Last.fm”, các bài iPod của bạn đã phát sẽ được gửi vào tài khoản Last.fm của bạn.",
+  "network": "Khi mở, nó hỏi GitHub về phiên bản RockWheel mới nhất và phiên bản mới nhất của ứng dụng này. Nó chỉ tải về các tệp của phiên bản đó, và một phiên bản mới của ứng dụng khi bạn chọn Cập nhật. Không gửi đi thông tin gì về bạn, máy tính này hay iPod của bạn. Khi bật “Gửi các bài tôi đã nghe lên Last.fm”, các bài iPod của bạn đã phát sẽ được gửi vào tài khoản Last.fm của bạn.",
   "close": "Đóng"
  },
  "system": {

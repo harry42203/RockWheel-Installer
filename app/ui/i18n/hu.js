@@ -605,12 +605,21 @@ I18N.add("hu", {
    "notAllowedOld": "A macOS nem engedi, hogy a RockWheel Last.fm olvassa az iPodot: engedélyezze itt: Rendszerbeállítások › Biztonság és adatvédelem › Adatvédelem › Fájlok és mappák › RockWheel Last.fm › Cserélhető kötetek"
   }
  },
+ "appUpdate": {
+  "available": "Megjelent a RockWheel app {version}",
+  "button": "Frissítés",
+  "downloading": "A frissítés letöltése… {pct}%",
+  "installing": "A frissítés telepítése…",
+  "failed": "A frissítés nem települt. A RockWheel olyan maradt, amilyen volt.",
+  "busy": "Fejezze be, ami éppen fut, majd nyomja meg a Frissítés gombot.",
+  "moveFirst": "Előbb helyezze át a RockWheelt az Alkalmazások mappába: ott, ahol most van, nem tudja frissíteni magát."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Appverzió: {version}",
   "line": "{version} · {system}",
   "licence": "Szabad szoftver: megoszthatja és módosíthatja a GNU General Public License 3-as vagy későbbi változata szerint. A forráskódja a GPL 2-es vagy későbbi változata alá tartozik; az app a Tauri ablakkezelő könyvtárával készül, amely az Apache License 2.0 alá tartozik, így az app egésze a 3-as vagy későbbi változat alá tartozik.",
-  "network": "Megnyitáskor egyszer megkérdezi a GitHubot a legújabb RockWheel-kiadásról, és csak annak a kiadásnak a fájljait tölti le. Önről, erről a számítógépről és az iPodjáról semmit sem küld. Ha a „Hallgatásaim küldése a Last.fm-re” be van kapcsolva, az iPodján lejátszott dalok a Last.fm-fiókjába kerülnek.",
+  "network": "Megnyitáskor megkérdezi a GitHubot a legújabb RockWheel-kiadásról és ennek az appnak a legújabb verziójáról. Csak annak a kiadásnak a fájljait tölti le, és az app új verzióját, amikor a Frissítés lehetőséget választja. Önről, erről a számítógépről és az iPodjáról semmit sem küld. Ha a „Hallgatásaim küldése a Last.fm-re” be van kapcsolva, az iPodján lejátszott dalok a Last.fm-fiókjába kerülnek.",
   "close": "Bezárás"
  },
  "system": {

@@ -7,6 +7,13 @@
   "build": {
     "frontendDist": "ui"
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "RW-UPDATER-PUBKEY-PLACEHOLDER: the release key's public key goes here (README, Updates)",
+      "requireSignedVersion": true,
+      "endpoints": ["https://github.com/ssarkisy/RockWheel/releases/latest/download/latest.json"]
+    }
+  },
   "app": {
     "withGlobalTauri": true,
     "windows": [

@@ -605,12 +605,21 @@ I18N.add("lt", {
    "notAllowedOld": "macOS neleidžia RockWheel Last.fm skaityti iPod: leiskite tai Sistemos nuostatos › Sauga ir privatumas › Privatumas › Failai ir aplankai › RockWheel Last.fm › Keičiamieji tomai"
   }
  },
+ "appUpdate": {
+  "available": "Išleista RockWheel programa {version}",
+  "button": "Atnaujinti",
+  "downloading": "Atsisiunčiamas naujinys… {pct} %",
+  "installing": "Diegiamas naujinys…",
+  "failed": "Naujinys neįdiegtas. RockWheel liko toks, koks buvo.",
+  "busy": "Užbaikite tai, kas vyksta, tada spauskite Atnaujinti.",
+  "moveFirst": "Pirmiausia perkelkite RockWheel į aplanką Programos: iš ten, kur yra dabar, ji negali savęs atnaujinti."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Programos versija {version}",
   "line": "{version} · {system}",
   "licence": "Laisvoji programinė įranga: galite ją platinti ir keisti pagal GNU General Public License 3 arba vėlesnę versiją. Jos pirminis kodas yra pagal GPL 2 arba vėlesnę versiją; programa sukurta su „Tauri“ langų biblioteka, kuri yra pagal Apache License 2.0, todėl visa programa yra pagal 3 arba vėlesnę versiją.",
-  "network": "Atidarant ji vieną kartą paklausia GitHub apie naujausią RockWheel versiją ir atsisiunčia tik tos versijos failus. Niekas apie jus, šį kompiuterį ar jūsų iPod nesiunčiama. Kai įjungta „Siųsti mano klausymus į Last.fm“, jūsų iPod grotos dainos keliauja į jūsų Last.fm paskyrą.",
+  "network": "Atidarant ji paklausia GitHub apie naujausią RockWheel versiją ir naujausią šios programos versiją. Ji atsisiunčia tik tos versijos failus, o naują programos versiją – kai pasirenkate Atnaujinti. Niekas apie jus, šį kompiuterį ar jūsų iPod nesiunčiama. Kai įjungta „Siųsti mano klausymus į Last.fm“, jūsų iPod grotos dainos keliauja į jūsų Last.fm paskyrą.",
   "close": "Uždaryti"
  },
  "system": {

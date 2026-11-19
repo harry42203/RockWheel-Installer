@@ -605,12 +605,21 @@ I18N.add("et", {
    "notAllowedOld": "macOS ei lase RockWheel Last.fm-il iPodi lugeda: luba see menüüs Süsteemieelistused › Turvalisus ja privaatsus › Privaatsus › Failid ja kaustad › RockWheel Last.fm › Eemaldatavad köited"
   }
  },
+ "appUpdate": {
+  "available": "Rakendus RockWheel {version} on väljas",
+  "button": "Uuenda",
+  "downloading": "Uuenduse allalaadimine… {pct}%",
+  "installing": "Uuenduse paigaldamine…",
+  "failed": "Uuendust ei paigaldatud. RockWheel on nagu enne.",
+  "busy": "Lõpeta pooleliolev ja vajuta siis Uuenda.",
+  "moveFirst": "Teisalda RockWheel esmalt kausta Rakendused: seal, kus see praegu on, ei saa see ennast uuendada."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Rakenduse versioon {version}",
   "line": "{version} · {system}",
   "licence": "Vaba tarkvara: võid seda jagada ja muuta GNU üldise avaliku litsentsi versiooni 3 või hilisema alusel. Selle lähtekood on GPL-i versiooni 2 või hilisema all; rakendus on ehitatud Tauri aknateegiga, mis on Apache'i litsentsi 2.0 all, seega on rakendus tervikuna versiooni 3 või hilisema all.",
-  "network": "Avamisel küsib see GitHubilt ühe korra uusimat RockWheeli väljalaset ja laadib alla ainult selle väljalaske failid. Sinust, sellest arvutist ega sinu iPodist ei saadeta midagi. Kui „Saada minu kuulamised Last.fm-i“ on sees, lähevad sinu iPodis mängitud lood sinu Last.fm-i kontole.",
+  "network": "Avamisel küsib see GitHubilt uusimat RockWheeli väljalaset ja selle rakenduse uusimat versiooni. See laadib alla ainult selle väljalaske failid ja rakenduse uue versiooni, kui valid Uuenda. Sinust, sellest arvutist ega sinu iPodist ei saadeta midagi. Kui „Saada minu kuulamised Last.fm-i“ on sees, lähevad sinu iPodis mängitud lood sinu Last.fm-i kontole.",
   "close": "Sulge"
  },
  "system": {

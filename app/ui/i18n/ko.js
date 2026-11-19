@@ -605,12 +605,21 @@ I18N.add("ko", {
    "notAllowedOld": "macOS가 RockWheel Last.fm의 iPod 읽기를 허용하지 않습니다: 시스템 환경설정 › 보안 및 개인 정보 보호 › 개인 정보 보호 › 파일 및 폴더 › RockWheel Last.fm › 이동식 볼륨에서 허용하세요"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel 앱 {version}이(가) 나왔습니다",
+  "button": "업데이트",
+  "downloading": "업데이트 다운로드 중… {pct}%",
+  "installing": "업데이트 설치 중…",
+  "failed": "업데이트가 설치되지 않았습니다. RockWheel은 그대로입니다.",
+  "busy": "진행 중인 작업을 마친 다음 업데이트를 누르세요.",
+  "moveFirst": "먼저 RockWheel을 응용 프로그램 폴더로 옮기십시오: 지금 위치에서는 스스로 업데이트할 수 없습니다."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "앱 버전 {version}",
   "line": "{version} · {system}",
   "licence": "자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 버전 3 이상에 따라 공유하고 수정할 수 있습니다. 소스 코드는 GPL 버전 2 이상을 따르며, 앱은 Apache License 2.0을 따르는 Tauri의 윈도우 라이브러리로 빌드되므로 앱 전체는 버전 3 이상을 따릅니다.",
-  "network": "열 때 GitHub에 최신 RockWheel 릴리스를 한 번 묻고, 그 릴리스의 파일만 다운로드합니다. 사용자, 이 컴퓨터, iPod에 대한 정보는 전송되지 않습니다. ‘내 재생 기록을 Last.fm으로 보내기’가 켜져 있으면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다.",
+  "network": "열 때 GitHub에 최신 RockWheel 릴리스와 이 앱의 최신 버전을 묻습니다. 그 릴리스의 파일만 다운로드하며, 업데이트를 선택하면 앱의 새 버전도 다운로드합니다. 사용자, 이 컴퓨터, iPod에 대한 정보는 전송되지 않습니다. ‘내 재생 기록을 Last.fm으로 보내기’가 켜져 있으면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다.",
   "close": "닫기"
  },
  "system": {

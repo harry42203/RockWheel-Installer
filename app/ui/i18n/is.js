@@ -605,12 +605,21 @@ I18N.add("is", {
    "notAllowedOld": "macOS leyfir RockWheel Last.fm ekki að lesa iPodinn: leyfðu það í Kerfisstillingar › Öryggi og persónuvernd › Persónuvernd › Skrár og möppur › RockWheel Last.fm › Útskiptanleg drif"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel-forritið {version} er komið út",
+  "button": "Uppfæra",
+  "downloading": "Sækir uppfærsluna… {pct}%",
+  "installing": "Setur upp uppfærsluna…",
+  "failed": "Uppfærslan var ekki sett upp. RockWheel er eins og það var.",
+  "busy": "Ljúktu því sem er í gangi og ýttu svo á Uppfæra.",
+  "moveFirst": "Færðu RockWheel fyrst í Forrit-möppuna: þar sem það er núna getur það ekki uppfært sig sjálft."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Útgáfa forrits {version}",
   "line": "{version} · {system}",
   "licence": "Frjáls hugbúnaður: þú mátt deila honum og breyta samkvæmt GNU General Public License, útgáfu 3 eða nýrri. Frumkóði hans er undir GPL útgáfu 2 eða nýrri; forritið er smíðað með gluggasafni Tauri, sem er undir Apache License 2.0, svo forritið í heild er undir útgáfu 3 eða nýrri.",
-  "network": "Þegar það er opnað spyr það GitHub einu sinni um nýjustu útgáfu RockWheel og sækir aðeins skrár þeirrar útgáfu. Ekkert um þig, þessa tölvu eða iPodinn þinn er sent. Þegar kveikt er á „Senda hlustanir mínar á Last.fm“ fara lögin sem iPod-inn þinn spilaði á Last.fm-reikninginn þinn.",
+  "network": "Þegar það er opnað spyr það GitHub um nýjustu útgáfu RockWheel og nýjustu útgáfu þessa forrits. Það sækir aðeins skrár þeirrar útgáfu, og nýja útgáfu forritsins þegar þú velur Uppfæra. Ekkert um þig, þessa tölvu eða iPodinn þinn er sent. Þegar kveikt er á „Senda hlustanir mínar á Last.fm“ fara lögin sem iPod-inn þinn spilaði á Last.fm-reikninginn þinn.",
   "close": "Loka"
  },
  "system": {

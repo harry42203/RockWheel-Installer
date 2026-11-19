@@ -605,12 +605,21 @@ I18N.add("hr", {
    "notAllowedOld": "macOS ne dopušta RockWheel Last.fm-u čitanje iPoda: dopustite to u Postavke sustava › Sigurnost i privatnost › Privatnost › Datoteke i mape › RockWheel Last.fm › Uklonjivi volumeni"
   }
  },
+ "appUpdate": {
+  "available": "Izašla je aplikacija RockWheel {version}",
+  "button": "Ažuriraj",
+  "downloading": "Preuzimanje ažuriranja… {pct} %",
+  "installing": "Instaliranje ažuriranja…",
+  "failed": "Ažuriranje nije instalirano. RockWheel je ostao kakav je bio.",
+  "busy": "Dovršite ono što je u tijeku, zatim pritisnite Ažuriraj.",
+  "moveFirst": "Najprije premjestite RockWheel u mapu Aplikacije: odande gdje je sada ne može se sam ažurirati."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Verzija aplikacije {version}",
   "line": "{version} · {system}",
   "licence": "Slobodni softver: smijete ga dijeliti i mijenjati prema licenci GNU General Public License, verzija 3 ili novija. Njegov izvorni kod je pod GPL-om verzije 2 ili novije; aplikacija je izgrađena s Taurijevom bibliotekom za prozore, koja je pod licencom Apache 2.0, pa je aplikacija u cjelini pod verzijom 3 ili novijom.",
-  "network": "Pri otvaranju jednom pita GitHub za najnovije izdanje RockWheela i preuzima samo datoteke tog izdanja. Ništa o vama, ovom računalu ili vašem iPodu ne šalje se. Kad je uključeno „Šalji moja slušanja na Last.fm”, pjesme koje je svirao vaš iPod idu na vaš Last.fm račun.",
+  "network": "Pri otvaranju pita GitHub za najnovije izdanje RockWheela i za najnoviju verziju ove aplikacije. Preuzima samo datoteke tog izdanja, a novu verziju aplikacije kad odaberete Ažuriraj. Ništa o vama, ovom računalu ili vašem iPodu ne šalje se. Kad je uključeno „Šalji moja slušanja na Last.fm”, pjesme koje je svirao vaš iPod idu na vaš Last.fm račun.",
   "close": "Zatvori"
  },
  "system": {

@@ -605,12 +605,21 @@ I18N.add("nl-BE", {
    "notAllowedOld": "macOS laat RockWheel Last.fm de iPod niet lezen: sta het toe in Systeemvoorkeuren › Beveiliging en privacy › Privacy › Bestanden en mappen › RockWheel Last.fm › Verwisselbare volumes"
   }
  },
+ "appUpdate": {
+  "available": "De RockWheel-app {version} is uit",
+  "button": "Werk bij",
+  "downloading": "Update downloaden… {pct}%",
+  "installing": "Update installeren…",
+  "failed": "De update is niet geïnstalleerd. RockWheel is gebleven zoals het was.",
+  "busy": "Rond af wat er bezig is en druk dan op Werk bij.",
+  "moveFirst": "Zet RockWheel eerst in de map Apps: waar het nu staat, kan het zichzelf niet bijwerken."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Appversie {version}",
   "line": "{version} · {system}",
   "licence": "Vrije software: u mag het delen en wijzigen onder de GNU General Public License, versie 3 of later. De broncode valt onder de GPL versie 2 of later; de app is gebouwd met de vensterbibliotheek van Tauri, die onder de Apache License 2.0 valt, dus de app als geheel valt onder versie 3 of later.",
-  "network": "Bij het openen vraagt het GitHub één keer naar de nieuwste versie van RockWheel, en het downloadt alleen de bestanden van die versie. Er wordt niets over u, deze computer of uw iPod verstuurd. Met ‘Stuur mijn afspeelbeurten naar Last.fm’ aan gaan de nummers die je iPod heeft afgespeeld naar je Last.fm-account.",
+  "network": "Bij het openen vraagt het GitHub naar de nieuwste versie van RockWheel en naar de nieuwste versie van deze app. Het downloadt alleen de bestanden van die versie, en een nieuwe versie van de app als u Werk bij kiest. Er wordt niets over u, deze computer of uw iPod verstuurd. Met ‘Stuur mijn afspeelbeurten naar Last.fm’ aan gaan de nummers die je iPod heeft afgespeeld naar je Last.fm-account.",
   "close": "Sluit"
  },
  "system": {

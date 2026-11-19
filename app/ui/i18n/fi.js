@@ -605,12 +605,21 @@ I18N.add("fi", {
    "notAllowedOld": "macOS ei anna RockWheel Last.fm:n lukea iPodia: salli se kohdassa Järjestelmäasetukset › Suojaus ja yksityisyys › Yksityisyys › Tiedostot ja kansiot › RockWheel Last.fm › Irrotettavat taltiot"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel-apin versio {version} on julkaistu",
+  "button": "Päivitä",
+  "downloading": "Ladataan päivitystä… {pct} %",
+  "installing": "Asennetaan päivitystä…",
+  "failed": "Päivitystä ei asennettu. RockWheel on ennallaan.",
+  "busy": "Vie käynnissä oleva loppuun ja paina sitten Päivitä.",
+  "moveFirst": "Siirrä RockWheel ensin Ohjelmat-kansioon: siellä, missä se nyt on, se ei voi päivittää itseään."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Sovelluksen versio {version}",
   "line": "{version} · {system}",
   "licence": "Vapaa ohjelmisto: voit jakaa ja muuttaa sitä GNU General Public Licensen version 3 tai myöhemmän ehdoin. Sen lähdekoodi on GPL:n version 2 tai myöhemmän alainen; sovellus on tehty Taurin ikkunakirjastolla, joka on Apache License 2.0:n alainen, joten sovellus kokonaisuutena on version 3 tai myöhemmän alainen.",
-  "network": "Avautuessaan se kysyy GitHubilta kerran RockWheelin uusinta versiota ja lataa vain sen version tiedostot. Mitään sinusta, tästä tietokoneesta tai iPodistasi ei lähetetä. Kun ”Lähetä kuuntelemani kappaleet Last.fm:ään” on päällä, iPodilla soitetut kappaleet menevät Last.fm-tilillesi.",
+  "network": "Avautuessaan se kysyy GitHubilta RockWheelin uusinta versiota ja tämän apin uusinta versiota. Se lataa vain sen version tiedostot ja apin uuden version, kun valitset Päivitä. Mitään sinusta, tästä tietokoneesta tai iPodistasi ei lähetetä. Kun ”Lähetä kuuntelemani kappaleet Last.fm:ään” on päällä, iPodilla soitetut kappaleet menevät Last.fm-tilillesi.",
   "close": "Sulje"
  },
  "system": {

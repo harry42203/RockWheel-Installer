@@ -605,12 +605,21 @@ I18N.add("lv", {
    "notAllowedOld": "macOS neļauj RockWheel Last.fm lasīt iPod: atļaujiet to Sistēmas preferences › Drošība un privātums › Privātums › Faili un mapes › RockWheel Last.fm › Noņemamie sējumi"
   }
  },
+ "appUpdate": {
+  "available": "Iznākusi lietotne RockWheel {version}",
+  "button": "Atjaunināt",
+  "downloading": "Lejupielādē atjauninājumu… {pct}%",
+  "installing": "Instalē atjauninājumu…",
+  "failed": "Atjauninājums netika instalēts. RockWheel ir tāda, kāda bija.",
+  "busy": "Pabeidziet to, kas notiek, tad nospiediet Atjaunināt.",
+  "moveFirst": "Vispirms pārvietojiet RockWheel uz mapi Programmas: no vietas, kur tā ir tagad, tā nevar sevi atjaunināt."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Lietotnes versija {version}",
   "line": "{version} · {system}",
   "licence": "Brīva programmatūra: jūs varat to izplatīt un mainīt saskaņā ar GNU General Public License versiju 3 vai jaunāku. Tās pirmkods ir zem GPL versijas 2 vai jaunākas; lietotne ir būvēta ar Tauri logu bibliotēku, kas ir zem Apache License 2.0, tāpēc lietotne kopumā ir zem versijas 3 vai jaunākas.",
-  "network": "Atverot tā vienreiz jautā GitHub par jaunāko RockWheel versiju un lejupielādē tikai šīs versijas failus. Nekas par jums, šo datoru vai jūsu iPod netiek nosūtīts. Kad ir ieslēgts “Sūtīt manas klausīšanās uz Last.fm”, jūsu iPod atskaņotās dziesmas nonāk jūsu Last.fm kontā.",
+  "network": "Atverot tā jautā GitHub par jaunāko RockWheel versiju un šīs lietotnes jaunāko versiju. Tā lejupielādē tikai šīs versijas failus un jaunu lietotnes versiju, kad izvēlaties Atjaunināt. Nekas par jums, šo datoru vai jūsu iPod netiek nosūtīts. Kad ir ieslēgts “Sūtīt manas klausīšanās uz Last.fm”, jūsu iPod atskaņotās dziesmas nonāk jūsu Last.fm kontā.",
   "close": "Aizvērt"
  },
  "system": {

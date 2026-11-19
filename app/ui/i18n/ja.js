@@ -605,12 +605,21 @@ I18N.add("ja", {
    "notAllowedOld": "macOSがRockWheel Last.fmにiPodの読み込みを許可していません：システム環境設定 › セキュリティとプライバシー › プライバシー › ファイルとフォルダ › RockWheel Last.fm › リムーバブルボリュームで許可してください"
   }
  },
+ "appUpdate": {
+  "available": "RockWheelアプリ {version} が出ました",
+  "button": "アップデート",
+  "downloading": "アップデートをダウンロード中… {pct}%",
+  "installing": "アップデートをインストール中…",
+  "failed": "アップデートはインストールされませんでした。RockWheelは元のままです。",
+  "busy": "実行中の作業が終わってから「アップデート」を押してください。",
+  "moveFirst": "先にRockWheelを「アプリケーション」フォルダに移動してください：今の場所からは自分をアップデートできません。"
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "アプリのバージョン {version}",
   "line": "{version}・{system}",
   "licence": "フリーソフトウェアです。GNU General Public Licenseのバージョン3またはそれ以降の条件で共有・変更できます。ソースコードはGPLバージョン2またはそれ以降で提供されています。アプリはApache License 2.0のTauriのウインドウライブラリで作られているため、アプリ全体はバージョン3またはそれ以降の条件になります。",
-  "network": "開くと、GitHubにRockWheelの最新リリースを一度だけ問い合わせ、そのリリースのファイルだけをダウンロードします。あなた、このコンピュータ、iPodについての情報は何も送信されません。「再生した曲をLast.fmに送信」がオンのときは、iPodで再生した曲がLast.fmアカウントに送られます。",
+  "network": "開くと、GitHubにRockWheelの最新リリースとこのアプリの最新バージョンを問い合わせます。ダウンロードするのはそのリリースのファイルだけで、「アップデート」を選んだときにはアプリの新しいバージョンもダウンロードします。あなた、このコンピュータ、iPodについての情報は何も送信されません。「再生した曲をLast.fmに送信」がオンのときは、iPodで再生した曲がLast.fmアカウントに送られます。",
   "close": "閉じる"
  },
  "system": {

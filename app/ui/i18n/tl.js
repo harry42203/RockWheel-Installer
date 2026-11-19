@@ -605,12 +605,21 @@ I18N.add("tl", {
    "notAllowedOld": "Hindi pinapayagan ng macOS ang RockWheel Last.fm na basahin ang iPod: payagan ito sa System Preferences › Security & Privacy › Privacy › Files and Folders › RockWheel Last.fm › Removable Volumes"
   }
  },
+ "appUpdate": {
+  "available": "Lumabas na ang RockWheel app {version}",
+  "button": "I-update",
+  "downloading": "Dina-download ang update… {pct}%",
+  "installing": "Ini-install ang update…",
+  "failed": "Hindi na-install ang update. Kapareho pa rin ng dati ang RockWheel.",
+  "busy": "Tapusin muna ang tumatakbo, saka pindutin ang I-update.",
+  "moveFirst": "Ilipat muna ang RockWheel sa Applications folder: hindi nito maa-update ang sarili mula sa kinalalagyan nito ngayon."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Bersyon ng app {version}",
   "line": "{version} · {system}",
   "licence": "Libreng software: puwede mo itong ibahagi at baguhin sa ilalim ng GNU General Public License, bersyon 3 o mas bago. Nasa ilalim ng GPL bersyon 2 o mas bago ang source code nito; ginawa ang app gamit ang window library ng Tauri, na nasa ilalim ng Apache License 2.0, kaya ang buong app ay nasa ilalim ng bersyon 3 o mas bago.",
-  "network": "Kapag binuksan ito, isang beses itong nagtatanong sa GitHub ng pinakabagong release ng RockWheel, at ang mga file lang ng release na iyon ang dina-download nito. Walang ipinapadalang anuman tungkol sa iyo, sa computer na ito o sa iyong iPod. Kapag naka-on ang “Ipadala sa Last.fm ang mga pinatugtog ko,” mapupunta sa iyong Last.fm account ang mga kantang pinatugtog ng iyong iPod.",
+  "network": "Kapag binuksan ito, nagtatanong ito sa GitHub ng pinakabagong release ng RockWheel at ng pinakabagong bersyon ng app na ito. Ang mga file lang ng release na iyon ang dina-download nito, at isang bagong bersyon ng app kapag pinili mo ang I-update. Walang ipinapadalang anuman tungkol sa iyo, sa computer na ito o sa iyong iPod. Kapag naka-on ang “Ipadala sa Last.fm ang mga pinatugtog ko,” mapupunta sa iyong Last.fm account ang mga kantang pinatugtog ng iyong iPod.",
   "close": "Isara"
  },
  "system": {

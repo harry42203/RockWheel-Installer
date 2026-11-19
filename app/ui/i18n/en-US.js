@@ -605,12 +605,21 @@ I18N.add("en-US", {
    "notAllowedOld": "macOS doesn’t let RockWheel Last.fm read the iPod: allow it in System Preferences › Security & Privacy › Privacy › Files and Folders › RockWheel Last.fm › Removable Volumes"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel app {version} is out",
+  "button": "Update",
+  "downloading": "Downloading the update… {pct}%",
+  "installing": "Installing the update…",
+  "failed": "The update didn’t install. RockWheel is as it was.",
+  "busy": "Finish what’s running, then press Update.",
+  "moveFirst": "Move RockWheel to the Applications folder first: it can’t update itself where it is."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "App version {version}",
   "line": "{version} · {system}",
   "licence": "Free software: you may share and change it under the GNU General Public License, version 3 or later. Its source code is under the GPL version 2 or later; the app is built with Tauri’s window library, which is under the Apache License 2.0, so the app as a whole is under version 3 or later.",
-  "network": "When it opens, it asks GitHub once for the latest RockWheel release, and it downloads only that release’s files. Nothing about you, this computer or your iPod is sent. With “Send my plays to Last.fm” on, the songs your iPod played go to your Last.fm account.",
+  "network": "When it opens, it asks GitHub for the latest RockWheel release and for the newest version of this app. It downloads only that release’s files, and a new version of the app when you choose Update. Nothing about you, this computer or your iPod is sent. With “Send my plays to Last.fm” on, the songs your iPod played go to your Last.fm account.",
   "close": "Close"
  },
  "system": {

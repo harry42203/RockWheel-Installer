@@ -605,12 +605,21 @@ I18N.add("cs", {
    "notAllowedOld": "macOS nedovolí RockWheel Last.fm číst iPod: povolte to v Předvolby systému › Zabezpečení a soukromí › Soukromí › Soubory a složky › RockWheel Last.fm › Vyměnitelné svazky"
   }
  },
+ "appUpdate": {
+  "available": "Vyšla aplikace RockWheel {version}",
+  "button": "Aktualizovat",
+  "downloading": "Stahuje se aktualizace… {pct} %",
+  "installing": "Instaluje se aktualizace…",
+  "failed": "Aktualizace se nenainstalovala. RockWheel zůstal, jaký byl.",
+  "busy": "Dokončete, co právě běží, a pak stiskněte Aktualizovat.",
+  "moveFirst": "Nejdřív přesuňte RockWheel do složky Aplikace: tam, kde je teď, se nemůže sám aktualizovat."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Verze aplikace {version}",
   "line": "{version} · {system}",
   "licence": "Svobodný software: můžete ho šířit a měnit podle GNU General Public License, verze 3 nebo novější. Jeho zdrojový kód je pod GPL verze 2 nebo novější; aplikace je sestavena s okenní knihovnou Tauri, která je pod licencí Apache 2.0, takže aplikace jako celek je pod verzí 3 nebo novější.",
-  "network": "Při otevření se jednou zeptá GitHubu na nejnovější verzi RockWheel a stahuje jen soubory této verze. Nic o vás, tomto počítači ani vašem iPodu se neodesílá. Se zapnutým „Posílat moje přehrávání na Last.fm“ odcházejí skladby přehrané na vašem iPodu do vašeho účtu Last.fm.",
+  "network": "Při otevření se zeptá GitHubu na nejnovější verzi RockWheel a na nejnovější verzi této aplikace. Stahuje jen soubory této verze a novou verzi aplikace, když zvolíte Aktualizovat. Nic o vás, tomto počítači ani vašem iPodu se neodesílá. Se zapnutým „Posílat moje přehrávání na Last.fm“ odcházejí skladby přehrané na vašem iPodu do vašeho účtu Last.fm.",
   "close": "Zavřít"
  },
  "system": {

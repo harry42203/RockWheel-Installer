@@ -169,6 +169,12 @@ body { display: flex; height: 100vh; overflow: hidden; }
   margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule);
   color: var(--muted); font-size: 11.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
+/* a failed update's error, under Details in the footer's line */
+.foot-why { display: inline; }
+.foot-why > summary { display: inline; list-style: none; color: var(--accent); cursor: pointer; }
+.foot-why > summary::-webkit-details-marker { display: none; }
+.foot-why > summary::before { content: " · "; color: var(--muted); }
+.foot-why[open] > span { display: block; margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* progress (mockup 3) */
 .steps { list-style: none; margin: 18px 0 0; padding: 0; }

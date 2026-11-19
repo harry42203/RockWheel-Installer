@@ -15,6 +15,7 @@ mod lastfm;
 mod menu;
 mod prepare;
 mod texts;
+mod updater;
 
 use rw_core::inspect::{Platform, Summary};
 use rw_core::release::{self, Latest};
@@ -53,7 +54,7 @@ struct Seen {
 static VOLUME_READ: Mutex<()> = Mutex::new(());
 
 /// The Last.fm helper has been started (if due) since the window opened
-static HELPER_STARTED: AtomicBool = AtomicBool::new(false);
+pub(crate) static HELPER_STARTED: AtomicBool = AtomicBool::new(false);
 
 /// The run in progress, if any: its Stop flag
 #[derive(Default)]
@@ -750,11 +751,20 @@ fn about() -> About {
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(updater::Found::default())
         .manage(Last::default())
         .manage(Running::default())
         .manage(covers::CoversStop::default())
         .manage(BringingFolders::default())
         .manage(lastfm::SigningIn::default())
+        .setup(|app| {
+            #[cfg(feature = "test-release-source")]
+            updater::test_auto_update(app.handle());
+            #[cfg(not(feature = "test-release-source"))]
+            let _ = app;
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             ipod_state,
             latest_release,
@@ -771,6 +781,8 @@ fn main() {
             set_texts,
             test_source,
             about,
+            updater::app_update_check,
+            updater::app_update_install,
             lastfm::lastfm_state,
             lastfm::open_notification_settings,
             lastfm::lastfm_set,

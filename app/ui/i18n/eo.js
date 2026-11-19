@@ -605,12 +605,21 @@ I18N.add("eo", {
    "notAllowedOld": "macOS ne lasas RockWheel Last.fm legi la iPod: permesu ĝin en Sistemaj preferoj › Sekureco kaj privateco › Privateco › Dosieroj kaj dosierujoj › RockWheel Last.fm › Demeteblaj volumoj"
   }
  },
+ "appUpdate": {
+  "available": "Aperis la aplikaĵo RockWheel {version}",
+  "button": "Ĝisdatigi",
+  "downloading": "Elŝutante la ĝisdatigon… {pct}%",
+  "installing": "Instalante la ĝisdatigon…",
+  "failed": "La ĝisdatigo ne instaliĝis. RockWheel restas, kia ĝi estis.",
+  "busy": "Finu tion, kio funkcias, poste premu Ĝisdatigi.",
+  "moveFirst": "Unue movu RockWheel al la dosierujo Aplikaĵoj: de tie, kie ĝi nun estas, ĝi ne povas ĝisdatigi sin mem."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Versio de la aplikaĵo {version}",
   "line": "{version} · {system}",
   "licence": "Libera programaro: vi rajtas disdoni kaj ŝanĝi ĝin laŭ la Ĝenerala Publika Permesilo de GNU, versio 3 aŭ posta. Ĝia fontkodo estas sub GPL versio 2 aŭ posta; la aplikaĵo estas konstruita per la fenestra biblioteko de Tauri, kiu estas sub la Permesilo Apache 2.0, do la aplikaĵo entute estas sub versio 3 aŭ posta.",
-  "network": "Kiam ĝi malfermiĝas, ĝi demandas GitHub unu fojon pri la plej nova eldono de RockWheel, kaj ĝi elŝutas nur la dosierojn de tiu eldono. Nenio pri vi, ĉi tiu komputilo aŭ via iPod estas sendata. Kun «Sendi miajn aŭskultojn al Last.fm» ŝaltita, la kantoj, kiujn via iPod ludis, iras al via konto ĉe Last.fm.",
+  "network": "Kiam ĝi malfermiĝas, ĝi demandas GitHub pri la plej nova eldono de RockWheel kaj pri la plej nova versio de ĉi tiu aplikaĵo. Ĝi elŝutas nur la dosierojn de tiu eldono, kaj novan version de la aplikaĵo, kiam vi elektas Ĝisdatigi. Nenio pri vi, ĉi tiu komputilo aŭ via iPod estas sendata. Kun «Sendi miajn aŭskultojn al Last.fm» ŝaltita, la kantoj, kiujn via iPod ludis, iras al via konto ĉe Last.fm.",
   "close": "Fermi"
  },
  "system": {

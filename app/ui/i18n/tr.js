@@ -605,12 +605,21 @@ I18N.add("tr", {
    "notAllowedOld": "macOS, RockWheel Last.fm’in iPod’u okumasına izin vermiyor: Sistem Tercihleri › Güvenlik ve Gizlilik › Gizlilik › Dosyalar ve Klasörler › RockWheel Last.fm › Çıkarılabilir Birimler’de izin verin"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel uygulamasının {version} sürümü çıktı",
+  "button": "Güncelle",
+  "downloading": "Güncelleme indiriliyor… %{pct}",
+  "installing": "Güncelleme yükleniyor…",
+  "failed": "Güncelleme yüklenmedi. RockWheel olduğu gibi kaldı.",
+  "busy": "Süren işlemi bitirin, sonra Güncelle'ye basın.",
+  "moveFirst": "Önce RockWheel’i Uygulamalar klasörüne taşıyın: şu anki yerinden kendini güncelleyemez."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Uygulama sürümü {version}",
   "line": "{version} · {system}",
   "licence": "Özgür yazılım: GNU Genel Kamu Lisansı'nın 3. sürümü ya da sonrası koşullarında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu GPL'nin 2. sürümü ya da sonrası altındadır; uygulama, Apache Lisansı 2.0 altındaki Tauri pencere kitaplığıyla derlenir, bu yüzden uygulamanın tamamı 3. sürüm ya da sonrası altındadır.",
-  "network": "Açılırken GitHub'a en yeni RockWheel sürümünü bir kez sorar ve yalnızca o sürümün dosyalarını indirir. Sizin, bu bilgisayarın ya da iPod'unuzun hakkında hiçbir şey gönderilmez. “Dinlediklerimi Last.fm’e gönder” açıkken iPod’unuzda çalınan şarkılar Last.fm hesabınıza gider.",
+  "network": "Açılırken GitHub'a en yeni RockWheel sürümünü ve bu uygulamanın en yeni sürümünü sorar. Yalnızca o sürümün dosyalarını, Güncelle'yi seçtiğinizde de uygulamanın yeni sürümünü indirir. Sizin, bu bilgisayarın ya da iPod'unuzun hakkında hiçbir şey gönderilmez. “Dinlediklerimi Last.fm’e gönder” açıkken iPod’unuzda çalınan şarkılar Last.fm hesabınıza gider.",
   "close": "Kapat"
  },
  "system": {

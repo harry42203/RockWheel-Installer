@@ -605,12 +605,21 @@ I18N.add("zh-Hans", {
    "notAllowedOld": "macOS 不允许 RockWheel Last.fm 读取 iPod：请在“系统偏好设置” › “安全性与隐私” › “隐私” › “文件和文件夹” › “RockWheel Last.fm” › “可移除的宗卷”中允许"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel App {version} 已推出",
+  "button": "更新",
+  "downloading": "正在下载更新… {pct}%",
+  "installing": "正在安装更新…",
+  "failed": "更新未能安装。RockWheel 保持原样。",
+  "busy": "请先完成正在进行的操作，然后按“更新”。",
+  "moveFirst": "请先将 RockWheel 移到“应用程序”文件夹：在当前位置它无法自行更新。"
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "应用版本 {version}",
   "line": "{version} · {system}",
   "licence": "自由软件：你可以根据 GNU 通用公共许可证第 3 版或更高版本分享和修改它。它的源代码采用 GPL 第 2 版或更高版本；本应用使用 Tauri 的窗口库构建，该库采用 Apache 许可证 2.0，因此本应用整体采用第 3 版或更高版本。",
-  "network": "打开时，它会向 GitHub 询问一次最新的 RockWheel 版本，并且只下载该版本的文件。不会发送任何关于你、这台电脑或你的 iPod 的信息。开启“将我的播放记录发送到 Last.fm”后，iPod 播放过的歌曲会发送到你的 Last.fm 账户。",
+  "network": "打开时，它会向 GitHub 询问最新的 RockWheel 版本以及这个 App 的最新版本。它只下载该版本的文件，并在你选择“更新”时下载 App 的新版本。不会发送任何关于你、这台电脑或你的 iPod 的信息。开启“将我的播放记录发送到 Last.fm”后，iPod 播放过的歌曲会发送到你的 Last.fm 账户。",
   "close": "关闭"
  },
  "system": {

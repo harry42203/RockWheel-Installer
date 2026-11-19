@@ -19,6 +19,10 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 # The folder picker of "Install from a folder…", called from Rust only
 tauri-plugin-dialog = "2"
+# The app's own updates (updater.rs): latest.json on RockWheel's latest
+# release, the update's minisign signature checked, through the system's TLS
+# as the release check (native-tls); no rustls, no proxy discovery, no zip
+tauri-plugin-updater = { version = "2.14", default-features = false, features = ["native-tls"] }
 serde.workspace = true
 serde_json.workspace = true
 rw-core = { path = "../core" }

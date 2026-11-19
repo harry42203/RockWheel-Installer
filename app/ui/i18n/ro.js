@@ -605,12 +605,21 @@ I18N.add("ro", {
    "notAllowedOld": "macOS nu permite RockWheel Last.fm să citească iPodul: permite-l în Preferințe sistem › Securitate și intimitate › Intimitate › Fișiere și dosare › RockWheel Last.fm › Volume amovibile"
   }
  },
+ "appUpdate": {
+  "available": "A apărut aplicația RockWheel {version}",
+  "button": "Actualizează",
+  "downloading": "Se descarcă actualizarea… {pct}%",
+  "installing": "Se instalează actualizarea…",
+  "failed": "Actualizarea nu s-a instalat. RockWheel a rămas cum era.",
+  "busy": "Termină ce rulează acum, apoi apasă Actualizează.",
+  "moveFirst": "Mută mai întâi RockWheel în dosarul Aplicații: de unde se află acum, nu se poate actualiza singur."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Versiunea aplicației {version}",
   "line": "{version} · {system}",
   "licence": "Software liber: îl poți distribui și modifica în condițiile GNU General Public License, versiunea 3 sau ulterioară. Codul său sursă este sub GPL versiunea 2 sau ulterioară; aplicația este construită cu biblioteca de ferestre Tauri, aflată sub Licența Apache 2.0, așa că aplicația în ansamblu este sub versiunea 3 sau ulterioară.",
-  "network": "La deschidere, întreabă o dată GitHub care este cea mai nouă versiune RockWheel și descarcă doar fișierele acelei versiuni. Nu se trimite nimic despre tine, acest computer sau iPodul tău. Cu „Trimite ascultările mele la Last.fm” activat, melodiile redate de iPodul tău ajung în contul tău Last.fm.",
+  "network": "La deschidere, întreabă GitHub care este cea mai nouă versiune RockWheel și cea mai nouă versiune a acestei aplicații. Descarcă doar fișierele acelei versiuni, iar o versiune nouă a aplicației când alegi Actualizează. Nu se trimite nimic despre tine, acest computer sau iPodul tău. Cu „Trimite ascultările mele la Last.fm” activat, melodiile redate de iPodul tău ajung în contul tău Last.fm.",
   "close": "Închide"
  },
  "system": {

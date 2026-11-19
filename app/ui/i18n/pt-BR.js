@@ -605,12 +605,21 @@ I18N.add("pt-BR", {
    "notAllowedOld": "O macOS não deixa o RockWheel Last.fm ler o iPod: permita em Preferências do Sistema › Segurança e Privacidade › Privacidade › Arquivos e Pastas › RockWheel Last.fm › Volumes Removíveis"
   }
  },
+ "appUpdate": {
+  "available": "Saiu o app RockWheel {version}",
+  "button": "Atualizar",
+  "downloading": "Baixando a atualização… {pct}%",
+  "installing": "Instalando a atualização…",
+  "failed": "A atualização não foi instalada. O RockWheel continua como estava.",
+  "busy": "Termine o que está em andamento e depois pressione Atualizar.",
+  "moveFirst": "Primeiro mova o RockWheel para a pasta Aplicativos: de onde está agora, ele não consegue se atualizar."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Versão do app {version}",
   "line": "{version} · {system}",
   "licence": "Software livre: você pode compartilhá-lo e modificá-lo nos termos da Licença Pública Geral GNU, versão 3 ou posterior. O código-fonte está sob a GPL versão 2 ou posterior; o app é construído com a biblioteca de janelas Tauri, sob a Licença Apache 2.0, então o app como um todo está sob a versão 3 ou posterior.",
-  "network": "Ao abrir, ele pergunta uma vez ao GitHub qual é a versão mais recente do RockWheel, e só baixa os arquivos dessa versão. Nada sobre você, este computador ou seu iPod é enviado. Com “Enviar minhas reproduções para o Last.fm” ativado, as músicas que seu iPod tocou vão para sua conta do Last.fm.",
+  "network": "Ao abrir, ele pergunta ao GitHub qual é a versão mais recente do RockWheel e a versão mais nova deste app. Só baixa os arquivos dessa versão, e uma nova versão do app quando você escolhe Atualizar. Nada sobre você, este computador ou seu iPod é enviado. Com “Enviar minhas reproduções para o Last.fm” ativado, as músicas que seu iPod tocou vão para sua conta do Last.fm.",
   "close": "Fechar"
  },
  "system": {

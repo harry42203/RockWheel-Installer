@@ -605,12 +605,21 @@ I18N.add("de", {
    "notAllowedOld": "macOS lässt RockWheel Last.fm den iPod nicht lesen: Erlauben Sie es in Systemeinstellungen › Sicherheit › Datenschutz › Dateien und Ordner › RockWheel Last.fm › Wechselmedien"
   }
  },
+ "appUpdate": {
+  "available": "Die RockWheel-App {version} ist da",
+  "button": "Aktualisieren",
+  "downloading": "Das Update wird geladen … {pct} %",
+  "installing": "Das Update wird installiert …",
+  "failed": "Das Update wurde nicht installiert. RockWheel ist, wie es war.",
+  "busy": "Schließen Sie ab, was gerade läuft, und drücken Sie dann „Aktualisieren“.",
+  "moveFirst": "Verschieben Sie RockWheel zuerst in den Ordner „Programme“: Wo es jetzt liegt, kann es sich nicht selbst aktualisieren."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "App-Version {version}",
   "line": "{version} · {system}",
   "licence": "Freie Software: Sie dürfen sie unter der GNU General Public License, Version 3 oder später, weitergeben und verändern. Ihr Quellcode steht unter der GPL Version 2 oder später; die App ist mit der Fensterbibliothek von Tauri gebaut, die unter der Apache License 2.0 steht, daher steht die App als Ganzes unter Version 3 oder später.",
-  "network": "Beim Öffnen fragt sie GitHub einmal nach der neuesten RockWheel-Version und lädt nur die Dateien dieser Version. Nichts über Sie, diesen Computer oder Ihren iPod wird gesendet. Mit „Meine Wiedergaben an Last.fm senden“ gehen die auf Ihrem iPod gespielten Titel an Ihr Last.fm-Konto.",
+  "network": "Beim Öffnen fragt sie GitHub nach der neuesten RockWheel-Version und nach der neuesten Version dieser App. Sie lädt nur die Dateien dieser Version und eine neue Version der App, wenn Sie „Aktualisieren“ wählen. Nichts über Sie, diesen Computer oder Ihren iPod wird gesendet. Mit „Meine Wiedergaben an Last.fm senden“ gehen die auf Ihrem iPod gespielten Titel an Ihr Last.fm-Konto.",
   "close": "Schließen"
  },
  "system": {

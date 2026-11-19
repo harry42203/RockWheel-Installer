@@ -605,12 +605,21 @@ I18N.add("pl", {
    "notAllowedOld": "macOS nie pozwala RockWheel Last.fm odczytać iPoda: zezwól na to w Preferencjach systemowych › Ochrona i prywatność › Prywatność › Pliki i foldery › RockWheel Last.fm › Woluminy wymienne"
   }
  },
+ "appUpdate": {
+  "available": "Wyszła aplikacja RockWheel {version}",
+  "button": "Uaktualnij",
+  "downloading": "Pobieranie uaktualnienia… {pct}%",
+  "installing": "Instalowanie uaktualnienia…",
+  "failed": "Uaktualnienie się nie zainstalowało. RockWheel jest taki jak przedtem.",
+  "busy": "Dokończ to, co trwa, a potem naciśnij Uaktualnij.",
+  "moveFirst": "Najpierw przenieś RockWheel do folderu Aplikacje: tam, gdzie jest teraz, nie może się sam uaktualnić."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Wersja aplikacji {version}",
   "line": "{version} · {system}",
   "licence": "Wolne oprogramowanie: możesz je udostępniać i zmieniać na warunkach Powszechnej Licencji Publicznej GNU, w wersji 3 lub późniejszej. Jego kod źródłowy jest objęty GPL w wersji 2 lub późniejszej; aplikacja jest zbudowana z biblioteką okien Tauri, objętą Licencją Apache 2.0, więc aplikacja jako całość jest objęta wersją 3 lub późniejszą.",
-  "network": "Przy otwarciu raz pyta GitHub o najnowszą wersję RockWheel i pobiera tylko pliki tej wersji. Nic o Tobie, tym komputerze ani Twoim iPodzie nie jest wysyłane. Gdy „Wysyłaj moje odsłuchania do Last.fm” jest włączone, utwory odtworzone na Twoim iPodzie trafiają na Twoje konto Last.fm.",
+  "network": "Przy otwarciu pyta GitHub o najnowszą wersję RockWheel i o najnowszą wersję tej aplikacji. Pobiera tylko pliki tej wersji, a nową wersję aplikacji, gdy wybierzesz Uaktualnij. Nic o Tobie, tym komputerze ani Twoim iPodzie nie jest wysyłane. Gdy „Wysyłaj moje odsłuchania do Last.fm” jest włączone, utwory odtworzone na Twoim iPodzie trafiają na Twoje konto Last.fm.",
   "close": "Zamknij"
  },
  "system": {

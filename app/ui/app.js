@@ -30,6 +30,10 @@ let bringing = false; // playlist folders are being read and written
 let covering = null; // { progress, stopping }
 let coversAnswer = null; // the last run's end, for a change of language
 let ejecting = false; // the iPod is being ejected: nothing polls or writes
+let appUpdate = null; // { version }: a newer app, from the launch's check
+let appUpdating = null; // the app's update under way: { pct }, or "installing"
+let appUpdateNote = ""; // why the update didn't go: busy, moveFirst or failed
+let appUpdateError = ""; // the updater's own words for it, under Details
 let ejectNote = null; // { key, text }: a refused eject's words, for that iPod
 let ejected = null; // the last eject worked ("rockwheel", "plain"): said until an iPod shows again
 let ejectAsked = false; // Eject's refresh before it ejects
@@ -438,7 +442,7 @@ function render(v) {
   if (go) {
     goBtn.textContent = go[0];
     goBtn.classList.toggle("sec", go[2]);
-    goBtn.disabled = busy || bringing || !!covering || ejecting;
+    goBtn.disabled = busy || bringing || !!covering || ejecting || !!appUpdating;
   }
   setText("hint", go ? (st.kind === "mac_formatted" ? S.eraseHint : per(S.goNote)) : canCheck ? per(S.passwordNote) : "");
   // the download's size, only when the button would download that release:
@@ -448,9 +452,9 @@ function render(v) {
   const downloads = go && rel && go[1].tag === rel.tag && asset && asset.size;
   setText("foot-left", downloads ? S.download(Math.round(asset.size / 1e6)) : "");
   const btn = $("check");
-  btn.disabled = busy || !canCheck || bringing || !!covering || ejecting;
+  btn.disabled = busy || !canCheck || bringing || !!covering || ejecting || !!appUpdating;
   btn.textContent = busy ? S.checking : S.checkButton;
-  $("from-folder").disabled = busy || bringing || !!covering || ejecting || st.kind !== "one";
+  $("from-folder").disabled = busy || bringing || !!covering || ejecting || !!appUpdating || st.kind !== "one";
   // the conversion's screen is for the iPod it showed, as it was
   if (erasing && !(st.kind === "mac_formatted" && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes)) {
     erasing = null;
@@ -465,6 +469,7 @@ function render(v) {
   }
   lastKey = key;
   renderOptions();
+  renderAppUpdate();
   markOverflow();
 }
 
@@ -493,6 +498,70 @@ async function loadLatest() {
   }
   renderLatest();
   refresh(false);
+  checkAppUpdate();
+}
+
+// ------------------------------------------------------------- the app's own update
+
+// Once at launch, after the latest release: a newer app, or nothing
+// (offline and any failure say nothing either)
+async function checkAppUpdate() {
+  try {
+    appUpdate = (await invoke("app_update_check")) || null;
+  } catch {
+    appUpdate = null;
+  }
+  renderAppUpdate();
+}
+
+// The footer's line: the newer app and Update, the download's progress,
+// or why it didn't go; "Checks for new versions" otherwise
+function renderAppUpdate() {
+  const has = !!appUpdate;
+  show("foot-right", !has);
+  show("app-update", has);
+  if (!has) return;
+  const u = S.appUpdate;
+  const pct = (n) => {
+    try {
+      return new Intl.NumberFormat(I18N.current).format(n);
+    } catch {
+      return String(n);
+    }
+  };
+  setText(
+    "app-update-text",
+    (appUpdateNote && u[appUpdateNote]) ||
+      (appUpdating === "installing" ? u.installing : appUpdating ? u.downloading(pct(appUpdating.pct)) : u.available(appUpdate.version))
+  );
+  setText("app-update-go", u.button);
+  show("app-update-act", !appUpdating);
+  show("app-update-why", !!appUpdateError && !appUpdating);
+  setText("app-update-why-label", S.details);
+  setText("app-update-error", appUpdateError);
+  // never while something has the iPod: the backend refuses then too
+  $("app-update-go").disabled = busy || !!run || bringing || !!covering || ejecting;
+}
+
+async function updateApp() {
+  if (!appUpdate || appUpdating) return;
+  appUpdating = { pct: 0 };
+  appUpdateNote = "";
+  appUpdateError = "";
+  renderAppUpdate();
+  refresh(false);
+  try {
+    // the app starts again once it is installed
+    await invoke("app_update_install");
+  } catch (e) {
+    const why = String(e);
+    appUpdating = null;
+    const known = why === "busy" || why === "move_first";
+    appUpdateNote = why === "busy" ? "busy" : why === "move_first" ? "moveFirst" : "failed";
+    appUpdateError = known ? "" : why;
+    renderAppUpdate();
+    refresh(false);
+  }
 }
 
 function row(dl, label, value, bad) {
@@ -661,7 +730,7 @@ function renderOptions() {
   const go = $("folders-go");
   const hasRockWheel = !!st && ["rockwheel", "unfinished"].includes(st.installed.kind);
   go.textContent = per(f.go);
-  go.disabled = busy || bringing || !!run || !!covering || ejecting || !hasRockWheel;
+  go.disabled = busy || bringing || !!run || !!covering || ejecting || !!appUpdating || !hasRockWheel;
   const status = $("folders-status");
   if (bringing) {
     status.className = "status";
@@ -709,7 +778,7 @@ function renderOptions() {
     );
   }
 
-  $("from-folder").disabled = busy || bringing || !!run || !!covering || ejecting || !(view && view.state.kind === "one");
+  $("from-folder").disabled = busy || bringing || !!run || !!covering || ejecting || !!appUpdating || !(view && view.state.kind === "one");
   for (const id of ["folders-eject", "extcovers-eject"]) {
     setText(id, S.eject.button);
     $(id).disabled = !canEject();
@@ -720,7 +789,7 @@ function renderOptions() {
 // writes it (Check iPod, an install or update, covers, playlist folders)
 function canEject() {
   const st = view && view.state;
-  return !!(st && st.ipod) && ["one", "mac_formatted", "no_music_volume"].includes(st.kind) && !busy && !run && !bringing && !covering && !ejecting && !ejectAsked;
+  return !!(st && st.ipod) && ["one", "mac_formatted", "no_music_volume"].includes(st.kind) && !busy && !run && !bringing && !covering && !ejecting && !ejectAsked && !appUpdating;
 }
 
 // An eject's answer in words
@@ -838,7 +907,7 @@ function renderExtCovers(hasRockWheel) {
   const p = covering && covering.progress;
   go.textContent = covering ? c.stop : c.go;
   // Stop can't take effect once the file is being written
-  go.disabled = covering ? covering.stopping || (!!p && p.phase === "writing") : busy || bringing || !!run || ejecting || !hasRockWheel;
+  go.disabled = covering ? covering.stopping || (!!p && p.phase === "writing") : busy || bringing || !!run || ejecting || !!appUpdating || !hasRockWheel;
   const bar = $("extcovers-bar");
   bar.hidden = !(p && p.total > 0);
   if (!bar.hidden) $("extcovers-bar-fill").style.width = `${Math.min(1, p.done / p.total) * 100}%`;
@@ -1601,6 +1670,7 @@ async function setAside() {
 // The texts that don't depend on a screen's state
 function relabel() {
   setText("foot-right", S.footChecks);
+  renderAppUpdate();
   setText("check", busy ? S.checking : S.checkButton);
   setText("from-folder", S.fromFolder);
   setText("about-open", S.about);
@@ -1747,6 +1817,13 @@ listen("lastfm-page", (ev) => {
 });
 
 listen("install", (ev) => onEvent(ev.payload));
+listen("app-update", (ev) => {
+  const p = ev.payload || {};
+  if (!appUpdating) return;
+  appUpdating = p.kind === "installing" ? "installing" : { pct: p.total ? Math.min(100, Math.floor((p.done * 100) / p.total)) : 0 };
+  renderAppUpdate();
+});
+$("app-update-go").addEventListener("click", updateApp);
 listen("covers", (ev) => onCovers(ev.payload));
 window.addEventListener("resize", markOverflow);
 // a Details opened or closed changes the height

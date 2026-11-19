@@ -45,9 +45,9 @@ This README is for developers.
 | `agent/` | `rw-lastfm-agent`, the Last.fm helper. It is a small native program with no WebView and an icon in the menu bar (Mac) or the notification area (Windows) while "Send my plays to Last.fm" is on. When a RockWheel iPod is mounted (DiskArbitration, `WM_DEVICECHANGE`), it sends its log with `rw-lastfm`; plays left unanswered go again 10 minutes later while it stays connected. Its menu has the last send, Send Now (which always answers, with a notification or, where they aren't shown, an alert), Open RockWheel…, Start at Login and Quit. Start at login is SMAppService on macOS 13 and later, a LaunchAgent on 11 and 12, and the user's Run key on Windows, always read back from the system. On a Mac it is its own app, `RockWheel.app/Contents/Library/LoginItems/RockWheel Last.fm.app`; on Windows `rw-lastfm-agent.exe` sits beside the app. The window runs its commands (`sign-in`, `sign-out`, `login-item`, `send-now`, `info`) and shares its files in rw-lastfm's data folder (`agent/src/files.rs`), so only the helper's own program touches the session. Its menu and notifications use the window's catalog messages `lastfm.agent`, which the window writes into its settings. The helper formats them itself (`message.rs`, `plural.rs`, checked against `Intl.PluralRules`); without them it uses English. On a Mac it logs what macOS answers about its notifications and writes their state (`notifications.json`); when they are on in Options and off in System Settings, Options says so beside a button to the helper's own page there. |
 | `app/ui/i18n.js`, `app/ui/i18n/` | The window's languages. A catalog per language (`<tag>.js`: strict JSON inside `I18N.add`) with ICU-style messages (`{name}`, `{n, plural, …}` with each CLDR category of the language, `{x, select, …}`), English (UK) as the source and fallback; `args.js` names the arguments of the messages the window calls as functions. The language follows the system's preferred languages (asked from Rust) unless one is chosen in Options. Apostrophes are literal: there is no ICU quoting. `app/tests/i18n.rs` checks every catalog against English (keys, arguments, plural categories, selects, the file's exact template) and that each one is in the bundles; with deno installed it also runs `app/tests/i18n-check.js`, which formats every message with i18n.js itself and checks the language matching. To add a language: add its catalog, its line in `i18n.js`'s `LANGS`, its CLDR categories in the test, and its entry in `app/i18n-bundle.json` (its NSIS language or null, and its `.lproj` if that isn't its tag); for an NSIS language Tauri doesn't wire, add `app/nsis/<Language>.nsh` with Tauri's 27 strings. Then run `python3 -I scripts/make-infoplist-strings.py`, which writes the `InfoPlist.strings` and `tauri.conf.json`'s lists of them and of the setup's languages. |
 | `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
-| `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the run of the covers for songs added without syncing (`covers.rs`: no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
+| `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the app's own updates (`updater.rs`, "Updates" below), the run of the covers for songs added without syncing (`covers.rs`: no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
 | `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling, and on a Mac the Last.fm helper's app in `Contents/Library/LoginItems`. `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` and `rw-lastfm-agent.exe` to the resources, so that the setup puts them beside the app. It also adds `app/nsis/hooks.nsh`, which closes the running helper before an install or uninstall. Its start at login is left as it is on an uninstall: a manual upgrade runs the old uninstaller first, and must not turn it off. `app/tauri.test.json` names a test build ("A test build with a local release"). |
-| `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon). |
+| `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon), `build` (the release build), `updater-archive`, `updater-sign` and `latest-json` ("Updates"). |
 | `app/icons/`, `scripts/make-icons.py` | The app's icons and their SVG sources: the 1024 px master on macOS's icon grid, a Windows master, and the 16 and 32 px icons drawn on their own pixel grid. The script makes `icon.icns`, `icon.ico` and Tauri's PNGs from them (rsvg-convert, and iconutil on a Mac). |
 | `vendor/ipodpatcher/SHA256SUMS`, `vendor/bootloader/SHA256SUMS` | The SHA-256 of the ipodpatcher binaries that go into the bundle, and of the bootloader rw-core builds in. The binaries themselves are not committed. |
 | `scripts/sign-mac.sh` | Signing and notarization with your own Developer ID. |
@@ -90,8 +90,19 @@ a FAT32 image file read and written in-process.
 
 The Mac app, universal and ad-hoc signed, then its disk image:
 
-    cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
+    cargo xtask build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
     cargo xtask dmg
+
+`cargo xtask build` is `cargo tauri build` for a release. It refuses a test
+build's settings (the `test-release-source`
+feature or `--all-features`, `app/tauri.test.json` or any configuration,
+`app/tauri.<os>.conf.json` and `TAURI_CONFIG` included, that lets the updater
+use http or names a `.test` identifier, a debug build, `RW_UPDATER_TEST_PUBKEY`)
+and tauri.conf.json's placeholder for the updater's public key ("Updates"
+below), then checks the built app: its identifier, and none of a test build's
+address, code or the placeholder key in its binary. `cargo xtask build --local …`
+takes the placeholder, for a build that stays on this computer and can't
+install updates.
 
 The app is `target/universal-apple-darwin/release/bundle/macos/RockWheel.app`,
 the image is in `…/bundle/dmg/`. `cargo xtask dmg` uses `hdiutil makehybrid`, which
@@ -101,11 +112,11 @@ terminal control Finder).
 
 The Windows setup, on Windows:
 
-    cargo tauri build --config app/tauri.bundle.json --bundles nsis
+    cargo xtask build --config app/tauri.bundle.json --bundles nsis
 
 or on a Mac, with mingw-w64 and NSIS:
 
-    cargo tauri build --target x86_64-pc-windows-gnu --config app/tauri.bundle.json --bundles nsis
+    cargo xtask build --target x86_64-pc-windows-gnu --config app/tauri.bundle.json --bundles nsis
 
 The setup is `target/<target>/release/bundle/nsis/RockWheel_<version>_x64-setup.exe`.
 It installs for all users, under Program Files: the helper runs as administrator,
@@ -122,7 +133,7 @@ shared secret in `.cargo/lastfm-secrets.toml` (git-ignored, as `[env]`
 `RW_LASTFM_API_KEY` and `RW_LASTFM_SHARED_SECRET`) and name that file when
 building:
 
-    RW_LASTFM_CONFIG=.cargo/lastfm-secrets.toml cargo tauri build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
+    RW_LASTFM_CONFIG=.cargo/lastfm-secrets.toml cargo xtask build --target universal-apple-darwin --config app/tauri.bundle.json --bundles app
 
 `cargo xtask prepare` passes it to cargo as `--config` for the helper and never
 reads it itself. Without it the build works, and Options › Last.fm says this
@@ -171,13 +182,19 @@ How it differs from the real app:
 - It offers the served release to an iPod with a development build (an
   ipod-native one), which the real app offers nothing. The version the iPod
   shows afterwards is the zip's own, whatever the tag.
+- It asks the served folder for the app's own update too
+  (`releases/latest/download/latest.json`, over http, which
+  `app/tauri.test.json` allows), and checks the update's signature against
+  `RW_UPDATER_TEST_PUBKEY` as it was when the test build was made: a test
+  key's public key ("Updates" below). Without it, no update installs.
 
 ## Signing a Mac build
 
-    scripts/sign-mac.sh "Developer ID Application: Your Name (TEAMID)" <notarytool profile>
+    RW_UPDATER_KEY=<updater private key> scripts/sign-mac.sh "Developer ID Application: Your Name (TEAMID)" <notarytool profile>
 
-It builds, signs the helpers, the Last.fm helper's app and the app with hardened runtime and a timestamp,
-notarizes and staples the app, makes the disk image, then signs, notarizes and
+It builds (`cargo xtask build`), signs the helpers, the Last.fm helper's app and the app with hardened runtime and a timestamp,
+notarizes and staples the app, makes the app's update from that app
+(`RockWheel-mac.app.tar.gz` and its `.sig`, "Updates" below), makes the disk image, then signs, notarizes and
 staples that too. The profile is one made once with `xcrun notarytool store-credentials`.
 
 Checks afterwards:
@@ -196,6 +213,63 @@ of that question is `NSAppleEventsUsageDescription` in `app/Info.plist`, which
 the build merges into the bundle. `scripts/sign-mac.sh` passes the entitlements
 for the app only, not for the two helpers.
 
+## Updates
+
+The app updates itself with Tauri's updater (`tauri-plugin-updater`,
+`app/src/updater.rs`). When the window opens it reads `latest.json` on
+RockWheel's latest release
+(`https://github.com/ssarkisy/RockWheel/releases/latest/download/latest.json`,
+tauri.conf.json's `plugins.updater.endpoints`); when its version is newer than
+the app's, the footer says so beside an Update button. Update downloads the
+package, checks its minisign signature against the public key in
+tauri.conf.json's `plugins.updater.pubkey`, installs it and starts the app
+again: on a Mac the new RockWheel.app takes the old one's place (macOS asks for
+an administrator's password where the folder can't be written; a copy on a
+disk image or one macOS runs from a read-only place is asked to move to
+Applications first), on Windows the setup runs, with UAC. Nothing installs
+while an install, the covers, playlist folders or an eject has the iPod.
+Offline, or any failure of the check, says nothing.
+
+The updater's key pair is its own (`cargo tauri signer generate`), not the
+Developer ID: the private key stays off the repository and is named by
+`RW_UPDATER_KEY` (its password in `RW_UPDATER_KEY_PASSWORD`) when signing. Its
+public key goes into tauri.conf.json in place of
+`RW-UPDATER-PUBKEY-PLACEHOLDER`; until then `cargo xtask build` refuses a
+release.
+
+The app's releases are RockWheel's releases. Every firmware release carries
+the app's four files, none of them in a SHA256SUMS: `RockWheel-mac.dmg` and
+`RockWheel-windows-setup.exe`, which install it, and for the updater:
+
+- `RockWheel-mac.app.tar.gz`: the notarized and stapled app, made and signed
+  by `scripts/sign-mac.sh` (`cargo xtask updater-archive`);
+- `latest.json`, written by
+
+      cargo xtask latest-json --tag <the release's tag> --mac RockWheel-mac.app.tar.gz --windows RockWheel-windows-setup.exe
+
+  from the two files and their `.sig` (the Windows setup's signed with
+  `cargo xtask updater-sign RockWheel-windows-setup.exe`), with the workspace's version.
+
+An update of the app alone replaces those four files on the current latest
+release: `latest-json --tag` names that release's tag, and the version is the
+app's own. The tag and the firmware's files stay as they are. Upload
+`latest.json` last, after the files it names: an app that reads the new one
+before them finds an update signed for another version, which doesn't install.
+
+Each signature names the version it was made for (`updater-archive` takes
+the version in the app's Info.plist, `updater-sign` the workspace's or the one
+given), and the updater refuses an update whose latest.json names another, or
+whose signature names none (`requireSignedVersion`): `latest-json` refuses to
+write such a file. The check gives up after a minute, the download after
+half an hour.
+
+To try an update with test builds, make a test key (`cargo tauri signer
+generate -w .updater-test/test.key`, a git-ignored folder), build the older
+test app with `RW_UPDATER_TEST_PUBKEY` set to its public key, sign the newer
+one's archive with `RW_UPDATER_KEY=.updater-test/test.key`, and serve
+`latest-json --base http://127.0.0.1:8765` and the archive as a test release
+does.
+
 ## Trying the window without an iPod
 
 A debug build takes `RW_DEV_VOLUME=<folder>`: the folder stands for the music
@@ -210,11 +284,13 @@ and its check on the folder.
 
 ## Network
 
-The window makes one request when it opens: `releases/latest` of the firmware
+The window makes two requests when it opens: `releases/latest` of the firmware
 repository, with `User-Agent: RockWheel-Installer/<version>` and nothing that
-identifies the computer, the iPod or the person. The answer is kept for an hour
+identifies the computer, the iPod or the person, and then that release's
+`latest.json`, the app's own newest version ("Updates"). The first answer is kept for an hour
 with its ETag. An update downloads that release's files by their exact tag
-(`releases/download/<tag>/…`) and keeps them in the app's cache folder. TLS is
+(`releases/download/<tag>/…`) and keeps them in the app's cache folder; the
+app's own update downloads only when the person chooses Update. TLS is
 the system's (Security.framework, SChannel).
 
 With "Send my plays to Last.fm" on, the Last.fm helper talks to

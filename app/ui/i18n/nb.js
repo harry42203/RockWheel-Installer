@@ -605,12 +605,21 @@ I18N.add("nb", {
    "notAllowedOld": "macOS lar ikke RockWheel Last.fm lese iPod-en: tillat det i Systemvalg › Sikkerhet og personvern › Personvern › Filer og mapper › RockWheel Last.fm › Flyttbare volumer"
   }
  },
+ "appUpdate": {
+  "available": "RockWheel-appen {version} er kommet",
+  "button": "Oppdater",
+  "downloading": "Laster ned oppdateringen … {pct} %",
+  "installing": "Installerer oppdateringen …",
+  "failed": "Oppdateringen ble ikke installert. RockWheel er som før.",
+  "busy": "Gjør ferdig det som pågår, og trykk så på Oppdater.",
+  "moveFirst": "Flytt RockWheel til Programmer-mappen først: Der den ligger nå, kan den ikke oppdatere seg selv."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Appversjon {version}",
   "line": "{version} · {system}",
   "licence": "Fri programvare: du kan dele og endre den under GNU General Public License, versjon 3 eller senere. Kildekoden er under GPL versjon 2 eller senere; appen er bygget med vindusbiblioteket til Tauri, som er under Apache License 2.0, så appen som helhet er under versjon 3 eller senere.",
-  "network": "Når den åpnes, spør den GitHub én gang om den nyeste RockWheel-versjonen, og den laster bare ned filene til den versjonen. Ingenting om deg, denne datamaskinen eller iPod-en sendes. Med «Send avspillingene mine til Last.fm» på går sangene iPoden din har spilt, til Last.fm-kontoen din.",
+  "network": "Når den åpnes, spør den GitHub om den nyeste RockWheel-versjonen og om den nyeste versjonen av denne appen. Den laster bare ned filene til den versjonen, og en ny versjon av appen når du velger Oppdater. Ingenting om deg, denne datamaskinen eller iPod-en sendes. Med «Send avspillingene mine til Last.fm» på går sangene iPoden din har spilt, til Last.fm-kontoen din.",
   "close": "Lukk"
  },
  "system": {

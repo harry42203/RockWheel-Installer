@@ -10,3 +10,5 @@
 # The Last.fm API key and shared secret for local builds, passed with
 # `cargo --config .cargo/lastfm-secrets.toml …`: never committed
 /.cargo/lastfm-secrets.toml
+# The updater test key pair (README, Updates): never committed
+/.updater-test/

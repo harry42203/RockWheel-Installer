@@ -605,12 +605,21 @@ I18N.add("sl", {
    "notAllowedOld": "macOS ne dovoli, da RockWheel Last.fm bere iPod: dovolite to v Sistemske nastavitve › Varnost in zasebnost › Zasebnost › Datoteke in mape › RockWheel Last.fm › Izmenljivi nosilci"
   }
  },
+ "appUpdate": {
+  "available": "Izšla je aplikacija RockWheel {version}",
+  "button": "Posodobi",
+  "downloading": "Prenašanje posodobitve … {pct} %",
+  "installing": "Nameščanje posodobitve …",
+  "failed": "Posodobitev ni bila nameščena. RockWheel je ostal tak, kot je bil.",
+  "busy": "Dokončajte, kar teče, nato pritisnite Posodobi.",
+  "moveFirst": "Najprej premaknite RockWheel v mapo Programi: od tam, kjer je zdaj, se ne more posodobiti sam."
+ },
  "aboutText": {
   "title": "RockWheel",
   "version": "Različica aplikacije {version}",
   "line": "{version} · {system}",
   "licence": "Prosto programje: lahko ga delite in spreminjate pod pogoji GNU General Public License, različica 3 ali novejša. Njegova izvorna koda je pod GPL različice 2 ali novejše; aplikacija je zgrajena s Taurijevo knjižnico oken, ki je pod licenco Apache 2.0, zato je aplikacija kot celota pod različico 3 ali novejšo.",
-  "network": "Ob odpiranju enkrat vpraša GitHub za najnovejšo izdajo RockWheel in prenese samo datoteke te izdaje. Nič o vas, tem računalniku ali vašem iPodu se ne pošlje. Ko je vklopljeno »Pošiljaj moja poslušanja na Last.fm«, gredo skladbe, ki jih je predvajal vaš iPod, v vaš račun Last.fm.",
+  "network": "Ob odpiranju vpraša GitHub za najnovejšo izdajo RockWheel in za najnovejšo različico te aplikacije. Prenese samo datoteke te izdaje, novo različico aplikacije pa, ko izberete Posodobi. Nič o vas, tem računalniku ali vašem iPodu se ne pošlje. Ko je vklopljeno »Pošiljaj moja poslušanja na Last.fm«, gredo skladbe, ki jih je predvajal vaš iPod, v vaš račun Last.fm.",
   "close": "Zapri"
  },
  "system": {

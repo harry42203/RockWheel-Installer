@@ -211,5 +211,11 @@ I18N.args({
  ],
  "run.erase.checked": [
   "model"
+ ],
+ "appUpdate.available": [
+  "version"
+ ],
+ "appUpdate.downloading": [
+  "pct"
  ]
 });
