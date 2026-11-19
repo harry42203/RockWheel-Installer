@@ -278,13 +278,16 @@ I18N.add("zh-Hant", {
    "head": "RockWheel 無法更改這部 iPod 的格式",
    "text": "它的磁碟配置與 RockWheel 預期的不同，因此沒有清除任何內容。請拷貝報告以提交 issue。"
   },
-  "other_model": {
-   "head": "這部 iPod 裝有其他播放器的韌體",
-   "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行。"
-  },
   "not_supported": {
    "head": "不支援這部 iPod",
    "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行。 未更改任何內容。"
+  },
+  "not_supported_layout": {
+   "head": "不支援這部 iPod",
+   "text": {
+    "mac": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行，而這部 iPod 的磁碟配置與它們不同。如果它是其中之一，請在 Finder 中回復它（這會將它抹除），然後安裝 RockWheel。未更改任何內容。",
+    "windows": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行，而這部 iPod 的磁碟配置與它們不同。如果它是其中之一，請在 iTunes 或 Apple Devices 中回復它（這會將它抹除），然後安裝 RockWheel。未更改任何內容。"
+   }
   },
   "old_firmware": {
    "head": "這部 iPod 需要先安裝 Apple 最新的軟體",
@@ -312,6 +315,13 @@ I18N.add("zh-Hant", {
   "prepare_refused": {
    "head": "無法準備 iPod",
    "text": "它的韌體配置與預期不符。請拷貝報告以回報問題。未更改任何內容。"
+  },
+  "restore_ipod": {
+   "head": "RockWheel 無法安裝到這部 iPod 的韌體上",
+   "text": {
+    "mac": "它的韌體分割區的配置方式無法被安裝程式安全地更改，因此未更改任何內容。在 Finder 中回復 iPod 會重新配置：選擇它並按一下「回復 iPod」。這會抹除 iPod，並移除其他 App 對它上面的 Apple 軟體所做的更改；之後請重新同步你的音樂。然後安裝 RockWheel。",
+    "windows": "它的韌體分割區的配置方式無法被安裝程式安全地更改，因此未更改任何內容。在 iTunes 或 Apple Devices 中回復 iPod 會重新配置。這會抹除 iPod，並移除其他 App 對它上面的 Apple 軟體所做的更改；之後請重新同步你的音樂。然後安裝 RockWheel。"
+   }
   },
   "backup": {
    "head": "RockWheel 無法保留備份",

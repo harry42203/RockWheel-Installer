@@ -278,13 +278,16 @@ I18N.add("it", {
    "head": "RockWheel non può cambiare il formato di questo iPod",
    "text": "Il suo disco non è organizzato come RockWheel si aspetta, quindi non è stato cancellato nulla. Copia il resoconto per una segnalazione."
   },
-  "other_model": {
-   "head": "Questo iPod ha il firmware di un altro lettore",
-   "text": "RockWheel funziona sull’iPod Video (5ª e 5,5ª generazione) e sull’iPod photo."
-  },
   "not_supported": {
    "head": "Questo iPod non è supportato",
    "text": "RockWheel funziona sull’iPod Video (5ª e 5,5ª generazione) e sull’iPod photo. Non è stato modificato nulla."
+  },
+  "not_supported_layout": {
+   "head": "Questo iPod non è supportato",
+   "text": {
+    "mac": "RockWheel funziona sull’iPod Video (5ª e 5,5ª generazione) e sull’iPod photo, e il disco di questo iPod non è organizzato come il loro. Se è uno di loro, ripristinalo nel Finder (questo lo inizializza), poi installa RockWheel. Non è stato modificato nulla.",
+    "windows": "RockWheel funziona sull’iPod Video (5ª e 5,5ª generazione) e sull’iPod photo, e il disco di questo iPod non è organizzato come il loro. Se è uno di loro, ripristinalo in iTunes o in Apple Devices (questo lo inizializza), poi installa RockWheel. Non è stato modificato nulla."
+   }
   },
   "old_firmware": {
    "head": "Questo iPod ha prima bisogno del software Apple più recente",
@@ -312,6 +315,13 @@ I18N.add("it", {
   "prepare_refused": {
    "head": "Impossibile preparare l’iPod",
    "text": "Il suo firmware non è organizzato come previsto. Copia il rapporto per segnalare il problema. Non è stato modificato nulla."
+  },
+  "restore_ipod": {
+   "head": "RockWheel non si può installare sul firmware di questo iPod",
+   "text": {
+    "mac": "La sua partizione del firmware è organizzata in un modo che il programma di installazione non può cambiare in sicurezza, quindi non è stato modificato nulla. Ripristinare l’iPod nel Finder la riorganizza: selezionalo e fai clic su Ripristina iPod. Questo inizializza l’iPod e rimuove le modifiche che altre app hanno fatto al software di Apple che contiene; poi sincronizza di nuovo la tua musica. Quindi installa RockWheel.",
+    "windows": "La sua partizione del firmware è organizzata in un modo che il programma di installazione non può cambiare in sicurezza, quindi non è stato modificato nulla. Ripristinare l’iPod in iTunes o in Apple Devices la riorganizza. Questo inizializza l’iPod e rimuove le modifiche che altre app hanno fatto al software di Apple che contiene; poi sincronizza di nuovo la tua musica. Quindi installa RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel non è riuscito a conservare un backup",

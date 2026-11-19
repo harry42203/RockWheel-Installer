@@ -81,7 +81,7 @@ pub fn eject(_: &str) -> EjectOutcome {
 }
 
 #[cfg(windows)]
-mod windows {
+pub(crate) mod windows {
     use super::EjectOutcome;
     use crate::discover::winparse::parse_device_number;
     use std::ptr::{null, null_mut};
@@ -134,7 +134,7 @@ mod windows {
     }
 
     /// The device node of `PhysicalDrive<number>`
-    fn disk_devinst(number: u32) -> Option<u32> {
+    pub(crate) fn disk_devinst(number: u32) -> Option<u32> {
         // SAFETY: the interface class GUID; no enumerator or window
         let set = unsafe { SetupDiGetClassDevsW(&GUID_DEVINTERFACE_DISK, null(), null_mut(), DIGCF_PRESENT | DIGCF_DEVICEINTERFACE) };
         if set == -1 {
@@ -178,6 +178,33 @@ mod windows {
         // SAFETY: the set SetupDiGetClassDevsW gave
         unsafe { SetupDiDestroyDeviceInfoList(set) };
         found
+    }
+
+    /// The USB product ID of the device `PhysicalDrive<number>` is on: the
+    /// device IDs of the disk's parents (`USB\VID_05AC&PID_1209\…`, or a
+    /// composite device's interface, `…&MI_00\…`), the first two that are
+    /// there, for Apple's vendor ID only
+    pub(crate) fn usb_product(number: u32) -> Option<u16> {
+        use windows_sys::Win32::Devices::DeviceAndDriverInstallation::CM_Get_Device_IDW;
+        let mut node = disk_devinst(number)?;
+        for _ in 0..2 {
+            let mut parent = 0u32;
+            // SAFETY: an output u32
+            if unsafe { CM_Get_Parent(&mut parent, node, 0) } != CR_SUCCESS {
+                return None;
+            }
+            // MAX_DEVICE_ID_LEN is 200, with its NUL
+            let mut id = [0u16; 201];
+            // SAFETY: a buffer of the length given
+            if unsafe { CM_Get_Device_IDW(parent, id.as_mut_ptr(), 200, 0) } == CR_SUCCESS {
+                let end = id.iter().position(|&c| c == 0).unwrap_or(id.len());
+                if let Some(p) = crate::discover::winparse::usb_product(&String::from_utf16_lossy(&id[..end])) {
+                    return Some(p);
+                }
+            }
+            node = parent;
+        }
+        None
     }
 
     pub fn eject(number: u32) -> EjectOutcome {

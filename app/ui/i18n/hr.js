@@ -278,13 +278,16 @@ I18N.add("hr", {
    "head": "RockWheel ne može promijeniti format ovog iPoda",
    "text": "Njegov disk nije podijeljen kako RockWheel očekuje, pa ništa nije izbrisano. Kopirajte izvješće za issue."
   },
-  "other_model": {
-   "head": "Ovaj iPod ima firmver za drugi uređaj",
-   "text": "RockWheel radi na iPodu Video (5. i 5,5. generacija) i na iPodu photo."
-  },
   "not_supported": {
    "head": "Ovaj iPod nije podržan",
    "text": "RockWheel radi na iPodu Video (5. i 5,5. generacija) i na iPodu photo. Ništa nije promijenjeno."
+  },
+  "not_supported_layout": {
+   "head": "Ovaj iPod nije podržan",
+   "text": {
+    "mac": "RockWheel radi na iPodu Video (5. i 5,5. generacija) i na iPodu photo, a disk ovog iPoda nije uređen kao njihov. Ako je jedan od njih, vratite ga u Finderu (to ga briše), zatim instalirajte RockWheel. Ništa nije promijenjeno.",
+    "windows": "RockWheel radi na iPodu Video (5. i 5,5. generacija) i na iPodu photo, a disk ovog iPoda nije uređen kao njihov. Ako je jedan od njih, vratite ga u iTunesu ili Apple Devicesu (to ga briše), zatim instalirajte RockWheel. Ništa nije promijenjeno."
+   }
   },
   "old_firmware": {
    "head": "Ovom iPodu najprije treba najnoviji Appleov softver",
@@ -312,6 +315,13 @@ I18N.add("hr", {
   "prepare_refused": {
    "head": "iPod se ne može pripremiti",
    "text": "Njegov firmver nije raspoređen kako se očekuje. Kopirajte izvješće za prijavu problema. Ništa nije promijenjeno."
+  },
+  "restore_ipod": {
+   "head": "RockWheel se ne može instalirati na firmver ovog iPoda",
+   "text": {
+    "mac": "Njegova particija firmvera uređena je tako da je instalacijski program ne može sigurno promijeniti, pa ništa nije promijenjeno. Vraćanje iPoda u Finderu ponovno je uređuje: odaberite ga i kliknite Vrati iPod. To briše iPod i uklanja promjene koje su druge aplikacije napravile u Appleovu softveru na njemu; zatim ponovno sinkronizirajte glazbu. Onda instalirajte RockWheel.",
+    "windows": "Njegova particija firmvera uređena je tako da je instalacijski program ne može sigurno promijeniti, pa ništa nije promijenjeno. Vraćanje iPoda u iTunesu ili Apple Devicesu ponovno je uređuje. To briše iPod i uklanja promjene koje su druge aplikacije napravile u Appleovu softveru na njemu; zatim ponovno sinkronizirajte glazbu. Onda instalirajte RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel nije mogao sačuvati sigurnosnu kopiju",

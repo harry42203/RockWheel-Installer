@@ -278,13 +278,16 @@ I18N.add("fr", {
    "head": "RockWheel ne peut pas changer le format de cet iPod",
    "text": "Son disque n’est pas organisé comme RockWheel s’y attend, rien n’a donc été effacé. Copiez le rapport pour un ticket."
   },
-  "other_model": {
-   "head": "Cet iPod a un logiciel pour un autre baladeur",
-   "text": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo."
-  },
   "not_supported": {
    "head": "Cet iPod n’est pas pris en charge",
    "text": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo. Rien n’a été modifié."
+  },
+  "not_supported_layout": {
+   "head": "Cet iPod n’est pas pris en charge",
+   "text": {
+    "mac": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo, et le disque de cet iPod n’est pas organisé comme le leur. Si c’est l’un d’eux, restaurez-le dans le Finder (cela l’efface), puis installez RockWheel. Rien n’a été modifié.",
+    "windows": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo, et le disque de cet iPod n’est pas organisé comme le leur. Si c’est l’un d’eux, restaurez-le dans iTunes ou Apple Devices (cela l’efface), puis installez RockWheel. Rien n’a été modifié."
+   }
   },
   "old_firmware": {
    "head": "Cet iPod a d’abord besoin du logiciel le plus récent d’Apple",
@@ -312,6 +315,13 @@ I18N.add("fr", {
   "prepare_refused": {
    "head": "L’iPod ne peut pas être préparé",
    "text": "Son logiciel n’est pas organisé comme prévu. Copiez le rapport pour signaler le problème. Rien n’a été modifié."
+  },
+  "restore_ipod": {
+   "head": "RockWheel ne peut pas s’installer sur le logiciel de cet iPod",
+   "text": {
+    "mac": "Sa partition du logiciel est organisée d’une façon que l’installateur ne peut pas modifier sans risque, donc rien n’a été modifié. Restaurer l’iPod dans le Finder la réorganise : sélectionnez-le et cliquez sur Restaurer l’iPod. Cela efface l’iPod et supprime les modifications que d’autres apps ont apportées au logiciel d’Apple qui s’y trouve ; resynchronisez ensuite votre musique. Puis installez RockWheel.",
+    "windows": "Sa partition du logiciel est organisée d’une façon que l’installateur ne peut pas modifier sans risque, donc rien n’a été modifié. Restaurer l’iPod dans iTunes ou Apple Devices la réorganise. Cela efface l’iPod et supprime les modifications que d’autres apps ont apportées au logiciel d’Apple qui s’y trouve ; resynchronisez ensuite votre musique. Puis installez RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel n’a pas pu garder de sauvegarde",

@@ -278,13 +278,16 @@ I18N.add("eu", {
    "head": "RockWheel-ek ezin du iPod honen formatua aldatu",
    "text": "Bere diskoa ez dago RockWheel-ek espero bezala banatuta, beraz ez da ezer ezabatu. Kopiatu txostena issue baterako."
   },
-  "other_model": {
-   "head": "iPod honek beste erreproduzitzaile baterako firmwarea du",
-   "text": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil."
-  },
   "not_supported": {
    "head": "iPod hau ez da bateragarria",
    "text": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil. Ez da ezer aldatu."
+  },
+  "not_supported_layout": {
+   "head": "iPod hau ez da bateragarria",
+   "text": {
+    "mac": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil, eta iPod honen diskoa ez dago haiena bezala antolatuta. Haietako bat bada, leheneratu Finder-en (horrek ezabatu egiten du), eta gero instalatu RockWheel. Ez da ezer aldatu.",
+    "windows": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil, eta iPod honen diskoa ez dago haiena bezala antolatuta. Haietako bat bada, leheneratu iTunes-en edo Apple Devices-en (horrek ezabatu egiten du), eta gero instalatu RockWheel. Ez da ezer aldatu."
+   }
   },
   "old_firmware": {
    "head": "iPod honek Apple-ren software berriena behar du lehenik",
@@ -312,6 +315,13 @@ I18N.add("eu", {
   "prepare_refused": {
    "head": "Ezin da iPoda prestatu",
    "text": "Haren firmwarea ez dago espero bezala antolatuta. Kopiatu txostena arazo bat jakinarazteko. Ez da ezer aldatu."
+  },
+  "restore_ipod": {
+   "head": "RockWheel ezin da instalatu iPod honen firmwarean",
+   "text": {
+    "mac": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a Finder-en leheneratzeak berriro antolatzen du: hautatu eta egin klik Leheneratu iPod-a aukeran. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero sinkronizatu berriro zure musika. Ondoren instalatu RockWheel.",
+    "windows": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a iTunes-en edo Apple Devices-en leheneratzeak berriro antolatzen du. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero sinkronizatu berriro zure musika. Ondoren instalatu RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel-ek ezin izan du babeskopiarik gorde",

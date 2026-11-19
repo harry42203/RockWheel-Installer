@@ -278,13 +278,16 @@ I18N.add("tl", {
    "head": "Hindi mapalitan ng RockWheel ang format ng iPod na ito",
    "text": "Hindi nakaayos ang disk nito gaya ng inaasahan ng RockWheel, kaya walang nabura. Kopyahin ang ulat para sa isang issue."
   },
-  "other_model": {
-   "head": "May firmware para sa ibang player ang iPod na ito",
-   "text": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo."
-  },
   "not_supported": {
    "head": "Hindi suportado ang iPod na ito",
    "text": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo. Walang binago."
+  },
+  "not_supported_layout": {
+   "head": "Hindi suportado ang iPod na ito",
+   "text": {
+    "mac": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo, at hindi nakaayos ang disk ng iPod na ito tulad ng sa kanila. Kung isa ito sa kanila, i-restore ito sa Finder (buburahin nito ito), saka i-install ang RockWheel. Walang binago.",
+    "windows": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo, at hindi nakaayos ang disk ng iPod na ito tulad ng sa kanila. Kung isa ito sa kanila, i-restore ito sa iTunes o Apple Devices (buburahin nito ito), saka i-install ang RockWheel. Walang binago."
+   }
   },
   "old_firmware": {
    "head": "Kailangan muna ng iPod na ito ang pinakabagong software ng Apple",
@@ -312,6 +315,13 @@ I18N.add("tl", {
   "prepare_refused": {
    "head": "Hindi maihanda ang iPod",
    "text": "Hindi inaasahan ang ayos ng firmware nito. Kopyahin ang ulat para sa isang issue. Walang binago."
+  },
+  "restore_ipod": {
+   "head": "Hindi ma-install ang RockWheel sa firmware ng iPod na ito",
+   "text": {
+    "mac": "Ang partition ng firmware nito ay nakaayos sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Ang pag-restore ng iPod sa Finder ay muling nag-aayos nito: piliin ito at i-click ang Restore iPod. Binubura nito ang iPod at inaalis ang mga pagbabagong ginawa ng ibang app sa software ng Apple nito; pagkatapos, i-sync muli ang iyong musika. Saka i-install ang RockWheel.",
+    "windows": "Ang partition ng firmware nito ay nakaayos sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Ang pag-restore ng iPod sa iTunes o Apple Devices ay muling nag-aayos nito. Binubura nito ang iPod at inaalis ang mga pagbabagong ginawa ng ibang app sa software ng Apple nito; pagkatapos, i-sync muli ang iyong musika. Saka i-install ang RockWheel."
+   }
   },
   "backup": {
    "head": "Hindi makapagtabi ng backup ang RockWheel",

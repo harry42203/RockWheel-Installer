@@ -244,6 +244,12 @@ pub struct DirectRead {
     #[serde(skip_deserializing)]
     pub osos_checksum: Option<crate::diskinfo::OsosChecksum>,
     pub error: Option<String>,
+    /// The error is that the disk isn't laid out as an iPod Video's or
+    /// photo's (fwpart::LayoutError::not_an_ipods), with sector 0's table
+    #[serde(default)]
+    pub not_an_ipods: bool,
+    #[serde(default)]
+    pub table: Option<String>,
 }
 
 /// The helper's report, written as [`RESULT_FILE`]
@@ -313,6 +319,12 @@ pub struct Summary {
     pub bootloader_sha256: Option<String>,
     /// How the disk was read: "authopen", "direct", "helper"
     pub method: Option<String>,
+    /// The disk was read and isn't laid out as an iPod Video's or photo's
+    #[serde(default)]
+    pub not_an_ipods: bool,
+    /// When the layout isn't an iPod's, sector 0's table: for the report
+    #[serde(default)]
+    pub table: Option<String>,
 }
 
 impl Summary {
@@ -438,6 +450,8 @@ pub fn summarize(json: &str) -> Result<Summary, String> {
         bootloader_known: s("/direct/bootloader/known"),
         bootloader_sha256: s("/direct/bootloader/sha256"),
         method: Some("helper".into()),
+        not_an_ipods: v.pointer("/direct/not_an_ipods").and_then(|x| x.as_bool()).unwrap_or(false),
+        table: s("/direct/table"),
     })
 }
 
@@ -623,6 +637,7 @@ mod tests {
                 bootloader: None,
                 osos_checksum: None,
                 error: None,
+                ..Default::default()
             },
             refused: None,
             write: None,
@@ -658,7 +673,7 @@ mod tests {
             let b = crate::diskinfo::bootloader_of(&mut d, &layout).unwrap();
             let r = Report {
                 patcher: PatcherRun { ran: true, exit_code: Some(0), list: Some(parse_list(list)), ..Default::default() },
-                direct: DirectRead { sector_size: Some(512), gap: Some(layout.gap()), layout: Some(layout), bootloader: Some(b), osos_checksum: None, error: None },
+                direct: DirectRead { sector_size: Some(512), gap: Some(layout.gap()), layout: Some(layout), bootloader: Some(b), osos_checksum: None, error: None, ..Default::default() },
                 ..Default::default()
             };
             summarize(&serde_json::to_string(&r).unwrap()).unwrap()

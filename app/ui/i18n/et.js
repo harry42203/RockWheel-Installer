@@ -278,13 +278,16 @@ I18N.add("et", {
    "head": "RockWheel ei saa selle iPodi vormingut vahetada",
    "text": "Selle ketas pole jaotatud nii, nagu RockWheel ootab, seega midagi ei kustutatud. Kopeeri aruanne issue jaoks."
   },
-  "other_model": {
-   "head": "Selles iPodis on teise mängija püsivara",
-   "text": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol."
-  },
   "not_supported": {
    "head": "Seda iPodi ei toetata",
    "text": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol. Midagi ei muudetud."
+  },
+  "not_supported_layout": {
+   "head": "Seda iPodi ei toetata",
+   "text": {
+    "mac": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol ning selle iPodi ketas pole korraldatud nagu nende oma. Kui see on üks neist, taasta see Finderis (see kustutab selle) ja paigalda siis RockWheel. Midagi ei muudetud.",
+    "windows": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol ning selle iPodi ketas pole korraldatud nagu nende oma. Kui see on üks neist, taasta see iTunesis või Apple Devicesis (see kustutab selle) ja paigalda siis RockWheel. Midagi ei muudetud."
+   }
   },
   "old_firmware": {
    "head": "See iPod vajab enne Apple'i uusimat tarkvara",
@@ -312,6 +315,13 @@ I18N.add("et", {
   "prepare_refused": {
    "head": "iPodi ei saa ette valmistada",
    "text": "Selle püsivara pole paigutatud nii, nagu oodati. Kopeeri aruanne probleemist teatamiseks. Midagi ei muudetud."
+  },
+  "restore_ipod": {
+   "head": "RockWheeli ei saa selle iPodi püsivarale paigaldada",
+   "text": {
+    "mac": "Selle püsivara partitsioon on korraldatud nii, et paigaldaja ei saa seda turvaliselt muuta, seega midagi ei muudetud. iPodi taastamine Finderis korraldab selle uuesti: vali see ja klõpsa Taasta iPod. See kustutab iPodi ja eemaldab muudatused, mida teised rakendused tegid selle Apple'i tarkvaras; sünkrooni seejärel oma muusika uuesti. Siis paigalda RockWheel.",
+    "windows": "Selle püsivara partitsioon on korraldatud nii, et paigaldaja ei saa seda turvaliselt muuta, seega midagi ei muudetud. iPodi taastamine iTunesis või Apple Devicesis korraldab selle uuesti. See kustutab iPodi ja eemaldab muudatused, mida teised rakendused tegid selle Apple'i tarkvaras; sünkrooni seejärel oma muusika uuesti. Siis paigalda RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel ei saanud varukoopiat säilitada",

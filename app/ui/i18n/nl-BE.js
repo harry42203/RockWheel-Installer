@@ -278,13 +278,16 @@ I18N.add("nl-BE", {
    "head": "RockWheel kan de indeling van deze iPod niet wijzigen",
    "text": "Zijn schijf is niet ingedeeld zoals RockWheel verwacht, dus is er niets gewist. Kopieer het rapport voor een issue."
   },
-  "other_model": {
-   "head": "Deze iPod heeft firmware voor een andere speler",
-   "text": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo."
-  },
   "not_supported": {
    "head": "Deze iPod wordt niet ondersteund",
    "text": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo. Er is niets gewijzigd."
+  },
+  "not_supported_layout": {
+   "head": "Deze iPod wordt niet ondersteund",
+   "text": {
+    "mac": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo, en de schijf van deze iPod is niet ingedeeld zoals die van hen. Is het er een van, zet hem dan terug in de Finder (dat wist hem) en installeer daarna RockWheel. Er is niets gewijzigd.",
+    "windows": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo, en de schijf van deze iPod is niet ingedeeld zoals die van hen. Is het er een van, zet hem dan terug in iTunes of Apple Devices (dat wist hem) en installeer daarna RockWheel. Er is niets gewijzigd."
+   }
   },
   "old_firmware": {
    "head": "Deze iPod heeft eerst de nieuwste software van Apple nodig",
@@ -312,6 +315,13 @@ I18N.add("nl-BE", {
   "prepare_refused": {
    "head": "De iPod kan niet voorbereid worden",
    "text": "De firmware is niet ingedeeld zoals verwacht. Kopieer het rapport voor een probleemmelding. Er is niets gewijzigd."
+  },
+  "restore_ipod": {
+   "head": "RockWheel kan niet worden geïnstalleerd op de firmware van deze iPod",
+   "text": {
+    "mac": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als u de iPod in de Finder terugzet, wordt die opnieuw ingedeeld: selecteer hem en klik op ‘Zet iPod terug’. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; synchroniseer daarna uw muziek opnieuw. Installeer dan RockWheel.",
+    "windows": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als u de iPod in iTunes of Apple Devices terugzet, wordt die opnieuw ingedeeld. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; synchroniseer daarna uw muziek opnieuw. Installeer dan RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel kon geen reservekopie bewaren",

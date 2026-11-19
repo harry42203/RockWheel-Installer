@@ -278,13 +278,16 @@ I18N.add("sk", {
    "head": "RockWheel nemôže zmeniť formát tohto iPodu",
    "text": "Jeho disk nie je rozdelený tak, ako RockWheel čaká, takže sa nič nevymazalo. Skopírujte správu pre issue."
   },
-  "other_model": {
-   "head": "Tento iPod má firmvér pre iný prehrávač",
-   "text": "RockWheel beží na iPode Video (5. a 5,5. generácia) a na iPode photo."
-  },
   "not_supported": {
    "head": "Tento iPod nie je podporovaný",
    "text": "RockWheel beží na iPode Video (5. a 5,5. generácia) a na iPode photo. Nič sa nezmenilo."
+  },
+  "not_supported_layout": {
+   "head": "Tento iPod nie je podporovaný",
+   "text": {
+    "mac": "RockWheel beží na iPode Video (5. a 5,5. generácia) a na iPode photo a disk tohto iPodu nie je usporiadaný ako ich. Ak je to jeden z nich, obnovte ho vo Finderi (tým sa vymaže) a potom nainštalujte RockWheel. Nič sa nezmenilo.",
+    "windows": "RockWheel beží na iPode Video (5. a 5,5. generácia) a na iPode photo a disk tohto iPodu nie je usporiadaný ako ich. Ak je to jeden z nich, obnovte ho v iTunes alebo Apple Devices (tým sa vymaže) a potom nainštalujte RockWheel. Nič sa nezmenilo."
+   }
   },
   "old_firmware": {
    "head": "Tento iPod najprv potrebuje najnovší softvér od Apple",
@@ -312,6 +315,13 @@ I18N.add("sk", {
   "prepare_refused": {
    "head": "iPod sa nedá pripraviť",
    "text": "Jeho firmvér nie je usporiadaný podľa očakávania. Skopírujte správu na nahlásenie problému. Nič sa nezmenilo."
+  },
+  "restore_ipod": {
+   "head": "RockWheel sa nedá nainštalovať do firmvéru tohto iPodu",
+   "text": {
+    "mac": "Jeho oddiel firmvéru je usporiadaný tak, že ho inštalátor nedokáže bezpečne zmeniť, a preto sa nič nezmenilo. Obnovenie iPodu vo Finderi ho usporiada znova: vyberte ho a kliknite na Obnoviť iPod. Tým sa iPod vymaže a odstránia sa zmeny, ktoré v jeho softvéri od Apple urobili iné aplikácie; potom hudbu znova synchronizujte. Potom nainštalujte RockWheel.",
+    "windows": "Jeho oddiel firmvéru je usporiadaný tak, že ho inštalátor nedokáže bezpečne zmeniť, a preto sa nič nezmenilo. Obnovenie iPodu v iTunes alebo Apple Devices ho usporiada znova. Tým sa iPod vymaže a odstránia sa zmeny, ktoré v jeho softvéri od Apple urobili iné aplikácie; potom hudbu znova synchronizujte. Potom nainštalujte RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel nemohol uložiť zálohu",

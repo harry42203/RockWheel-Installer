@@ -392,13 +392,15 @@ function render(v) {
     case "mac_formatted":
       deviceCard(st.ipod);
       // on a Mac the button leads to the conversion's screen; Windows says
-      // to restore it in iTunes
-      message(per(S.macHead), per(S.macText));
+      // to restore it in iTunes. Another iPod than the two: not supported.
+      if (v.not_supported) message(S.errors.not_supported.head, S.errors.not_supported.text);
+      else message(per(S.macHead), per(S.macText));
       canCheck = true;
       break;
     case "no_music_volume":
       deviceCard(st.ipod);
-      message(S.noVolumeHead, per(S.noVolumeText));
+      if (v.not_supported) message(S.errors.not_supported.head, S.errors.not_supported.text);
+      else message(S.noVolumeHead, per(S.noVolumeText));
       canCheck = true;
       break;
     case "one": {
@@ -422,7 +424,7 @@ function render(v) {
   // an eject that was refused, for this iPod: what holds it
   const refused = ejectNote && st.ipod && ejectNote.key === ipodKey(st) ? ejectNote.text : "";
   const noteEl = $("note");
-  noteEl.classList.toggle("warn", !!refused || (st.kind === "one" && ["unreadable", "other_model", "unfinished"].includes(st.installed.kind)));
+  noteEl.classList.toggle("warn", !!refused || (st.kind === "one" && ["unreadable", "unfinished"].includes(st.installed.kind)));
   noteEl.textContent = refused || (note && S[note]) || text;
   // a change the next run makes: games added, or games there taken off
   const pending = gamesChoice();
@@ -430,7 +432,7 @@ function render(v) {
   show("games-note", !!change);
   setText("games-note", change);
 
-  const go = st.kind === "one" ? goFor(v.offer) : st.kind === "mac_formatted" ? eraseOffer() : null;
+  const go = st.kind === "one" ? goFor(v.offer) : st.kind === "mac_formatted" && !v.not_supported ? eraseOffer() : null;
   const goBtn = $("go");
   show("go", !!go);
   if (go) {
@@ -527,7 +529,10 @@ function showResult(res) {
     row(dl, "", S.failed(res.error), true);
     show("result-details", false);
   } else if (res.kind === "refused") {
-    row(dl, "", (S.errors[res.code] || S.errors.generic).head, true);
+    const t = S.errors[res.code] || S.errors.generic;
+    row(dl, "", t.head, true);
+    // a disk not laid out as an iPod Video's or photo's: what to do about it
+    if (["not_supported", "not_supported_layout", "restore_ipod"].includes(res.code)) row(dl, "", per(t.text));
     show("result-details", false);
   } else if (res.kind === "needs_full_disk_access") {
     fdaScreen(null);
@@ -589,7 +594,7 @@ function ipodKey(st) {
 // The one iPod whose state the main screen shows, with a volume to read
 function optionsIpod() {
   const st = view && view.state;
-  return st && st.kind === "one" && !["unreadable", "other_model"].includes(st.installed.kind) ? st : null;
+  return st && st.kind === "one" && !view.not_supported && !["unreadable", "other_model"].includes(st.installed.kind) ? st : null;
 }
 
 // What the iPod has: on when its extra games are there
@@ -1161,8 +1166,8 @@ const ERASE_OWN = ["erase_failed", "erase_half", "format_failed", "erase_not_see
 // the iPod is as it was: after an erase they would be untrue
 const SAYS_UNCHANGED = [
   "no_room", "damaged", "unknown_bootloader", "no_build", "archive", "mac_formatted", "not_supported", "old_firmware",
-  "not_allowed", "no_bootloader_file", "no_room_bootloader", "prepare_refused", "backup", "unmount", "rolled_back",
-  "fda_refused", "prepare_failed", "check_unknown", "check_failed",
+  "not_allowed", "no_bootloader_file", "no_room_bootloader", "restore_ipod", "not_supported_layout", "prepare_refused",
+  "backup", "unmount", "rolled_back", "fda_refused", "prepare_failed", "check_unknown", "check_failed",
 ];
 
 // A failure's text once the iPod is erased: its own, with "Nothing was

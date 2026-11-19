@@ -278,13 +278,16 @@ I18N.add("zh-Hans", {
    "head": "RockWheel 无法更改这台 iPod 的格式",
    "text": "它的磁盘布局与 RockWheel 预期的不同，因此没有抹掉任何内容。请复制报告用于 issue。"
   },
-  "other_model": {
-   "head": "这台 iPod 装有其他播放器的固件",
-   "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行。"
-  },
   "not_supported": {
    "head": "不支持这台 iPod",
    "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行。 没有更改任何内容。"
+  },
+  "not_supported_layout": {
+   "head": "不支持这台 iPod",
+   "text": {
+    "mac": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行，而这台 iPod 的磁盘布局与它们不同。如果它是其中之一，请在“访达”中恢复它（这会将它抹掉），然后安装 RockWheel。没有更改任何内容。",
+    "windows": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行，而这台 iPod 的磁盘布局与它们不同。如果它是其中之一，请在 iTunes 或 Apple Devices 中恢复它（这会将它抹掉），然后安装 RockWheel。没有更改任何内容。"
+   }
   },
   "old_firmware": {
    "head": "这台 iPod 需要先装上 Apple 最新的软件",
@@ -312,6 +315,13 @@ I18N.add("zh-Hans", {
   "prepare_refused": {
    "head": "无法准备 iPod",
    "text": "它的固件布局与预期不符。请拷贝报告以提交问题。没有更改任何内容。"
+  },
+  "restore_ipod": {
+   "head": "RockWheel 无法安装到这台 iPod 的固件上",
+   "text": {
+    "mac": "它的固件分区的布局方式无法被安装器安全地更改，因此没有更改任何内容。在“访达”中恢复 iPod 会重新布局：选择它并点按“恢复 iPod”。这会抹掉 iPod，并移除其他 App 对它上面的 Apple 软件所做的更改；之后请重新同步你的音乐。然后安装 RockWheel。",
+    "windows": "它的固件分区的布局方式无法被安装器安全地更改，因此没有更改任何内容。在 iTunes 或 Apple Devices 中恢复 iPod 会重新布局。这会抹掉 iPod，并移除其他 App 对它上面的 Apple 软件所做的更改；之后请重新同步你的音乐。然后安装 RockWheel。"
+   }
   },
   "backup": {
    "head": "RockWheel 无法保留备份",

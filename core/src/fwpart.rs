@@ -136,6 +136,36 @@ impl std::fmt::Display for LayoutError {
 
 impl std::error::Error for LayoutError {}
 
+impl LayoutError {
+    /// The disk was read, and isn't laid out as an iPod Video's or photo's:
+    /// no partition table, no firmware partition, or no Apple directory in it
+    pub fn not_an_ipods(&self) -> bool {
+        !matches!(self, LayoutError::Read(_))
+    }
+}
+
+/// Sector 0's partition table, for a report: each DOS entry's type, start
+/// and size in sectors, or an Apple map's, or that there is neither
+pub fn table_text(r: &mut impl SectorRead, sector_size: u32) -> Option<String> {
+    if !(512..=4096).contains(&sector_size) {
+        return None;
+    }
+    let s = read(r, 0, sector_size as usize).ok()?;
+    if s[510] == 0x55 && s[511] == 0xaa {
+        let entries: Vec<String> = (0..4)
+            .map(|i| {
+                let e = 0x1be + 16 * i;
+                format!("{i}: type {:#04x} start {} size {}", s[e + 4], le32(&s, e + 8), le32(&s, e + 12))
+            })
+            .collect();
+        Some(format!("DOS, {}", entries.join("; ")))
+    } else if &s[0..2] == b"ER" {
+        Some("Apple partition map".into())
+    } else {
+        Some("no partition table in sector 0".into())
+    }
+}
+
 fn read(r: &mut impl SectorRead, offset: u64, len: usize) -> Result<Vec<u8>, LayoutError> {
     let mut buf = vec![0u8; len];
     r.read_at(offset, &mut buf).map_err(|e| LayoutError::Read(e.to_string()))?;
@@ -623,6 +653,23 @@ mod tests {
 
         let mut r: &[u8] = &good.data;
         assert!(matches!(read_layout(&mut r, 1000), Err(LayoutError::Read(_))));
+    }
+
+    #[test]
+    fn report_texts() {
+        let img = winpod(512, 63, 160587, &video_entries(0x61c000, 51988));
+        let mut r: &[u8] = &img.data;
+        let t = table_text(&mut r, 512).unwrap();
+        assert!(t.starts_with("DOS, 0: type 0x00 start 63 size 160587; 1: type 0x0b start 160650"), "{t}");
+        // a classic-like table, FAT32 first: read, and not an iPod Video's or photo's
+        let mut fat = img.data.clone();
+        fat[0x1be + 4] = 0x0b;
+        let mut r: &[u8] = &fat;
+        let e = read_layout(&mut r, 512).unwrap_err();
+        assert!(e.not_an_ipods(), "{e}");
+        assert!(!LayoutError::Read("x".into()).not_an_ipods());
+        let mut r: &[u8] = &[0u8; 512];
+        assert_eq!(table_text(&mut r, 512).as_deref(), Some("no partition table in sector 0"));
     }
 
     #[test]

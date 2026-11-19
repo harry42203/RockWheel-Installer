@@ -141,8 +141,133 @@ impl Model {
         match f {
             Family::Video => Some(Model::Video),
             Family::Photo => Some(Model::Photo),
-            Family::Classic => None,
+            Family::Classic | Family::Other => None,
         }
+    }
+
+    /// The iPod's USB product ID (Apple's vendor ID, 0x05ac): RockWheel's
+    /// firmware and Apple's both give the Video's and the photo's
+    /// (firmware/export/config: USB_PRODUCT_ID)
+    pub fn usb_product(self) -> u16 {
+        match self {
+            Model::Video => 0x1209,
+            Model::Photo => 0x1204,
+        }
+    }
+
+    pub fn from_usb(product: u16) -> Option<Model> {
+        Model::ALL.into_iter().find(|m| m.usb_product() == product)
+    }
+}
+
+/// Apple's USB vendor ID
+pub const APPLE_USB_VENDOR: u16 = 0x05ac;
+
+/// The other iPods with a disk mode, by their USB product ID: Rockbox's
+/// targets (USB_PRODUCT_ID in firmware/export/config), which Rockbox Utility
+/// tells the players by, and usb.ids for the later ones. None of them runs
+/// RockWheel. A product ID not listed says nothing.
+const USB_OTHERS: &[(u16, &str)] = &[
+    (0x1201, "iPod (3rd generation)"),
+    (0x1202, "iPod (2nd generation)"),
+    (0x1203, "iPod (4th generation)"),
+    (0x1205, "iPod mini"),
+    (0x120a, "iPod nano (1st generation)"),
+    (0x1260, "iPod nano (2nd generation)"),
+    (0x1261, "iPod classic"),
+    (0x1262, "iPod nano (3rd generation)"),
+    (0x1263, "iPod nano (4th generation)"),
+    (0x1265, "iPod nano (5th generation)"),
+    (0x1266, "iPod nano (6th generation)"),
+    (0x1267, "iPod nano (7th generation)"),
+    (0x1300, "iPod shuffle"),
+    (0x1301, "iPod shuffle (2nd generation)"),
+    (0x1302, "iPod shuffle (3rd generation)"),
+    (0x1303, "iPod shuffle (4th generation)"),
+];
+
+/// Another iPod's name, by its USB product ID
+pub fn usb_other(product: u16) -> Option<&'static str> {
+    USB_OTHERS.iter().find(|(p, _)| *p == product).map(|(_, n)| *n)
+}
+
+/// The family the device card draws for a USB product ID
+pub fn usb_family(product: u16) -> Option<Family> {
+    match (Model::from_usb(product), product) {
+        (Some(Model::Video), _) => Some(Family::Video),
+        (Some(Model::Photo), _) => Some(Family::Photo),
+        (None, 0x1261) => Some(Family::Classic),
+        (None, p) => usb_other(p).map(|_| Family::Other),
+    }
+}
+
+/// What the system and the iPod's volume say the iPod is, before its disk
+/// is read
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Said {
+    /// One RockWheel runs on
+    Ours { model: Model },
+    /// Another iPod, and what told it
+    Other { what: String },
+    /// Nothing either way
+    Unknown,
+}
+
+impl Said {
+    /// The window's code for a disk that isn't laid out as an iPod Video's
+    /// or photo's (no firmware partition, or no Apple directory in it):
+    /// another iPod isn't supported; one of the two needs Apple's restore;
+    /// when nothing says which, not supported, with a word for the case it
+    /// is one of the two after all
+    pub fn odd_layout_code(&self) -> &'static str {
+        match self {
+            Said::Ours { .. } => "restore_ipod",
+            Said::Other { .. } => "not_supported",
+            Said::Unknown => "not_supported_layout",
+        }
+    }
+}
+
+/// What the USB product ID alone says: the hardware's own word, a Video or
+/// a photo, another iPod, or nothing when unknown or unread. Only this
+/// refuses an iPod before its disk is read (the window's "not supported",
+/// a run refused before anything else): a volume's files can be copied from
+/// another iPod, and a cut write may be waiting to be settled.
+pub fn usb_says(usb_product: Option<u16>) -> Said {
+    let Some(p) = usb_product else { return Said::Unknown };
+    if let Some(model) = Model::from_usb(p) {
+        return Said::Ours { model };
+    }
+    match usb_other(p) {
+        Some(name) => Said::Other { what: format!("{name}, by its USB product ID {p:#06x}") },
+        None => Said::Unknown,
+    }
+}
+
+/// After the disk was read and isn't laid out as an iPod Video's or photo's,
+/// which message ([`Said::odd_layout_code`]): the USB product ID first
+/// ([`usb_says`]), then the volume: its firmware's target (ours, or another
+/// player's), SysInfoExtended (another family, or a classic's serial) and
+/// SysInfo. A Video or a photo is never "Other" by its USB product ID, and
+/// the volume's word only counts when the product ID gave none.
+pub fn said(usb_product: Option<u16>, root: Option<&Path>) -> Said {
+    let usb = usb_says(usb_product);
+    if usb != Said::Unknown {
+        return usb;
+    }
+    let Some(root) = root else { return Said::Unknown };
+    if let Some(model) = model_of(root) {
+        return Said::Ours { model };
+    }
+    let info = crate::sysinfo::read_plain(&root.join(crate::state::ROCKBOX_INFO), 64 * 1024);
+    if let Some(t) = info.and_then(|t| crate::version::RockboxInfo::parse(&String::from_utf8_lossy(&t)).target) {
+        return Said::Other { what: format!("firmware for {t} on its volume") };
+    }
+    match crate::sysinfo::read_family(root) {
+        Some(Family::Classic) => Said::Other { what: "iPod classic, by its SysInfoExtended".into() },
+        Some(Family::Other) => Said::Other { what: "another iPod, by its SysInfoExtended".into() },
+        _ => Said::Unknown,
     }
 }
 
@@ -220,6 +345,77 @@ mod tests {
         assert_eq!(model_from_sysinfo("ModelNumStr: MA127\n"), Some(Model::Photo), "the colour U2");
         assert_eq!(model_from_sysinfo("ModelNumStr: M98\n"), None);
         assert_eq!(model_from_sysinfo(""), None);
+    }
+
+    /// The classic of the user's report (2026-11-18): an iPod classic 160 GB
+    /// on Apple's 2.0.4, its layout not an iPod Video's (here a FAT32
+    /// partition first), and its volume with or without a SysInfoExtended
+    #[test]
+    fn an_ipod_classic_isn_t_supported() {
+        let d = crate::testvol::scratch("said-classic");
+        std::fs::create_dir_all(d.join("iPod_Control/Device")).unwrap();
+        // its USB product ID alone says so, before anything is read
+        assert!(matches!(said(Some(0x1261), Some(&d)), Said::Other { ref what } if what.contains("classic")));
+        assert!(matches!(said(Some(0x1261), None), Said::Other { .. }));
+        // nothing from the system: its SysInfoExtended, by FamilyID or serial
+        assert_eq!(said(None, Some(&d)), Said::Unknown);
+        let plist = |body: &str| format!("<?xml version=\"1.0\"?><plist version=\"1.0\"><dict>{body}</dict></plist>");
+        std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), plist("<key>FamilyID</key><integer>11</integer>")).unwrap();
+        assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
+        std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), plist("<key>SerialNumber</key><string>8J842XYZ9ZU</string>")).unwrap();
+        assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
+        // a nano's family
+        std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), plist("<key>FamilyID</key><integer>12</integer>")).unwrap();
+        assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
+        // an unknown product ID says nothing; the volume still does, but
+        // only for the message after the disk check: up front, only USB
+        assert!(matches!(said(Some(0x1206), Some(&d)), Said::Other { .. }));
+        assert_eq!(usb_says(Some(0x1206)), Said::Unknown);
+        assert_eq!(usb_says(None), Said::Unknown);
+        assert!(matches!(usb_says(Some(0x1261)), Said::Other { .. }));
+        assert_eq!(usb_says(Some(0x1209)), Said::Ours { model: Model::Video });
+        // its layout, read: not an iPod Video's or photo's
+        let mut img = crate::fwpart::synth::winpod(512, 63, 160587, &crate::fwpart::synth::video_entries(0, 0));
+        img.data[0x1be + 4] = 0x0b;
+        let mut r: &[u8] = &img.data;
+        let e = crate::fwpart::read_layout(&mut r, 512).unwrap_err();
+        assert!(e.not_an_ipods());
+        assert_eq!(said(Some(0x1261), None).odd_layout_code(), "not_supported");
+        assert_eq!(said(None, None).odd_layout_code(), "not_supported_layout");
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    /// A Video or a photo is never refused by what the system or the volume
+    /// says: their product IDs are theirs whatever the volume holds, and an
+    /// unknown one leaves it to the volume and the disk
+    #[test]
+    fn a_video_or_a_photo_is_never_another_ipod() {
+        let d = crate::testvol::scratch("said-ours");
+        std::fs::create_dir_all(d.join("iPod_Control/Device")).unwrap();
+        // a classic's description copied onto it: the product ID wins
+        std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), "<plist version=\"1.0\"><dict><key>FamilyID</key><integer>11</integer></dict></plist>").unwrap();
+        assert_eq!(said(Some(0x1209), Some(&d)), Said::Ours { model: Model::Video });
+        assert_eq!(said(Some(0x1204), Some(&d)), Said::Ours { model: Model::Photo });
+        assert_eq!(said(Some(0x1209), None).odd_layout_code(), "restore_ipod");
+        // RockWheel on the volume names its iPod
+        std::fs::create_dir_all(d.join(".rockbox")).unwrap();
+        std::fs::write(d.join(crate::state::ROCKBOX_INFO), "Target: ipodvideo\nVersion: 2.0\n").unwrap();
+        assert_eq!(said(None, Some(&d)), Said::Ours { model: Model::Video });
+        // another player's firmware on the volume
+        std::fs::write(d.join(crate::state::ROCKBOX_INFO), "Target: ipod6g\n").unwrap();
+        assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
+        // none of the refused product IDs is a Video's or a photo's, nor any
+        // the photo's or the Video's own firmware gives
+        for m in Model::ALL {
+            assert_eq!(usb_other(m.usb_product()), None);
+            assert_eq!(Model::from_usb(m.usb_product()), Some(m));
+        }
+        assert_eq!(usb_family(0x1261), Some(Family::Classic));
+        assert_eq!(usb_family(0x1209), Some(Family::Video));
+        assert_eq!(usb_family(0x1204), Some(Family::Photo));
+        assert_eq!(usb_family(0x1263), Some(Family::Other));
+        assert_eq!(usb_family(0x1206), None);
+        std::fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]

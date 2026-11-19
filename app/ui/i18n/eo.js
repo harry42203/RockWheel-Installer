@@ -278,13 +278,16 @@ I18N.add("eo", {
    "head": "RockWheel ne povas ŝanĝi la formaton de ĉi tiu iPod",
    "text": "Ĝia disko ne estas dividita kiel RockWheel atendas, do nenio estis forviŝita. Kopiu la raporton por issue."
   },
-  "other_model": {
-   "head": "Ĉi tiu iPod havas mikroprogramon por alia ludilo",
-   "text": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo."
-  },
   "not_supported": {
    "head": "Ĉi tiu iPod ne estas subtenata",
    "text": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo. Nenio ŝanĝiĝis."
+  },
+  "not_supported_layout": {
+   "head": "Ĉi tiu iPod ne estas subtenata",
+   "text": {
+    "mac": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo, kaj la disko de ĉi tiu iPod ne estas aranĝita kiel ilia. Se ĝi estas unu el ili, restarigu ĝin en Finder (tio viŝas ĝin), poste instalu RockWheel. Nenio ŝanĝiĝis.",
+    "windows": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo, kaj la disko de ĉi tiu iPod ne estas aranĝita kiel ilia. Se ĝi estas unu el ili, restarigu ĝin en iTunes aŭ Apple Devices (tio viŝas ĝin), poste instalu RockWheel. Nenio ŝanĝiĝis."
+   }
   },
   "old_firmware": {
    "head": "Ĉi tiu iPod unue bezonas la plej novan programaron de Apple",
@@ -312,6 +315,13 @@ I18N.add("eo", {
   "prepare_refused": {
    "head": "La iPod ne prepareblas",
    "text": "Ĝia mikroprogramo ne estas aranĝita kiel atendite. Kopiu la raporton por cimraporto. Nenio ŝanĝiĝis."
+  },
+  "restore_ipod": {
+   "head": "RockWheel ne povas instaliĝi sur la mikroprogramo de ĉi tiu iPod",
+   "text": {
+    "mac": "Ĝia subdisko de la mikroprogramo estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en Finder aranĝas ĝin denove: elektu ĝin kaj alklaku Restarigi iPod. Tio viŝas la iPod kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste denove sinkronigu vian muzikon. Tiam instalu RockWheel.",
+    "windows": "Ĝia subdisko de la mikroprogramo estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en iTunes aŭ Apple Devices aranĝas ĝin denove. Tio viŝas la iPod kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste denove sinkronigu vian muzikon. Tiam instalu RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel ne povis konservi sekurkopion",

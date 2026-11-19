@@ -278,13 +278,16 @@ I18N.add("ca", {
    "head": "El RockWheel no pot canviar el format d’aquest iPod",
    "text": "El disc no està organitzat com espera el RockWheel, així que no s’ha esborrat res. Copieu l’informe per a una incidència."
   },
-  "other_model": {
-   "head": "Aquest iPod té microprogramari per a un altre reproductor",
-   "text": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo."
-  },
   "not_supported": {
    "head": "Aquest iPod no és compatible",
    "text": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo. No s’ha canviat res."
+  },
+  "not_supported_layout": {
+   "head": "Aquest iPod no és compatible",
+   "text": {
+    "mac": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo, i el disc d’aquest iPod no està organitzat com el seu. Si és un d’ells, restaureu-lo al Finder (això l’esborra) i després instal·leu el RockWheel. No s’ha canviat res.",
+    "windows": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo, i el disc d’aquest iPod no està organitzat com el seu. Si és un d’ells, restaureu-lo a l’iTunes o a Apple Devices (això l’esborra) i després instal·leu el RockWheel. No s’ha canviat res."
+   }
   },
   "old_firmware": {
    "head": "Primer aquest iPod necessita el programari més recent d’Apple",
@@ -312,6 +315,13 @@ I18N.add("ca", {
   "prepare_refused": {
    "head": "No es pot preparar l’iPod",
    "text": "El microprogramari no està organitzat com s’esperava. Copieu l’informe per obrir una incidència. No s’ha canviat res."
+  },
+  "restore_ipod": {
+   "head": "El RockWheel no es pot instal·lar al microprogramari d’aquest iPod",
+   "text": {
+    "mac": "La partició del microprogramari està organitzada de manera que l’instal·lador no la pot canviar amb seguretat, i per això no s’ha canviat res. Restaurar l’iPod al Finder la torna a organitzar: seleccioneu-lo i feu clic a Restaura l’iPod. Això esborra l’iPod i elimina els canvis que altres aplicacions han fet al programari d’Apple que té; després torneu a sincronitzar la música. Llavors instal·leu el RockWheel.",
+    "windows": "La partició del microprogramari està organitzada de manera que l’instal·lador no la pot canviar amb seguretat, i per això no s’ha canviat res. Restaurar l’iPod a l’iTunes o a Apple Devices la torna a organitzar. Això esborra l’iPod i elimina els canvis que altres aplicacions han fet al programari d’Apple que té; després torneu a sincronitzar la música. Llavors instal·leu el RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel no ha pogut guardar una còpia de seguretat",

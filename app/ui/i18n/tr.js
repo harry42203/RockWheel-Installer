@@ -278,13 +278,16 @@ I18N.add("tr", {
    "head": "RockWheel bu iPod'un biçimini değiştiremiyor",
    "text": "Diski RockWheel'in beklediği gibi bölümlenmemiş, bu yüzden hiçbir şey silinmedi. Bir issue için raporu kopyalayın."
   },
-  "other_model": {
-   "head": "Bu iPod'da başka bir çalar için yazılım var",
-   "text": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır."
-  },
   "not_supported": {
    "head": "Bu iPod desteklenmiyor",
    "text": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır. Hiçbir şey değişmedi."
+  },
+  "not_supported_layout": {
+   "head": "Bu iPod desteklenmiyor",
+   "text": {
+    "mac": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır; bu iPod'un diski ise onlarınki gibi düzenlenmemiş. Onlardan biriyse Finder'da geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin. Hiçbir şey değişmedi.",
+    "windows": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır; bu iPod'un diski ise onlarınki gibi düzenlenmemiş. Onlardan biriyse iTunes'ta ya da Apple Devices'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin. Hiçbir şey değişmedi."
+   }
   },
   "old_firmware": {
    "head": "Bu iPod'a önce Apple'ın en yeni yazılımı gerekiyor",
@@ -312,6 +315,13 @@ I18N.add("tr", {
   "prepare_refused": {
    "head": "iPod hazırlanamıyor",
    "text": "Yazılımı beklendiği gibi düzenlenmemiş. Sorunu bildirmek için raporu kopyalayın. Hiçbir şey değişmedi."
+  },
+  "restore_ipod": {
+   "head": "RockWheel bu iPod'un yazılımına yüklenemiyor",
+   "text": {
+    "mac": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u Finder'da geri yüklemek onu yeniden düzenler: iPod'u seçip iPod'u Geri Yükle'yi tıklayın. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden eşzamanlayın. Sonra RockWheel'i yükleyin.",
+    "windows": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u iTunes'ta ya da Apple Devices'ta geri yüklemek onu yeniden düzenler. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden eşzamanlayın. Sonra RockWheel'i yükleyin."
+   }
   },
   "backup": {
    "head": "RockWheel yedek tutamadı",

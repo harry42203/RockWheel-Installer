@@ -278,13 +278,16 @@ I18N.add("sl", {
    "head": "RockWheel ne more spremeniti oblike zapisa tega iPoda",
    "text": "Njegov disk ni razdeljen tako, kot pričakuje RockWheel, zato ni bilo nič izbrisano. Kopirajte poročilo za issue."
   },
-  "other_model": {
-   "head": "Ta iPod ima strojno programsko opremo za drug predvajalnik",
-   "text": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo."
-  },
   "not_supported": {
    "head": "Ta iPod ni podprt",
    "text": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo. Nič ni bilo spremenjeno."
+  },
+  "not_supported_layout": {
+   "head": "Ta iPod ni podprt",
+   "text": {
+    "mac": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo, disk tega iPoda pa ni urejen kot njihov. Če je eden od njiju, ga obnovite v Finderju (to ga izbriše), nato namestite RockWheel. Nič ni bilo spremenjeno.",
+    "windows": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo, disk tega iPoda pa ni urejen kot njihov. Če je eden od njiju, ga obnovite v iTunes ali Apple Devices (to ga izbriše), nato namestite RockWheel. Nič ni bilo spremenjeno."
+   }
   },
   "old_firmware": {
    "head": "Ta iPod najprej potrebuje najnovejšo Applovo programsko opremo",
@@ -312,6 +315,13 @@ I18N.add("sl", {
   "prepare_refused": {
    "head": "iPoda ni mogoče pripraviti",
    "text": "Njegova strojna programska oprema ni razporejena, kot je pričakovano. Kopirajte poročilo za prijavo težave. Nič ni bilo spremenjeno."
+  },
+  "restore_ipod": {
+   "head": "RockWheela ni mogoče namestiti na strojno programsko opremo tega iPoda",
+   "text": {
+    "mac": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v Finderju ga uredi na novo: izberite ga in kliknite Obnovi iPod. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato znova sinhronizirajte glasbo. Potem namestite RockWheel.",
+    "windows": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v iTunes ali Apple Devices ga uredi na novo. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato znova sinhronizirajte glasbo. Potem namestite RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel ni mogel shraniti varnostne kopije",

@@ -414,6 +414,13 @@ fn flow(
     let cache = cache_dir(cx.app).map_err(|e| fail("files", "files", e))?;
     let data = cx.app.path().app_data_dir().map_err(|e| fail("files", "files", e.to_string()))?;
     let from_folder = matches!(src, Src::Folder(_));
+    // another iPod than a Video or a photo, by its USB product ID: refused
+    // before anything is downloaded or asked
+    if let Ok(i) = the_ipod(erase) {
+        if let rw_core::model::Said::Other { what } = rw_core::model::usb_says(i.usb_product) {
+            return Err(fail("ipod", "not_supported", what));
+        }
+    }
     // the model the volume says, without a password (a Mac-formatted
     // iPod's HFS+ volume too); the Video's otherwise
     let said = the_ipod(erase).ok().and_then(|i| i.mount_point).and_then(|m| model_of(&m));
@@ -439,11 +446,12 @@ fn flow(
     } else {
         let mount = ipod.mount_point.clone().expect("one_ipod");
         match read_installed(&mount) {
-            Installed::OtherModel { target } => return Err(fail("ipod", "other_model", target)),
             Installed::Unreadable { error } => return Err(fail_continue("ipod", "unreadable", error, false)),
+            // another player's firmware on the volume (rockbox-info.txt): the
+            // disk check decides, and its folder goes aside as Rockbox's
             i => {
                 cx.details.push(("On the iPod".into(), format!("{i:?}")));
-                matches!(i, Installed::StockOnly | Installed::Rockbox { .. })
+                matches!(i, Installed::StockOnly | Installed::Rockbox { .. } | Installed::OtherModel { .. })
             }
         }
     };

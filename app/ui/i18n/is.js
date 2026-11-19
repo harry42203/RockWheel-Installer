@@ -278,13 +278,16 @@ I18N.add("is", {
    "head": "RockWheel getur ekki breytt sniði þessa iPods",
    "text": "Diskurinn hans er ekki skipulagður eins og RockWheel býst við, svo engu var eytt. Afritaðu skýrsluna fyrir issue."
   },
-  "other_model": {
-   "head": "Þessi iPod er með fastbúnað fyrir annan spilara",
-   "text": "RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo."
-  },
   "not_supported": {
    "head": "Þessi iPod er ekki studdur",
    "text": "RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo. Engu var breytt."
+  },
+  "not_supported_layout": {
+   "head": "Þessi iPod er ekki studdur",
+   "text": {
+    "mac": "RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo, og diskur þessa iPods er ekki skipulagður eins og þeirra. Ef hann er annar þeirra skaltu endurheimta hann í Finder (það eyðir öllu af honum) og setja svo upp RockWheel. Engu var breytt.",
+    "windows": "RockWheel keyrir á iPod Video (5. og 5,5. kynslóð) og iPod photo, og diskur þessa iPods er ekki skipulagður eins og þeirra. Ef hann er annar þeirra skaltu endurheimta hann í iTunes eða Apple Devices (það eyðir öllu af honum) og setja svo upp RockWheel. Engu var breytt."
+   }
   },
   "old_firmware": {
    "head": "Þessi iPod þarf fyrst nýjasta hugbúnað Apple",
@@ -312,6 +315,13 @@ I18N.add("is", {
   "prepare_refused": {
    "head": "Ekki er hægt að undirbúa iPodinn",
    "text": "Fastbúnaður hans er ekki skipulagður eins og búist var við. Afritaðu skýrsluna til að tilkynna vandann. Engu var breytt."
+  },
+  "restore_ipod": {
+   "head": "Ekki er hægt að setja RockWheel upp á fastbúnaði þessa iPods",
+   "text": {
+    "mac": "Disksneið fastbúnaðarins er skipulögð þannig að uppsetningarforritið getur ekki breytt henni örugglega, svo engu var breytt. Endurheimt iPodsins í Finder skipuleggur hana aftur: veldu hann og smelltu á Endurheimta iPod. Það eyðir öllu af iPodinum og fjarlægir breytingar sem önnur forrit gerðu á hugbúnaði Apple á honum; samstilltu svo tónlistina þína aftur. Settu síðan upp RockWheel.",
+    "windows": "Disksneið fastbúnaðarins er skipulögð þannig að uppsetningarforritið getur ekki breytt henni örugglega, svo engu var breytt. Endurheimt iPodsins í iTunes eða Apple Devices skipuleggur hana aftur. Það eyðir öllu af iPodinum og fjarlægir breytingar sem önnur forrit gerðu á hugbúnaði Apple á honum; samstilltu svo tónlistina þína aftur. Settu síðan upp RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel gat ekki geymt öryggisafrit",

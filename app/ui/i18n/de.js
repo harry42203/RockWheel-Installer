@@ -278,13 +278,16 @@ I18N.add("de", {
    "head": "RockWheel kann das Format dieses iPod nicht ändern",
    "text": "Seine Festplatte ist nicht so aufgeteilt, wie RockWheel es erwartet, daher wurde nichts gelöscht. Kopieren Sie den Bericht für ein Issue."
   },
-  "other_model": {
-   "head": "Dieser iPod hat Firmware für einen anderen Player",
-   "text": "RockWheel läuft auf dem iPod Video (5. und 5.5. Generation) und dem iPod photo."
-  },
   "not_supported": {
    "head": "Dieser iPod wird nicht unterstützt",
    "text": "RockWheel läuft auf dem iPod Video (5. und 5.5. Generation) und dem iPod photo. Nichts wurde geändert."
+  },
+  "not_supported_layout": {
+   "head": "Dieser iPod wird nicht unterstützt",
+   "text": {
+    "mac": "RockWheel läuft auf dem iPod Video (5. und 5.5. Generation) und dem iPod photo, und die Festplatte dieses iPods ist nicht wie ihre angelegt. Ist er einer von ihnen, stellen Sie ihn im Finder wieder her (das löscht ihn) und installieren Sie dann RockWheel. Nichts wurde geändert.",
+    "windows": "RockWheel läuft auf dem iPod Video (5. und 5.5. Generation) und dem iPod photo, und die Festplatte dieses iPods ist nicht wie ihre angelegt. Ist er einer von ihnen, stellen Sie ihn in iTunes oder Apple Devices wieder her (das löscht ihn) und installieren Sie dann RockWheel. Nichts wurde geändert."
+   }
   },
   "old_firmware": {
    "head": "Dieser iPod braucht zuerst Apples neueste Software",
@@ -312,6 +315,13 @@ I18N.add("de", {
   "prepare_refused": {
    "head": "Der iPod kann nicht vorbereitet werden",
    "text": "Seine Firmware ist nicht wie erwartet aufgeteilt. Kopieren Sie den Bericht für ein Issue. Nichts wurde geändert."
+  },
+  "restore_ipod": {
+   "head": "RockWheel lässt sich auf der Firmware dieses iPods nicht installieren",
+   "text": {
+    "mac": "Seine Firmwarepartition ist so angelegt, dass das Installationsprogramm sie nicht sicher ändern kann, deshalb wurde nichts geändert. Wenn Sie den iPod im Finder wiederherstellen, wird sie neu angelegt: Wählen Sie ihn aus und klicken Sie auf „iPod wiederherstellen“. Das löscht den iPod und entfernt Änderungen, die andere Apps an Apples Software darauf vorgenommen haben; synchronisieren Sie Ihre Musik danach erneut. Installieren Sie dann RockWheel.",
+    "windows": "Seine Firmwarepartition ist so angelegt, dass das Installationsprogramm sie nicht sicher ändern kann, deshalb wurde nichts geändert. Wenn Sie den iPod in iTunes oder Apple Devices wiederherstellen, wird sie neu angelegt. Das löscht den iPod und entfernt Änderungen, die andere Apps an Apples Software darauf vorgenommen haben; synchronisieren Sie Ihre Musik danach erneut. Installieren Sie dann RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel konnte keine Sicherung anlegen",

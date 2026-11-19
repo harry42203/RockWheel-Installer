@@ -278,13 +278,16 @@ I18N.add("sv", {
    "head": "RockWheel kan inte byta format på den här iPoden",
    "text": "Dess skiva är inte indelad som RockWheel väntar sig, så ingenting raderades. Kopiera rapporten till ett issue."
   },
-  "other_model": {
-   "head": "Den här iPoden har programvara för en annan spelare",
-   "text": "RockWheel körs på iPod Video (5:e och 5,5:e generationen) och iPod photo."
-  },
   "not_supported": {
    "head": "Den här iPoden stöds inte",
    "text": "RockWheel körs på iPod Video (5:e och 5,5:e generationen) och iPod photo. Ingenting ändrades."
+  },
+  "not_supported_layout": {
+   "head": "Den här iPoden stöds inte",
+   "text": {
+    "mac": "RockWheel körs på iPod Video (5:e och 5,5:e generationen) och iPod photo, och skivan i den här iPoden är inte ordnad som deras. Om den är en av dem återställer du den i Finder (det raderar den) och installerar sedan RockWheel. Ingenting ändrades.",
+    "windows": "RockWheel körs på iPod Video (5:e och 5,5:e generationen) och iPod photo, och skivan i den här iPoden är inte ordnad som deras. Om den är en av dem återställer du den i iTunes eller Apple Devices (det raderar den) och installerar sedan RockWheel. Ingenting ändrades."
+   }
   },
   "old_firmware": {
    "head": "Den här iPoden behöver först Apples senaste programvara",
@@ -312,6 +315,13 @@ I18N.add("sv", {
   "prepare_refused": {
    "head": "iPoden kan inte förberedas",
    "text": "Dess programvara är inte ordnad som väntat. Kopiera rapporten till en felrapport. Ingenting ändrades."
+  },
+  "restore_ipod": {
+   "head": "RockWheel kan inte installeras på den här iPodens programvara",
+   "text": {
+    "mac": "Dess programvarupartition är ordnad på ett sätt som installationsprogrammet inte säkert kan ändra, så ingenting ändrades. När du återställer iPoden i Finder ordnas den på nytt: markera den och klicka på Återställ iPod. Det raderar iPoden och tar bort ändringar som andra appar har gjort i Apples programvara på den; synkronisera din musik igen efteråt. Installera sedan RockWheel.",
+    "windows": "Dess programvarupartition är ordnad på ett sätt som installationsprogrammet inte säkert kan ändra, så ingenting ändrades. När du återställer iPoden i iTunes eller Apple Devices ordnas den på nytt. Det raderar iPoden och tar bort ändringar som andra appar har gjort i Apples programvara på den; synkronisera din musik igen efteråt. Installera sedan RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel kunde inte spara en säkerhetskopia",

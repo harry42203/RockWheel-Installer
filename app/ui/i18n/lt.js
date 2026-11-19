@@ -278,13 +278,16 @@ I18N.add("lt", {
    "head": "RockWheel negali pakeisti šio iPod formato",
    "text": "Jo diskas suskirstytas ne taip, kaip tikisi RockWheel, todėl niekas neištrinta. Nukopijuokite ataskaitą issue pranešimui."
   },
-  "other_model": {
-   "head": "Šiame iPod yra programinė įranga kitam grotuvui",
-   "text": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo."
-  },
   "not_supported": {
    "head": "Šis iPod nepalaikomas",
    "text": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo. Niekas nepakeista."
+  },
+  "not_supported_layout": {
+   "head": "Šis iPod nepalaikomas",
+   "text": {
+    "mac": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo, o šio iPod diskas sutvarkytas ne taip kaip jų. Jei tai vienas iš jų, atkurkite jį Finder (tai jį ištrina), tada įdiekite RockWheel. Niekas nepakeista.",
+    "windows": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo, o šio iPod diskas sutvarkytas ne taip kaip jų. Jei tai vienas iš jų, atkurkite jį programoje iTunes arba Apple Devices (tai jį ištrina), tada įdiekite RockWheel. Niekas nepakeista."
+   }
   },
   "old_firmware": {
    "head": "Šiam iPod pirmiausia reikia naujausios Apple programinės įrangos",
@@ -312,6 +315,13 @@ I18N.add("lt", {
   "prepare_refused": {
    "head": "iPod negalima paruošti",
    "text": "Jo programinė įranga išdėstyta ne taip, kaip tikėtasi. Nukopijuokite ataskaitą ir praneškite apie problemą. Niekas nepakeista."
+  },
+  "restore_ipod": {
+   "head": "RockWheel negalima įdiegti į šio iPod programinę įrangą",
+   "text": {
+    "mac": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod Finder jis sutvarkomas iš naujo: pasirinkite jį ir spustelėkite Atkurti iPod. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl sinchronizuokite muziką. Tada įdiekite RockWheel.",
+    "windows": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod programoje iTunes arba Apple Devices jis sutvarkomas iš naujo. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl sinchronizuokite muziką. Tada įdiekite RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel nepavyko išsaugoti atsarginės kopijos",

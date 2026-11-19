@@ -278,13 +278,16 @@ I18N.add("hu", {
    "head": "A RockWheel nem tudja megváltoztatni ennek az iPodnak a formátumát",
    "text": "A lemeze nem úgy van felosztva, ahogy a RockWheel várja, ezért semmi sem törlődött. Másolja ki a jelentést egy issue-hoz."
   },
-  "other_model": {
-   "head": "Ezen az iPodon más lejátszó firmware-je van",
-   "text": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut."
-  },
   "not_supported": {
    "head": "Ez az iPod nem támogatott",
    "text": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut. Semmi sem változott."
+  },
+  "not_supported_layout": {
+   "head": "Ez az iPod nem támogatott",
+   "text": {
+    "mac": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut, és ennek az iPodnak a lemeze nem úgy van elrendezve, mint az övék. Ha mégis az egyikük, állítsa vissza a Finderben (ez törli), majd telepítse a RockWheelt. Semmi sem változott.",
+    "windows": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut, és ennek az iPodnak a lemeze nem úgy van elrendezve, mint az övék. Ha mégis az egyikük, állítsa vissza az iTunesban vagy az Apple Devicesban (ez törli), majd telepítse a RockWheelt. Semmi sem változott."
+   }
   },
   "old_firmware": {
    "head": "Ennek az iPodnak előbb az Apple legújabb szoftverére van szüksége",
@@ -312,6 +315,13 @@ I18N.add("hu", {
   "prepare_refused": {
    "head": "Az iPod nem készíthető elő",
    "text": "A firmware-je nem a várt módon van felosztva. Másolja ki a jelentést a hibabejelentéshez. Semmi sem változott."
+  },
+  "restore_ipod": {
+   "head": "A RockWheel nem telepíthető ennek az iPodnak a firmware-ére",
+   "text": {
+    "mac": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot a Finderben, az újra elrendezi: jelölje ki, és kattintson az iPod visszaállítása gombra. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána szinkronizálja újra a zenéit. Ezután telepítse a RockWheelt.",
+    "windows": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot az iTunesban vagy az Apple Devicesban, az újra elrendezi. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána szinkronizálja újra a zenéit. Ezután telepítse a RockWheelt."
+   }
   },
   "backup": {
    "head": "A RockWheel nem tudott biztonsági másolatot őrizni",

@@ -278,13 +278,16 @@ I18N.add("en-US", {
    "head": "RockWheel can’t change this iPod’s format",
    "text": "Its disk isn’t laid out as RockWheel expects, so nothing was erased. Copy the report for an issue."
   },
-  "other_model": {
-   "head": "This iPod has firmware for another player",
-   "text": "RockWheel runs on the iPod Video (5th and 5.5th generation) and the iPod photo."
-  },
   "not_supported": {
    "head": "This iPod isn’t supported",
    "text": "RockWheel runs on the iPod Video (5th and 5.5th generation) and the iPod photo. Nothing was changed."
+  },
+  "not_supported_layout": {
+   "head": "This iPod isn’t supported",
+   "text": {
+    "mac": "RockWheel runs on the iPod Video (5th and 5.5th generation) and the iPod photo, and this iPod’s disk isn’t laid out as theirs. If it is one of them, restore it in Finder (that erases it), then install RockWheel. Nothing was changed.",
+    "windows": "RockWheel runs on the iPod Video (5th and 5.5th generation) and the iPod photo, and this iPod’s disk isn’t laid out as theirs. If it is one of them, restore it in iTunes or Apple Devices (that erases it), then install RockWheel. Nothing was changed."
+   }
   },
   "old_firmware": {
    "head": "This iPod needs Apple’s latest software first",
@@ -312,6 +315,13 @@ I18N.add("en-US", {
   "prepare_refused": {
    "head": "The iPod can’t be prepared",
    "text": "Its firmware isn’t laid out as expected. Copy the report for an issue. Nothing was changed."
+  },
+  "restore_ipod": {
+   "head": "RockWheel can’t install on this iPod’s firmware",
+   "text": {
+    "mac": "Its firmware partition is laid out in a way the installer can’t safely change, so nothing was changed. Restoring the iPod in Finder lays it out again: select it and click Restore iPod. That erases the iPod and removes changes other apps made to Apple’s software on it; sync your music again afterwards. Then install RockWheel.",
+    "windows": "Its firmware partition is laid out in a way the installer can’t safely change, so nothing was changed. Restoring the iPod in iTunes or Apple Devices lays it out again. That erases the iPod and removes changes other apps made to Apple’s software on it; sync your music again afterwards. Then install RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel couldn’t keep a backup",

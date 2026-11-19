@@ -414,6 +414,9 @@ pub enum CheckError {
     /// The disk isn't the size discovery saw: another disk got the number
     NotTheSameDisk { expected: u64, found: u64 },
     Read { detail: String },
+    /// The disk was read and isn't laid out as an iPod Video's or photo's
+    /// (LayoutError::not_an_ipods), with sector 0's table for the report
+    NotAnIpods { detail: String, table: Option<String> },
 }
 
 impl std::fmt::Display for CheckError {
@@ -424,6 +427,10 @@ impl std::fmt::Display for CheckError {
                 write!(f, "the disk is {found} bytes, not the {expected} seen a moment ago")
             }
             CheckError::Read { detail } => write!(f, "{detail}"),
+            CheckError::NotAnIpods { detail, table } => match table {
+                Some(t) => write!(f, "{detail} (partition table: {t})"),
+                None => write!(f, "{detail}"),
+            },
         }
     }
 }
@@ -446,7 +453,14 @@ pub fn inspect_with(s: &mut Session, expected: Option<u64>) -> Result<(DiskInfo,
         }
     }
     let (sector, bytes) = (d.sector, d.bytes);
-    let info = diskinfo::read(&mut d, sector, bytes).map_err(|e: InfoError| CheckError::Read { detail: e.to_string() })?;
+    let info = match diskinfo::read(&mut d, sector, bytes) {
+        Ok(i) => i,
+        Err(InfoError::Layout(e)) if e.not_an_ipods() => {
+            let table = crate::fwpart::table_text(&mut d, sector);
+            return Err(CheckError::NotAnIpods { detail: e.to_string(), table });
+        }
+        Err(e) => return Err(CheckError::Read { detail: e.to_string() }),
+    };
     Ok((info, d))
 }
 

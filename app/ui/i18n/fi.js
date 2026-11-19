@@ -278,13 +278,16 @@ I18N.add("fi", {
    "head": "RockWheel ei voi vaihtaa tämän iPodin muotoa",
    "text": "Sen levyä ei ole jaettu niin kuin RockWheel odottaa, joten mitään ei tyhjennetty. Kopioi raportti issueta varten."
   },
-  "other_model": {
-   "head": "Tässä iPodissa on toisen soittimen laiteohjelmisto",
-   "text": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa."
-  },
   "not_supported": {
    "head": "Tätä iPodia ei tueta",
    "text": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa. Mitään ei muutettu."
+  },
+  "not_supported_layout": {
+   "head": "Tätä iPodia ei tueta",
+   "text": {
+    "mac": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa, eikä tämän iPodin levyä ole järjestetty niiden tavoin. Jos se on jompikumpi niistä, palauta se Finderissa (se tyhjentää sen) ja asenna sitten RockWheel. Mitään ei muutettu.",
+    "windows": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa, eikä tämän iPodin levyä ole järjestetty niiden tavoin. Jos se on jompikumpi niistä, palauta se iTunesissa tai Apple Devicesissa (se tyhjentää sen) ja asenna sitten RockWheel. Mitään ei muutettu."
+   }
   },
   "old_firmware": {
    "head": "Tämä iPod tarvitsee ensin Applen uusimman ohjelmiston",
@@ -312,6 +315,13 @@ I18N.add("fi", {
   "prepare_refused": {
    "head": "iPodia ei voi valmistella",
    "text": "Sen laiteohjelmistoa ei ole jaettu odotetusti. Kopioi raportti issueta varten. Mitään ei muutettu."
+  },
+  "restore_ipod": {
+   "head": "RockWheeliä ei voi asentaa tämän iPodin laiteohjelmistoon",
+   "text": {
+    "mac": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen Finderissa järjestää sen uudelleen: valitse se ja osoita Palauta iPod. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; synkronoi sen jälkeen musiikkisi uudelleen. Asenna sitten RockWheel.",
+    "windows": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen iTunesissa tai Apple Devicesissa järjestää sen uudelleen. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; synkronoi sen jälkeen musiikkisi uudelleen. Asenna sitten RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel ei voinut tehdä varmuuskopiota",

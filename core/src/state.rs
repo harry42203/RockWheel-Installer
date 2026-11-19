@@ -51,6 +51,9 @@ pub struct IpodDisk {
     pub disk_bytes: Option<u64>,
     /// Free space on the music volume, in bytes
     pub free_bytes: Option<u64>,
+    /// The USB product ID of the device the disk is on, when the system
+    /// said and the vendor is Apple's (rw_core::model::said)
+    pub usb_product: Option<u16>,
 }
 
 /// What the music volume holds
@@ -66,7 +69,9 @@ pub enum Installed {
     /// Its folder would be kept as `.rockbox-old-<date>`.
     Rockbox { version: Option<VersionKind> },
     /// rockbox-info.txt names a player RockWheel doesn't run on (neither
-    /// `ipodvideo` nor `ipodcolor`)
+    /// `ipodvideo` nor `ipodcolor`). Not a refusal: only the USB product ID
+    /// refuses up front (rw_core::model::usb_says), the disk check decides,
+    /// and the folder would go aside as plain Rockbox's.
     OtherModel { target: String },
     /// The volume couldn't be read: on a Mac, access to removable volumes
     /// refused in Privacy & Security
@@ -249,7 +254,6 @@ pub enum Offer {
 
 pub fn offer(installed: &Installed, latest: Option<&Version>) -> Offer {
     match installed {
-        Installed::OtherModel { .. } => return Offer::NotSupported,
         Installed::Unreadable { .. } => return Offer::CantRead,
         Installed::Unfinished { mark, .. } => return Offer::Finish { to: mark.to.clone(), tag: mark.tag.clone() },
         _ => {}
@@ -260,7 +264,10 @@ pub fn offer(installed: &Installed, latest: Option<&Version>) -> Offer {
     }
     let Some(latest) = latest else { return Offer::NoRelease };
     match installed {
-        Installed::StockOnly | Installed::Rockbox { .. } => Offer::Install { to: latest.to_string() },
+        // another player's firmware on the volume: only the USB product ID
+        // refuses up front (the window's), the disk check decides the rest;
+        // its folder goes aside as plain Rockbox's
+        Installed::StockOnly | Installed::Rockbox { .. } | Installed::OtherModel { .. } => Offer::Install { to: latest.to_string() },
         Installed::RockWheel { version: None } => Offer::UnknownVersion,
         Installed::RockWheel { version: Some(kind) } => match kind.release() {
             None => Offer::UnknownVersion,
@@ -268,7 +275,6 @@ pub fn offer(installed: &Installed, latest: Option<&Version>) -> Offer {
             Some(v) if v == *latest => Offer::UpToDate { version: v.to_string() },
             Some(v) => Offer::Newer { version: v.to_string(), latest: latest.to_string() },
         },
-        Installed::OtherModel { .. } => Offer::NotSupported,
         Installed::Unreadable { .. } => Offer::CantRead,
         Installed::Unfinished { .. } => unreachable!("answered above"),
     }
@@ -297,6 +303,7 @@ mod tests {
             volume_serial: None,
             disk_bytes: Some(30_000_000_000),
             free_bytes: Some(11_400_000_000),
+            usb_product: None,
         }
     }
 
@@ -428,9 +435,11 @@ mod tests {
         );
         assert_eq!(offer(&Installed::RockWheel { version: None }, Some(&latest)), Offer::UnknownVersion);
         assert_eq!(offer(&Installed::StockOnly, None), Offer::NoRelease);
+        // another player's firmware on the volume isn't refused up front
+        // (only the USB product ID is): the disk check decides
         assert_eq!(
             offer(&Installed::OtherModel { target: "x".into() }, Some(&latest)),
-            Offer::NotSupported
+            Offer::Install { to: "1.4.1".into() }
         );
     }
 

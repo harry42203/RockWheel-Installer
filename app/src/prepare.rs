@@ -275,6 +275,12 @@ pub(crate) fn check_and_prepare(
             CheckResult::Refused { code } => return Err(fail_continue("ipod", code, code, false)),
         };
         cx.details.push(("Disk check".into(), format!("{summary:?}")));
+        // read, and not laid out as an iPod Video's or photo's
+        if summary.not_an_ipods {
+            let said = rw_core::model::said(ipod.usb_product, ipod.mount_point.as_deref());
+            let detail = format!("{} (partition table: {}; {said:?})", summary.direct_error.unwrap_or_default(), summary.table.unwrap_or_default());
+            return Err(fail("ipod", said.odd_layout_code(), detail));
+        }
         let unusual = summary.direct_error.is_some();
         // the files must be for the disk's model before anything is written
         if let Some(m) = summary.model_number.and_then(|n| Model::from_fw_model(n as u32)) {
@@ -350,9 +356,12 @@ mod mac {
         }
     }
 
-    fn check_stop(after_fda: bool) -> impl Fn(CheckError) -> Stop {
+    /// `said`: what the system and the volume say the iPod is, for a disk
+    /// read and not laid out as an iPod Video's or photo's
+    fn check_stop(after_fda: bool, said: &rw_core::model::Said) -> impl Fn(CheckError) -> Stop + '_ {
         move |e| match e {
             CheckError::Open(o) => open_stop("ipod", after_fda)(o),
+            e @ CheckError::NotAnIpods { .. } => fail("ipod", said.odd_layout_code(), format!("{e} ({said:?})")),
             e => fail_continue("ipod", "check_failed", e.to_string(), false),
         }
     }
@@ -646,10 +655,11 @@ mod mac {
         } else {
             crate::texts::text("prompt_check", PROMPT_CHECK)
         };
+        let said = rw_core::model::said(ipod.usb_product, ipod.mount_point.as_deref());
         let mut s = Session::begin(&ipod.disk, want_write || convert, &prompt).map_err(open_stop("ipod", after_fda))?;
-        let (mut info, mut rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;
+        let (mut info, mut rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda, &said))?;
         if recover(cx, &mut s, &mut rd, &ipod.disk, data, after_fda)? {
-            (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda))?;
+            (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(after_fda, &said))?;
         }
         cx.details.push(("Disk check".into(), format!("via {:?}: {:?} {:?} {:?}", rd.via, info.scheme, info.model, info.bootloader)));
         // the files must be for the disk's model before anything is written
@@ -663,7 +673,7 @@ mod mac {
             convert_disk(cx, &mut s, rd, ipod, files, cache, after_fda, stop)?;
             // the disk as it is now: a winpod, the same iPod
             let disk_bytes = ipod.disk_bytes;
-            (info, rd) = inspect_with(&mut s, disk_bytes).map_err(check_stop(after_fda))?;
+            (info, rd) = inspect_with(&mut s, disk_bytes).map_err(check_stop(after_fda, &said))?;
             cx.details.push(("Disk check".into(), format!("after the conversion: {:?} {:?} {:?}", info.scheme, info.model, info.bootloader)));
             if info.scheme != Scheme::Dos || info.model != Some(files.model) {
                 return Err(fail("ipod", "check_unknown", "the converted disk reads otherwise"));

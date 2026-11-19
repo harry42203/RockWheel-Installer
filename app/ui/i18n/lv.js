@@ -278,13 +278,16 @@ I18N.add("lv", {
    "head": "RockWheel nevar mainīt šī iPod formātu",
    "text": "Tā disks nav sadalīts tā, kā RockWheel gaida, tāpēc nekas netika izdzēsts. Nokopējiet atskaiti issue pieteikumam."
   },
-  "other_model": {
-   "head": "Šajā iPod ir programmaparatūra citam atskaņotājam",
-   "text": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo."
-  },
   "not_supported": {
    "head": "Šis iPod netiek atbalstīts",
    "text": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo. Nekas netika mainīts."
+  },
+  "not_supported_layout": {
+   "head": "Šis iPod netiek atbalstīts",
+   "text": {
+    "mac": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo, un šī iPod disks nav sakārtots kā to. Ja tas ir viens no tiem, atjaunojiet to programmā Finder (tas to izdzēš), pēc tam instalējiet RockWheel. Nekas netika mainīts.",
+    "windows": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo, un šī iPod disks nav sakārtots kā to. Ja tas ir viens no tiem, atjaunojiet to programmā iTunes vai Apple Devices (tas to izdzēš), pēc tam instalējiet RockWheel. Nekas netika mainīts."
+   }
   },
   "old_firmware": {
    "head": "Šim iPod vispirms vajadzīga Apple jaunākā programmatūra",
@@ -312,6 +315,13 @@ I18N.add("lv", {
   "prepare_refused": {
    "head": "iPod nevar sagatavot",
    "text": "Tā programmaparatūra nav sakārtota, kā gaidīts. Nokopējiet pārskatu, lai ziņotu par problēmu. Nekas netika mainīts."
+  },
+  "restore_ipod": {
+   "head": "RockWheel nevar instalēt šī iPod programmaparatūrā",
+   "text": {
+    "mac": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. Atjaunojot iPod programmā Finder, tas tiek sakārtots no jauna: atlasiet to un noklikšķiniet uz Atjaunot iPod. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam vēlreiz sinhronizējiet mūziku. Tad instalējiet RockWheel.",
+    "windows": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. Atjaunojot iPod programmā iTunes vai Apple Devices, tas tiek sakārtots no jauna. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam vēlreiz sinhronizējiet mūziku. Tad instalējiet RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel nevarēja saglabāt rezerves kopiju",

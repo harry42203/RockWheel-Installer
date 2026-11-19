@@ -214,6 +214,7 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
                 mount_point: mount,
                 partition: None,
                 disk_bytes: d.size,
+                usb_product: crate::eject::windows::usb_product(d.number),
             }
         })
         .collect())

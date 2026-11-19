@@ -278,13 +278,16 @@ I18N.add("da", {
    "head": "RockWheel kan ikke skifte denne iPods format",
    "text": "Dens disk er ikke inddelt, som RockWheel forventer, så intet blev slettet. Kopiér rapporten til et issue."
   },
-  "other_model": {
-   "head": "Denne iPod har firmware til en anden afspiller",
-   "text": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo."
-  },
   "not_supported": {
    "head": "Denne iPod understøttes ikke",
    "text": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo. Intet blev ændret."
+  },
+  "not_supported_layout": {
+   "head": "Denne iPod understøttes ikke",
+   "text": {
+    "mac": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo, og denne iPods disk er ikke indrettet som deres. Hvis den er en af dem, så gendan den i Finder (det sletter den), og installer derefter RockWheel. Intet blev ændret.",
+    "windows": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo, og denne iPods disk er ikke indrettet som deres. Hvis den er en af dem, så gendan den i iTunes eller Apple Devices (det sletter den), og installer derefter RockWheel. Intet blev ændret."
+   }
   },
   "old_firmware": {
    "head": "Denne iPod skal først have Apples nyeste software",
@@ -312,6 +315,13 @@ I18N.add("da", {
   "prepare_refused": {
    "head": "iPod'en kan ikke gøres klar",
    "text": "Dens firmware er ikke opbygget som forventet. Kopier rapporten til en fejlrapport. Intet blev ændret."
+  },
+  "restore_ipod": {
+   "head": "RockWheel kan ikke installeres på denne iPods firmware",
+   "text": {
+    "mac": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i Finder, indrettes den igen: Vælg den, og klik på Gendan iPod. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; synkroniser din musik igen bagefter. Installer derefter RockWheel.",
+    "windows": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i iTunes eller Apple Devices, indrettes den igen. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; synkroniser din musik igen bagefter. Installer derefter RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel kunne ikke gemme en sikkerhedskopi",

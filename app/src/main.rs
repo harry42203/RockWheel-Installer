@@ -21,7 +21,7 @@ use rw_core::release::{self, Latest};
 use rw_core::install::GamesChoice;
 use rw_core::state::{decide, offer, read_games, read_installed, GamesFound, IpodDisk, IpodState, Offer};
 use rw_core::itunesdb::read_name;
-use rw_core::model::{model_of, Model};
+use rw_core::model::{model_of, said, usb_family, usb_says, Model, Said};
 use rw_core::sysinfo::{read_family, Family};
 use rw_core::version::Version;
 use serde::Serialize;
@@ -37,7 +37,7 @@ struct Last(Mutex<Option<Seen>>);
 
 /// The disks discovery gave, the state they made, and what the volume says
 /// of the extra games, of the iPod's family, of its name and of the model
-/// RockWheel takes it for
+/// RockWheel takes it for; and what its USB product ID says it is
 #[derive(Clone)]
 struct Seen {
     disks: Vec<IpodDisk>,
@@ -46,6 +46,7 @@ struct Seen {
     family: Option<Family>,
     name: Option<String>,
     model: Option<Model>,
+    said: Said,
 }
 
 /// The window's reads of the iPod's volume, one at a time (ipod_state)
@@ -84,6 +85,10 @@ struct StateView {
     games_zip: &'static str,
     /// The iPod's name from its iTunesDB, for the device card
     name: Option<String>,
+    /// Its USB product ID names another iPod than a Video or a photo
+    /// (rw_core::model::usb_says): the window says it isn't supported,
+    /// whatever its state, and offers nothing
+    not_supported: bool,
     /// A run is going on: the window shows its screen, not the main one
     running: bool,
 }
@@ -124,6 +129,7 @@ pub(crate) fn find_ipods() -> Result<Vec<IpodDisk>, String> {
             partition: None,
             volume_serial: None,
             disk_bytes: Some(30_000_000_000),
+            usb_product: None,
         }]),
         None => rw_core::discover::find_ipods(),
     }
@@ -183,10 +189,14 @@ async fn ipod_state(
                     }
                     _ => None,
                 };
-                let family = mount.and_then(read_family);
+                let usb = disks.first().and_then(|d| d.usb_product);
+                let family = usb.and_then(usb_family).or_else(|| mount.and_then(read_family));
                 let name = mount.and_then(read_name);
                 let model = mount.and_then(model_of);
-                let seen = Seen { disks, state, games, family, name, model };
+                // up front only by the USB product ID; the volume's files
+                // choose a message only after the disk check (check_ipod)
+                let said = usb_says(usb);
+                let seen = Seen { disks, state, games, family, name, model, said };
                 *reader.state::<Last>().0.lock().unwrap_or_else(|p| p.into_inner()) = Some(seen.clone());
                 seen
             })
@@ -202,7 +212,9 @@ async fn ipod_state(
         std::thread::spawn(lastfm::start_if_due);
     }
     let latest = latest.as_deref().and_then(Version::parse);
+    let not_supported = matches!(seen.said, Said::Other { .. });
     let offer = match &seen.state {
+        IpodState::One { .. } if not_supported => Some(Offer::NotSupported),
         IpodState::One { installed, .. } => Some(offer_for(installed, latest.as_ref())),
         _ => None,
     };
@@ -216,6 +228,7 @@ async fn ipod_state(
         firmware_zip: seen.model.unwrap_or(Model::Video).firmware_zip(),
         games_zip: seen.model.unwrap_or(Model::Video).games_zip(),
         name: seen.name,
+        not_supported,
         running: busy,
     })
 }
@@ -309,8 +322,10 @@ pub(crate) enum CheckResult {
     #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     NeedsFullDiskAccess { detail: String },
     Failed { error: String },
-    /// Nothing to check: the window says why in its language, by this code
-    /// (its errors' heads: no_ipod, more_than_one)
+    /// Nothing to check, or nothing to install on: the window says why in
+    /// its language, by this code (its errors' heads: no_ipod,
+    /// more_than_one; not_supported, not_supported_layout and restore_ipod
+    /// for a disk not laid out as an iPod Video's or photo's)
     Refused { code: &'static str },
 }
 
@@ -330,7 +345,15 @@ async fn check_ipod(app: AppHandle, after_fda: bool) -> Result<CheckResult, Stri
             Err(e) => return CheckResult::Failed { error: e },
         };
         match found.as_slice() {
-            [one] => check_disk(&base, hwnd, one, after_fda),
+            [one] => match check_disk(&base, hwnd, one, after_fda) {
+                // read, and not laid out as an iPod Video's or photo's: by
+                // what the system and the volume say, another iPod or one
+                // to restore
+                CheckResult::Done { summary, .. } if summary.not_an_ipods => {
+                    CheckResult::Refused { code: said(one.usb_product, one.mount_point.as_deref()).odd_layout_code() }
+                }
+                r => r,
+            },
             [] => CheckResult::Refused { code: "no_ipod" },
             _ => CheckResult::Refused { code: "more_than_one" },
         }
@@ -378,6 +401,9 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
                 CheckResult::Failed { error: format!("macOS still refuses the iPod's disk with Full Disk Access on: {detail}") }
             }
             Err(CheckError::Open(OpenError::Denied { detail })) => CheckResult::NeedsFullDiskAccess { detail },
+            Err(CheckError::NotAnIpods { .. }) => {
+                CheckResult::Refused { code: said(ipod.usb_product, ipod.mount_point.as_deref()).odd_layout_code() }
+            }
             Err(e) => CheckResult::Failed { error: e.to_string() },
         }
     }

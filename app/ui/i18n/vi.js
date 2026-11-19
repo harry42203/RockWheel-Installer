@@ -278,13 +278,16 @@ I18N.add("vi", {
    "head": "RockWheel không thể đổi định dạng của iPod này",
    "text": "Ổ đĩa của nó không được chia như RockWheel mong đợi, nên không có gì bị xóa. Hãy sao chép báo cáo để gửi issue."
   },
-  "other_model": {
-   "head": "iPod này có firmware của máy nghe nhạc khác",
-   "text": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo."
-  },
   "not_supported": {
    "head": "iPod này không được hỗ trợ",
    "text": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo. Không có gì thay đổi."
+  },
+  "not_supported_layout": {
+   "head": "iPod này không được hỗ trợ",
+   "text": {
+    "mac": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo, còn ổ đĩa của iPod này không được sắp xếp như của chúng. Nếu nó là một trong số đó, hãy khôi phục nó trong Finder (việc này xóa nó), rồi cài đặt RockWheel. Không có gì thay đổi.",
+    "windows": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo, còn ổ đĩa của iPod này không được sắp xếp như của chúng. Nếu nó là một trong số đó, hãy khôi phục nó trong iTunes hoặc Apple Devices (việc này xóa nó), rồi cài đặt RockWheel. Không có gì thay đổi."
+   }
   },
   "old_firmware": {
    "head": "iPod này cần phần mềm mới nhất của Apple trước",
@@ -312,6 +315,13 @@ I18N.add("vi", {
   "prepare_refused": {
    "head": "Không chuẩn bị được iPod",
    "text": "Firmware của nó không được sắp xếp như mong đợi. Hãy sao chép báo cáo để gửi báo lỗi. Không có gì thay đổi."
+  },
+  "restore_ipod": {
+   "head": "Không thể cài RockWheel lên firmware của iPod này",
+   "text": {
+    "mac": "Phân vùng firmware của nó được sắp xếp theo cách mà trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong Finder sẽ sắp xếp lại: chọn iPod và bấm Khôi phục iPod. Việc này xóa iPod và gỡ những thay đổi mà các ứng dụng khác đã làm với phần mềm của Apple trên đó; sau đó hãy đồng bộ lại nhạc. Rồi cài đặt RockWheel.",
+    "windows": "Phân vùng firmware của nó được sắp xếp theo cách mà trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong iTunes hoặc Apple Devices sẽ sắp xếp lại. Việc này xóa iPod và gỡ những thay đổi mà các ứng dụng khác đã làm với phần mềm của Apple trên đó; sau đó hãy đồng bộ lại nhạc. Rồi cài đặt RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel không giữ được bản sao lưu",

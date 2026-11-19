@@ -278,13 +278,16 @@ I18N.add("ko", {
    "head": "RockWheel이 이 iPod의 포맷을 바꿀 수 없습니다",
    "text": "디스크가 RockWheel이 예상하는 구조가 아니어서 아무것도 지우지 않았습니다. issue용 보고서를 복사하세요."
   },
-  "other_model": {
-   "head": "이 iPod에는 다른 플레이어용 펌웨어가 있습니다",
-   "text": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행됩니다."
-  },
   "not_supported": {
    "head": "이 iPod은 지원되지 않습니다",
    "text": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행됩니다. 아무것도 변경되지 않았습니다."
+  },
+  "not_supported_layout": {
+   "head": "이 iPod은 지원되지 않습니다",
+   "text": {
+    "mac": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행되며, 이 iPod의 디스크는 그 기기들처럼 구성되어 있지 않습니다. 그중 하나라면 Finder에서 복원한 다음(iPod이 지워집니다) RockWheel을 설치하세요. 아무것도 변경되지 않았습니다.",
+    "windows": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행되며, 이 iPod의 디스크는 그 기기들처럼 구성되어 있지 않습니다. 그중 하나라면 iTunes 또는 Apple Devices에서 복원한 다음(iPod이 지워집니다) RockWheel을 설치하세요. 아무것도 변경되지 않았습니다."
+   }
   },
   "old_firmware": {
    "head": "이 iPod에는 먼저 Apple의 최신 소프트웨어가 필요합니다",
@@ -312,6 +315,13 @@ I18N.add("ko", {
   "prepare_refused": {
    "head": "iPod을 준비할 수 없습니다",
    "text": "펌웨어 배치가 예상과 다릅니다. 문제를 알리려면 보고서를 복사하세요. 아무것도 변경되지 않았습니다."
+  },
+  "restore_ipod": {
+   "head": "이 iPod의 펌웨어에는 RockWheel을 설치할 수 없습니다",
+   "text": {
+    "mac": "이 iPod의 펌웨어 파티션은 설치 프로그램이 안전하게 바꿀 수 없는 방식으로 구성되어 있어 아무것도 변경하지 않았습니다. Finder에서 iPod을 복원하면 다시 구성됩니다. iPod을 선택하고 iPod 복원을 클릭하세요. 이렇게 하면 iPod이 지워지고 다른 앱이 Apple 소프트웨어에 적용한 변경 사항도 사라집니다. 그런 다음 음악을 다시 동기화하세요. 그리고 RockWheel을 설치하세요.",
+    "windows": "이 iPod의 펌웨어 파티션은 설치 프로그램이 안전하게 바꿀 수 없는 방식으로 구성되어 있어 아무것도 변경하지 않았습니다. iTunes 또는 Apple Devices에서 iPod을 복원하면 다시 구성됩니다. 이렇게 하면 iPod이 지워지고 다른 앱이 Apple 소프트웨어에 적용한 변경 사항도 사라집니다. 그런 다음 음악을 다시 동기화하세요. 그리고 RockWheel을 설치하세요."
+   }
   },
   "backup": {
    "head": "RockWheel이 백업을 보관하지 못했습니다",

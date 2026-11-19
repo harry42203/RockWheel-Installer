@@ -9,6 +9,8 @@
 //! - The classic (6G, 6.5G, 7G) is `FamilyID` 11, or a serial number ending in
 //!   one of its model codes, as libgpod's tables give them. Neither has been
 //!   seen on a classic here yet.
+//! - Any other `FamilyID` is another iPod (a nano, a mini, a shuffle):
+//!   Apple's description of the device names no Video or photo by another.
 //!
 //! A missing, oversized, malformed or too deeply nested file says nothing.
 //! The plist reader expands no entities beyond XML's own. The file is read
@@ -33,6 +35,8 @@ pub enum Family {
     Photo,
     Video,
     Classic,
+    /// Another iPod's `FamilyID`
+    Other,
 }
 
 /// The last three characters of a classic's serial number (libgpod's table):
@@ -40,8 +44,8 @@ pub enum Family {
 /// silver and in black
 const CLASSIC_SERIAL_ENDINGS: &[&str] = &["Y5N", "YMV", "YMU", "YMX", "2C5", "2C7", "9ZS", "9ZU"];
 
-/// The family a description names, if it names one of the three. The whole
-/// file must be a well-formed plist whose root is a dictionary; only that
+/// The family a description names, if it names one. The whole file must
+/// be a well-formed plist whose root is a dictionary; only that
 /// dictionary's own `FamilyID` and `SerialNumber` are taken (the last of
 /// each, as a dictionary keeps a repeated key's last value).
 pub fn family_from(bytes: &[u8]) -> Option<Family> {
@@ -50,7 +54,8 @@ pub fn family_from(bytes: &[u8]) -> Option<Family> {
         Some(5) => return Some(Family::Photo),
         Some(6) => return Some(Family::Video),
         Some(11) => return Some(Family::Classic),
-        _ => {}
+        Some(_) => return Some(Family::Other),
+        None => {}
     }
     let serial = serial?;
     let tail = serial.get(serial.len().checked_sub(3)?..)?;
@@ -217,8 +222,11 @@ mod tests {
             let p = plist(&format!("<key>SerialNumber</key><string>{s}</string>"));
             assert_eq!(family_from(&p), Some(Family::Classic), "{s}");
         }
-        // other families and other serials name nothing
-        assert_eq!(family_from(&plist("<key>FamilyID</key><integer>12</integer><key>SerialNumber</key><string>X1</string>")), None);
+        // another family is another iPod's (12: the nano 3rd generation's),
+        // even with a classic's serial; other serials name nothing
+        assert_eq!(family_from(&plist("<key>FamilyID</key><integer>12</integer><key>SerialNumber</key><string>X1</string>")), Some(Family::Other));
+        assert_eq!(family_from(&plist("<key>FamilyID</key><integer>4</integer><key>SerialNumber</key><string>X2C7</string>")), Some(Family::Other));
+        assert_eq!(family_from(&plist("<key>SerialNumber</key><string>8K6290ABCDE</string>")), None);
         assert_eq!(family_from(&plist("<key>FamilyID</key><string>6</string>")), None);
         assert_eq!(family_from(&plist("")), None);
     }

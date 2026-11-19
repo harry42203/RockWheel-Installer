@@ -116,6 +116,7 @@ pub fn candidate(disk: &ListedDisk, free: impl Fn(&str) -> Option<u64>) -> IpodD
         partition: part.map(|p| p.id.clone()),
         volume_serial: None,
         disk_bytes: disk.size,
+        usb_product: None,
     }
 }
 
@@ -139,15 +140,127 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
         // a disk that vanished between the two calls is simply not there
         let Ok(info) = diskutil(&["info", "-plist", &disk.id]) else { continue };
         if media_name(&info).is_some_and(|n| looks_like_ipod(&n)) {
-            found.push(candidate(disk, |m| super::free_bytes(std::path::Path::new(m))));
+            let mut c = candidate(disk, |m| super::free_bytes(std::path::Path::new(m)));
+            c.usb_product = iokit::usb_product(&disk.id);
+            found.push(c);
         }
     }
     Ok(found)
 }
 
+/// The USB product ID of the device a whole disk is on, from the I/O
+/// Registry: the disk's IOMedia, then up through its parents to the first
+/// `idVendor` and `idProduct` (the USB interface's or device's). Only
+/// Apple's vendor ID gives one. Nothing is opened.
+#[cfg(target_os = "macos")]
+pub mod iokit {
+    use std::ffi::{c_char, c_void, CString};
+    use std::ptr::null;
+
+    type CFTypeRef = *const c_void;
+    type IoObject = u32;
+    const UTF8: u32 = 0x0800_0100;
+    const SINT32: isize = 3;
+    /// kIORegistryIterateRecursively | kIORegistryIterateParents
+    const UP: u32 = 1 | 2;
+
+    #[link(name = "IOKit", kind = "framework")]
+    extern "C" {
+        fn IOBSDNameMatching(main_port: u32, options: u32, bsd_name: *const c_char) -> *mut c_void;
+        fn IOServiceGetMatchingService(main_port: u32, matching: *mut c_void) -> IoObject;
+        fn IORegistryEntrySearchCFProperty(entry: IoObject, plane: *const c_char, key: CFTypeRef, allocator: CFTypeRef, options: u32) -> CFTypeRef;
+        fn IOObjectRelease(object: IoObject) -> i32;
+    }
+
+    #[link(name = "CoreFoundation", kind = "framework")]
+    extern "C" {
+        fn CFStringCreateWithCString(alloc: CFTypeRef, c_str: *const c_char, encoding: u32) -> CFTypeRef;
+        fn CFGetTypeID(cf: CFTypeRef) -> usize;
+        fn CFNumberGetTypeID() -> usize;
+        fn CFNumberGetValue(number: CFTypeRef, the_type: isize, value: *mut c_void) -> u8;
+        fn CFRelease(cf: CFTypeRef);
+    }
+
+    /// An integer property of `entry` or of its nearest parent with one
+    fn number(entry: IoObject, key: &std::ffi::CStr) -> Option<i32> {
+        // SAFETY: a NUL-terminated C string; the default allocator
+        let k = unsafe { CFStringCreateWithCString(null(), key.as_ptr(), UTF8) };
+        if k.is_null() {
+            return None;
+        }
+        // SAFETY: a live registry entry, the service plane's name and a CFString key
+        let v = unsafe { IORegistryEntrySearchCFProperty(entry, c"IOService".as_ptr(), k, null(), UP) };
+        // SAFETY: the key this function created
+        unsafe { CFRelease(k) };
+        if v.is_null() {
+            return None;
+        }
+        let mut out = 0i32;
+        // SAFETY: v is a CF object (a copy we own); the value is read only
+        // when it is a CFNumber, into an i32
+        let ok = unsafe { CFGetTypeID(v) == CFNumberGetTypeID() && CFNumberGetValue(v, SINT32, (&mut out as *mut i32).cast()) != 0 };
+        // SAFETY: the copy IORegistryEntrySearchCFProperty returned
+        unsafe { CFRelease(v) };
+        ok.then_some(out)
+    }
+
+    /// `disk` is diskutil's whole-disk name (`disk4`)
+    pub fn usb_product(disk: &str) -> Option<u16> {
+        if !super::is_whole_disk_id(disk) {
+            return None;
+        }
+        let name = CString::new(disk).ok()?;
+        // SAFETY: a NUL-terminated BSD name; the default main port (0)
+        let matching = unsafe { IOBSDNameMatching(0, 0, name.as_ptr()) };
+        if matching.is_null() {
+            return None;
+        }
+        // SAFETY: the dictionary IOBSDNameMatching made, which this consumes
+        let media = unsafe { IOServiceGetMatchingService(0, matching) };
+        if media == 0 {
+            return None;
+        }
+        let vendor = number(media, c"idVendor");
+        let product = number(media, c"idProduct");
+        // SAFETY: the service IOServiceGetMatchingService returned
+        unsafe { IOObjectRelease(media) };
+        if vendor != Some(crate::model::APPLE_USB_VENDOR as i32) {
+            return None;
+        }
+        product.and_then(|p| u16::try_from(p).ok())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The I/O Registry's answer for disks here: none of them an iPod's, so
+    /// none gives a product ID; nor does a name that isn't a whole disk's
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn usb_product_ids_of_the_disks_here() {
+        // the internal disk, and one that isn't there
+        for d in ["disk0", "disk999"] {
+            assert_eq!(iokit::usb_product(d), None, "{d}");
+        }
+        assert_eq!(iokit::usb_product("disk0s1"), None);
+        assert_eq!(iokit::usb_product("../disk0"), None);
+    }
+
+    /// A connected iPod's product ID, as discovery reads it from the I/O
+    /// Registry (nothing is opened):
+    /// `RW_IOKIT_DISK=disk4 cargo test -p rw-core --lib iokit_of_a_connected_ipod -- --ignored --nocapture`
+    #[cfg(target_os = "macos")]
+    #[test]
+    #[ignore = "needs an iPod connected: RW_IOKIT_DISK=<its whole disk, diskN>"]
+    fn iokit_of_a_connected_ipod() {
+        let disk = std::env::var("RW_IOKIT_DISK").expect("RW_IOKIT_DISK=diskN");
+        let p = iokit::usb_product(&disk);
+        eprintln!("{disk}: USB product ID {:?}", p.map(|p| format!("{p:#06x}")));
+        eprintln!("said: {:?}", crate::model::said(p, None));
+        assert!(p.is_some(), "no Apple USB product ID above {disk}");
+    }
 
     /// The keys and values diskutil prints, as install.sh reads them;
     /// written by hand, not a capture from an iPod

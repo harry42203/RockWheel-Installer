@@ -278,13 +278,16 @@ I18N.add("nn", {
    "head": "RockWheel kan ikkje byta formatet på denne iPod-en",
    "text": "Disken er ikkje inndelt slik RockWheel ventar, så ingenting vart sletta. Kopier rapporten til eit issue."
   },
-  "other_model": {
-   "head": "Denne iPod-en har fastvare for ein annan spelar",
-   "text": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo."
-  },
   "not_supported": {
    "head": "Denne iPod-en er ikkje støtta",
    "text": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo. Ingenting vart endra."
+  },
+  "not_supported_layout": {
+   "head": "Denne iPod-en er ikkje støtta",
+   "text": {
+    "mac": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo, og disken på denne iPod-en er ikkje ordna som deira. Viss han er ein av dei, gjenopprettar du han i Finder (det slettar han) og installerer deretter RockWheel. Ingenting vart endra.",
+    "windows": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo, og disken på denne iPod-en er ikkje ordna som deira. Viss han er ein av dei, gjenopprettar du han i iTunes eller Apple Devices (det slettar han) og installerer deretter RockWheel. Ingenting vart endra."
+   }
   },
   "old_firmware": {
    "head": "Denne iPod-en treng først den nyaste programvara frå Apple",
@@ -312,6 +315,13 @@ I18N.add("nn", {
   "prepare_refused": {
    "head": "iPod-en kan ikkje klargjerast",
    "text": "Fastvara er ikkje ordna som venta. Kopier rapporten til ein feilrapport. Ingenting vart endra."
+  },
+  "restore_ipod": {
+   "head": "RockWheel kan ikkje installerast på fastvara til denne iPod-en",
+   "text": {
+    "mac": "Fastvarepartisjonen er ordna på ein måte installasjonsprogrammet ikkje trygt kan endre, så ingenting vart endra. Når du gjenopprettar iPod-en i Finder, blir han ordna på nytt: Vel han og klikk på Gjenopprett iPod. Det slettar iPod-en og fjernar endringar andre appar har gjort i programvara til Apple på han; synkroniser musikken din på nytt etterpå. Installer så RockWheel.",
+    "windows": "Fastvarepartisjonen er ordna på ein måte installasjonsprogrammet ikkje trygt kan endre, så ingenting vart endra. Når du gjenopprettar iPod-en i iTunes eller Apple Devices, blir han ordna på nytt. Det slettar iPod-en og fjernar endringar andre appar har gjort i programvara til Apple på han; synkroniser musikken din på nytt etterpå. Installer så RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel kunne ikkje ta vare på ein tryggingskopi",

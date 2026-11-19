@@ -278,13 +278,16 @@ I18N.add("pl", {
    "head": "RockWheel nie może zmienić formatu tego iPoda",
    "text": "Jego dysk nie jest podzielony tak, jak oczekuje RockWheel, więc nic nie zostało wymazane. Skopiuj raport do zgłoszenia."
   },
-  "other_model": {
-   "head": "Ten iPod ma oprogramowanie innego odtwarzacza",
-   "text": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo."
-  },
   "not_supported": {
    "head": "Ten iPod nie jest obsługiwany",
    "text": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo. Nic nie zostało zmienione."
+  },
+  "not_supported_layout": {
+   "head": "Ten iPod nie jest obsługiwany",
+   "text": {
+    "mac": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo, a dysk tego iPoda nie jest ułożony tak jak ich. Jeśli to jeden z nich, odtwórz go w Finderze (to go wymaże), a potem zainstaluj RockWheel. Nic nie zostało zmienione.",
+    "windows": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo, a dysk tego iPoda nie jest ułożony tak jak ich. Jeśli to jeden z nich, odtwórz go w iTunes lub Apple Devices (to go wymaże), a potem zainstaluj RockWheel. Nic nie zostało zmienione."
+   }
   },
   "old_firmware": {
    "head": "Ten iPod potrzebuje najpierw najnowszego oprogramowania Apple",
@@ -312,6 +315,13 @@ I18N.add("pl", {
   "prepare_refused": {
    "head": "Nie można przygotować iPoda",
    "text": "Jego oprogramowanie nie jest ułożone tak, jak oczekiwano. Skopiuj raport, aby zgłosić problem. Nic nie zostało zmienione."
+  },
+  "restore_ipod": {
+   "head": "RockWheel nie może się zainstalować w oprogramowaniu tego iPoda",
+   "text": {
+    "mac": "Jego partycja oprogramowania jest ułożona tak, że instalator nie może jej bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w Finderze układa ją od nowa: zaznacz go i kliknij Odtwórz iPoda. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w jego oprogramowaniu Apple; potem ponownie zsynchronizuj muzykę. Następnie zainstaluj RockWheel.",
+    "windows": "Jego partycja oprogramowania jest ułożona tak, że instalator nie może jej bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w iTunes lub Apple Devices układa ją od nowa. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w jego oprogramowaniu Apple; potem ponownie zsynchronizuj muzykę. Następnie zainstaluj RockWheel."
+   }
   },
   "backup": {
    "head": "RockWheel nie mógł zachować kopii zapasowej",

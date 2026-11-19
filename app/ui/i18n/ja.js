@@ -278,13 +278,16 @@ I18N.add("ja", {
    "head": "RockWheelはこのiPodのフォーマットを変更できません",
    "text": "ディスクの構成がRockWheelの想定と異なるため、何も消去していません。issue用にレポートをコピーしてください。"
   },
-  "other_model": {
-   "head": "このiPodには別のプレーヤー用のファームウェアが入っています",
-   "text": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作します。"
-  },
   "not_supported": {
    "head": "このiPodはサポートされていません",
    "text": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作します。 何も変更されていません。"
+  },
+  "not_supported_layout": {
+   "head": "このiPodはサポートされていません",
+   "text": {
+    "mac": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作しますが、このiPodのディスクはそれらと同じ構成ではありません。そのどちらかである場合は、Finderで復元してから（iPodは消去されます）、RockWheelをインストールしてください。何も変更されていません。",
+    "windows": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作しますが、このiPodのディスクはそれらと同じ構成ではありません。そのどちらかである場合は、iTunesまたはApple Devicesで復元してから（iPodは消去されます）、RockWheelをインストールしてください。何も変更されていません。"
+   }
   },
   "old_firmware": {
    "head": "このiPodには先にAppleの最新ソフトウェアが必要です",
@@ -312,6 +315,13 @@ I18N.add("ja", {
   "prepare_refused": {
    "head": "iPodを準備できません",
    "text": "ファームウェアの配置が想定と違います。issue用にレポートをコピーしてください。何も変更されていません。"
+  },
+  "restore_ipod": {
+   "head": "このiPodのファームウェアにはRockWheelをインストールできません",
+   "text": {
+    "mac": "このiPodのファームウェアパーティションは、インストーラが安全に変更できない構成になっているため、何も変更していません。FinderでiPodを復元すると構成し直されます。iPodを選択して「iPodを復元」をクリックしてください。iPodは消去され、ほかのアプリがAppleのソフトウェアに加えた変更もなくなります。そのあとで音楽をもう一度同期してください。それからRockWheelをインストールしてください。",
+    "windows": "このiPodのファームウェアパーティションは、インストーラが安全に変更できない構成になっているため、何も変更していません。iTunesまたはApple DevicesでiPodを復元すると構成し直されます。iPodは消去され、ほかのアプリがAppleのソフトウェアに加えた変更もなくなります。そのあとで音楽をもう一度同期してください。それからRockWheelをインストールしてください。"
+   }
   },
   "backup": {
    "head": "RockWheelはバックアップを保存できませんでした",

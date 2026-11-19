@@ -450,7 +450,13 @@ fn read_direct(disk: &Disk) -> DirectRead {
             direct.osos_checksum = diskinfo::osos_checksum(&mut dev, &layout).ok();
             direct.layout = Some(layout);
         }
-        Err(e) => direct.error = Some(e.to_string()),
+        Err(e) => {
+            if e.not_an_ipods() {
+                direct.not_an_ipods = true;
+                direct.table = fwpart::table_text(&mut dev, sector);
+            }
+            direct.error = Some(e.to_string());
+        }
     }
     direct
 }

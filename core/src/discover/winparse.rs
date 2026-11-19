@@ -51,6 +51,26 @@ impl DeviceDescriptor {
 }
 
 /// From a DISK_GEOMETRY_EX: BytesPerSector @20, DiskSize @24
+/// The product ID in a USB device ID with Apple's vendor ID:
+/// `USB\VID_05AC&PID_1209\000A27001…` gives 0x1209; any other vendor, or
+/// no such part, none
+pub fn usb_product(device_id: &str) -> Option<u16> {
+    let id = device_id.to_ascii_uppercase();
+    let rest = id.strip_prefix("USB\\")?;
+    let ids = rest.split('\\').next()?;
+    let mut vid = None;
+    let mut pid = None;
+    for part in ids.split('&') {
+        if let Some(v) = part.strip_prefix("VID_") {
+            vid = Some(v);
+        } else if let Some(p) = part.strip_prefix("PID_") {
+            pid = Some(p);
+        }
+    }
+    let hex4 = |s: &str| (s.len() == 4).then(|| u16::from_str_radix(s, 16).ok()).flatten();
+    (vid.and_then(hex4)? == crate::model::APPLE_USB_VENDOR).then(|| pid.and_then(hex4)).flatten()
+}
+
 pub fn parse_geometry_ex(b: &[u8]) -> Option<(u32, u64)> {
     let sector = u32_at(b, 20)?;
     let size = u64::from_le_bytes(b.get(24..32)?.try_into().ok()?);
@@ -174,6 +194,19 @@ mod tests {
         // the layout refused: unknown, as before
         assert_eq!(windows_format(&[], None), DiskFormat::NoVolume);
         assert_eq!(windows_format(&["exFAT"], Some(PARTITION_STYLE_MBR)), DiskFormat::Other);
+    }
+
+    #[test]
+    fn usb_product_ids() {
+        assert_eq!(usb_product(r"USB\VID_05AC&PID_1209\000A2700138A1F84"), Some(0x1209));
+        assert_eq!(usb_product(r"USB\VID_05AC&PID_1261\000A27001A2B3C4D"), Some(0x1261));
+        assert_eq!(usb_product(r"usb\vid_05ac&pid_1204&mi_00\6&2f1c&0&0000"), Some(0x1204));
+        // another vendor, or not a USB device's id
+        assert_eq!(usb_product(r"USB\VID_0781&PID_5567\4C530001"), None);
+        assert_eq!(usb_product(r"USBSTOR\DISK&VEN_APPLE&PROD_IPOD&REV_1.62\000A27&0"), None);
+        assert_eq!(usb_product(r"USB\VID_05AC&PID_12\X"), None);
+        assert_eq!(usb_product(r"USB\VID_05AC\X"), None);
+        assert_eq!(usb_product(""), None);
     }
 
     #[test]
