@@ -240,11 +240,13 @@ mod tests {
 
     /// latest.json as `cargo xtask latest-json` writes it is what the
     /// plugin reads: each platform's file and signature, and a version it
-    /// compares with the app's (only a newer one is offered)
+    /// compares with the app's (only a newer one is offered). Its version
+    /// is one no release of the app reaches, so that it stays newer than
+    /// the app's own after each version bump.
     #[test]
     fn latest_json_as_the_release_carries_it() {
         let json = r#"{
-  "version": "1.0.2",
+  "version": "99.0.0",
   "notes": "",
   "pub_date": "2026-11-19T00:40:09Z",
   "platforms": {
@@ -254,7 +256,7 @@ mod tests {
   }
 }"#;
         let r: tauri_plugin_updater::RemoteRelease = serde_json::from_str(json).unwrap();
-        assert_eq!(r.version.to_string(), "1.0.2");
+        assert_eq!(r.version.to_string(), "99.0.0");
         for t in ["darwin-aarch64", "darwin-x86_64"] {
             assert!(r.download_url(t).unwrap().as_str().ends_with("/v2.0.2/RockWheel-mac.app.tar.gz"));
             assert_eq!(r.signature(t).unwrap(), "MAC");
@@ -262,7 +264,7 @@ mod tests {
         assert!(r.download_url("windows-x86_64").unwrap().as_str().ends_with("RockWheel-windows-setup.exe"));
         assert!(r.download_url("linux-x86_64").is_err());
         // newer than this app only when its version is
-        let this: tauri_plugin_updater::RemoteRelease = serde_json::from_str(&json.replace("1.0.2", env!("CARGO_PKG_VERSION"))).unwrap();
+        let this: tauri_plugin_updater::RemoteRelease = serde_json::from_str(&json.replace("99.0.0", env!("CARGO_PKG_VERSION"))).unwrap();
         assert!(r.version > this.version);
         assert!(!(this.version > this.version.clone()));
         // what isn't a release says nothing: no version, or not JSON
