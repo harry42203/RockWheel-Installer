@@ -226,15 +226,15 @@ fn parts_at_the_screens_sizes() {
     assert_eq!((v.large.0, v.large.1, v.large.2.len()), (240, 192, 240 * 192));
     assert_eq!((v.frame.0, v.frame.1), (200, 160));
     assert_eq!((v.slide.0, v.slide.1, v.slide.2.len()), (136, 109, 136 * 109));
-    assert_eq!((v.row.0, v.row.1.len()), (32, 32 * 32));
+    assert_eq!((v.row.0, v.row.1.len()), (36, 36 * 36));
     // the row's cover in the middle of its square, on white
     assert_eq!(v.row.1[0], 0xffff);
-    assert_ne!(v.row.1[16 * 32 + 16], 0xffff);
+    assert_ne!(v.row.1[18 * 36 + 18], 0xffff);
     let p = pictures::parts(&src, pictures::PHOTO);
     assert_eq!((p.large.0, p.large.1), (176, 141));
     assert_eq!((p.frame.0, p.frame.1), (200, 160));
     assert_eq!((p.slide.0, p.slide.1), (99, 79));
-    assert_eq!(p.row.0, 29);
+    assert_eq!((p.row.0, p.row.1.len()), (32, 32 * 32));
     // smaller than the box: the large one its own size, the frame larger
     let small = pictures::decode(&jpeg(120, 90, 2)).unwrap();
     let s = pictures::parts(&small, pictures::VIDEO);

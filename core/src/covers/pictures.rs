@@ -18,8 +18,8 @@ pub struct Screen {
 }
 
 /// The iPod Video's 320x240 screen and the iPod photo's 220x176
-pub const VIDEO: Screen = Screen { side: 240, slide: 136, row: 32 };
-pub const PHOTO: Screen = Screen { side: 176, slide: 99, row: 29 };
+pub const VIDEO: Screen = Screen { side: 240, slide: 136, row: 36 };
+pub const PHOTO: Screen = Screen { side: 176, slide: 99, row: 32 };
 /// the frame's box, the same on both
 pub const FRAME_SIDE: u32 = 200;
 
