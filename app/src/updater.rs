@@ -259,7 +259,8 @@ mod tests {
   "platforms": {
     "darwin-aarch64": { "signature": "MAC", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-mac.app.tar.gz" },
     "darwin-x86_64": { "signature": "MAC", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-mac.app.tar.gz" },
-    "windows-x86_64": { "signature": "WIN", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-windows-setup.exe" }
+    "windows-x86_64": { "signature": "WIN", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-windows-setup.exe" },
+    "linux-x86_64-appimage": { "signature": "LIN", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-linux.AppImage" }
   }
 }"#;
         let r: tauri_plugin_updater::RemoteRelease = serde_json::from_str(json).unwrap();
@@ -269,6 +270,11 @@ mod tests {
             assert_eq!(r.signature(t).unwrap(), "MAC");
         }
         assert!(r.download_url("windows-x86_64").unwrap().as_str().ends_with("RockWheel-windows-setup.exe"));
+        // an AppImage's (the updater's {os}-{arch}-{bundle} key); a deb's or
+        // an rpm's finds none, and the plain key none either
+        assert!(r.download_url("linux-x86_64-appimage").unwrap().as_str().ends_with("RockWheel-linux.AppImage"));
+        assert_eq!(r.signature("linux-x86_64-appimage").unwrap(), "LIN");
+        assert!(r.download_url("linux-x86_64-deb").is_err());
         assert!(r.download_url("linux-x86_64").is_err());
         // newer than this app only when its version is
         let this: tauri_plugin_updater::RemoteRelease = serde_json::from_str(&json.replace("99.0.0", env!("CARGO_PKG_VERSION"))).unwrap();

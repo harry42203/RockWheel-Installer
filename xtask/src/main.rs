@@ -62,12 +62,14 @@
 //!       signature names another version than latest.json. The key itself
 //!       is never read or printed here.
 //!
-//!   cargo xtask latest-json --tag <tag> [--mac <file>] [--windows <file>]
+//!   cargo xtask latest-json --tag <tag> [--mac <file>] [--windows <file>] [--linux <file>]
 //!                           [--notes <text>] [--version <v>] [--base <url>] [--out <path>]
 //!       The updater's latest.json for the release <tag>, in Tauri's static
 //!       format: the workspace's version (or --version), the time now,
 //!       darwin-aarch64 and darwin-x86_64 both the universal .tar.gz,
-//!       windows-x86_64 the setup, each with its .sig's signature and the
+//!       windows-x86_64 the setup, linux-x86_64-appimage the AppImage (an
+//!       entry for AppImages alone: an app a package manager installed never
+//!       takes it), each with its .sig's signature and the
 //!       file's URL in that release (<base>/releases/download/<tag>/<name>;
 //!       the base defaults to RockWheel's repository). A signature bound to
 //!       another version, or to none, is refused. Written to <out>, or
@@ -712,7 +714,16 @@ fn rfc3339(secs: u64) -> String {
 }
 
 /// latest.json's content
-fn latest_json(version: &str, notes: &str, pub_date: &str, base: &str, tag: &str, mac: Option<(&str, &str)>, windows: Option<(&str, &str)>) -> serde_json::Value {
+fn latest_json(
+    version: &str,
+    notes: &str,
+    pub_date: &str,
+    base: &str,
+    tag: &str,
+    mac: Option<(&str, &str)>,
+    windows: Option<(&str, &str)>,
+    linux: Option<(&str, &str)>,
+) -> serde_json::Value {
     let url = |name: &str| format!("{}/releases/download/{tag}/{name}", base.trim_end_matches('/'));
     let mut platforms = serde_json::Map::new();
     if let Some((name, sig)) = mac {
@@ -723,6 +734,10 @@ fn latest_json(version: &str, notes: &str, pub_date: &str, base: &str, tag: &str
     if let Some((name, sig)) = windows {
         platforms.insert("windows-x86_64".into(), serde_json::json!({ "signature": sig, "url": url(name) }));
     }
+    // the updater looks for {os}-{arch}-{bundle} first: only an AppImage's
+    if let Some((name, sig)) = linux {
+        platforms.insert("linux-x86_64-appimage".into(), serde_json::json!({ "signature": sig, "url": url(name) }));
+    }
     serde_json::json!({ "version": version, "notes": notes, "pub_date": pub_date, "platforms": platforms })
 }
 
@@ -732,7 +747,7 @@ fn latest_json_cmd(args: &[String]) {
     while let Some(a) = it.next() {
         let k = a.strip_prefix("--").unwrap_or_else(|| die(&format!("unexpected {a}")));
         let v = it.next().unwrap_or_else(|| die(&format!("--{k} needs a value")));
-        if !["tag", "mac", "windows", "notes", "version", "base", "out"].contains(&k) {
+        if !["tag", "mac", "windows", "linux", "notes", "version", "base", "out"].contains(&k) {
             die(&format!("unknown --{k}"));
         }
         opt.insert(k.to_string(), v.clone());
@@ -746,12 +761,12 @@ fn latest_json_cmd(args: &[String]) {
             (name, sig.trim().to_string())
         })
     };
-    let (mac, windows) = (file("mac"), file("windows"));
-    if mac.is_none() && windows.is_none() {
-        die("--mac or --windows is needed");
+    let (mac, windows, linux) = (file("mac"), file("windows"), file("linux"));
+    if mac.is_none() && windows.is_none() && linux.is_none() {
+        die("--mac, --windows or --linux is needed");
     }
     let version = opt.get("version").map(String::as_str).unwrap_or(env!("CARGO_PKG_VERSION"));
-    for (name, sig) in mac.iter().chain(windows.iter()) {
+    for (name, sig) in mac.iter().chain(windows.iter()).chain(linux.iter()) {
         match signed_version(sig) {
             Some(v) if v == version => {}
             Some(v) => die(&format!("{name} was signed for version {v}, and latest.json says {version}")),
@@ -768,6 +783,7 @@ fn latest_json_cmd(args: &[String]) {
         tag,
         mac.as_ref().map(|(n, s)| (n.as_str(), s.as_str())),
         windows.as_ref().map(|(n, s)| (n.as_str(), s.as_str())),
+        linux.as_ref().map(|(n, s)| (n.as_str(), s.as_str())),
     );
     let out = PathBuf::from(opt.get("out").map(String::as_str).unwrap_or("latest.json"));
     fs::write(&out, serde_json::to_string_pretty(&j).unwrap() + "\n").unwrap_or_else(|e| die(&e.to_string()));
@@ -942,7 +958,16 @@ mod tests {
         assert_eq!(rfc3339(0), "1970-01-01T00:00:00Z");
         assert_eq!(rfc3339(1_794_960_000 + 3_661), "2026-11-18T01:01:01Z");
         assert_eq!(rfc3339(951_782_400), "2000-02-29T00:00:00Z");
-        let j = latest_json("1.0.1", "", "2026-11-18T00:00:00Z", RELEASES, "v2.0.1", Some(("RockWheel-mac.app.tar.gz", "MACSIG")), Some(("RockWheel-windows-setup.exe", "WINSIG")));
+        let j = latest_json(
+            "1.0.1",
+            "",
+            "2026-11-18T00:00:00Z",
+            RELEASES,
+            "v2.0.1",
+            Some(("RockWheel-mac.app.tar.gz", "MACSIG")),
+            Some(("RockWheel-windows-setup.exe", "WINSIG")),
+            Some(("RockWheel-linux.AppImage", "LINSIG")),
+        );
         assert_eq!(j["version"], "1.0.1");
         let mac = "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.1/RockWheel-mac.app.tar.gz";
         for p in ["darwin-aarch64", "darwin-x86_64"] {
@@ -951,8 +976,14 @@ mod tests {
         }
         assert_eq!(j["platforms"]["windows-x86_64"]["url"], "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.1/RockWheel-windows-setup.exe");
         assert_eq!(j["platforms"]["windows-x86_64"]["signature"], "WINSIG");
-        let only = latest_json("1.0.2-test", "n", "x", "http://127.0.0.1:8765/", "v9", Some(("a.tar.gz", "S")), None);
+        // an AppImage's alone: no plain linux-x86_64 a deb or rpm would take
+        assert_eq!(j["platforms"]["linux-x86_64-appimage"]["url"], "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.1/RockWheel-linux.AppImage");
+        assert_eq!(j["platforms"]["linux-x86_64-appimage"]["signature"], "LINSIG");
+        assert!(j["platforms"].get("linux-x86_64").is_none());
+        assert_eq!(j["platforms"].as_object().unwrap().len(), 4);
+        let only = latest_json("1.0.2-test", "n", "x", "http://127.0.0.1:8765/", "v9", Some(("a.tar.gz", "S")), None, None);
         assert_eq!(only["platforms"]["darwin-aarch64"]["url"], "http://127.0.0.1:8765/releases/download/v9/a.tar.gz");
         assert!(only["platforms"].get("windows-x86_64").is_none());
+        assert!(only["platforms"].get("linux-x86_64-appimage").is_none());
     }
 }

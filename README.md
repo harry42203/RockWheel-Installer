@@ -158,7 +158,17 @@ builds the Last.fm helper (with `RW_LASTFM_CONFIG`, as above) and puts it in
 `app/binaries/` for Tauri to install beside the app: the only program that goes
 with it, as udisks2 opens the disk. `app/tauri.linux.conf.json` adds udisks2 to
 the packages' dependencies. They are in
-`target/release/bundle/{deb,rpm,appimage}/`. The command line, on its own:
+`target/release/bundle/{deb,rpm,appimage}/`. A Mac can't build them: the
+`Linux` workflow (`.github/workflows/linux.yml`) builds all three on GitHub's
+Ubuntu 22.04 when it's run by hand (Actions › Linux › Run workflow, naming the
+release whose bootloaders go in), checks the bootloaders it downloads against
+`vendor/bootloader/SHA256SUMS`, signs the AppImage for the updater with the
+repository's `RW_UPDATER_KEY` secret (its password in
+`RW_UPDATER_KEY_PASSWORD`), builds the Last.fm helper with
+`RW_LASTFM_API_KEY` and `RW_LASTFM_SHARED_SECRET` when those secrets are set,
+and keeps the files under the release's names as the run's artifact. On every
+pull request it runs the tests, the lints and the licence checks on Linux. The
+command line, on its own:
 
     cargo build --release -p rockwheel-cli
 
@@ -313,7 +323,8 @@ tauri.conf.json's `plugins.updater.pubkey`, installs it and starts the app
 again: on a Mac the new RockWheel.app takes the old one's place (macOS asks for
 an administrator's password where the folder can't be written; a copy on a
 disk image or one macOS runs from a read-only place is asked to move to
-Applications first), on Windows the setup runs, with UAC. Nothing installs
+Applications first), on Windows the setup runs, with UAC, and on Linux an AppImage replaces its own
+file. Nothing installs
 while an install, the covers, playlist folders or an eject has the iPod.
 Offline, or any failure of the check, says nothing.
 
@@ -326,19 +337,26 @@ this one; with `RW-UPDATER-PUBKEY-PLACEHOLDER` there, `cargo xtask build`
 refuses a release.
 
 The app's releases are RockWheel's releases. Every firmware release carries
-the app's four files, none of them in a SHA256SUMS: `RockWheel-mac.dmg` and
-`RockWheel-windows-setup.exe`, which install it, and for the updater:
+the app's files, none of them in a SHA256SUMS: `RockWheel-mac.dmg`,
+`RockWheel-windows-setup.exe`, `RockWheel-linux.deb`, `RockWheel-linux.rpm`
+and `RockWheel-linux.AppImage`, which install it (the AppImage updates itself
+too), and for the updater:
 
 - `RockWheel-mac.app.tar.gz`: the notarized and stapled app, made and signed
   by `scripts/sign-mac.sh` (`cargo xtask updater-archive`);
 - `latest.json`, written by
 
-      cargo xtask latest-json --tag <the release's tag> --mac RockWheel-mac.app.tar.gz --windows RockWheel-windows-setup.exe
+      cargo xtask latest-json --tag <the release's tag> --mac RockWheel-mac.app.tar.gz --windows RockWheel-windows-setup.exe --linux RockWheel-linux.AppImage
 
-  from the two files and their `.sig` (the Windows setup's signed with
-  `cargo xtask updater-sign RockWheel-windows-setup.exe`), with the workspace's version.
+  from the three files and their `.sig` (the Windows setup's signed with
+  `cargo xtask updater-sign RockWheel-windows-setup.exe`, the AppImage's by the
+  `Linux` workflow or with `cargo xtask updater-sign RockWheel-linux.AppImage`),
+  with the workspace's version. The AppImage's entry is
+  `linux-x86_64-appimage`: the updater looks for its bundle's own entry first,
+  so a deb or an rpm, which the system's package manager updates, is never
+  offered it.
 
-An update of the app alone replaces those four files on the current latest
+An update of the app alone replaces those files on the current latest
 release: `latest-json --tag` names that release's tag, and the version is the
 app's own. The tag and the firmware's files stay as they are. Upload
 `latest.json` last, after the files it names: an app that reads the new one
