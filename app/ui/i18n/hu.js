@@ -12,7 +12,8 @@ I18N.add("hu", {
  "connectHead": "Csatlakoztassa az iPodot",
  "connectText": {
   "mac": "Csatlakoztassa a kábelével. Az eredeti firmware-rel meg kell jelennie a Finderben; ha nem jelenik meg, előbb engedélyezze a Finderben a lemezként való használatát.",
-  "windows": "Csatlakoztassa a kábelével. Az eredeti firmware-rel meg kell jelennie a Fájlkezelőben; ha nem jelenik meg, előbb kapcsolja be hozzá az iTunesban a „Lemezhasználat engedélyezése” lehetőséget."
+  "windows": "Csatlakoztassa a kábelével. Az eredeti firmware-rel meg kell jelennie a Fájlkezelőben; ha nem jelenik meg, előbb kapcsolja be hozzá az iTunesban a „Lemezhasználat engedélyezése” lehetőséget.",
+  "linux": "Csatlakoztassa a kábelével. Az eredeti firmware-rel meg kell jelennie a fájlkezelőjében."
  },
  "moreHead": "Több iPod is csatlakoztatva van",
  "moreText": "{n, plural, one {# iPod van csatlakoztatva. Csak azt hagyja csatlakoztatva, amelyre telepít.} other {# iPod van csatlakoztatva. Csak azt hagyja csatlakoztatva, amelyre telepít.}}",
@@ -22,7 +23,8 @@ I18N.add("hu", {
  },
  "macText": {
   "mac": "A RockWheelnek Windows formátum (FAT32) kell. A váltás mindent töröl az iPodról; ha a RockWheel telepítve van, egy szinkronizálás a Finderrel visszahozza a zenéit.",
-  "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Előbb szinkronizálja, majd telepítse a RockWheelt."
+  "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Előbb szinkronizálja, majd telepítse a RockWheelt.",
+  "linux": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban egy windowsos számítógépen: így FAT32 lesz, és törlődik. Előbb mentse el a zenéit, majd telepítse a RockWheelt."
  },
  "eraseHint": "Semmi sem törlődik, amíg a következő képernyőn be nem írja: ERASE.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("hu", {
  "noVolumeHead": "Az iPod zenei kötete hiányzik",
  "noVolumeText": {
   "mac": "A Mac látja az iPodot, de nem csatolta a zenei kötetét. Várjon egy kicsit, vagy húzza ki és csatlakoztassa újra. Ha ezután sem jelenik meg, például egy félbemaradt törlés után, állítsa vissza az iPodot a Finderben: jelölje ki, és kattintson az iPod visszaállítása gombra.",
-  "windows": "A Windows látja az iPodot, de nem adott neki meghajtóbetűjelet. Lehet, hogy Machez van formázva: az „iPod ellenőrzése” megmutatja."
+  "windows": "A Windows látja az iPodot, de nem adott neki meghajtóbetűjelet. Lehet, hogy Machez van formázva: az „iPod ellenőrzése” megmutatja.",
+  "linux": "A Linux látja az iPodot, de nem csatolta a zenei kötetét. Nyissa meg az iPodot a fájlkezelőjében, vagy húzza ki és csatlakoztassa újra."
  },
  "cantReadText": {
   "mac": "A RockWheel nem kapott engedélyt az iPod olvasására. Engedélyezze itt: Rendszerbeállítások › Adatvédelem és biztonság › Fájlok és mappák › Cserélhető kötetek.",
-  "windows": "A RockWheel nem tudta olvasni az iPod meghajtóját."
+  "windows": "A RockWheel nem tudta olvasni az iPod meghajtóját.",
+  "linux": "A RockWheel nem tudta olvasni az iPod meghajtóját."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} szabad}}",
@@ -87,11 +91,13 @@ I18N.add("hu", {
  },
  "passwordNote": {
   "mac": "A macOS kéri a jelszavát az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír.",
-  "windows": "A Windows engedélyt kér az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír."
+  "windows": "A Windows engedélyt kér az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír.",
+  "linux": "A Linux kéri a jelszavát az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír."
  },
  "goNote": {
   "mac": "A macOS egyszer kéri a jelszavát az iPod lemezének ellenőrzéséhez.",
-  "windows": "A Windows egyszer kér engedélyt az iPod lemezének ellenőrzéséhez."
+  "windows": "A Windows egyszer kér engedélyt az iPod lemezének ellenőrzéséhez.",
+  "linux": "A Linux egyszer kéri a jelszavát az iPod lemezének ellenőrzéséhez."
  },
  "cancelledNote": "Megszakítva. Semmi sem változott.",
  "resultHead": "Az ellenőrzés eredménye",
@@ -143,7 +149,8 @@ I18N.add("hu", {
    "now": "Az iPod ellenőrzése",
    "nowNote": {
     "mac": "A macOS kéri a jelszavát",
-    "windows": "A Windows engedélyt kér"
+    "windows": "A Windows engedélyt kér",
+    "linux": "A Linux kéri a jelszavát"
    },
    "done": "iPod ellenőrizve",
    "doneNote": "{model, select, photo {iPod photo, készen áll a frissítésre} other {iPod Video, készen áll a frissítésre}}",
@@ -192,6 +199,11 @@ I18N.add("hu", {
     "Húzza ki az iPodot. Ha magától nem indul újra, tartsa lenyomva a Menu és a középső gombot, amíg újra nem indul.",
     "Csatlakoztassa újra. Az iTunesban iPodként jelenik meg: onnan szinkronizálja a zenéjét. Ne válassza az iTunesban a Visszaállítás lehetőséget: az törli az iPodot, és eltávolítja a RockWheelt.",
     "Húzza ki. A könyvtár betöltődik, amíg a folyamatjelző halad."
+   ],
+   "linux": [
+    "Húzza ki az iPodot. Ha magától nem indul újra, tartsa lenyomva a Menu és a középső gombot, amíg újra nem indul.",
+    "Csatlakoztassa újra. Megjelenik a fájlkezelőjében: másolja rá a zenéit. Ne formázza meg az iPodot: az törli, és eltávolítja a RockWheelt.",
+    "Húzza ki. A könyvtár betöltődik, amíg a folyamatjelző halad."
    ]
   },
   "convertedStep": "Csatlakoztassa újra. A Finderben iPodként jelenik meg: szinkronizálja ott, és a zenéje visszajön a Macről. Ne válassza a Finderben a Visszaállítás lehetőséget: az törli az iPodot, és eltávolítja a RockWheelt.",
@@ -205,7 +217,8 @@ I18N.add("hu", {
    "head": "Az iPodnak még {short_mb} MB szabad hely kell",
    "text": {
     "mac": "Szabadítson fel helyet (távolítson el néhány albumot a Finderben), és próbálja újra. Az iPodon semmi sem változott.",
-    "windows": "Szabadítson fel helyet (távolítson el néhány albumot az iTunesban), és próbálja újra. Az iPodon semmi sem változott."
+    "windows": "Szabadítson fel helyet (távolítson el néhány albumot az iTunesban), és próbálja újra. Az iPodon semmi sem változott.",
+    "linux": "Szabadítson fel helyet (távolítson el néhány albumot az iPodról), és próbálja újra. Az iPodon semmi sem változott."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("hu", {
    },
    "text": {
     "mac": "A RockWheelnek Windows formátum (FAT32) kell. Lépjen vissza, és válassza a Törlés és a RockWheel telepítése… lehetőséget a váltáshoz. Semmi sem változott.",
-    "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Semmi sem változott."
+    "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban ezen a számítógépen: így FAT32 lesz, és törlődik. Semmi sem változott.",
+    "linux": "A RockWheelnek Windows-formátum (FAT32) kell. Állítsa vissza az iPodot az iTunesban egy windowsos számítógépen: így FAT32 lesz, és törlődik. Semmi sem változott."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("hu", {
    "head": "Ez az iPod nem támogatott",
    "text": {
     "mac": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut, és ennek az iPodnak a lemeze nem úgy van elrendezve, mint az övék. Ha mégis az egyikük, állítsa vissza a Finderben (ez törli), majd telepítse a RockWheelt. Semmi sem változott.",
-    "windows": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut, és ennek az iPodnak a lemeze nem úgy van elrendezve, mint az övék. Ha mégis az egyikük, állítsa vissza az iTunesban vagy az Apple Devicesban (ez törli), majd telepítse a RockWheelt. Semmi sem változott."
+    "windows": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut, és ennek az iPodnak a lemeze nem úgy van elrendezve, mint az övék. Ha mégis az egyikük, állítsa vissza az iTunesban vagy az Apple Devicesban (ez törli), majd telepítse a RockWheelt. Semmi sem változott.",
+    "linux": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut, és ennek az iPodnak a lemeze nem úgy van elrendezve, mint az övék. Ha mégis az egyikük, állítsa vissza egy windowsos számítógépen az iTunesban (ez törli), majd telepítse a RockWheelt. Semmi sem változott."
    }
   },
   "old_firmware": {
    "head": "Ennek az iPodnak előbb az Apple legújabb szoftverére van szüksége",
    "text": {
     "mac": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot a Finderben, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott.",
-    "windows": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot az iTunesban, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott."
+    "windows": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot az iTunesban, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott.",
+    "linux": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot egy windowsos számítógépen az iTunesban vagy egy Macen a Finderben, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("hu", {
    "head": "A RockWheel nem telepíthető ennek az iPodnak a firmware-ére",
    "text": {
     "mac": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot a Finderben, az újra elrendezi: jelölje ki, és kattintson az iPod visszaállítása gombra. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána szinkronizálja újra a zenéit. Ezután telepítse a RockWheelt.",
-    "windows": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot az iTunesban vagy az Apple Devicesban, az újra elrendezi. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána szinkronizálja újra a zenéit. Ezután telepítse a RockWheelt."
+    "windows": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot az iTunesban vagy az Apple Devicesban, az újra elrendezi. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána szinkronizálja újra a zenéit. Ezután telepítse a RockWheelt.",
+    "linux": "A firmware-partíciója úgy van elrendezve, hogy a telepítő nem tudja biztonságosan módosítani, ezért semmi sem változott. Ha visszaállítja az iPodot egy windowsos számítógépen az iTunesban, az újra elrendezi. Ez törli az iPodot, és eltávolítja azokat a módosításokat, amelyeket más appok végeztek rajta az Apple szoftverén; utána másolja rá újra a zenéit. Ezután telepítse a RockWheelt."
    }
   },
   "cut_short": {
    "head": "Az utolsó telepítés félbeszakadt",
    "text": {
     "mac": "Ennek a számítógépnek a másolata arról, amit az a telepítés módosított, sérült vagy hiányzik, ezért a RockWheel nem tudja sem befejezni, sem visszavonni. Lehet, hogy az iPod firmware-e félig módosult: állítsa vissza az iPodot a Finderben (jelölje ki, és kattintson az iPod visszaállítása gombra; ez törli), majd telepítse a RockWheelt.",
-    "windows": "Ennek a számítógépnek a másolata arról, amit az a telepítés módosított, sérült vagy hiányzik, ezért a RockWheel nem tudja sem befejezni, sem visszavonni. Lehet, hogy az iPod firmware-e félig módosult: állítsa vissza az iPodot az iTunesban vagy az Apple Devicesban (ez törli), majd telepítse a RockWheelt."
+    "windows": "Ennek a számítógépnek a másolata arról, amit az a telepítés módosított, sérült vagy hiányzik, ezért a RockWheel nem tudja sem befejezni, sem visszavonni. Lehet, hogy az iPod firmware-e félig módosult: állítsa vissza az iPodot az iTunesban vagy az Apple Devicesban (ez törli), majd telepítse a RockWheelt.",
+    "linux": "Ennek a számítógépnek a másolata arról, amit az a telepítés módosított, sérült vagy hiányzik, ezért a RockWheel nem tudja sem befejezni, sem visszavonni. Lehet, hogy az iPod firmware-e félig módosult: állítsa vissza az iPodot egy windowsos számítógépen az iTunesban (ez törli), majd telepítse a RockWheelt."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("hu", {
    "title": "Borítók a szinkronizálás nélkül hozzáadott dalokhoz",
    "text": {
     "mac": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a Mac elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
-    "windows": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a PC elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg."
+    "windows": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a PC elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
+    "linux": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a számítógép elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg."
    },
    "hint": "A képek magukból a dalokból, illetve a mellettük lévő cover.jpg vagy folder.jpg fájlból származnak.",
    "go": "Borítók készítése",

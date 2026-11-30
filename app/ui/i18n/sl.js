@@ -12,7 +12,8 @@ I18N.add("sl", {
  "connectHead": "Priključite svoj iPod",
  "connectText": {
   "mac": "Priključite ga s kablom. Z izvirno strojno programsko opremo bi se moral pojaviti v Finderju; če se ne, najprej v Finderju vklopite njegovo uporabo kot disk.",
-  "windows": "Priključite ga s kablom. Z izvirno strojno programsko opremo bi se moral pojaviti v Raziskovalcu; če se ne, najprej zanj v iTunes vklopite »Omogoči uporabo diska«."
+  "windows": "Priključite ga s kablom. Z izvirno strojno programsko opremo bi se moral pojaviti v Raziskovalcu; če se ne, najprej zanj v iTunes vklopite »Omogoči uporabo diska«.",
+  "linux": "Priključite ga s kablom. Z izvirno strojno programsko opremo bi se moral pojaviti v vašem upravitelju datotek."
  },
  "moreHead": "Priključenih je več iPodov",
  "moreText": "{n, plural, one {Priključen je # iPod. Pustite priključenega le tistega, na katerega nameščate.} two {Priključena sta # iPoda. Pustite priključenega le tistega, na katerega nameščate.} few {Priključeni so # iPodi. Pustite priključenega le tistega, na katerega nameščate.} other {Priključenih je # iPodov. Pustite priključenega le tistega, na katerega nameščate.}}",
@@ -22,7 +23,8 @@ I18N.add("sl", {
  },
  "macText": {
   "mac": "RockWheel potrebuje obliko zapisa Windows (FAT32). Sprememba izbriše vse z iPoda; ko bo RockWheel nameščen, vam bo sinhronizacija s Finderjem vrnila glasbo.",
-  "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Najprej ga sinhronizirajte, nato namestite RockWheel."
+  "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Najprej ga sinhronizirajte, nato namestite RockWheel.",
+  "linux": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na računalniku z Windows: tako dobi FAT32 in se izbriše. Najprej naredite varnostno kopijo glasbe, nato namestite RockWheel."
  },
  "eraseHint": "Nič se ne izbriše, dokler na naslednjem zaslonu ne vtipkate ERASE.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("sl", {
  "noVolumeHead": "Glasbenega nosilca iPoda ni",
  "noVolumeText": {
   "mac": "Mac vidi iPod, vendar ni priklopil njegovega glasbenega nosilca. Počakajte trenutek ali ga izključite in znova priključite. Če se še vedno ne prikaže, na primer po brisanju, ki se ni končalo, obnovite iPod v Finderju: izberite ga in kliknite Obnovi iPod.",
-  "windows": "Windows vidi iPod, vendar mu ni dodelil črke pogona. Morda je formatiran za Mac: »Preveri iPod« bo pokazal."
+  "windows": "Windows vidi iPod, vendar mu ni dodelil črke pogona. Morda je formatiran za Mac: »Preveri iPod« bo pokazal.",
+  "linux": "Linux vidi iPod, vendar ni priklopil njegovega glasbenega nosilca. Odprite iPod v upravitelju datotek ali ga izključite in znova priključite."
  },
  "cantReadText": {
   "mac": "RockWheel nima dovoljenja za branje iPoda. Dovolite to v Sistemske nastavitve › Zasebnost in varnost › Datoteke in mape › Izmenljivi nosilci.",
-  "windows": "RockWheel ni mogel prebrati pogona iPoda."
+  "windows": "RockWheel ni mogel prebrati pogona iPoda.",
+  "linux": "RockWheel ni mogel prebrati pogona iPoda."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · prosto {free}}}",
@@ -87,11 +91,13 @@ I18N.add("sl", {
  },
  "passwordNote": {
   "mac": "macOS zahteva vaše geslo za branje diska iPoda. »Preveri iPod« ničesar ne zapiše.",
-  "windows": "Windows zahteva vaše dovoljenje za branje diska iPoda. »Preveri iPod« ničesar ne zapiše."
+  "windows": "Windows zahteva vaše dovoljenje za branje diska iPoda. »Preveri iPod« ničesar ne zapiše.",
+  "linux": "Linux zahteva vaše geslo za branje diska iPoda. »Preveri iPod« ničesar ne zapiše."
  },
  "goNote": {
   "mac": "macOS enkrat zahteva vaše geslo, da preveri disk iPoda.",
-  "windows": "Windows enkrat zahteva vaše dovoljenje, da preveri disk iPoda."
+  "windows": "Windows enkrat zahteva vaše dovoljenje, da preveri disk iPoda.",
+  "linux": "Linux enkrat zahteva vaše geslo, da preveri disk iPoda."
  },
  "cancelledNote": "Preklicano. Nič ni bilo spremenjeno.",
  "resultHead": "Rezultati preverjanja",
@@ -143,7 +149,8 @@ I18N.add("sl", {
    "now": "Preverjanje iPoda",
    "nowNote": {
     "mac": "macOS zahteva vaše geslo",
-    "windows": "Windows zahteva dovoljenje"
+    "windows": "Windows zahteva dovoljenje",
+    "linux": "Linux zahteva vaše geslo"
    },
    "done": "iPod preverjen",
    "doneNote": "{model, select, photo {iPod photo, pripravljen na posodobitev} other {iPod Video, pripravljen na posodobitev}}",
@@ -192,6 +199,11 @@ I18N.add("sl", {
     "Izključite iPod. Če se ne zažene znova sam, držite Menu in srednji gumb, dokler se ne zažene.",
     "Znova ga priključite. V iTunes se prikaže kot iPod: od tam sinhronizirajte glasbo. V iTunes ne izberite Obnovi: to izbriše iPod in odstrani RockWheel.",
     "Izključite ga. Knjižnica se naloži, medtem ko teče vrstica napredka."
+   ],
+   "linux": [
+    "Izključite iPod. Če se ne zažene znova sam, držite Menu in srednji gumb, dokler se ne zažene.",
+    "Znova ga priključite. Prikaže se v vašem upravitelju datotek: nanj kopirajte glasbo. iPoda ne formatirajte: to ga izbriše in odstrani RockWheel.",
+    "Izključite ga. Knjižnica se naloži, medtem ko teče vrstica napredka."
    ]
   },
   "convertedStep": "Znova ga priključite. V Finderju se prikaže kot iPod: tam ga sinhronizirajte in glasba se vrne iz Maca. V Finderju ne izberite Obnovi: to izbriše iPod in odstrani RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("sl", {
    "head": "iPod potrebuje še {short_mb} MB prostora",
    "text": {
     "mac": "Sprostite nekaj prostora (odstranite nekaj albumov v Finderju) in poskusite znova. Na iPodu ni bilo nič spremenjeno.",
-    "windows": "Sprostite nekaj prostora (odstranite nekaj albumov v iTunes) in poskusite znova. Na iPodu ni bilo nič spremenjeno."
+    "windows": "Sprostite nekaj prostora (odstranite nekaj albumov v iTunes) in poskusite znova. Na iPodu ni bilo nič spremenjeno.",
+    "linux": "Sprostite nekaj prostora (odstranite nekaj albumov z iPoda) in poskusite znova. Na iPodu ni bilo nič spremenjeno."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("sl", {
    },
    "text": {
     "mac": "RockWheel potrebuje obliko zapisa Windows (FAT32). Vrnite se in izberite Izbriši in namesti RockWheel …, da jo spremenite. Nič ni bilo spremenjeno.",
-    "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Nič ni bilo spremenjeno."
+    "windows": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na tem računalniku: tako dobi FAT32 in se izbriše. Nič ni bilo spremenjeno.",
+    "linux": "RockWheel potrebuje format Windows (FAT32). Obnovite iPod v iTunes na računalniku z Windows: tako dobi FAT32 in se izbriše. Nič ni bilo spremenjeno."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("sl", {
    "head": "Ta iPod ni podprt",
    "text": {
     "mac": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo, disk tega iPoda pa ni urejen kot njihov. Če je eden od njiju, ga obnovite v Finderju (to ga izbriše), nato namestite RockWheel. Nič ni bilo spremenjeno.",
-    "windows": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo, disk tega iPoda pa ni urejen kot njihov. Če je eden od njiju, ga obnovite v iTunes ali Apple Devices (to ga izbriše), nato namestite RockWheel. Nič ni bilo spremenjeno."
+    "windows": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo, disk tega iPoda pa ni urejen kot njihov. Če je eden od njiju, ga obnovite v iTunes ali Apple Devices (to ga izbriše), nato namestite RockWheel. Nič ni bilo spremenjeno.",
+    "linux": "RockWheel deluje na iPodu Video (5. in 5,5. generacija) in na iPodu photo, disk tega iPoda pa ni urejen kot njihov. Če je eden od njiju, ga obnovite v iTunes na računalniku z Windows (to ga izbriše), nato namestite RockWheel. Nič ni bilo spremenjeno."
    }
   },
   "old_firmware": {
    "head": "Ta iPod najprej potrebuje najnovejšo Applovo programsko opremo",
    "text": {
     "mac": "Ima Applovo programsko opremo {has}, RockWheel pa potrebuje {needs}. Izberite iPod v Finderju in kliknite Posodobi, ne Obnovi: posodobitev ohrani vašo glasbo. Nato znova zaženite RockWheel. Nič ni bilo spremenjeno.",
-    "windows": "Ima Applovo programsko opremo {has}, RockWheel pa potrebuje {needs}. Izberite iPod v iTunesu in kliknite Posodobi, ne Obnovi: posodobitev ohrani vašo glasbo. Nato znova zaženite RockWheel. Nič ni bilo spremenjeno."
+    "windows": "Ima Applovo programsko opremo {has}, RockWheel pa potrebuje {needs}. Izberite iPod v iTunesu in kliknite Posodobi, ne Obnovi: posodobitev ohrani vašo glasbo. Nato znova zaženite RockWheel. Nič ni bilo spremenjeno.",
+    "linux": "Ima Applovo programsko opremo {has}, RockWheel pa potrebuje {needs}. Izberite iPod v iTunesu na računalniku z Windows ali v Finderju na Macu in kliknite Posodobi, ne Obnovi: posodobitev ohrani vašo glasbo. Nato znova zaženite RockWheel. Nič ni bilo spremenjeno."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("sl", {
    "head": "RockWheela ni mogoče namestiti na strojno programsko opremo tega iPoda",
    "text": {
     "mac": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v Finderju ga uredi na novo: izberite ga in kliknite Obnovi iPod. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato znova sinhronizirajte glasbo. Potem namestite RockWheel.",
-    "windows": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v iTunes ali Apple Devices ga uredi na novo. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato znova sinhronizirajte glasbo. Potem namestite RockWheel."
+    "windows": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v iTunes ali Apple Devices ga uredi na novo. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato znova sinhronizirajte glasbo. Potem namestite RockWheel.",
+    "linux": "Njegov razdelek strojne programske opreme je urejen tako, da ga namestitveni program ne more varno spremeniti, zato ni bilo nič spremenjeno. Obnovitev iPoda v iTunes na računalniku z Windows ga uredi na novo. To izbriše iPod in odstrani spremembe, ki so jih druge aplikacije naredile v Applovi programski opremi na njem; nato nanj znova kopirajte glasbo. Potem namestite RockWheel."
    }
   },
   "cut_short": {
    "head": "Zadnja namestitev je bila prekinjena",
    "text": {
     "mac": "Kopija tega, kar je ta namestitev spremenila, je na tem računalniku poškodovana ali manjka, zato je RockWheel ne more ne dokončati ne razveljaviti. Strojna programska oprema iPoda je morda le napol spremenjena: obnovite iPod v Finderju (izberite ga in kliknite Obnovi iPod; to ga izbriše), nato namestite RockWheel.",
-    "windows": "Kopija tega, kar je ta namestitev spremenila, je na tem računalniku poškodovana ali manjka, zato je RockWheel ne more ne dokončati ne razveljaviti. Strojna programska oprema iPoda je morda le napol spremenjena: obnovite iPod v iTunes ali Apple Devices (to ga izbriše), nato namestite RockWheel."
+    "windows": "Kopija tega, kar je ta namestitev spremenila, je na tem računalniku poškodovana ali manjka, zato je RockWheel ne more ne dokončati ne razveljaviti. Strojna programska oprema iPoda je morda le napol spremenjena: obnovite iPod v iTunes ali Apple Devices (to ga izbriše), nato namestite RockWheel.",
+    "linux": "Kopija tega, kar je ta namestitev spremenila, je na tem računalniku poškodovana ali manjka, zato je RockWheel ne more ne dokončati ne razveljaviti. Strojna programska oprema iPoda je morda le napol spremenjena: obnovite iPod v iTunes na računalniku z Windows (to ga izbriše), nato namestite RockWheel."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("sl", {
    "title": "Ovitki za skladbe, dodane brez sinhronizacije",
    "text": {
     "mac": "Za skladbe, ki ste jih na iPod kopirali sami. Ta Mac naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
-    "windows": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže."
+    "windows": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
+    "linux": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže."
    },
    "hint": "Slike so iz samih skladb ali iz cover.jpg ali folder.jpg poleg njih.",
    "go": "Naredi ovitke",

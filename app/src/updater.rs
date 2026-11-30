@@ -13,7 +13,9 @@
 //! RockWheel.app takes the old one's place (macOS asks for an
 //! administrator's password when the folder it is in can't be written by
 //! this user); on Windows the
-//! setup runs, with UAC, and the app ends. Nothing is installed while an
+//! setup runs, with UAC, and the app ends; on Linux only an AppImage
+//! updates itself (the file is replaced), and a packaged app is left to
+//! the system's package manager. Nothing is installed while an
 //! install, the covers, playlist folders or an eject has the iPod: Update
 //! takes their slot. A failure leaves this app as it was.
 //!
@@ -91,6 +93,11 @@ pub fn unreplaceable(exe: &str) -> bool {
 /// failure or nothing newer is None.
 #[tauri::command]
 pub async fn app_update_check(app: AppHandle, found: State<'_, Found>) -> Result<Option<AppUpdate>, ()> {
+    // Linux: an AppImage replaces itself; an app the system's package
+    // manager installed is updated by it, never by the app
+    if cfg!(target_os = "linux") && std::env::var_os("APPIMAGE").is_none() {
+        return Ok(None);
+    }
     let Ok(u) = updater(&app) else { return Ok(None) };
     match u.check().await {
         Ok(Some(update)) => {

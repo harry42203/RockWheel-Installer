@@ -46,6 +46,7 @@ let erasing = null; // { disk, bytes, tag }
 let lastFailure = null;
 let fdaRun = null; // the run the Full Disk Access screen came from, for Try Again
 
+// a text per system; Linux takes the Mac's where it has none of its own
 const per = (table) => (typeof table === "string" ? table : table[platform] || table.mac);
 // a message, or a per-system one, with its arguments when it takes some
 const val = (x, arg) => {
@@ -721,6 +722,11 @@ function renderOptions() {
   sw.setAttribute("aria-checked", st && gamesOn() ? "true" : "false");
   show("games-hint", !st || noGames);
   setText("games-hint", !st ? o.games.noIpod : noGames ? o.games.noGames : "");
+
+  // Linux has neither Music nor iTunes to read folders from, nor the
+  // Last.fm helper
+  show("folders-opt", platform !== "linux");
+  show("lastfm-opt", platform !== "linux");
 
   const f = o.folders;
   setText("folders-title", f.title);

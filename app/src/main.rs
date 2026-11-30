@@ -8,6 +8,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod covers;
+#[cfg(any(target_os = "macos", windows))]
 mod elevate;
 mod flow;
 mod lastfm;
@@ -102,6 +103,9 @@ fn same_disks(a: &[IpodDisk], b: &[IpodDisk]) -> bool {
 }
 
 fn platform_name() -> &'static str {
+    if cfg!(target_os = "linux") {
+        return "linux";
+    }
     match Platform::current() {
         Platform::Mac => "mac",
         Platform::Windows => "windows",
@@ -373,8 +377,9 @@ pub(crate) fn window_handle(_: &AppHandle) -> isize {
     0
 }
 
-/// The disk check. On a Mac: authopen, read in this process. On Windows:
-/// the helper with UAC, as in stage 0.
+/// The disk check. On a Mac: authopen, read in this process. On Linux:
+/// udisks2, read in this process. On Windows: the helper with UAC, as in
+/// stage 0.
 pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, after_fda: bool) -> CheckResult {
     #[cfg(target_os = "macos")]
     {
@@ -408,7 +413,34 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
             Err(e) => CheckResult::Failed { error: e.to_string() },
         }
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
+    {
+        let _ = (base, hwnd, after_fda);
+        use rw_core::linux_disk::{inspect, CheckError, OpenError};
+        match inspect(&ipod.disk, ipod.disk_bytes) {
+            Ok(info) => {
+                let method = "udisks2";
+                let mut summary = Summary::from_disk_info(&ipod.disk, &info, method);
+                if rw_core::diskinfo::readiness(&info) == rw_core::diskinfo::Readiness::Unusual {
+                    summary.direct_error = Some("the firmware directory isn't laid out as ipodpatcher expects".into());
+                }
+                let report = serde_json::to_string_pretty(&serde_json::json!({
+                    "method": method,
+                    "disk": ipod.disk,
+                    "info": info,
+                    "readiness": rw_core::diskinfo::readiness(&info),
+                }))
+                .unwrap_or_default();
+                CheckResult::Done { summary: Box::new(summary), report }
+            }
+            Err(CheckError::Open(OpenError::Cancelled)) => CheckResult::Cancelled,
+            Err(CheckError::NotAnIpods { .. }) => {
+                CheckResult::Refused { code: said(ipod.usb_product, ipod.mount_point.as_deref()).odd_layout_code() }
+            }
+            Err(e) => CheckResult::Failed { error: e.to_string() },
+        }
+    }
+    #[cfg(windows)]
     {
         let _ = after_fda;
         use rw_core::inspect::{summarize, RESULT_FILE};
@@ -626,7 +658,15 @@ fn open_url(url: &str) -> Result<(), String> {
             .map(|_| ())
             .map_err(|e| e.to_string())
     }
-    #[cfg(not(any(target_os = "macos", windows)))]
+    // the desktop's own choice of browser (xdg-utils), for https only
+    #[cfg(target_os = "linux")]
+    {
+        if !url.starts_with("https://") {
+            return Err("not on this system".into());
+        }
+        std::process::Command::new("xdg-open").arg(url).spawn().map(|_| ()).map_err(|e| e.to_string())
+    }
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     {
         let _ = url;
         Err("not on this system".into())

@@ -12,7 +12,8 @@ I18N.add("eu", {
  "connectHead": "Konektatu iPoda",
  "connectText": {
   "mac": "Konektatu bere kablearekin. Jatorrizko firmwarearekin Finder-en agertu beharko luke; agertzen ez bada, gaitu lehenik disko gisa erabiltzea Finder-en.",
-  "windows": "Konektatu bere kablearekin. Jatorrizko firmwarearekin Fitxategi-arakatzailean agertu beharko luke; agertzen ez bada, gaitu lehenik «Gaitu diskoa erabiltzea» iTunes-en."
+  "windows": "Konektatu bere kablearekin. Jatorrizko firmwarearekin Fitxategi-arakatzailean agertu beharko luke; agertzen ez bada, gaitu lehenik «Gaitu diskoa erabiltzea» iTunes-en.",
+  "linux": "Konektatu bere kablearekin. Jatorrizko firmwarearekin zure fitxategi-kudeatzailean agertu beharko luke."
  },
  "moreHead": "iPod bat baino gehiago dago konektatuta",
  "moreText": "{n, plural, one {iPod # dago konektatuta. Utzi konektatuta instalatu nahi duzuna bakarrik.} other {# iPod daude konektatuta. Utzi konektatuta instalatu nahi duzuna bakarrik.}}",
@@ -22,7 +23,8 @@ I18N.add("eu", {
  },
  "macText": {
   "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Aldaketak iPod-eko guztia ezabatzen du; RockWheel instalatuta dagoenean, Finder-ekin sinkronizatzeak musika itzuliko dizu.",
-  "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Sinkronizatu lehenik, eta gero instalatu RockWheel."
+  "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Sinkronizatu lehenik, eta gero instalatu RockWheel.",
+  "linux": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en Windows duen PC batean: horrela FAT32 izango du, baina ezabatu egingo da. Egin lehenik zure musikaren babeskopia, eta gero instalatu RockWheel."
  },
  "eraseHint": "Ez da ezer ezabatzen hurrengo pantailan ERASE idatzi arte.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("eu", {
  "noVolumeHead": "iPodaren musika-bolumena ez dago",
  "noVolumeText": {
   "mac": "Mac-ak iPoda ikusten du, baina ez du haren musika-bolumena muntatu. Itxaron une bat, edo deskonektatu eta konektatu berriro. Oraindik agertzen ez bada, adibidez amaitu ez den ezabatze baten ondoren, leheneratu iPod-a Finder-en: hautatu eta egin klik Leheneratu iPod-a aukeran.",
-  "windows": "Windows-ek iPoda ikusten du, baina ez dio unitate-letrarik eman. Agian Mac-erako formateatuta dago: «Egiaztatu iPoda» aukerak esango dizu."
+  "windows": "Windows-ek iPoda ikusten du, baina ez dio unitate-letrarik eman. Agian Mac-erako formateatuta dago: «Egiaztatu iPoda» aukerak esango dizu.",
+  "linux": "Linux-ek iPoda ikusten du, baina ez du haren musika-bolumena muntatu. Ireki iPoda zure fitxategi-kudeatzailean, edo deskonektatu eta konektatu berriro."
  },
  "cantReadText": {
   "mac": "RockWheel-ek ez du iPoda irakurtzeko baimenik. Baimendu hemen: Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Fitxategiak eta karpetak › Bolumen aldagarriak.",
-  "windows": "RockWheel-ek ezin izan du iPodaren unitatea irakurri."
+  "windows": "RockWheel-ek ezin izan du iPodaren unitatea irakurri.",
+  "linux": "RockWheel-ek ezin izan du iPodaren unitatea irakurri."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libre}}",
@@ -87,11 +91,13 @@ I18N.add("eu", {
  },
  "passwordNote": {
   "mac": "macOS-ek pasahitza eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten.",
-  "windows": "Windows-ek baimena eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten."
+  "windows": "Windows-ek baimena eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten.",
+  "linux": "Linux-ek pasahitza eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten."
  },
  "goNote": {
   "mac": "macOS-ek behin eskatzen dizu pasahitza, iPodaren diskoa egiaztatzeko.",
-  "windows": "Windows-ek behin eskatzen dizu baimena, iPodaren diskoa egiaztatzeko."
+  "windows": "Windows-ek behin eskatzen dizu baimena, iPodaren diskoa egiaztatzeko.",
+  "linux": "Linux-ek behin eskatzen dizu pasahitza, iPodaren diskoa egiaztatzeko."
  },
  "cancelledNote": "Bertan behera utzi da. Ez da ezer aldatu.",
  "resultHead": "Egiaztapenaren emaitzak",
@@ -143,7 +149,8 @@ I18N.add("eu", {
    "now": "iPoda egiaztatzen",
    "nowNote": {
     "mac": "macOS-ek pasahitza eskatzen du",
-    "windows": "Windows-ek baimena eskatzen du"
+    "windows": "Windows-ek baimena eskatzen du",
+    "linux": "Linux-ek pasahitza eskatzen du"
    },
    "done": "iPoda egiaztatuta",
    "doneNote": "{model, select, photo {iPod photo, eguneratzeko prest} other {iPod Video, eguneratzeko prest}}",
@@ -192,6 +199,11 @@ I18N.add("eu", {
     "Deskonektatu iPoda. Berez berrabiarazten ez bada, eutsi Menu eta erdiko botoiari sakatuta berrabiarazi arte.",
     "Konektatu berriro. iTunes-en iPod gisa agertzen da: sinkronizatu zure musika handik. Ez aukeratu Leheneratu iTunes-en: iPoda ezabatzen du eta RockWheel kentzen du.",
     "Deskonektatu. Liburutegia aurrerapen-barrak dirauen bitartean kargatzen da."
+   ],
+   "linux": [
+    "Deskonektatu iPoda. Berez berrabiarazten ez bada, eutsi Menu eta erdiko botoiari sakatuta berrabiarazi arte.",
+    "Konektatu berriro. Zure fitxategi-kudeatzailean agertzen da: kopiatu zure musika bertara. Ez formateatu iPoda: horrek ezabatu egiten du eta RockWheel kentzen du.",
+    "Deskonektatu. Liburutegia aurrerapen-barrak dirauen bitartean kargatzen da."
    ]
   },
   "convertedStep": "Konektatu berriro. Finder-en iPod gisa agertzen da: sinkronizatu han, eta zure musika Mac-etik itzuliko da. Ez aukeratu Leheneratu Finder-en: iPoda ezabatzen du eta RockWheel kentzen du.",
@@ -205,7 +217,8 @@ I18N.add("eu", {
    "head": "iPodak {short_mb} MB libre gehiago behar ditu",
    "text": {
     "mac": "Askatu toki pixka bat (kendu album batzuk Finder-en) eta saiatu berriro. Ez da ezer aldatu iPodean.",
-    "windows": "Askatu toki pixka bat (kendu album batzuk iTunes-en) eta saiatu berriro. Ez da ezer aldatu iPodean."
+    "windows": "Askatu toki pixka bat (kendu album batzuk iTunes-en) eta saiatu berriro. Ez da ezer aldatu iPodean.",
+    "linux": "Askatu toki pixka bat (kendu album batzuk iPodetik) eta saiatu berriro. Ez da ezer aldatu iPodean."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("eu", {
    },
    "text": {
     "mac": "RockWheel-ek Windows formatua (FAT32) behar du. Itzuli atzera eta aukeratu Ezabatu eta instalatu RockWheel… aldatzeko. Ez da ezer aldatu.",
-    "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Ez da ezer aldatu."
+    "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en PC honetan: horrela FAT32 izango du, baina ezabatu egingo da. Ez da ezer aldatu.",
+    "linux": "RockWheel-ek Windows formatua (FAT32) behar du. Leheneratu iPoda iTunes-en Windows duen PC batean: horrela FAT32 izango du, baina ezabatu egingo da. Ez da ezer aldatu."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("eu", {
    "head": "iPod hau ez da bateragarria",
    "text": {
     "mac": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil, eta iPod honen diskoa ez dago haiena bezala antolatuta. Haietako bat bada, leheneratu Finder-en (horrek ezabatu egiten du), eta gero instalatu RockWheel. Ez da ezer aldatu.",
-    "windows": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil, eta iPod honen diskoa ez dago haiena bezala antolatuta. Haietako bat bada, leheneratu iTunes-en edo Apple Devices-en (horrek ezabatu egiten du), eta gero instalatu RockWheel. Ez da ezer aldatu."
+    "windows": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil, eta iPod honen diskoa ez dago haiena bezala antolatuta. Haietako bat bada, leheneratu iTunes-en edo Apple Devices-en (horrek ezabatu egiten du), eta gero instalatu RockWheel. Ez da ezer aldatu.",
+    "linux": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil, eta iPod honen diskoa ez dago haiena bezala antolatuta. Haietako bat bada, leheneratu iTunes-en Windows duen PC batean (horrek ezabatu egiten du), eta gero instalatu RockWheel. Ez da ezer aldatu."
    }
   },
   "old_firmware": {
    "head": "iPod honek Apple-ren software berriena behar du lehenik",
    "text": {
     "mac": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda Finder-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu.",
-    "windows": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda iTunes-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu."
+    "windows": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda iTunes-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu.",
+    "linux": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda iTunes-en Windows duen PC batean edo Finder-en Mac batean, eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("eu", {
    "head": "RockWheel ezin da instalatu iPod honen firmwarean",
    "text": {
     "mac": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a Finder-en leheneratzeak berriro antolatzen du: hautatu eta egin klik Leheneratu iPod-a aukeran. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero sinkronizatu berriro zure musika. Ondoren instalatu RockWheel.",
-    "windows": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a iTunes-en edo Apple Devices-en leheneratzeak berriro antolatzen du. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero sinkronizatu berriro zure musika. Ondoren instalatu RockWheel."
+    "windows": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a iTunes-en edo Apple Devices-en leheneratzeak berriro antolatzen du. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero sinkronizatu berriro zure musika. Ondoren instalatu RockWheel.",
+    "linux": "Bere firmwarearen partizioa instalatzaileak segurtasunez aldatu ezin duen moduan antolatuta dago; beraz, ez da ezer aldatu. iPod-a iTunes-en Windows duen PC batean leheneratzeak berriro antolatzen du. Horrek iPod-a ezabatzen du eta beste aplikazio batzuek bertako Apple-ren softwarean egindako aldaketak kentzen ditu; gero kopiatu berriro zure musika bertara. Ondoren instalatu RockWheel."
    }
   },
   "cut_short": {
    "head": "Azken instalazioa eten egin zen",
    "text": {
     "mac": "Instalazio horrek aldatu zuenaren kopia hondatuta dago edo falta da ordenagailu honetan; beraz, RockWheel-ek ezin du amaitu edo desegin. iPod-aren firmwarea erdi aldatuta egon daiteke: leheneratu iPod-a Finder-en (hautatu eta egin klik Leheneratu iPod-a aukeran; horrek ezabatu egiten du), eta gero instalatu RockWheel.",
-    "windows": "Instalazio horrek aldatu zuenaren kopia hondatuta dago edo falta da ordenagailu honetan; beraz, RockWheel-ek ezin du amaitu edo desegin. iPod-aren firmwarea erdi aldatuta egon daiteke: leheneratu iPod-a iTunes-en edo Apple Devices-en (horrek ezabatu egiten du), eta gero instalatu RockWheel."
+    "windows": "Instalazio horrek aldatu zuenaren kopia hondatuta dago edo falta da ordenagailu honetan; beraz, RockWheel-ek ezin du amaitu edo desegin. iPod-aren firmwarea erdi aldatuta egon daiteke: leheneratu iPod-a iTunes-en edo Apple Devices-en (horrek ezabatu egiten du), eta gero instalatu RockWheel.",
+    "linux": "Instalazio horrek aldatu zuenaren kopia hondatuta dago edo falta da ordenagailu honetan; beraz, RockWheel-ek ezin du amaitu edo desegin. iPod-aren firmwarea erdi aldatuta egon daiteke: leheneratu iPod-a iTunes-en Windows duen PC batean (horrek ezabatu egiten du), eta gero instalatu RockWheel."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("eu", {
    "title": "Sinkronizatu gabe gehitutako abestien azalak",
    "text": {
     "mac": "Zuk zeuk iPodera kopiatutako abestietarako. Mac honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
-    "windows": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere."
+    "windows": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
+    "linux": "Zuk zeuk iPodera kopiatutako abestietarako. Ordenagailu honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere."
    },
    "hint": "Irudiak abestietatik bertatik ateratzen dira, edo ondoko cover.jpg edo folder.jpg fitxategietatik.",
    "go": "Egin azalak",

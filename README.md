@@ -1,7 +1,7 @@
 # RockWheel, the app
 
 The RockWheel app (this repository, RockWheel-Installer) is a window that installs and updates [RockWheel](https://github.com/ssarkisy/RockWheel)
-on an iPod Video or, since 2.0, an iPod photo, for macOS and Windows. It finds the iPod, shows the installed
+on an iPod Video or, since 2.0, an iPod photo, for macOS, Windows and Linux. It finds the iPod, shows the installed
 and the latest version, checks the iPod's disk, and updates RockWheel on an
 iPod that already starts it: the release by its exact tag (or a folder), the
 room check, the copy, a check of the copy read back from the iPod, and the
@@ -15,7 +15,10 @@ iTunes, as their `--folders` does, and makes the covers of songs added
 without syncing for the iPod to take at its next Updating Library. On a Mac
 it converts a Mac-formatted iPod to FAT32 after the person types ERASE, as
 install.sh does, then installs; on Windows such an iPod is refused with what
-to do (restore it in iTunes on that PC).
+to do (restore it in iTunes on that PC), and on Linux too (restore it in
+iTunes on a Windows PC). On Linux, Bring Over and Last.fm aren't offered: there
+is no Music or iTunes to read, and no Last.fm helper. `rockwheel-cli` does the
+same install and update in a terminal on Linux ("Linux" below).
 
 The app is called RockWheel wherever a person sees it. Its bundle identifier
 stays `io.github.ssarkisy.rockwheel-installer`, so its data folder, the
@@ -38,6 +41,8 @@ This README is for developers.
 | `core/src/folders.rs`, `core/src/folders/read-folders.ps1` | Playlist folders: install.sh's AppleScript (osascript) on a Mac; on Windows install.ps1's iTunes COM code, as `read-folders.ps1` beside the app in Program Files, run by PowerShell 5.1 with `-File` and printing hex digits; the answer parsed and checked, and `.rockbox/playlist_folders.txt` written whole under a temporary name and renamed. The tests run osascript on scripts that only return fixtures, never on Music; with PowerShell 7 at hand (`RW_PWSH`), the script runs against a stub of iTunes. |
 | `core/src/sysinfo.rs`, `itunesdb.rs` | The device card: the iPod's family from `SysInfoExtended`, read as a stream of plist events with its nesting capped, and its name, the master playlist's title in `iTunesDB`, by a bounded walk of its records. Both are read as the user, without following a link; anything malformed gives the defaults. |
 | `core/src/covers/` | Covers for the songs outside Finder, made on the computer for the iPod's next Updating Library: each song's own picture where the firmware's parsers find it (`tags.rs`, checked against the firmware's `warble -m`), else its folder's image by the firmware's search (`folder.rs`); decoded (JPEG baseline and progressive, PNG, BMP) and made into every part the iPod makes, at its screen's sizes, with the firmware's rounding and colour (`pictures.rs`); written as `.rockbox/covers_inbox.dat` under a temporary name, given the time the reading began less 2 s, and renamed (`inbox.rs`). Music files are only read. Room short, the pictures the iPod can't read itself go first; no room, no file. It is rw-core's default `covers` feature: the privileged helper and the Last.fm helper are built without it and without its decoders. |
+| `core/src/udisks.rs`, `discover/linux.rs`, `linux_disk.rs`, `linux_prepare.rs` | Linux: udisks2 over the system bus (libdbus, the `dbus` crate), for everything an ordinary user may not do: the iPod found (a whole SCSI disk whose drive says Apple iPod, its FAT32 volume, its USB product ID from sysfs), the disk opened by udisks2 with polkit's password and the descriptor handed over (as authopen does), O_DIRECT so that every read comes from the iPod, the volumes unmounted and mounted again around the bootloader's write on an exclusive (O_EXCL) read-write descriptor, the eject (unmount, then power off). `linux_prepare.rs` is the Mac's disk check and first install, for the window and `rockwheel-cli` alike. The parsing is tested on every system; ignored tests run the whole first install through a running udisks2 on loop devices, at 512 and 2048 bytes a sector. |
+| `cli/` | `rockwheel-cli`, the installer in a terminal, on Linux: `status`, `install [--tag <tag> \| --from <path>] [--games add\|remove] [--reinstall] [--no-eject] [--yes]`, `check`, `covers [--dry-run]`, `eject`. The window's steps, on rw-core, with the window's cache and data folders. |
 | `core/src/report.rs` | "Copy Report": the text for an issue, without the serial number, the computer's name or home paths. |
 | `core/src/bin/rw-core-cli.rs` | A test CLI: `state`, `volume <folder>`, `latest`, `parse-list <file>`, `read-image <file>`, `fetch <tag>`, `plan`/`install`/`check --volume <folder> (--tag <tag> \| --from <path>) [--games keep\|add\|remove]`, `mark <folder>`, `folders <saved answer> [--hex] [--volume <folder>]`, `covers --volume <folder> [--dry-run] [--free <bytes>]`, `covers-tags <file>...`. It runs on folders only and refuses anything under /Volumes. |
 | `helper/` | `rw-helper`, the only part that runs with administrator rights. It takes an action and a disk number (`inspect PhysicalDrive2`; `add-bootloader PhysicalDrive2 <volume serial>`; on a Mac `convert disk4 <identity>`), nothing else, and writes into the empty launch folder it is started in, every file created new. `inspect` reads (the bundled ipodpatcher's `--list`, and the directory directly); `add-bootloader` writes the bootloader built into it with `rw_core::bootwrite` on its own descriptor, on a first install (Windows, and a Mac where authopen can't write), and returns its plan as the backup. `convert` (a Mac where authopen can't write) converts a Mac-formatted iPod with `rw_core::convert`, only the disk whose plan has the identity the app read. On a Mac root runs only a private copy of the helper, checked against a SHA-256 built into the app. |
@@ -46,6 +51,7 @@ This README is for developers.
 | `app/ui/i18n.js`, `app/ui/i18n/` | The window's languages. A catalog per language (`<tag>.js`: strict JSON inside `I18N.add`) with ICU-style messages (`{name}`, `{n, plural, …}` with each CLDR category of the language, `{x, select, …}`), English (UK) as the source and fallback; `args.js` names the arguments of the messages the window calls as functions. The language follows the system's preferred languages (asked from Rust) unless one is chosen in Options. Apostrophes are literal: there is no ICU quoting. `app/tests/i18n.rs` checks every catalog against English (keys, arguments, plural categories, selects, the file's exact template) and that each one is in the bundles; with deno installed it also runs `app/tests/i18n-check.js`, which formats every message with i18n.js itself and checks the language matching. To add a language: add its catalog, its line in `i18n.js`'s `LANGS`, its CLDR categories in the test, and its entry in `app/i18n-bundle.json` (its NSIS language or null, and its `.lproj` if that isn't its tag); for an NSIS language Tauri doesn't wire, add `app/nsis/<Language>.nsh` with Tauri's 27 strings. Then run `python3 -I scripts/make-infoplist-strings.py`, which writes the `InfoPlist.strings` and `tauri.conf.json`'s lists of them and of the setup's languages. |
 | `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
 | `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the app's own updates (`updater.rs`, "Updates" below), the run of the covers for songs added without syncing (`covers.rs`: no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
+| `app/tauri.linux.conf.json` | Linux's bundles (deb, rpm, AppImage), which need udisks2. |
 | `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling, and on a Mac the Last.fm helper's app in `Contents/Library/LoginItems`. `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` and `rw-lastfm-agent.exe` to the resources, so that the setup puts them beside the app. It also adds `app/nsis/hooks.nsh`, which closes the running helper before an install or uninstall. Its start at login is left as it is on an uninstall: a manual upgrade runs the old uninstaller first, and must not turn it off. `app/tauri.test.json` names a test build ("A test build with a local release"). |
 | `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon), `build` (the release build), `updater-archive`, `updater-sign` and `latest-json` ("Updates"). |
 | `app/icons/`, `scripts/make-icons.py` | The app's icons and their SVG sources: the 1024 px master on macOS's icon grid, a Windows master, and the 16 and 32 px icons drawn on their own pixel grid. The script makes `icon.icns`, `icon.ico` and Tauri's PNGs from them (rsvg-convert, and iconutil on a Mac). |
@@ -60,6 +66,7 @@ This README is for developers.
 - Mac: Xcode's Command Line Tools; for a universal build, `rustup target add x86_64-apple-darwin`.
 - Windows: Rust with the MSVC toolchain (Visual Studio Build Tools, "Desktop development with C++"). WebView2 is part of Windows 11; the setup installs it on Windows 10 when it's missing.
 - Windows setup made on a Mac (experimental in Tauri): `rustup target add x86_64-pc-windows-gnu`, and `brew install mingw-w64 nsis`.
+- Linux: Tauri's packages (on Debian and Ubuntu `libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libxdo-dev libssl-dev`, on Arch `webkit2gtk-4.1 gtk3 librsvg libayatana-appindicator xdotool openssl`), libdbus's headers and pkg-config (`libdbus-1-dev pkg-config`, Arch's `dbus` has them). To run: udisks2 and a polkit authentication agent, which every desktop has.
 
 Node isn't needed: the window is static files.
 
@@ -82,7 +89,7 @@ Tests, lints, licences and a debug build:
     cargo test --workspace
     cargo clippy --workspace --all-targets
     cargo deny check
-    for c in core helper lastfm; do cargo deny --manifest-path $c/Cargo.toml --config deny-gplv2.toml check; done
+    for c in core helper lastfm cli; do cargo deny --manifest-path $c/Cargo.toml --config deny-gplv2.toml check; done
     cargo build --workspace
 
 The tests touch no disk: the volume is a folder in the temporary directory or
@@ -141,6 +148,50 @@ building:
 `cargo xtask prepare` passes it to cargo as `--config` for the helper and never
 reads it itself. Without it the build works, and Options › Last.fm says this
 build can't send.
+
+The Linux bundles, on Linux:
+
+    cargo xtask build --bundles deb,rpm,appimage
+
+without `app/tauri.bundle.json`: nothing goes beside the app on Linux.
+`app/tauri.linux.conf.json` adds udisks2 to the packages' dependencies. They
+are in `target/release/bundle/{deb,rpm,appimage}/`. The command line, on its
+own:
+
+    cargo build --release -p rockwheel-cli
+
+## Linux
+
+The window and `rockwheel-cli` do what the Mac's window does, through
+udisks2, the service the file manager uses for disks:
+
+- The iPod is a whole SCSI disk (`sdb`) whose drive says Apple iPod (Apple's
+  firmware and RockWheel's USB mode both do), with its FAT32 volume where the
+  desktop mounted it. A volume that isn't mounted is told to be opened in the
+  file manager.
+- The disk check asks udisks2 to open the disk (Block.OpenDevice): polkit asks
+  for the person's password in the desktop's dialog, and udisks2 hands the
+  open descriptor over. The disk is read in the app's process, as on a Mac.
+  polkit keeps the password for a few minutes, so a first install asks once.
+  In a terminal with no desktop, `rockwheel-cli` starts pkttyagent, which asks
+  in the terminal.
+- A first install's bootloader: the backup, the volumes unmounted, the disk
+  opened again read-write and exclusive (the kernel refuses it while a volume
+  is mounted, and refuses a mount meanwhile), the write and its read-back
+  (O_DIRECT, so nothing comes from the computer's cache), the volume mounted
+  again. A write that didn't finish is settled at the next run, by the window
+  or the command line: they share the backups' folder
+  (`~/.local/share/io.github.ssarkisy.rockwheel-installer`).
+- The check of the copy reads with O_DIRECT too. The eject unmounts and
+  powers the iPod off, as "Safely remove" does, and names the program using
+  the iPod when /proc shows it.
+- The app updates itself only as an AppImage; a package is updated by the
+  system's package manager.
+
+The ignored tests run a first install through the running udisks2, as root,
+on loop devices:
+
+    sudo -E cargo test -p rw-core --lib linux_prepare -- --ignored --test-threads 1
 
 ## A test build with a local release
 
@@ -295,7 +346,7 @@ identifies the computer, the iPod or the person, and then that release's
 with its ETag. An update downloads that release's files by their exact tag
 (`releases/download/<tag>/…`) and keeps them in the app's cache folder; the
 app's own update downloads only when the person chooses Update. TLS is
-the system's (Security.framework, SChannel).
+the system's (Security.framework, SChannel, OpenSSL on Linux).
 
 With "Send my plays to Last.fm" on, the Last.fm helper talks to
 `ws.audioscrobbler.com` when a RockWheel iPod is connected: before each batch
@@ -310,16 +361,17 @@ uninstall, and the ledger and the log copies after signing out, until removed.
 The source code is under the GNU General Public License, version 2 or (at
 your option) any later version: see LICENSE.
 
-The built app (RockWheel.app, the Windows setup) is distributed
+The built app (RockWheel.app, the Windows setup, the Linux packages) is distributed
 under the GNU General Public License, version 3 or later: see LICENSE-GPL-3.0.
 It links Tauri's window library `tao`, which is under the Apache License 2.0
 only (and `dpi`, under "Apache-2.0 AND MIT"). Apache-2.0 is compatible with
 GPLv3 but not with GPLv2, and "or later" lets the whole be distributed under
 version 3. The app bundle carries both licence texts.
 
-The engine (`core/`), the helper (`helper/`) and the Last.fm crate
-(`lastfm/`) contain nothing under Apache-2.0 alone and stay usable under
-GPLv2: `deny-gplv2.toml` checks each of them on its own. The covers' engine
+The engine (`core/`), the helper (`helper/`), the Last.fm crate
+(`lastfm/`) and `rockwheel-cli` (`cli/`) contain nothing under Apache-2.0
+alone and stay usable under GPLv2: `deny-gplv2.toml` checks each of them on
+its own. The covers' engine
 (`core/src/covers/`) follows RockWheel's firmware (Rockbox, GPL-2.0-or-later)
 in its tag parsers, folder search, sizes, rounding and colour, and decodes
 pictures with `image`, `zune-jpeg` and `png`, each also under MIT, Zlib or

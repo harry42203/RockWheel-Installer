@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
+    "longDescription": "RockWheel finds a connected iPod Video or iPod photo, shows the RockWheel version on it and the latest one, checks the iPod's disk, and installs or updates RockWheel on it. It needs udisks2, and asks for your password to read the iPod's disk.",
+    "linux": {
+      "deb": {
+        "section": "utils",
+        "depends": [
+          "udisks2"
+        ]
+      },
+      "rpm": {
+        "depends": [
+          "udisks2"
+        ]
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    }
+  }
+}

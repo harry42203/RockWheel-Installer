@@ -12,7 +12,8 @@ I18N.add("lt", {
  "connectHead": "Prijunkite savo iPod",
  "connectText": {
   "mac": "Prijunkite jį laidu. Su originalia programine įranga jis turėtų atsirasti programoje Finder; jei neatsiranda, pirmiausia programoje Finder įjunkite jo naudojimą kaip disko.",
-  "windows": "Prijunkite jį laidu. Su originalia programine įranga jis turėtų atsirasti failų naršyklėje; jei neatsiranda, pirmiausia programoje iTunes jam įjunkite „Įgalinti disko naudojimą“."
+  "windows": "Prijunkite jį laidu. Su originalia programine įranga jis turėtų atsirasti failų naršyklėje; jei neatsiranda, pirmiausia programoje iTunes jam įjunkite „Įgalinti disko naudojimą“.",
+  "linux": "Prijunkite jį laidu. Su originalia programine įranga jis turėtų atsirasti jūsų failų tvarkytuvėje."
  },
  "moreHead": "Prijungtas daugiau nei vienas iPod",
  "moreText": "{n, plural, one {Prijungtas # iPod. Palikite prijungtą tik tą, į kurį diegiate.} few {Prijungti # iPod. Palikite prijungtą tik tą, į kurį diegiate.} many {Prijungta # iPod. Palikite prijungtą tik tą, į kurį diegiate.} other {Prijungta # iPod. Palikite prijungtą tik tą, į kurį diegiate.}}",
@@ -22,7 +23,8 @@ I18N.add("lt", {
  },
  "macText": {
   "mac": "RockWheel reikia Windows formato (FAT32). Keičiant jį ištrinama viskas iPod; kai RockWheel bus įdiegtas, sinchronizavimas su Finder sugrąžins jūsų muziką.",
-  "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Pirmiausia jį sinchronizuokite, tada įdiekite RockWheel."
+  "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Pirmiausia jį sinchronizuokite, tada įdiekite RockWheel.",
+  "linux": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes „Windows“ kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Pirmiausia pasidarykite muzikos atsarginę kopiją, tada įdiekite RockWheel."
  },
  "eraseHint": "Niekas neištrinama, kol kitame ekrane neįvesite ERASE.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("lt", {
  "noVolumeHead": "Nėra iPod muzikos tomo",
  "noVolumeText": {
   "mac": "„Mac“ mato iPod, bet neprijungė jo muzikos tomo. Palaukite akimirką arba atjunkite jį ir prijunkite iš naujo. Jei jis vis tiek nepasirodo, pavyzdžiui, po nebaigto trynimo, atkurkite iPod programoje Finder: pasirinkite jį ir spustelėkite Atkurti iPod.",
-  "windows": "„Windows“ mato iPod, bet nepriskyrė jam disko raidės. Galbūt jis suformatuotas „Mac“ kompiuteriui: „Tikrinti iPod“ tai parodys."
+  "windows": "„Windows“ mato iPod, bet nepriskyrė jam disko raidės. Galbūt jis suformatuotas „Mac“ kompiuteriui: „Tikrinti iPod“ tai parodys.",
+  "linux": "„Linux“ mato iPod, bet neprijungė jo muzikos tomo. Atidarykite iPod failų tvarkytuvėje arba atjunkite jį ir prijunkite iš naujo."
  },
  "cantReadText": {
   "mac": "RockWheel neleista skaityti iPod. Leiskite tai: Sistemos nuostatos › Privatumas ir sauga › Failai ir aplankai › Keičiamieji tomai.",
-  "windows": "RockWheel nepavyko nuskaityti iPod disko."
+  "windows": "RockWheel nepavyko nuskaityti iPod disko.",
+  "linux": "RockWheel nepavyko nuskaityti iPod disko."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · laisva {free}}}",
@@ -87,11 +91,13 @@ I18N.add("lt", {
  },
  "passwordNote": {
   "mac": "„macOS“ paprašys jūsų slaptažodžio, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo.",
-  "windows": "„Windows“ paprašys jūsų leidimo, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo."
+  "windows": "„Windows“ paprašys jūsų leidimo, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo.",
+  "linux": "„Linux“ paprašys jūsų slaptažodžio, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo."
  },
  "goNote": {
   "mac": "„macOS“ vieną kartą paprašys jūsų slaptažodžio, kad patikrintų iPod diską.",
-  "windows": "„Windows“ vieną kartą paprašys jūsų leidimo, kad patikrintų iPod diską."
+  "windows": "„Windows“ vieną kartą paprašys jūsų leidimo, kad patikrintų iPod diską.",
+  "linux": "„Linux“ vieną kartą paprašys jūsų slaptažodžio, kad patikrintų iPod diską."
  },
  "cancelledNote": "Atšaukta. Niekas nepakeista.",
  "resultHead": "Tikrinimo rezultatai",
@@ -143,7 +149,8 @@ I18N.add("lt", {
    "now": "Tikrinamas iPod",
    "nowNote": {
     "mac": "„macOS“ prašo jūsų slaptažodžio",
-    "windows": "„Windows“ prašo leidimo"
+    "windows": "„Windows“ prašo leidimo",
+    "linux": "„Linux“ prašo jūsų slaptažodžio"
    },
    "done": "iPod patikrintas",
    "doneNote": "{model, select, photo {iPod photo, paruoštas atnaujinimui} other {iPod Video, paruoštas atnaujinimui}}",
@@ -192,6 +199,11 @@ I18N.add("lt", {
     "Atjunkite iPod. Jei jis pats nepersikrauna, laikykite paspaudę Menu ir vidurinį mygtuką, kol persikraus.",
     "Prijunkite jį vėl. Programoje iTunes jis rodomas kaip iPod: sinchronizuokite muziką iš ten. Nesirinkite programoje iTunes Atkurti: tai ištrina iPod ir pašalina RockWheel.",
     "Atjunkite jį. Biblioteka įkeliama, kol slenka eigos juosta."
+   ],
+   "linux": [
+    "Atjunkite iPod. Jei jis pats nepersikrauna, laikykite paspaudę Menu ir vidurinį mygtuką, kol persikraus.",
+    "Prijunkite jį vėl. Jis rodomas jūsų failų tvarkytuvėje: nukopijuokite į jį savo muziką. Neformatuokite iPod: tai jį ištrina ir pašalina RockWheel.",
+    "Atjunkite jį. Biblioteka įkeliama, kol slenka eigos juosta."
    ]
   },
   "convertedStep": "Prijunkite jį vėl. Programoje Finder jis rodomas kaip iPod: sinchronizuokite jį ten, ir muzika grįš iš jūsų Mac. Nesirinkite programoje Finder Atkurti: tai ištrina iPod ir pašalina RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("lt", {
    "head": "iPod reikia dar {short_mb} MB laisvos vietos",
    "text": {
     "mac": "Atlaisvinkite šiek tiek vietos (pašalinkite kelis albumus programoje Finder) ir bandykite dar kartą. iPod niekas nepakeista.",
-    "windows": "Atlaisvinkite šiek tiek vietos (pašalinkite kelis albumus programoje iTunes) ir bandykite dar kartą. iPod niekas nepakeista."
+    "windows": "Atlaisvinkite šiek tiek vietos (pašalinkite kelis albumus programoje iTunes) ir bandykite dar kartą. iPod niekas nepakeista.",
+    "linux": "Atlaisvinkite šiek tiek vietos (pašalinkite kelis albumus iš iPod) ir bandykite dar kartą. iPod niekas nepakeista."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("lt", {
    },
    "text": {
     "mac": "RockWheel reikia Windows formato (FAT32). Grįžkite ir pasirinkite Ištrinti ir įdiegti RockWheel…, kad jį pakeistumėte. Niekas nepakeista.",
-    "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Niekas nepakeista."
+    "windows": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes šiame kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Niekas nepakeista.",
+    "linux": "RockWheel reikia „Windows“ formato (FAT32). Atkurkite iPod programoje iTunes „Windows“ kompiuteryje: taip jis gaus FAT32 ir bus ištrintas. Niekas nepakeista."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("lt", {
    "head": "Šis iPod nepalaikomas",
    "text": {
     "mac": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo, o šio iPod diskas sutvarkytas ne taip kaip jų. Jei tai vienas iš jų, atkurkite jį Finder (tai jį ištrina), tada įdiekite RockWheel. Niekas nepakeista.",
-    "windows": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo, o šio iPod diskas sutvarkytas ne taip kaip jų. Jei tai vienas iš jų, atkurkite jį programoje iTunes arba Apple Devices (tai jį ištrina), tada įdiekite RockWheel. Niekas nepakeista."
+    "windows": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo, o šio iPod diskas sutvarkytas ne taip kaip jų. Jei tai vienas iš jų, atkurkite jį programoje iTunes arba Apple Devices (tai jį ištrina), tada įdiekite RockWheel. Niekas nepakeista.",
+    "linux": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo, o šio iPod diskas sutvarkytas ne taip kaip jų. Jei tai vienas iš jų, atkurkite jį programoje iTunes „Windows“ kompiuteryje (tai jį ištrina), tada įdiekite RockWheel. Niekas nepakeista."
    }
   },
   "old_firmware": {
    "head": "Šiam iPod pirmiausia reikia naujausios Apple programinės įrangos",
    "text": {
     "mac": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. Finder pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista.",
-    "windows": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. iTunes pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista."
+    "windows": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. iTunes pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista.",
+    "linux": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. Programoje iTunes „Windows“ kompiuteryje arba programoje Finder „Mac“ kompiuteryje pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("lt", {
    "head": "RockWheel negalima įdiegti į šio iPod programinę įrangą",
    "text": {
     "mac": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod Finder jis sutvarkomas iš naujo: pasirinkite jį ir spustelėkite Atkurti iPod. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl sinchronizuokite muziką. Tada įdiekite RockWheel.",
-    "windows": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod programoje iTunes arba Apple Devices jis sutvarkomas iš naujo. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl sinchronizuokite muziką. Tada įdiekite RockWheel."
+    "windows": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod programoje iTunes arba Apple Devices jis sutvarkomas iš naujo. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl sinchronizuokite muziką. Tada įdiekite RockWheel.",
+    "linux": "Jo programinės įrangos skaidinys sutvarkytas taip, kad diegimo programa negali jo saugiai pakeisti, todėl niekas nepakeista. Atkūrus iPod programoje iTunes „Windows“ kompiuteryje jis sutvarkomas iš naujo. Tai ištrina iPod ir pašalina pakeitimus, kuriuos kitos programos padarė jame esančioje Apple programinėje įrangoje; paskui vėl nukopijuokite į jį muziką. Tada įdiekite RockWheel."
    }
   },
   "cut_short": {
    "head": "Paskutinis diegimas nutrūko",
    "text": {
     "mac": "Šio kompiuterio kopija to, ką tas diegimas pakeitė, sugadinta arba jos nėra, todėl RockWheel negali jo nei užbaigti, nei atšaukti. iPod programinė įranga gali būti pakeista tik iš dalies: atkurkite iPod Finder (pasirinkite jį ir spustelėkite Atkurti iPod; tai jį ištrina), tada įdiekite RockWheel.",
-    "windows": "Šio kompiuterio kopija to, ką tas diegimas pakeitė, sugadinta arba jos nėra, todėl RockWheel negali jo nei užbaigti, nei atšaukti. iPod programinė įranga gali būti pakeista tik iš dalies: atkurkite iPod programoje iTunes arba Apple Devices (tai jį ištrina), tada įdiekite RockWheel."
+    "windows": "Šio kompiuterio kopija to, ką tas diegimas pakeitė, sugadinta arba jos nėra, todėl RockWheel negali jo nei užbaigti, nei atšaukti. iPod programinė įranga gali būti pakeista tik iš dalies: atkurkite iPod programoje iTunes arba Apple Devices (tai jį ištrina), tada įdiekite RockWheel.",
+    "linux": "Šio kompiuterio kopija to, ką tas diegimas pakeitė, sugadinta arba jos nėra, todėl RockWheel negali jo nei užbaigti, nei atšaukti. iPod programinė įranga gali būti pakeista tik iš dalies: atkurkite iPod programoje iTunes „Windows“ kompiuteryje (tai jį ištrina), tada įdiekite RockWheel."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("lt", {
    "title": "Viršeliai be sinchronizavimo pridėtoms dainoms",
    "text": {
     "mac": "Dainoms, kurias į iPod nukopijavote patys. Šis „Mac“ kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
-    "windows": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo."
+    "windows": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
+    "linux": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo."
    },
    "hint": "Paveikslėliai imami iš pačių dainų arba iš šalia esančių cover.jpg ar folder.jpg.",
    "go": "Kurti viršelius",

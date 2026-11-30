@@ -21,6 +21,13 @@
 //! write that moved images (the photo's) can't simply be planned afresh,
 //! since the move overwrote the old images' bytes before the directory.
 //!
+//! Linux: rw_core::linux_prepare, the Mac's steps through udisks2: the disk
+//! opened by udisks2 with polkit's password (once: polkit keeps it for a few
+//! minutes), read in this process, a cut write settled first, the plan and
+//! the backup, the volumes unmounted, the read-write exclusive descriptor,
+//! the write with read-back, the volume mounted again. No conversion: a
+//! Mac-formatted iPod is told to be restored elsewhere.
+//!
 //! The disk check reads the iPod's model from its firmware partition; when
 //! it isn't the model the files are for, nothing is written, and the run
 //! takes that model's files (flow.rs, Stop::WrongModel).
@@ -47,12 +54,15 @@
 #[cfg(target_os = "macos")]
 use crate::flow::one_ipod;
 use crate::flow::{fail, fail_continue, Ctx, Stop};
-use rw_core::bootwrite::{self, HelperOutcome, Plan};
+use rw_core::bootwrite;
+#[cfg(any(target_os = "macos", windows))]
+use rw_core::bootwrite::{HelperOutcome, Plan};
 #[cfg(target_os = "macos")]
 use rw_core::bootwrite::BootFile;
 use rw_core::diskinfo::Readiness;
+#[cfg(any(target_os = "macos", windows))]
 use rw_core::inspect::{Report, PENDING_DIR, RESULT_FILE};
-#[cfg(not(target_os = "macos"))]
+#[cfg(windows)]
 use rw_core::model::Model;
 use rw_core::source::Files;
 use rw_core::state::IpodDisk;
@@ -89,7 +99,7 @@ fn boot_file(files: &Files) -> Result<BootFile, Stop> {
 /// firmware partition without room, or laid out otherwise than ipodpatcher
 /// expects (another tool's, often), is told to be restored with Apple's
 /// software, which lays it out afresh.
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 fn plan_stop(e: bootwrite::BootError) -> Stop {
     use bootwrite::BootError as B;
     match e {
@@ -147,6 +157,7 @@ fn wait_for_volume(disk: &str) -> Result<IpodDisk, Stop> {
 /// moved.bin copied from the helper's folder `from` when its write may not
 /// have finished (only the record otherwise): `keep` reads it back, so a
 /// copy that didn't take is an error
+#[cfg(any(target_os = "macos", windows))]
 fn store(plan: &Plan, data: &Path, status: &str, from: &Path) -> Result<PathBuf, String> {
     let root = backups(data);
     let stamp = rw_core::install::stamp();
@@ -163,7 +174,7 @@ fn store(plan: &Plan, data: &Path, status: &str, from: &Path) -> Result<PathBuf,
 }
 
 /// The newest backup of this volume's whose write may not have finished
-#[cfg_attr(target_os = "macos", allow(dead_code))]
+#[cfg(windows)]
 fn pending_for(data: &Path, serial: Option<u32>) -> Option<PathBuf> {
     let serial = serial?;
     bootwrite::pending(&backups(data))
@@ -176,6 +187,7 @@ fn pending_for(data: &Path, serial: Option<u32>) -> Option<PathBuf> {
 /// unmounted already. `pending`: a backup of this volume's whose write
 /// didn't finish, for the helper to settle first. True when the helper
 /// wrote a bootloader; false when the disk had one it keeps.
+#[cfg(any(target_os = "macos", windows))]
 fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Path, hwnd: isize, pending: Option<&Path>) -> Result<bool, Stop> {
     let helper = crate::elevate::helper_path().map_err(|e| fail("prepare", "prepare_failed", e))?;
     let run = crate::elevate::RunDir::create(cache).map_err(|e| fail("prepare", "prepare_failed", e.to_string()))?;
@@ -284,6 +296,7 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
     }
 }
 
+#[cfg(any(target_os = "macos", windows))]
 fn describe(o: &crate::elevate::Outcome) -> String {
     match o {
         crate::elevate::Outcome::Exited(c) => match crate::elevate::exit_words(*c) {
@@ -319,7 +332,16 @@ pub(crate) fn check_and_prepare(
         let _ = hwnd;
         mac::run(cx, ipod, want_write, after_fda, convert, files, data, cache, stop)
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
+    {
+        let _ = (want_write, after_fda, cache, stop, hwnd);
+        // Linux converts nothing: the window offers it on a Mac only
+        if convert {
+            return Err(fail("ipod", "mac_formatted", "a conversion asked for on Linux"));
+        }
+        linux::run(cx, ipod, files, data)
+    }
+    #[cfg(windows)]
     {
         let _ = (want_write, stop);
         // Windows converts nothing: the window offers it on a Mac only
@@ -392,6 +414,127 @@ fn readiness_stop(r: Option<Readiness>, why: Option<String>) -> Stop {
         Some(Readiness::MacFormatted) => fail("ipod", "mac_formatted", "macpod"),
         Some(Readiness::Unusual) => fail("ipod", "restore_ipod", "the firmware directory isn't laid out as ipodpatcher expects"),
         _ => fail_continue("ipod", "check_unknown", why.unwrap_or_default(), false),
+    }
+}
+
+#[cfg(target_os = "linux")]
+mod linux {
+    use super::*;
+    use rw_core::bootwrite::WriteError;
+    use rw_core::linux_disk::{CheckError, OpenError};
+    use rw_core::linux_prepare::{check_and_prepare, Phase, PrepareError};
+
+    /// A disk that couldn't be opened, in the step that opened it
+    fn open_stop(step: &'static str, e: OpenError) -> Stop {
+        match e {
+            OpenError::Cancelled => Stop::Cancelled,
+            OpenError::NotAllowed { detail } => fail(step, "not_allowed", detail),
+            // a volume mounted again between the unmount and the write
+            OpenError::Busy { detail } => fail_continue(step, "unmount", detail, false),
+            OpenError::NotTheDisk { detail } => fail_continue(step, "ipod_changed", detail, false),
+            e => fail_continue(step, "check_failed", e.to_string(), false),
+        }
+    }
+
+    pub(super) fn stop_for(e: PrepareError, said: &rw_core::model::Said) -> Stop {
+        let detail = e.to_string();
+        match e {
+            PrepareError::Open { step, error } => open_stop(step, error),
+            PrepareError::Check(CheckError::Open(o)) => open_stop("ipod", o),
+            PrepareError::Check(CheckError::NotAnIpods { .. }) => fail("ipod", said.odd_layout_code(), format!("{detail} ({said:?})")),
+            PrepareError::Check(CheckError::NotTheSameDisk { .. }) => fail_continue("ipod", "ipod_changed", detail, false),
+            PrepareError::Check(CheckError::Read { .. }) => fail_continue("ipod", "check_failed", detail, false),
+            PrepareError::WrongModel(m) => Stop::WrongModel(m),
+            PrepareError::Readiness(r) => readiness_stop(Some(r), None),
+            PrepareError::BootFile { code, detail } => fail("prepare", code, detail),
+            PrepareError::Plan(b) => plan_stop(b),
+            PrepareError::Keep { error, needed } => keep_stop(error, needed),
+            // a volume mounted by another user: polkit's dialog, cancelled
+            PrepareError::Unmount(r) if r.cancelled => Stop::Cancelled,
+            PrepareError::Unmount(r) => {
+                let mut st = fail_continue("prepare", "unmount", r.detail, false);
+                if let Stop::Failed { by, .. } = &mut st {
+                    *by = r.by.map(|(name, _)| name);
+                }
+                st
+            }
+            PrepareError::Write(w) => match w {
+                WriteError::NotTheSameDisk(_) => fail_continue("prepare", "ipod_changed", detail, false),
+                WriteError::Backup(_) => fail_continue("prepare", "backup", detail, false),
+                WriteError::RolledBack(_) => fail_continue("prepare", "rolled_back", detail, false),
+                // the backup stays pending: the next run settles it
+                WriteError::RestoreFailed { .. } => fail_continue("prepare", "restore_failed", detail, false),
+            },
+            PrepareError::Damaged { dir, why } => damaged_stop(&dir, &why),
+            PrepareError::Retry(why) => fail_continue("prepare", "check_failed", why, false),
+            PrepareError::RestoreFailed(why) => fail_continue("prepare", "restore_failed", why, false),
+            PrepareError::Status(why) => fail("prepare", "backup", why),
+            PrepareError::NoVolume(why) => fail_continue("prepare", "no_volume", why, false),
+        }
+    }
+
+    /// The check, a cut write settled, and the bootloader for a first
+    /// install, told as the Mac's steps ("ipod", then "prepare")
+    pub(super) fn run(cx: &mut Ctx, ipod: &IpodDisk, files: &Files, data: &Path) -> Result<bool, Stop> {
+        let said = rw_core::model::said(ipod.usb_product, ipod.mount_point.as_deref());
+        let mut details = Vec::new();
+        let mut preparing = false;
+        let r = {
+            let mut phase = |p: Phase| match p {
+                Phase::Checked => cx.step("ipod", "done", None),
+                Phase::Preparing if !preparing => {
+                    preparing = true;
+                    cx.step("prepare", "now", None);
+                }
+                Phase::Preparing => {}
+            };
+            check_and_prepare(ipod, files, &backups(data), &mut details, &mut phase)
+        };
+        cx.details.extend(details);
+        let wrote = r.map_err(|e| stop_for(e, &said))?;
+        if preparing {
+            cx.step("prepare", "done", None);
+        }
+        Ok(wrote)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use rw_core::linux_disk::Refused;
+
+        fn of(s: &Stop) -> (&str, bool) {
+            match s {
+                Stop::Failed { code, can_continue, .. } => (code.as_str(), *can_continue),
+                _ => panic!("not a failure"),
+            }
+        }
+
+        /// The Mac's codes for the same failures, so that the window says
+        /// the same things
+        #[test]
+        fn the_same_words_as_a_mac() {
+            let said = rw_core::model::Said::Unknown;
+            assert!(matches!(stop_for(PrepareError::Open { step: "ipod", error: OpenError::Cancelled }, &said), Stop::Cancelled));
+            let st = stop_for(PrepareError::Open { step: "ipod", error: OpenError::NotAllowed { detail: "x".into() } }, &said);
+            assert_eq!(of(&st), ("not_allowed", false));
+            let st = stop_for(PrepareError::Unmount(Refused { detail: "target is busy".into(), by: Some(("dolphin".into(), 401)), cancelled: false }), &said);
+            assert_eq!(of(&st), ("unmount", true));
+            assert!(matches!(st, Stop::Failed { by: Some(ref b), .. } if b == "dolphin"));
+            let st = stop_for(PrepareError::Unmount(Refused { detail: "cancelled".into(), by: None, cancelled: true }), &said);
+            assert!(matches!(st, Stop::Cancelled));
+            let st = stop_for(PrepareError::Write(WriteError::RolledBack("x".into())), &said);
+            assert_eq!(of(&st), ("rolled_back", true));
+            let st = stop_for(PrepareError::Damaged { dir: "/b".into(), why: "moved.bin isn't there".into() }, &said);
+            assert_eq!(of(&st), ("cut_short", false));
+            let st = stop_for(PrepareError::Readiness(Readiness::MacFormatted), &said);
+            assert_eq!(of(&st), ("mac_formatted", false));
+            assert!(matches!(stop_for(PrepareError::WrongModel(rw_core::model::Model::Photo), &said), Stop::WrongModel(_)));
+            let st = stop_for(PrepareError::NoVolume("x".into()), &said);
+            assert_eq!(of(&st), ("no_volume", true));
+            let st = stop_for(PrepareError::Keep { error: std::io::Error::new(std::io::ErrorKind::StorageFull, "full"), needed: 2_000_000 }, &said);
+            assert_eq!(of(&st), ("backup_room", true));
+        }
     }
 }
 

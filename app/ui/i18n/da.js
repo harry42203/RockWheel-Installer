@@ -12,7 +12,8 @@ I18N.add("da", {
  "connectHead": "Tilslut din iPod",
  "connectText": {
   "mac": "Tilslut den med dens kabel. Med den originale firmware bør den dukke op i Finder; hvis ikke, så slå først brug som disk til for den i Finder.",
-  "windows": "Tilslut den med dens kabel. Med den originale firmware bør den dukke op i Stifinder; hvis ikke, så slå først \"Aktiver brug som disk\" til for den i iTunes."
+  "windows": "Tilslut den med dens kabel. Med den originale firmware bør den dukke op i Stifinder; hvis ikke, så slå først \"Aktiver brug som disk\" til for den i iTunes.",
+  "linux": "Tilslut den med dens kabel. Med den originale firmware bør den dukke op i din filhåndtering."
  },
  "moreHead": "Der er tilsluttet mere end én iPod",
  "moreText": "{n, plural, one {Der er tilsluttet # iPod. Lad kun den sidde, som du vil installere på.} other {Der er tilsluttet # iPods. Lad kun den sidde, som du vil installere på.}}",
@@ -22,7 +23,8 @@ I18N.add("da", {
  },
  "macText": {
   "mac": "RockWheel skal bruge Windows-formatet (FAT32). Skiftet sletter alt på iPod'en; når RockWheel er installeret, får du din musik tilbage med en synkronisering i Finder.",
-  "windows": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på denne pc: så bliver den formateret med FAT32 og slettet. Synkroniser den først, og installer derefter RockWheel."
+  "windows": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på denne pc: så bliver den formateret med FAT32 og slettet. Synkroniser den først, og installer derefter RockWheel.",
+  "linux": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på en Windows-pc: så bliver den formateret med FAT32 og slettet. Tag først en sikkerhedskopi af din musik, og installer derefter RockWheel."
  },
  "eraseHint": "Intet slettes, før du skriver ERASE på næste skærm.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("da", {
  "noVolumeHead": "iPod'ens musikenhed mangler",
  "noVolumeText": {
   "mac": "Mac'en ser iPod'en, men har ikke monteret dens musikenhed. Vent et øjeblik, eller tag den ud og tilslut den igen. Hvis den stadig ikke vises, f.eks. efter en sletning, der ikke blev færdig, så gendan iPod'en i Finder: Vælg den, og klik på Gendan iPod.",
-  "windows": "Windows ser iPod'en, men har ikke givet den et drevbogstav. Måske er den formateret til Mac: \"Tjek iPod\" vil vise det."
+  "windows": "Windows ser iPod'en, men har ikke givet den et drevbogstav. Måske er den formateret til Mac: \"Tjek iPod\" vil vise det.",
+  "linux": "Linux ser iPod'en, men har ikke monteret dens musikenhed. Åbn iPod'en i din filhåndtering, eller tag den ud og tilslut den igen."
  },
  "cantReadText": {
   "mac": "RockWheel fik ikke lov til at læse iPod'en. Giv lov i Systemindstillinger › Anonymitet og sikkerhed › Arkiver og mapper › Flytbare enheder.",
-  "windows": "RockWheel kunne ikke læse iPod'ens drev."
+  "windows": "RockWheel kunne ikke læse iPod'ens drev.",
+  "linux": "RockWheel kunne ikke læse iPod'ens drev."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} ledig}}",
@@ -87,11 +91,13 @@ I18N.add("da", {
  },
  "passwordNote": {
   "mac": "macOS beder om din adgangskode for at læse iPod'ens disk. \"Tjek iPod\" skriver intet.",
-  "windows": "Windows beder om din tilladelse for at læse iPod'ens disk. \"Tjek iPod\" skriver intet."
+  "windows": "Windows beder om din tilladelse for at læse iPod'ens disk. \"Tjek iPod\" skriver intet.",
+  "linux": "Linux beder om din adgangskode for at læse iPod'ens disk. \"Tjek iPod\" skriver intet."
  },
  "goNote": {
   "mac": "macOS beder om din adgangskode én gang for at tjekke iPod'ens disk.",
-  "windows": "Windows beder om din tilladelse én gang for at tjekke iPod'ens disk."
+  "windows": "Windows beder om din tilladelse én gang for at tjekke iPod'ens disk.",
+  "linux": "Linux beder om din adgangskode én gang for at tjekke iPod'ens disk."
  },
  "cancelledNote": "Annulleret. Intet blev ændret.",
  "resultHead": "Resultater af tjekket",
@@ -143,7 +149,8 @@ I18N.add("da", {
    "now": "Tjekker iPod'en",
    "nowNote": {
     "mac": "macOS beder om din adgangskode",
-    "windows": "Windows beder om tilladelse"
+    "windows": "Windows beder om tilladelse",
+    "linux": "Linux beder om din adgangskode"
    },
    "done": "iPod tjekket",
    "doneNote": "{model, select, photo {iPod photo, klar til opdateringen} other {iPod Video, klar til opdateringen}}",
@@ -192,6 +199,11 @@ I18N.add("da", {
     "Tag iPod'en ud. Hvis den ikke genstarter af sig selv, så hold Menu og midterknappen nede, indtil den gør.",
     "Tilslut den igen. Den vises i iTunes som en iPod: synkroniser din musik derfra. Vælg ikke Gendan i iTunes: det sletter iPod'en og fjerner RockWheel.",
     "Tag den ud. Biblioteket indlæses, mens statuslinjen kører."
+   ],
+   "linux": [
+    "Tag iPod'en ud. Hvis den ikke genstarter af sig selv, så hold Menu og midterknappen nede, indtil den gør.",
+    "Tilslut den igen. Den vises i din filhåndtering: kopier din musik over på den. Formater ikke iPod'en: det sletter den og fjerner RockWheel.",
+    "Tag den ud. Biblioteket indlæses, mens statuslinjen kører."
    ]
   },
   "convertedStep": "Tilslut den igen. Den vises i Finder som en iPod: Synkroniser den der, så kommer din musik tilbage fra din Mac. Vælg ikke Gendan i Finder: det sletter iPod'en og fjerner RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("da", {
    "head": "iPod'en skal have {short_mb} MB mere ledig plads",
    "text": {
     "mac": "Frigør lidt plads (fjern nogle album i Finder), og prøv igen. Intet er ændret på iPod'en.",
-    "windows": "Frigør lidt plads (fjern nogle album i iTunes), og prøv igen. Intet er ændret på iPod'en."
+    "windows": "Frigør lidt plads (fjern nogle album i iTunes), og prøv igen. Intet er ændret på iPod'en.",
+    "linux": "Frigør lidt plads (fjern nogle album fra iPod'en), og prøv igen. Intet er ændret på iPod'en."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("da", {
    },
    "text": {
     "mac": "RockWheel skal bruge Windows-formatet (FAT32). Gå tilbage, og vælg Slet og installer RockWheel… for at skifte det. Intet blev ændret.",
-    "windows": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på denne pc: så bliver den formateret med FAT32 og slettet. Intet blev ændret."
+    "windows": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på denne pc: så bliver den formateret med FAT32 og slettet. Intet blev ændret.",
+    "linux": "RockWheel skal bruge Windows-formatet (FAT32). Gendan iPod'en i iTunes på en Windows-pc: så bliver den formateret med FAT32 og slettet. Intet blev ændret."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("da", {
    "head": "Denne iPod understøttes ikke",
    "text": {
     "mac": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo, og denne iPods disk er ikke indrettet som deres. Hvis den er en af dem, så gendan den i Finder (det sletter den), og installer derefter RockWheel. Intet blev ændret.",
-    "windows": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo, og denne iPods disk er ikke indrettet som deres. Hvis den er en af dem, så gendan den i iTunes eller Apple Devices (det sletter den), og installer derefter RockWheel. Intet blev ændret."
+    "windows": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo, og denne iPods disk er ikke indrettet som deres. Hvis den er en af dem, så gendan den i iTunes eller Apple Devices (det sletter den), og installer derefter RockWheel. Intet blev ændret.",
+    "linux": "RockWheel kører på iPod Video (5. og 5.5. generation) og iPod photo, og denne iPods disk er ikke indrettet som deres. Hvis den er en af dem, så gendan den i iTunes på en Windows-pc (det sletter den), og installer derefter RockWheel. Intet blev ændret."
    }
   },
   "old_firmware": {
    "head": "Denne iPod skal først have Apples nyeste software",
    "text": {
     "mac": "Den har Apples software {has}, og RockWheel skal bruge {needs}. Vælg iPod'en i Finder, og klik på Opdater, ikke Gendan: Opdater beholder din musik. Kør derefter RockWheel igen. Intet blev ændret.",
-    "windows": "Den har Apples software {has}, og RockWheel skal bruge {needs}. Vælg iPod'en i iTunes, og klik på Opdater, ikke Gendan: Opdater beholder din musik. Kør derefter RockWheel igen. Intet blev ændret."
+    "windows": "Den har Apples software {has}, og RockWheel skal bruge {needs}. Vælg iPod'en i iTunes, og klik på Opdater, ikke Gendan: Opdater beholder din musik. Kør derefter RockWheel igen. Intet blev ændret.",
+    "linux": "Den har Apples software {has}, og RockWheel skal bruge {needs}. Vælg iPod'en i iTunes på en Windows-pc eller i Finder på en Mac, og klik på Opdater, ikke Gendan: Opdater beholder din musik. Kør derefter RockWheel igen. Intet blev ændret."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("da", {
    "head": "RockWheel kan ikke installeres på denne iPods firmware",
    "text": {
     "mac": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i Finder, indrettes den igen: Vælg den, og klik på Gendan iPod. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; synkroniser din musik igen bagefter. Installer derefter RockWheel.",
-    "windows": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i iTunes eller Apple Devices, indrettes den igen. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; synkroniser din musik igen bagefter. Installer derefter RockWheel."
+    "windows": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i iTunes eller Apple Devices, indrettes den igen. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; synkroniser din musik igen bagefter. Installer derefter RockWheel.",
+    "linux": "Dens firmwarepartition er indrettet på en måde, som installationsprogrammet ikke sikkert kan ændre, så intet blev ændret. Når iPod'en gendannes i iTunes på en Windows-pc, indrettes den igen. Det sletter iPod'en og fjerner ændringer, som andre apps har lavet i Apples software på den; kopier din musik over på den igen bagefter. Installer derefter RockWheel."
    }
   },
   "cut_short": {
    "head": "Den sidste installation blev afbrudt",
    "text": {
     "mac": "Denne computers kopi af det, installationen ændrede, er beskadiget eller mangler, så RockWheel kan ikke gøre den færdig eller fortryde den. iPod'ens firmware kan være halvt ændret: Gendan iPod'en i Finder (vælg den, og klik på Gendan iPod; det sletter den), og installer derefter RockWheel.",
-    "windows": "Denne computers kopi af det, installationen ændrede, er beskadiget eller mangler, så RockWheel kan ikke gøre den færdig eller fortryde den. iPod'ens firmware kan være halvt ændret: Gendan iPod'en i iTunes eller Apple Devices (det sletter den), og installer derefter RockWheel."
+    "windows": "Denne computers kopi af det, installationen ændrede, er beskadiget eller mangler, så RockWheel kan ikke gøre den færdig eller fortryde den. iPod'ens firmware kan være halvt ændret: Gendan iPod'en i iTunes eller Apple Devices (det sletter den), og installer derefter RockWheel.",
+    "linux": "Denne computers kopi af det, installationen ændrede, er beskadiget eller mangler, så RockWheel kan ikke gøre den færdig eller fortryde den. iPod'ens firmware kan være halvt ændret: Gendan iPod'en i iTunes på en Windows-pc (det sletter den), og installer derefter RockWheel."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("da", {
    "title": "Covere til sange tilføjet uden synkronisering",
    "text": {
     "mac": "Til sange, du selv har kopieret over på iPod'en. Denne Mac laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
-    "windows": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise."
+    "windows": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
+    "linux": "Til sange, du selv har kopieret over på iPod'en. Denne computer laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise."
    },
    "hint": "Billederne kommer fra selve sangene eller fra cover.jpg eller folder.jpg ved siden af dem.",
    "go": "Lav covere",

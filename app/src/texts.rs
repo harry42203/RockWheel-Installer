@@ -105,15 +105,60 @@ pub fn system_languages() -> Vec<String> {
             buf.split(|&c| c == 0).filter(|s| !s.is_empty()).map(String::from_utf16_lossy).collect()
         }
     }
-    #[cfg(not(any(target_os = "macos", windows)))]
+    #[cfg(target_os = "linux")]
+    {
+        let var = |k: &str| std::env::var(k).ok();
+        posix_languages(var("LANGUAGE").as_deref(), var("LC_ALL").as_deref(), var("LC_MESSAGES").as_deref(), var("LANG").as_deref())
+    }
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     {
         Vec::new()
     }
 }
 
+/// The languages a POSIX system's variables name, as gettext reads them:
+/// LANGUAGE's list (`de:en_GB`) when a locale is set, else the first of
+/// LC_ALL, LC_MESSAGES and LANG; as language tags (`de-DE` of
+/// `de_DE.UTF-8@euro`). The C locale names none.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+fn posix_languages(language: Option<&str>, lc_all: Option<&str>, lc_messages: Option<&str>, lang: Option<&str>) -> Vec<String> {
+    fn set(v: Option<&str>) -> Option<&str> {
+        v.filter(|s| !s.is_empty())
+    }
+    let Some(locale) = set(lc_all).or(set(lc_messages)).or(set(lang)) else { return Vec::new() };
+    let tag = |l: &str| -> Option<String> {
+        let l = l.split(['.', '@']).next().unwrap_or("");
+        (!l.is_empty() && l != "C" && l != "POSIX").then(|| l.replace('_', "-"))
+    };
+    // gettext ignores LANGUAGE under the C locale
+    if tag(locale).is_none() {
+        return Vec::new();
+    }
+    let mut out: Vec<String> = Vec::new();
+    for l in set(language).map(|l| l.split(':').collect::<Vec<_>>()).unwrap_or_else(|| vec![locale]) {
+        if let Some(t) = tag(l) {
+            if !out.contains(&t) {
+                out.push(t);
+            }
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_posix_system_s_languages() {
+        assert_eq!(posix_languages(None, None, None, Some("de_DE.UTF-8")), ["de-DE"]);
+        assert_eq!(posix_languages(Some("fr:en_GB:fr"), None, None, Some("fr_FR.UTF-8")), ["fr", "en-GB"]);
+        assert_eq!(posix_languages(None, Some("pt_BR.utf8"), Some("de_DE"), Some("en_US.UTF-8")), ["pt-BR"]);
+        assert_eq!(posix_languages(None, Some(""), Some("ca_ES@valencia"), None), ["ca-ES"]);
+        // the C locale: none, LANGUAGE too
+        assert!(posix_languages(Some("de"), None, None, Some("C.UTF-8")).is_empty());
+        assert!(posix_languages(None, None, None, None).is_empty());
+    }
 
     #[test]
     fn known_keys_only_and_english_by_default() {

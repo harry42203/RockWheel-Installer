@@ -12,7 +12,8 @@ I18N.add("tr", {
  "connectHead": "iPod'unuzu bağlayın",
  "connectText": {
   "mac": "Kablosuyla bağlayın. Orijinal yazılımla Finder'da görünmesi gerekir; görünmüyorsa önce Finder'da disk olarak kullanımını açın.",
-  "windows": "Kablosuyla bağlayın. Orijinal yazılımla Dosya Gezgini'nde görünmesi gerekir; görünmüyorsa önce iTunes'ta onun için “Disk kullanımını etkinleştir” seçeneğini açın."
+  "windows": "Kablosuyla bağlayın. Orijinal yazılımla Dosya Gezgini'nde görünmesi gerekir; görünmüyorsa önce iTunes'ta onun için “Disk kullanımını etkinleştir” seçeneğini açın.",
+  "linux": "Kablosuyla bağlayın. Orijinal yazılımla dosya yöneticinizde görünmesi gerekir."
  },
  "moreHead": "Birden fazla iPod bağlı",
  "moreText": "{n, plural, one {# iPod bağlı. Yalnızca yükleme yapacağınız iPod'u bağlı bırakın.} other {# iPod bağlı. Yalnızca yükleme yapacağınız iPod'u bağlı bırakın.}}",
@@ -22,7 +23,8 @@ I18N.add("tr", {
  },
  "macText": {
   "mac": "RockWheel'in Windows biçimine (FAT32) ihtiyacı var. Bu değişiklik iPod'daki her şeyi siler; RockWheel yüklendiğinde Finder ile bir eşzamanlama müziğinizi geri getirir.",
-  "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Önce eşzamanlayın, sonra RockWheel'i yükleyin."
+  "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Önce eşzamanlayın, sonra RockWheel'i yükleyin.",
+  "linux": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u Windows yüklü bir bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Önce müziklerinizi yedekleyin, sonra RockWheel'i yükleyin."
  },
  "eraseHint": "Sonraki ekranda ERASE yazana kadar hiçbir şey silinmez.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("tr", {
  "noVolumeHead": "iPod'un müzik birimi yok",
  "noVolumeText": {
   "mac": "Mac iPod'u görüyor ama müzik birimini bağlamadı. Biraz bekleyin ya da çıkarıp yeniden bağlayın. Yine de görünmezse, örneğin yarım kalan bir silmeden sonra, iPod'u Finder'da geri yükleyin: seçip iPod'u Geri Yükle'yi tıklayın.",
-  "windows": "Windows iPod'u görüyor ama ona sürücü harfi vermedi. Mac için biçimlendirilmiş olabilir: “iPod'u Denetle” gösterir."
+  "windows": "Windows iPod'u görüyor ama ona sürücü harfi vermedi. Mac için biçimlendirilmiş olabilir: “iPod'u Denetle” gösterir.",
+  "linux": "Linux iPod'u görüyor ama müzik birimini bağlamadı. iPod'u dosya yöneticinizde açın ya da çıkarıp yeniden bağlayın."
  },
  "cantReadText": {
   "mac": "RockWheel'in iPod'u okumasına izin verilmedi. Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler › Çıkarılabilir Birimler'de izin verin.",
-  "windows": "RockWheel iPod'un sürücüsünü okuyamadı."
+  "windows": "RockWheel iPod'un sürücüsünü okuyamadı.",
+  "linux": "RockWheel iPod'un sürücüsünü okuyamadı."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} boş}}",
@@ -87,11 +91,13 @@ I18N.add("tr", {
  },
  "passwordNote": {
   "mac": "macOS, iPod'un diskini okumak için parolanızı ister. “iPod'u Denetle” hiçbir şey yazmaz.",
-  "windows": "Windows, iPod'un diskini okumak için izninizi ister. “iPod'u Denetle” hiçbir şey yazmaz."
+  "windows": "Windows, iPod'un diskini okumak için izninizi ister. “iPod'u Denetle” hiçbir şey yazmaz.",
+  "linux": "Linux, iPod'un diskini okumak için parolanızı ister. “iPod'u Denetle” hiçbir şey yazmaz."
  },
  "goNote": {
   "mac": "macOS, iPod'un diskini denetlemek için parolanızı bir kez ister.",
-  "windows": "Windows, iPod'un diskini denetlemek için izninizi bir kez ister."
+  "windows": "Windows, iPod'un diskini denetlemek için izninizi bir kez ister.",
+  "linux": "Linux, iPod'un diskini denetlemek için parolanızı bir kez ister."
  },
  "cancelledNote": "İptal edildi. Hiçbir şey değişmedi.",
  "resultHead": "Denetim sonuçları",
@@ -143,7 +149,8 @@ I18N.add("tr", {
    "now": "iPod denetleniyor",
    "nowNote": {
     "mac": "macOS parolanızı istiyor",
-    "windows": "Windows izin istiyor"
+    "windows": "Windows izin istiyor",
+    "linux": "Linux parolanızı istiyor"
    },
    "done": "iPod denetlendi",
    "doneNote": "{model, select, photo {iPod photo, güncellemeye hazır} other {iPod Video, güncellemeye hazır}}",
@@ -192,6 +199,11 @@ I18N.add("tr", {
     "iPod'un kablosunu çıkarın. Kendiliğinden yeniden başlamazsa, yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun.",
     "Yeniden bağlayın. iTunes'ta iPod olarak görünür: müziklerinizi oradan eşzamanlayın. iTunes'ta Geri Yükle'yi seçmeyin: iPod'u siler ve RockWheel'i kaldırır.",
     "Kablosunu çıkarın. İlerleme çubuğu ilerlerken arşiv yüklenir."
+   ],
+   "linux": [
+    "iPod'un kablosunu çıkarın. Kendiliğinden yeniden başlamazsa, yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun.",
+    "Yeniden bağlayın. Dosya yöneticinizde görünür: müziklerinizi ona kopyalayın. iPod'u biçimlendirmeyin: bu onu siler ve RockWheel'i kaldırır.",
+    "Kablosunu çıkarın. İlerleme çubuğu ilerlerken arşiv yüklenir."
    ]
   },
   "convertedStep": "Yeniden bağlayın. Finder'da iPod olarak görünür: orada eşzamanlayın, müziğiniz Mac'inizden geri gelir. Finder'da Geri Yükle'yi seçmeyin: iPod'u siler ve RockWheel'i kaldırır.",
@@ -205,7 +217,8 @@ I18N.add("tr", {
    "head": "iPod'un {short_mb} MB daha boş alana ihtiyacı var",
    "text": {
     "mac": "Biraz yer açın (Finder'da birkaç albümü kaldırın) ve yeniden deneyin. iPod'da hiçbir şey değişmedi.",
-    "windows": "Biraz yer açın (iTunes'ta birkaç albümü kaldırın) ve yeniden deneyin. iPod'da hiçbir şey değişmedi."
+    "windows": "Biraz yer açın (iTunes'ta birkaç albümü kaldırın) ve yeniden deneyin. iPod'da hiçbir şey değişmedi.",
+    "linux": "Biraz yer açın (iPod'dan birkaç albümü kaldırın) ve yeniden deneyin. iPod'da hiçbir şey değişmedi."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("tr", {
    },
    "text": {
     "mac": "RockWheel'in Windows biçimine (FAT32) ihtiyacı var. Geri dönüp değiştirmek için Sil ve RockWheel'i Yükle…'yi seçin. Hiçbir şey değişmedi.",
-    "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Hiçbir şey değişmedi."
+    "windows": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u bu bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Hiçbir şey değişmedi.",
+    "linux": "RockWheel Windows biçimine (FAT32) gereksinim duyar. iPod'u Windows yüklü bir bilgisayardaki iTunes'ta geri yükleyin: böylece FAT32 olur ve silinir. Hiçbir şey değişmedi."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("tr", {
    "head": "Bu iPod desteklenmiyor",
    "text": {
     "mac": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır; bu iPod'un diski ise onlarınki gibi düzenlenmemiş. Onlardan biriyse Finder'da geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin. Hiçbir şey değişmedi.",
-    "windows": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır; bu iPod'un diski ise onlarınki gibi düzenlenmemiş. Onlardan biriyse iTunes'ta ya da Apple Devices'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin. Hiçbir şey değişmedi."
+    "windows": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır; bu iPod'un diski ise onlarınki gibi düzenlenmemiş. Onlardan biriyse iTunes'ta ya da Apple Devices'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin. Hiçbir şey değişmedi.",
+    "linux": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır; bu iPod'un diski ise onlarınki gibi düzenlenmemiş. Onlardan biriyse Windows yüklü bir bilgisayardaki iTunes'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin. Hiçbir şey değişmedi."
    }
   },
   "old_firmware": {
    "head": "Bu iPod'a önce Apple'ın en yeni yazılımı gerekiyor",
    "text": {
     "mac": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u Finder'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi.",
-    "windows": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u iTunes'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi."
+    "windows": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u iTunes'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi.",
+    "linux": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u Windows yüklü bir bilgisayardaki iTunes'ta ya da bir Mac'teki Finder'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("tr", {
    "head": "RockWheel bu iPod'un yazılımına yüklenemiyor",
    "text": {
     "mac": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u Finder'da geri yüklemek onu yeniden düzenler: iPod'u seçip iPod'u Geri Yükle'yi tıklayın. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden eşzamanlayın. Sonra RockWheel'i yükleyin.",
-    "windows": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u iTunes'ta ya da Apple Devices'ta geri yüklemek onu yeniden düzenler. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden eşzamanlayın. Sonra RockWheel'i yükleyin."
+    "windows": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u iTunes'ta ya da Apple Devices'ta geri yüklemek onu yeniden düzenler. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden eşzamanlayın. Sonra RockWheel'i yükleyin.",
+    "linux": "Yazılım bölümü, yükleyicinin güvenle değiştiremeyeceği biçimde düzenlenmiş; bu yüzden hiçbir şey değişmedi. iPod'u Windows yüklü bir bilgisayardaki iTunes'ta geri yüklemek onu yeniden düzenler. Bu, iPod'u siler ve başka uygulamaların üzerindeki Apple yazılımında yaptığı değişiklikleri kaldırır; ardından müziğinizi yeniden ona kopyalayın. Sonra RockWheel'i yükleyin."
    }
   },
   "cut_short": {
    "head": "Son yükleme yarıda kesildi",
    "text": {
     "mac": "O yüklemenin değiştirdiklerinin bu bilgisayardaki kopyası bozuk ya da yok; bu yüzden RockWheel onu ne bitirebilir ne geri alabilir. iPod'un yazılımı yarı yarıya değişmiş olabilir: iPod'u Finder'da geri yükleyin (iPod'u seçip iPod'u Geri Yükle'yi tıklayın; bu onu siler), sonra RockWheel'i yükleyin.",
-    "windows": "O yüklemenin değiştirdiklerinin bu bilgisayardaki kopyası bozuk ya da yok; bu yüzden RockWheel onu ne bitirebilir ne geri alabilir. iPod'un yazılımı yarı yarıya değişmiş olabilir: iPod'u iTunes'ta ya da Apple Devices'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin."
+    "windows": "O yüklemenin değiştirdiklerinin bu bilgisayardaki kopyası bozuk ya da yok; bu yüzden RockWheel onu ne bitirebilir ne geri alabilir. iPod'un yazılımı yarı yarıya değişmiş olabilir: iPod'u iTunes'ta ya da Apple Devices'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin.",
+    "linux": "O yüklemenin değiştirdiklerinin bu bilgisayardaki kopyası bozuk ya da yok; bu yüzden RockWheel onu ne bitirebilir ne geri alabilir. iPod'un yazılımı yarı yarıya değişmiş olabilir: iPod'u Windows yüklü bir bilgisayardaki iTunes'ta geri yükleyin (bu onu siler), sonra RockWheel'i yükleyin."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("tr", {
    "title": "Eşzamanlamadan eklenen şarkıların kapakları",
    "text": {
     "mac": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu Mac yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
-    "windows": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu bilgisayar yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de."
+    "windows": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu bilgisayar yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
+    "linux": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu bilgisayar yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de."
    },
    "hint": "Görüntüler şarkıların kendisinden ya da yanlarındaki cover.jpg veya folder.jpg dosyasından alınır.",
    "go": "Kapakları Yap",

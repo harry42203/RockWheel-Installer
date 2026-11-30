@@ -12,7 +12,8 @@ I18N.add("nl", {
  "connectHead": "Sluit je iPod aan",
  "connectText": {
   "mac": "Sluit hem aan met zijn kabel. Met de originele firmware zou hij in de Finder moeten verschijnen; zo niet, schakel dan eerst in de Finder het gebruik als schijf in.",
-  "windows": "Sluit hem aan met zijn kabel. Met de originele firmware zou hij in Verkenner moeten verschijnen; zo niet, schakel dan eerst in iTunes 'Schijfgebruik inschakelen' voor hem in."
+  "windows": "Sluit hem aan met zijn kabel. Met de originele firmware zou hij in Verkenner moeten verschijnen; zo niet, schakel dan eerst in iTunes 'Schijfgebruik inschakelen' voor hem in.",
+  "linux": "Sluit hem aan met zijn kabel. Met de originele firmware zou hij in je bestandsbeheerder moeten verschijnen."
  },
  "moreHead": "Er is meer dan één iPod aangesloten",
  "moreText": "{n, plural, one {Er is # iPod aangesloten. Laat alleen de iPod aangesloten waarop je installeert.} other {Er zijn # iPods aangesloten. Laat alleen de iPod aangesloten waarop je installeert.}}",
@@ -22,7 +23,8 @@ I18N.add("nl", {
  },
  "macText": {
   "mac": "RockWheel heeft de Windows-indeling (FAT32) nodig. De overstap wist alles op de iPod; zodra RockWheel geïnstalleerd is, brengt synchroniseren met de Finder je muziek terug.",
-  "windows": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op deze pc: zo krijgt hij FAT32 en wordt hij gewist. Synchroniseer hem eerst en installeer daarna RockWheel."
+  "windows": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op deze pc: zo krijgt hij FAT32 en wordt hij gewist. Synchroniseer hem eerst en installeer daarna RockWheel.",
+  "linux": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op een Windows-pc: zo krijgt hij FAT32 en wordt hij gewist. Maak eerst een reservekopie van je muziek en installeer daarna RockWheel."
  },
  "eraseHint": "Er wordt niets gewist voordat je op het volgende scherm ERASE typt.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("nl", {
  "noVolumeHead": "Het muziekvolume van de iPod ontbreekt",
  "noVolumeText": {
   "mac": "De Mac ziet de iPod, maar heeft zijn muziekvolume niet geactiveerd. Wacht even, of koppel hem los en sluit hem opnieuw aan. Verschijnt hij dan nog niet, bijvoorbeeld na wissen dat niet afkwam, zet de iPod dan terug in de Finder: selecteer hem en klik op ‘Zet iPod terug’.",
-  "windows": "Windows ziet de iPod, maar heeft hem geen stationsletter gegeven. Misschien is hij geformatteerd voor Mac: 'Controleer iPod' zegt het je."
+  "windows": "Windows ziet de iPod, maar heeft hem geen stationsletter gegeven. Misschien is hij geformatteerd voor Mac: 'Controleer iPod' zegt het je.",
+  "linux": "Linux ziet de iPod, maar heeft zijn muziekvolume niet aangekoppeld. Open de iPod in je bestandsbeheerder, of koppel hem los en sluit hem opnieuw aan."
  },
  "cantReadText": {
   "mac": "RockWheel mocht de iPod niet lezen. Sta het toe in Systeeminstellingen › Privacy en beveiliging › Bestanden en mappen › Verwijderbare volumes.",
-  "windows": "RockWheel kon het station van de iPod niet lezen."
+  "windows": "RockWheel kon het station van de iPod niet lezen.",
+  "linux": "RockWheel kon het station van de iPod niet lezen."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vrij}}",
@@ -87,11 +91,13 @@ I18N.add("nl", {
  },
  "passwordNote": {
   "mac": "macOS vraagt om je wachtwoord om de schijf van de iPod te lezen. 'Controleer iPod' schrijft niets.",
-  "windows": "Windows vraagt om je toestemming om de schijf van de iPod te lezen. 'Controleer iPod' schrijft niets."
+  "windows": "Windows vraagt om je toestemming om de schijf van de iPod te lezen. 'Controleer iPod' schrijft niets.",
+  "linux": "Linux vraagt om je wachtwoord om de schijf van de iPod te lezen. 'Controleer iPod' schrijft niets."
  },
  "goNote": {
   "mac": "macOS vraagt één keer om je wachtwoord, om de schijf van de iPod te controleren.",
-  "windows": "Windows vraagt één keer om je toestemming, om de schijf van de iPod te controleren."
+  "windows": "Windows vraagt één keer om je toestemming, om de schijf van de iPod te controleren.",
+  "linux": "Linux vraagt één keer om je wachtwoord, om de schijf van de iPod te controleren."
  },
  "cancelledNote": "Geannuleerd. Er is niets gewijzigd.",
  "resultHead": "Resultaten van de controle",
@@ -143,7 +149,8 @@ I18N.add("nl", {
    "now": "De iPod controleren",
    "nowNote": {
     "mac": "macOS vraagt om je wachtwoord",
-    "windows": "Windows vraagt om toestemming"
+    "windows": "Windows vraagt om toestemming",
+    "linux": "Linux vraagt om je wachtwoord"
    },
    "done": "iPod gecontroleerd",
    "doneNote": "{model, select, photo {iPod photo, klaar voor de update} other {iPod Video, klaar voor de update}}",
@@ -192,6 +199,11 @@ I18N.add("nl", {
     "Koppel de iPod los. Als hij niet vanzelf opnieuw opstart, houd dan Menu en de middelste knop ingedrukt tot hij dat doet.",
     "Sluit hem opnieuw aan. Hij verschijnt in iTunes als iPod: synchroniseer je muziek vanaf daar. Kies niet Zet terug in iTunes: dat wist de iPod en verwijdert RockWheel.",
     "Koppel hem los. De bibliotheek wordt geladen terwijl de voortgangsbalk loopt."
+   ],
+   "linux": [
+    "Koppel de iPod los. Als hij niet vanzelf opnieuw opstart, houd dan Menu en de middelste knop ingedrukt tot hij dat doet.",
+    "Sluit hem opnieuw aan. Hij verschijnt in je bestandsbeheerder: kopieer je muziek erop. Formatteer de iPod niet: dat wist hem en verwijdert RockWheel.",
+    "Koppel hem los. De bibliotheek wordt geladen terwijl de voortgangsbalk loopt."
    ]
   },
   "convertedStep": "Sluit hem opnieuw aan. Hij verschijnt in de Finder als iPod: synchroniseer hem daar, dan komt je muziek terug van je Mac. Kies niet Zet terug in de Finder: dat wist de iPod en verwijdert RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("nl", {
    "head": "De iPod heeft {short_mb} MB meer vrije ruimte nodig",
    "text": {
     "mac": "Maak wat ruimte vrij (verwijder een paar albums in de Finder) en probeer het opnieuw. Er is niets gewijzigd op de iPod.",
-    "windows": "Maak wat ruimte vrij (verwijder een paar albums in iTunes) en probeer het opnieuw. Er is niets gewijzigd op de iPod."
+    "windows": "Maak wat ruimte vrij (verwijder een paar albums in iTunes) en probeer het opnieuw. Er is niets gewijzigd op de iPod.",
+    "linux": "Maak wat ruimte vrij (verwijder een paar albums van de iPod) en probeer het opnieuw. Er is niets gewijzigd op de iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("nl", {
    },
    "text": {
     "mac": "RockWheel heeft de Windows-indeling (FAT32) nodig. Ga terug en kies ‘Wis en installeer RockWheel…’ om die te wijzigen. Er is niets gewijzigd.",
-    "windows": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op deze pc: zo krijgt hij FAT32 en wordt hij gewist. Er is niets gewijzigd."
+    "windows": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op deze pc: zo krijgt hij FAT32 en wordt hij gewist. Er is niets gewijzigd.",
+    "linux": "RockWheel heeft de Windows-structuur (FAT32) nodig. Zet de iPod terug in iTunes op een Windows-pc: zo krijgt hij FAT32 en wordt hij gewist. Er is niets gewijzigd."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("nl", {
    "head": "Deze iPod wordt niet ondersteund",
    "text": {
     "mac": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo, en de schijf van deze iPod is niet ingedeeld zoals die van hen. Is het er een van, zet hem dan terug in de Finder (dat wist hem) en installeer daarna RockWheel. Er is niets gewijzigd.",
-    "windows": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo, en de schijf van deze iPod is niet ingedeeld zoals die van hen. Is het er een van, zet hem dan terug in iTunes of Apple Devices (dat wist hem) en installeer daarna RockWheel. Er is niets gewijzigd."
+    "windows": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo, en de schijf van deze iPod is niet ingedeeld zoals die van hen. Is het er een van, zet hem dan terug in iTunes of Apple Devices (dat wist hem) en installeer daarna RockWheel. Er is niets gewijzigd.",
+    "linux": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo, en de schijf van deze iPod is niet ingedeeld zoals die van hen. Is het er een van, zet hem dan terug in iTunes op een Windows-pc (dat wist hem) en installeer daarna RockWheel. Er is niets gewijzigd."
    }
   },
   "old_firmware": {
    "head": "Deze iPod heeft eerst de nieuwste software van Apple nodig",
    "text": {
     "mac": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in de Finder en klik op Werk bij, niet op Herstel: bijwerken houdt je muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd.",
-    "windows": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in iTunes en klik op Werk bij, niet op Herstel: bijwerken houdt je muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd."
+    "windows": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in iTunes en klik op Werk bij, niet op Herstel: bijwerken houdt je muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd.",
+    "linux": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in iTunes op een Windows-pc of in de Finder op een Mac, en klik op Werk bij, niet op Herstel: bijwerken houdt je muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("nl", {
    "head": "RockWheel kan niet worden geïnstalleerd op de firmware van deze iPod",
    "text": {
     "mac": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als je de iPod in de Finder terugzet, wordt die opnieuw ingedeeld: selecteer hem en klik op ‘Zet iPod terug’. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; synchroniseer daarna je muziek opnieuw. Installeer dan RockWheel.",
-    "windows": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als je de iPod in iTunes of Apple Devices terugzet, wordt die opnieuw ingedeeld. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; synchroniseer daarna je muziek opnieuw. Installeer dan RockWheel."
+    "windows": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als je de iPod in iTunes of Apple Devices terugzet, wordt die opnieuw ingedeeld. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; synchroniseer daarna je muziek opnieuw. Installeer dan RockWheel.",
+    "linux": "De firmwarepartitie is zo ingedeeld dat het installatieprogramma die niet veilig kan wijzigen, dus er is niets gewijzigd. Als je de iPod in iTunes op een Windows-pc terugzet, wordt die opnieuw ingedeeld. Dat wist de iPod en verwijdert wijzigingen die andere apps in de software van Apple erop hebben gemaakt; kopieer daarna je muziek er opnieuw op. Installeer dan RockWheel."
    }
   },
   "cut_short": {
    "head": "De laatste installatie is afgebroken",
    "text": {
     "mac": "De kopie op deze computer van wat die installatie wijzigde, is beschadigd of ontbreekt, dus RockWheel kan die niet afmaken of ongedaan maken. De firmware van de iPod is misschien half gewijzigd: zet de iPod terug in de Finder (selecteer hem en klik op ‘Zet iPod terug’; dat wist hem) en installeer daarna RockWheel.",
-    "windows": "De kopie op deze computer van wat die installatie wijzigde, is beschadigd of ontbreekt, dus RockWheel kan die niet afmaken of ongedaan maken. De firmware van de iPod is misschien half gewijzigd: zet de iPod terug in iTunes of Apple Devices (dat wist hem) en installeer daarna RockWheel."
+    "windows": "De kopie op deze computer van wat die installatie wijzigde, is beschadigd of ontbreekt, dus RockWheel kan die niet afmaken of ongedaan maken. De firmware van de iPod is misschien half gewijzigd: zet de iPod terug in iTunes of Apple Devices (dat wist hem) en installeer daarna RockWheel.",
+    "linux": "De kopie op deze computer van wat die installatie wijzigde, is beschadigd of ontbreekt, dus RockWheel kan die niet afmaken of ongedaan maken. De firmware van de iPod is misschien half gewijzigd: zet de iPod terug in iTunes op een Windows-pc (dat wist hem) en installeer daarna RockWheel."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("nl", {
    "title": "Illustraties voor nummers die zonder synchronisatie zijn toegevoegd",
    "text": {
     "mac": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze Mac maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont.",
-    "windows": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze pc maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont."
+    "windows": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze pc maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont.",
+    "linux": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze computer maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont."
    },
    "hint": "De afbeeldingen komen uit de nummers zelf, of uit cover.jpg of folder.jpg ernaast.",
    "go": "Maak illustraties",

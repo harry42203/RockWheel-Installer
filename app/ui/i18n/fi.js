@@ -12,7 +12,8 @@ I18N.add("fi", {
  "connectHead": "Liitä iPod",
  "connectText": {
   "mac": "Liitä se kaapelilla. Alkuperäisellä laiteohjelmistolla sen pitäisi näkyä Finderissa; jos ei näy, salli sen käyttö levynä ensin Finderissa.",
-  "windows": "Liitä se kaapelilla. Alkuperäisellä laiteohjelmistolla sen pitäisi näkyä Resurssienhallinnassa; jos ei näy, laita sille ensin päälle ”Käytä levynä” iTunesissa."
+  "windows": "Liitä se kaapelilla. Alkuperäisellä laiteohjelmistolla sen pitäisi näkyä Resurssienhallinnassa; jos ei näy, laita sille ensin päälle ”Käytä levynä” iTunesissa.",
+  "linux": "Liitä se kaapelilla. Alkuperäisellä laiteohjelmistolla sen pitäisi näkyä tiedostonhallinnassasi."
  },
  "moreHead": "Useampi kuin yksi iPod on liitettynä",
  "moreText": "{n, plural, one {# iPod on liitettynä. Jätä liitetyksi vain se, johon asennat.} other {# iPodia on liitettynä. Jätä liitetyksi vain se, johon asennat.}}",
@@ -22,7 +23,8 @@ I18N.add("fi", {
  },
  "macText": {
   "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Vaihto tyhjentää iPodin kokonaan; kun RockWheel on asennettu, synkronointi Finderin kanssa tuo musiikkisi takaisin.",
-  "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Synkronoi se ensin ja asenna sitten RockWheel."
+  "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Synkronoi se ensin ja asenna sitten RockWheel.",
+  "linux": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa Windows-tietokoneella: se alustaa sen FAT32-muotoon ja tyhjentää sen. Varmuuskopioi musiikkisi ensin ja asenna sitten RockWheel."
  },
  "eraseHint": "Mitään ei tyhjennetä, ennen kuin kirjoitat ERASE seuraavalla näytöllä.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("fi", {
  "noVolumeHead": "iPodin musiikkitaltio puuttuu",
  "noVolumeText": {
   "mac": "Mac näkee iPodin, mutta ei ole liittänyt sen musiikkitaltiota. Odota hetki tai irrota se ja liitä uudelleen. Jos se ei vieläkään näy, esimerkiksi kesken jääneen tyhjennyksen jälkeen, palauta iPod Finderissa: valitse se ja osoita Palauta iPod.",
-  "windows": "Windows näkee iPodin, mutta ei ole antanut sille asemakirjainta. Se voi olla alustettu Macille: ”Tarkista iPod” kertoo."
+  "windows": "Windows näkee iPodin, mutta ei ole antanut sille asemakirjainta. Se voi olla alustettu Macille: ”Tarkista iPod” kertoo.",
+  "linux": "Linux näkee iPodin, mutta ei ole liittänyt sen musiikkitaltiota. Avaa iPod tiedostonhallinnassasi tai irrota se ja liitä uudelleen."
  },
  "cantReadText": {
   "mac": "RockWheel ei saanut lukea iPodia. Salli se kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Tiedostot ja kansiot › Irrotettavat taltiot.",
-  "windows": "RockWheel ei voinut lukea iPodin asemaa."
+  "windows": "RockWheel ei voinut lukea iPodin asemaa.",
+  "linux": "RockWheel ei voinut lukea iPodin asemaa."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vapaana}}",
@@ -87,11 +91,13 @@ I18N.add("fi", {
  },
  "passwordNote": {
   "mac": "macOS kysyy salasanaasi lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään.",
-  "windows": "Windows kysyy lupaa lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään."
+  "windows": "Windows kysyy lupaa lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään.",
+  "linux": "Linux kysyy salasanaasi lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään."
  },
  "goNote": {
   "mac": "macOS kysyy salasanaasi kerran tarkistaakseen iPodin levyn.",
-  "windows": "Windows kysyy lupaa kerran tarkistaakseen iPodin levyn."
+  "windows": "Windows kysyy lupaa kerran tarkistaakseen iPodin levyn.",
+  "linux": "Linux kysyy salasanaasi kerran tarkistaakseen iPodin levyn."
  },
  "cancelledNote": "Peruttu. Mitään ei muutettu.",
  "resultHead": "Tarkistuksen tulokset",
@@ -143,7 +149,8 @@ I18N.add("fi", {
    "now": "Tarkistetaan iPodia",
    "nowNote": {
     "mac": "macOS kysyy salasanaasi",
-    "windows": "Windows kysyy lupaa"
+    "windows": "Windows kysyy lupaa",
+    "linux": "Linux kysyy salasanaasi"
    },
    "done": "iPod tarkistettu",
    "doneNote": "{model, select, photo {iPod photo, valmis päivitykseen} other {iPod Video, valmis päivitykseen}}",
@@ -192,6 +199,11 @@ I18N.add("fi", {
     "Irrota iPod. Jos se ei käynnisty itse uudelleen, pidä Menu- ja keskipainiketta painettuina, kunnes se käynnistyy.",
     "Liitä se uudelleen. Se näkyy iTunesissa iPodina: synkronoi musiikkisi sieltä. Älä valitse iTunesissa ”Palauta”: se tyhjentää iPodin ja poistaa RockWheelin.",
     "Irrota se. Kirjasto luetaan, kun edistymispalkki näkyy."
+   ],
+   "linux": [
+    "Irrota iPod. Jos se ei käynnisty itse uudelleen, pidä Menu- ja keskipainiketta painettuina, kunnes se käynnistyy.",
+    "Liitä se uudelleen. Se näkyy tiedostonhallinnassasi: kopioi musiikkisi siihen. Älä alusta iPodia: se tyhjentää sen ja poistaa RockWheelin.",
+    "Irrota se. Kirjasto luetaan, kun edistymispalkki näkyy."
    ]
   },
   "convertedStep": "Liitä se uudelleen. Se näkyy Finderissa iPodina: synkronoi se siellä, niin musiikkisi palaa Macista. Älä valitse Finderissa ”Palauta”: se tyhjentää iPodin ja poistaa RockWheelin.",
@@ -205,7 +217,8 @@ I18N.add("fi", {
    "head": "iPod tarvitsee {short_mb} Mt lisää vapaata tilaa",
    "text": {
     "mac": "Vapauta tilaa (poista muutama albumi Finderissa) ja yritä uudelleen. iPodissa ei muutettu mitään.",
-    "windows": "Vapauta tilaa (poista muutama albumi iTunesissa) ja yritä uudelleen. iPodissa ei muutettu mitään."
+    "windows": "Vapauta tilaa (poista muutama albumi iTunesissa) ja yritä uudelleen. iPodissa ei muutettu mitään.",
+    "linux": "Vapauta tilaa (poista iPodista muutama albumi) ja yritä uudelleen. iPodissa ei muutettu mitään."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("fi", {
    },
    "text": {
     "mac": "RockWheel tarvitsee Windows-muodon (FAT32). Palaa takaisin ja valitse Tyhjennä ja asenna RockWheel… vaihtaaksesi sen. Mitään ei muutettu.",
-    "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Mitään ei muutettu."
+    "windows": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa tällä PC:llä: se alustaa sen FAT32-muotoon ja tyhjentää sen. Mitään ei muutettu.",
+    "linux": "RockWheel tarvitsee Windows-muodon (FAT32). Palauta iPod iTunesissa Windows-tietokoneella: se alustaa sen FAT32-muotoon ja tyhjentää sen. Mitään ei muutettu."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("fi", {
    "head": "Tätä iPodia ei tueta",
    "text": {
     "mac": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa, eikä tämän iPodin levyä ole järjestetty niiden tavoin. Jos se on jompikumpi niistä, palauta se Finderissa (se tyhjentää sen) ja asenna sitten RockWheel. Mitään ei muutettu.",
-    "windows": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa, eikä tämän iPodin levyä ole järjestetty niiden tavoin. Jos se on jompikumpi niistä, palauta se iTunesissa tai Apple Devicesissa (se tyhjentää sen) ja asenna sitten RockWheel. Mitään ei muutettu."
+    "windows": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa, eikä tämän iPodin levyä ole järjestetty niiden tavoin. Jos se on jompikumpi niistä, palauta se iTunesissa tai Apple Devicesissa (se tyhjentää sen) ja asenna sitten RockWheel. Mitään ei muutettu.",
+    "linux": "RockWheel toimii iPod Videossa (5. ja 5.5. sukupolvi) ja iPod photossa, eikä tämän iPodin levyä ole järjestetty niiden tavoin. Jos se on jompikumpi niistä, palauta se iTunesissa Windows-tietokoneella (se tyhjentää sen) ja asenna sitten RockWheel. Mitään ei muutettu."
    }
   },
   "old_firmware": {
    "head": "Tämä iPod tarvitsee ensin Applen uusimman ohjelmiston",
    "text": {
     "mac": "Siinä on Applen ohjelmisto {has}, ja RockWheel tarvitsee version {needs}. Valitse iPod Finderissa ja osoita Päivitä, ei Palauta: päivitys säilyttää musiikkisi. Käynnistä sitten RockWheel uudelleen. Mitään ei muutettu.",
-    "windows": "Siinä on Applen ohjelmisto {has}, ja RockWheel tarvitsee version {needs}. Valitse iPod iTunesissa ja osoita Päivitä, ei Palauta: päivitys säilyttää musiikkisi. Käynnistä sitten RockWheel uudelleen. Mitään ei muutettu."
+    "windows": "Siinä on Applen ohjelmisto {has}, ja RockWheel tarvitsee version {needs}. Valitse iPod iTunesissa ja osoita Päivitä, ei Palauta: päivitys säilyttää musiikkisi. Käynnistä sitten RockWheel uudelleen. Mitään ei muutettu.",
+    "linux": "Siinä on Applen ohjelmisto {has}, ja RockWheel tarvitsee version {needs}. Valitse iPod iTunesissa Windows-tietokoneella tai Finderissa Macilla ja osoita Päivitä, ei Palauta: päivitys säilyttää musiikkisi. Käynnistä sitten RockWheel uudelleen. Mitään ei muutettu."
    }
   },
   "unreadable": {
@@ -316,14 +332,16 @@ I18N.add("fi", {
    "head": "RockWheeliä ei voi asentaa tämän iPodin laiteohjelmistoon",
    "text": {
     "mac": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen Finderissa järjestää sen uudelleen: valitse se ja osoita Palauta iPod. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; synkronoi sen jälkeen musiikkisi uudelleen. Asenna sitten RockWheel.",
-    "windows": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen iTunesissa tai Apple Devicesissa järjestää sen uudelleen. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; synkronoi sen jälkeen musiikkisi uudelleen. Asenna sitten RockWheel."
+    "windows": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen iTunesissa tai Apple Devicesissa järjestää sen uudelleen. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; synkronoi sen jälkeen musiikkisi uudelleen. Asenna sitten RockWheel.",
+    "linux": "Sen laiteohjelmistoosio on järjestetty tavalla, jota asennusohjelma ei voi turvallisesti muuttaa, joten mitään ei muutettu. iPodin palauttaminen iTunesissa Windows-tietokoneella järjestää sen uudelleen. Se tyhjentää iPodin ja poistaa muutokset, joita muut apit ovat tehneet sen Applen ohjelmistoon; kopioi sen jälkeen musiikkisi siihen uudelleen. Asenna sitten RockWheel."
    }
   },
   "cut_short": {
    "head": "Viimeisin asennus keskeytyi",
    "text": {
     "mac": "Tämän tietokoneen kopio siitä, mitä asennus muutti, on vioittunut tai puuttuu, joten RockWheel ei voi viedä sitä loppuun eikä perua sitä. iPodin laiteohjelmisto voi olla puoliksi muutettu: palauta iPod Finderissa (valitse se ja osoita Palauta iPod; se tyhjentää sen) ja asenna sitten RockWheel.",
-    "windows": "Tämän tietokoneen kopio siitä, mitä asennus muutti, on vioittunut tai puuttuu, joten RockWheel ei voi viedä sitä loppuun eikä perua sitä. iPodin laiteohjelmisto voi olla puoliksi muutettu: palauta iPod iTunesissa tai Apple Devicesissa (se tyhjentää sen) ja asenna sitten RockWheel."
+    "windows": "Tämän tietokoneen kopio siitä, mitä asennus muutti, on vioittunut tai puuttuu, joten RockWheel ei voi viedä sitä loppuun eikä perua sitä. iPodin laiteohjelmisto voi olla puoliksi muutettu: palauta iPod iTunesissa tai Apple Devicesissa (se tyhjentää sen) ja asenna sitten RockWheel.",
+    "linux": "Tämän tietokoneen kopio siitä, mitä asennus muutti, on vioittunut tai puuttuu, joten RockWheel ei voi viedä sitä loppuun eikä perua sitä. iPodin laiteohjelmisto voi olla puoliksi muutettu: palauta iPod iTunesissa Windows-tietokoneella (se tyhjentää sen) ja asenna sitten RockWheel."
    }
   },
   "backup": {
@@ -499,7 +517,8 @@ I18N.add("fi", {
    "title": "Kannet ilman synkronointia lisätyille kappaleille",
    "text": {
     "mac": "Kappaleille, jotka kopioit iPodiin itse. Tämä Mac tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
-    "windows": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä."
+    "windows": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
+    "linux": "Kappaleille, jotka kopioit iPodiin itse. Tämä tietokone tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä."
    },
    "hint": "Kuvat tulevat itse kappaleista tai niiden vieressä olevista tiedostoista cover.jpg ja folder.jpg.",
    "go": "Tee kannet",
