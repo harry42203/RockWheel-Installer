@@ -199,6 +199,14 @@ udisks2, the service the file manager uses for disks:
   the iPod when /proc shows it.
 - The app updates itself only as an AppImage; a package is updated by the
   system's package manager.
+- The AppImage carries WebKitGTK and the libraries it needs, but leaves to
+  the system, as AppImages do, the ones a desktop always has: OpenGL and
+  OpenGL ES, FreeType, HarfBuzz, fribidi, libgpg-error. The default installs
+  of Debian 12 and 13 (GNOME, KDE Plasma, Xfce, Cinnamon, MATE, LXQt), Ubuntu
+  22.04 and 24.04 with Kubuntu, Xubuntu and Lubuntu, Fedora (Workstation, KDE,
+  Xfce, Cinnamon, LXQt), Arch (GNOME, Plasma, Xfce, Cinnamon) and openSUSE
+  Tumbleweed (GNOME, Plasma, Xfce) have them all. openSUSE Leap 15.6's
+  FreeType (2.10) is older than the AppImage's WebKitGTK needs.
 - The window is one: started again (from the menu, or by the Last.fm
   helper's Open RockWheel…), it brings the open one forward
   (tauri-plugin-single-instance, over the session bus).
