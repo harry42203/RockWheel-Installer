@@ -2919,6 +2919,7 @@ name = "rw-core"
 version = "1.0.2"
 dependencies = [
  "crc32fast",
+ "dbus",
  "fatfs",
  "flate2",
  "image",

@@ -249,13 +249,36 @@ pub mod uncached {
         Ok(Box::new(Aligned::new(f)))
     }
 
-    #[cfg(not(any(target_os = "macos", windows)))]
+    /// Linux: O_DIRECT, which reads from the device (the kernel writes
+    /// cached data back before a direct read, as Windows' FAT driver does),
+    /// with the same aligned blocks as Windows. A file system without
+    /// direct reads (EINVAL: tmpfs, a test's folder) is read after its
+    /// cached pages are dropped (POSIX_FADV_DONTNEED, after an fsync so that
+    /// none is dirty), which makes the reads come from the device too.
+    #[cfg(target_os = "linux")]
+    pub fn open(path: &Path) -> io::Result<Box<dyn Read>> {
+        use std::os::unix::fs::OpenOptionsExt;
+        use std::os::unix::io::AsRawFd;
+        match OpenOptions::new().read(true).custom_flags(libc::O_DIRECT).open(path) {
+            Ok(f) => Ok(Box::new(Aligned::new(f))),
+            Err(e) if e.raw_os_error() == Some(libc::EINVAL) => {
+                let f = File::open(path)?;
+                let _ = f.sync_all();
+                // SAFETY: a valid descriptor; the whole file (0, 0)
+                unsafe { libc::posix_fadvise(f.as_raw_fd(), 0, 0, libc::POSIX_FADV_DONTNEED) };
+                Ok(Box::new(f))
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     pub fn open(path: &Path) -> io::Result<Box<dyn Read>> {
         Ok(Box::new(File::open(path)?))
     }
 
     /// Whole aligned blocks from `inner`, handed out in any sizes
-    #[cfg_attr(not(windows), allow(dead_code))]
+    #[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
     pub struct Aligned<R: Read> {
         inner: R,
         store: Vec<u8>,
@@ -268,7 +291,7 @@ pub mod uncached {
     const BLOCK: usize = 1 << 20;
     const ALIGN: usize = 4096;
 
-    #[cfg_attr(not(windows), allow(dead_code))]
+    #[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
     impl<R: Read> Aligned<R> {
         pub fn new(inner: R) -> Self {
             let store = vec![0u8; BLOCK + ALIGN];

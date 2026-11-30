@@ -4,7 +4,8 @@
 //!   the two iPods RockWheel runs on it is: [`model`].
 //! - The latest release and its files: [`release`], [`source`].
 //! - What the iPod's disk holds, read without writing: [`fwpart`], [`diskinfo`]
-//!   ([`authopen`] on a Mac), [`patcher`] and [`inspect`] for the helper.
+//!   ([`authopen`] on a Mac, `linux_disk` through `udisks` on Linux),
+//!   [`patcher`] and [`inspect`] for the helper.
 //! - The bootloader's write, by ipodpatcher's steps: [`bootwrite`]; a
 //!   Mac-formatted iPod converted to FAT32 first: [`convert`].
 //! - The copy and its check: [`archive`], [`volume`], [`install`]; then
@@ -31,6 +32,10 @@ pub mod fwpart;
 pub mod inspect;
 pub mod install;
 pub mod itunesdb;
+#[cfg(target_os = "linux")]
+pub mod linux_disk;
+#[cfg(target_os = "linux")]
+pub mod linux_prepare;
 pub mod model;
 #[cfg(target_os = "macos")]
 pub mod mac_volume;
@@ -40,6 +45,8 @@ pub mod report;
 pub mod source;
 pub mod state;
 pub mod sysinfo;
+#[cfg(target_os = "linux")]
+pub mod udisks;
 pub mod version;
 pub mod volume;
 

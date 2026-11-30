@@ -58,6 +58,13 @@ test-release-source = []
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# udisks2 over the system bus (udisks.rs): the iPod found, its disk opened
+# with polkit's password dialog, its volume unmounted and mounted, the
+# drive powered off, as the file manager does. libdbus, which Tauri's
+# window links on Linux too
+dbus = "0.9"
+
 [target.'cfg(target_os = "macos")'.dependencies]
 # AuthorizationCreate and its external form, for authopen -extauth
 security-framework = { version = "3", optional = true }

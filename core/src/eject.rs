@@ -7,6 +7,10 @@
 //!   with its process number.
 //! - Windows: `CM_Request_Device_EjectW` on the iPod's USB device, as Safely
 //!   Remove Hardware does; a refusal names the holder in its veto.
+//! - Linux: udisks2, as the file manager's "Safely remove" does: every
+//!   volume of the disk unmounted, then the drive powered off (ejected, for
+//!   a drive that can't be). When something holds a volume, the process is
+//!   named when /proc shows it (rw_core::linux_disk::holders).
 //!
 //! Never run by the tests: they check the parsing only.
 
@@ -75,9 +79,63 @@ pub fn eject(disk: &str) -> EjectOutcome {
     }
 }
 
-#[cfg(not(any(target_os = "macos", windows)))]
+#[cfg(target_os = "linux")]
+pub fn eject(disk: &str) -> EjectOutcome {
+    use crate::discover::linux::{is_whole_disk_name, kernel_name};
+    use crate::udisks;
+    if !is_whole_disk_name(disk) {
+        return EjectOutcome::Failed { detail: format!("not a disk name: {disk}") };
+    }
+    // a volume often lets go a moment after the copy's last flush
+    let mut tries = 0;
+    loop {
+        match crate::linux_disk::unmount_disk(disk) {
+            Ok(()) => break,
+            Err(r) if r.cancelled => return EjectOutcome::Failed { detail: "cancelled".into() },
+            Err(r) if r.by.is_some() || tries >= 2 => {
+                return match r.by {
+                    Some((by, pid)) => EjectOutcome::Busy { by: Some(by), pid: Some(pid) },
+                    None if r.detail.contains("busy") => EjectOutcome::Busy { by: None, pid: None },
+                    None => EjectOutcome::Failed { detail: r.detail },
+                }
+            }
+            Err(_) => {
+                tries += 1;
+                std::thread::sleep(std::time::Duration::from_millis(500));
+            }
+        }
+    }
+    let objects = match udisks::objects() {
+        Ok(o) => o,
+        Err(e) => return EjectOutcome::Failed { detail: e.to_string() },
+    };
+    let drive = objects
+        .iter()
+        .find(|o| o.partition.is_none() && o.block.as_ref().is_some_and(|b| kernel_name(&b.device) == Some(disk)))
+        .and_then(|o| o.block.as_ref()?.drive.clone())
+        .and_then(|d| objects.iter().find(|o| o.path == d));
+    let Some((path, d)) = drive.and_then(|o| Some((o.path.as_str(), o.drive.as_ref()?))) else {
+        // unplugged meanwhile: as good as ejected
+        return EjectOutcome::Ejected;
+    };
+    let r = if d.can_power_off {
+        udisks::power_off(path)
+    } else if d.ejectable {
+        udisks::eject(path)
+    } else {
+        // nothing more to do than the unmount: the cache is written back
+        Ok(())
+    };
+    match r {
+        Ok(()) | Err(udisks::Error::Gone(_)) => EjectOutcome::Ejected,
+        Err(udisks::Error::Busy(_)) => EjectOutcome::Busy { by: None, pid: None },
+        Err(e) => EjectOutcome::Failed { detail: e.to_string() },
+    }
+}
+
+#[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
 pub fn eject(_: &str) -> EjectOutcome {
-    EjectOutcome::Failed { detail: "only macOS and Windows are supported".into() }
+    EjectOutcome::Failed { detail: "only macOS, Windows and Linux are supported".into() }
 }
 
 #[cfg(windows)]

@@ -1,5 +1,6 @@
 //! Finding iPod disks without administrator rights (plan §3.3 step 1)
 
+pub mod linux;
 pub mod mac;
 #[cfg(windows)]
 pub mod windows;
@@ -17,9 +18,13 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
     {
         windows::find_ipods()
     }
-    #[cfg(not(any(target_os = "macos", windows)))]
+    #[cfg(target_os = "linux")]
     {
-        Err("only macOS and Windows are supported".into())
+        linux::find_ipods()
+    }
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
+    {
+        Err("only macOS, Windows and Linux are supported".into())
     }
 }
 
