@@ -558,7 +558,8 @@ I18N.add("tr", {
   "send": "Dinlediklerimi Last.fm’e gönder",
   "text": {
    "mac": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece menü çubuğundaki bir simge bunu gösterir.",
-   "windows": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece bildirim alanındaki bir simge bunu gösterir."
+   "windows": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece bildirim alanındaki bir simge bunu gösterir.",
+   "linux": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece sistem tepsisindeki bir simge bunu gösterir."
   },
   "signingIn": "Tarayıcınızdaki Last.fm sayfasında RockWheel’e izin verin, sonra buraya dönün.",
   "openPage": "Sayfayı Yeniden Aç",

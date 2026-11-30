@@ -558,7 +558,8 @@ I18N.add("sk", {
   "send": "Posielať moje prehrávania na Last.fm",
   "text": {
    "mac": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, ukazuje to ikona na lište ponúk.",
-   "windows": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, ukazuje to ikona v oblasti oznámení."
+   "windows": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, ukazuje to ikona v oblasti oznámení.",
+   "linux": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, ukazuje to ikona v systémovej lište."
   },
   "signingIn": "Povoľte RockWheel na stránke Last.fm v prehliadači a potom sa sem vráťte.",
   "openPage": "Otvoriť stránku znova",

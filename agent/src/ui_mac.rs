@@ -93,34 +93,6 @@ fn watch_disks() {
     }
 }
 
-/// The menu bar's glyph: a click wheel, black on clear, which the system
-/// draws in the menu bar's own colour (a template image). 36 pixels for
-/// the bar's 18 points on a Retina screen.
-pub fn wheel_glyph(size: u32) -> Vec<u8> {
-    let s = size as f64;
-    let (c, outer, inner, button) = (s / 2.0, s * 0.44, s * 0.22, s * 0.12);
-    let mut rgba = vec![0u8; (size * size * 4) as usize];
-    const N: u32 = 4;
-    for y in 0..size {
-        for x in 0..size {
-            let mut hits = 0;
-            for sy in 0..N {
-                for sx in 0..N {
-                    let px = x as f64 + (sx as f64 + 0.5) / N as f64 - c;
-                    let py = y as f64 + (sy as f64 + 0.5) / N as f64 - c;
-                    let r = (px * px + py * py).sqrt();
-                    if (r <= outer && r >= inner) || r <= button {
-                        hits += 1;
-                    }
-                }
-            }
-            let i = ((y * size + x) * 4) as usize;
-            rgba[i + 3] = (hits * 255 / (N * N)) as u8;
-        }
-    }
-    rgba
-}
-
 /// A moment in the language's own time and date formats
 fn when(at: i64, tag: &str) -> When {
     let (day, dt) = crate::day_of(at, rw_lastfm::time::now());
@@ -406,7 +378,7 @@ pub fn run(dir: PathBuf, alive: Alive) {
         let _ = &alive;
         match event {
             Event::NewEvents(StartCause::Init) => {
-                let icon = Icon::from_rgba(wheel_glyph(36), 36, 36).expect("the glyph's size");
+                let icon = Icon::from_rgba(rw_agent::glyph::wheel(36), 36, 36).expect("the glyph's size");
                 if let Some(m) = menu.take() {
                     tray = TrayIconBuilder::new()
                         .with_menu(Box::new(m))

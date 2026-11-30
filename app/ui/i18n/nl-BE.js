@@ -558,7 +558,8 @@ I18N.add("nl-BE", {
   "send": "Stuur mijn afspeelbeurten naar Last.fm",
   "text": {
    "mac": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, toont een symbool in de menubalk het.",
-   "windows": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, toont een pictogram in het systeemvak het."
+   "windows": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, toont een pictogram in het systeemvak het.",
+   "linux": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, toont een pictogram in het systeemvak het."
   },
   "signingIn": "Sta RockWheel toe op de pagina van Last.fm in je browser en kom dan hier terug.",
   "openPage": "Open de pagina opnieuw",

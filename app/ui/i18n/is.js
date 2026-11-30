@@ -558,7 +558,8 @@ I18N.add("is", {
   "send": "Senda hlustunina mína á Last.fm",
   "text": {
    "mac": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn í valmyndastikunni það.",
-   "windows": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn á tilkynningasvæðinu það."
+   "windows": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn á tilkynningasvæðinu það.",
+   "linux": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn í kerfisbakkanum það."
   },
   "signingIn": "Leyfðu RockWheel á síðu Last.fm í vafranum og komdu svo aftur hingað.",
   "openPage": "Opna síðuna aftur",

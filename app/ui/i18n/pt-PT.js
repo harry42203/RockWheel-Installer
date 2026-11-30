@@ -558,7 +558,8 @@ I18N.add("pt-PT", {
   "send": "Enviar as minhas reproduções para o Last.fm",
   "text": {
    "mac": "Quando liga um iPod com o RockWheel, as músicas que reproduziu vão para a sua conta Last.fm. Enquanto estiver ativado, um ícone na barra de menus mostra-o.",
-   "windows": "Quando liga um iPod com o RockWheel, as músicas que reproduziu vão para a sua conta Last.fm. Enquanto estiver ativado, um ícone na área de notificação mostra-o."
+   "windows": "Quando liga um iPod com o RockWheel, as músicas que reproduziu vão para a sua conta Last.fm. Enquanto estiver ativado, um ícone na área de notificação mostra-o.",
+   "linux": "Quando liga um iPod com o RockWheel, as músicas que reproduziu vão para a sua conta Last.fm. Enquanto estiver ativado, um ícone na bandeja do sistema mostra-o."
   },
   "signingIn": "Permita o RockWheel na página do Last.fm no seu navegador e depois volte aqui.",
   "openPage": "Abrir a página novamente",

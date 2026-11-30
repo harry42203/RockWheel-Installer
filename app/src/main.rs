@@ -789,7 +789,26 @@ fn about() -> About {
 }
 
 fn main() {
-    tauri::Builder::default()
+    // Linux: the Last.fm helper, through this program (an AppImage's
+    // autostart entry, the window's own start of it)
+    #[cfg(target_os = "linux")]
+    if std::env::args().nth(1).as_deref() == Some("--lastfm-helper") {
+        eprintln!("RockWheel: {}", lastfm::become_agent());
+        std::process::exit(1);
+    }
+    let builder = tauri::Builder::default();
+    // Linux: one window. A second start (the menu again, the Last.fm
+    // helper's Open RockWheel…) brings the open one forward, as Launch
+    // Services does on a Mac and the helper does on Windows.
+    #[cfg(target_os = "linux")]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+        if let Some(w) = app.get_webview_window("main") {
+            let _ = w.unminimize();
+            let _ = w.show();
+            let _ = w.set_focus();
+        }
+    }));
+    builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(updater::Found::default())

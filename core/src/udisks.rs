@@ -12,7 +12,10 @@
 //!   as authopen does on a Mac;
 //! - its volume unmounted and mounted again around the write
 //!   (Filesystem.Unmount, Filesystem.Mount);
-//! - the eject (Drive.PowerOff, as "Safely remove" does).
+//! - the eject (Drive.PowerOff, as "Safely remove" does);
+//! - disks and volumes coming, going, mounted and unmounted ([`watch`]: its
+//!   signals), for the Last.fm helper, as DiskArbitration and
+//!   WM_DEVICECHANGE tell it on a Mac and on Windows.
 //!
 //! The answers are turned into rw_core::discover::linux's plain structs,
 //! which the tests build by hand.
@@ -21,9 +24,13 @@ use crate::discover::linux::{Block, Drive, Object, Partition};
 use dbus::arg::{PropMap, RefArg, Variant};
 use dbus::blocking::stdintf::org_freedesktop_dbus::ObjectManager;
 use dbus::blocking::Connection;
+use dbus::channel::MatchingReceiver;
+use dbus::message::MatchRule;
 use std::collections::HashMap;
 use std::os::fd::{FromRawFd, IntoRawFd, OwnedFd};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 use std::time::Duration;
 
 const DEST: &str = "org.freedesktop.UDisks2";
@@ -225,6 +232,63 @@ pub fn eject(drive: &str) -> Result<(), Error> {
     p.method_call::<(), _, _, _>(DRIVE, "Eject", (no_options(),)).map_err(from_dbus)
 }
 
+/// How often [`watch`] asks its caller whether to go on while nothing
+/// happens
+const WATCH_TURN: Duration = Duration::from_secs(1);
+
+/// Whether a signal from udisks2 may change which iPods are connected and
+/// mounted: an object added or removed (a disk or a volume came or went),
+/// or a file system's or a block device's properties changed (MountPoints
+/// set or cleared, a volume's type read after it appeared). Other objects'
+/// changes, as a drive's SMART data, don't.
+pub fn signal_matters(member: &str, interface: Option<&str>) -> bool {
+    match member {
+        "InterfacesAdded" | "InterfacesRemoved" => true,
+        "PropertiesChanged" => matches!(interface, Some(FILESYSTEM | BLOCK)),
+        _ => false,
+    }
+}
+
+/// Calls `changed` once for each burst of udisks2's signals that may change
+/// which iPods are connected and mounted ([`signal_matters`]), until
+/// `changed` returns false. With nothing happening it is asked every second
+/// (`changed(false)`), so the caller can end it. Blocks the thread; an error
+/// is the system bus's or udisks2's, at the start or when the bus goes.
+pub fn watch(mut changed: impl FnMut(bool) -> bool) -> Result<(), Error> {
+    let c = bus()?;
+    let seen = Arc::new(AtomicBool::new(false));
+    for (interface, member) in [
+        ("org.freedesktop.DBus.ObjectManager", "InterfacesAdded"),
+        ("org.freedesktop.DBus.ObjectManager", "InterfacesRemoved"),
+        ("org.freedesktop.DBus.Properties", "PropertiesChanged"),
+    ] {
+        let rule = MatchRule::new_signal(interface, member).with_sender(DEST);
+        c.add_match_no_cb(&rule.match_str()).map_err(from_dbus)?;
+        let s = seen.clone();
+        c.start_receive(
+            rule,
+            Box::new(move |msg, _| {
+                let first = msg.read1::<&str>().ok();
+                if signal_matters(member, first) {
+                    s.store(true, Ordering::Relaxed);
+                }
+                true
+            }),
+        );
+    }
+    loop {
+        // one message at a time, the rest of a burst at once after it: one
+        // call for the signals a plug or a mount brings together
+        if c.process(WATCH_TURN).map_err(from_dbus)? {
+            while c.process(Duration::ZERO).map_err(from_dbus)? {}
+        }
+        let came = seen.swap(false, Ordering::Relaxed);
+        if !changed(came) {
+            return Ok(());
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -297,6 +361,20 @@ mod tests {
         assert!(matches!(classify("org.freedesktop.DBus.Error.UnknownObject", "x"), Error::Gone(_)));
         assert_eq!(classify("org.freedesktop.UDisks2.Error.Failed", ""), Error::Failed("org.freedesktop.UDisks2.Error.Failed".into()));
     }
+
+    /// A disk or volume coming or going, and a mount or unmount, count; a
+    /// drive's other properties and other signals don't
+    #[test]
+    fn signals_that_matter() {
+        assert!(signal_matters("InterfacesAdded", Some("/org/freedesktop/UDisks2/block_devices/sdb2")));
+        assert!(signal_matters("InterfacesRemoved", None));
+        assert!(signal_matters("PropertiesChanged", Some(FILESYSTEM)));
+        assert!(signal_matters("PropertiesChanged", Some(BLOCK)));
+        assert!(!signal_matters("PropertiesChanged", Some(DRIVE)));
+        assert!(!signal_matters("PropertiesChanged", Some("org.freedesktop.UDisks2.Drive.Ata")));
+        assert!(!signal_matters("PropertiesChanged", None));
+        assert!(!signal_matters("JobCompleted", Some(FILESYSTEM)));
+    }
 }
 
 #[cfg(test)]
@@ -319,5 +397,22 @@ mod live {
             let p = o.partition.as_ref().unwrap();
             assert!(p.number > 0 && p.table.starts_with("/org/freedesktop/UDisks2/block_devices/"), "{o:?}");
         }
+    }
+
+    /// The watch takes its signals from the running udisks2, is asked each
+    /// second with nothing happening, and ends when told to. Plug in or
+    /// mount a disk during the five seconds to see `true`.
+    /// `cargo test -p rw-core --lib udisks::live -- --ignored --nocapture`
+    #[test]
+    #[ignore = "needs udisks2 running"]
+    fn the_watch_turns_and_ends() {
+        let mut turns = 0;
+        super::watch(|came| {
+            eprintln!("turn {turns}: {came}");
+            turns += 1;
+            turns < 5
+        })
+        .unwrap();
+        assert_eq!(turns, 5);
     }
 }

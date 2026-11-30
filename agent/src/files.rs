@@ -308,11 +308,25 @@ pub struct Helper {
     pub build: String,
 }
 
+/// The path a helper goes by: its program's, or on Linux, for a program in
+/// a running AppImage's files (`$APPDIR`, mounted somewhere new at each
+/// start), the AppImage's own (`$APPIMAGE`), so that the window and the
+/// helper of one AppImage agree whichever started first
+pub fn identity_path(exe: &Path) -> String {
+    #[cfg(target_os = "linux")]
+    if let (Some(image), Some(appdir)) = (std::env::var_os("APPIMAGE"), std::env::var_os("APPDIR")) {
+        if !appdir.is_empty() && exe.starts_with(&appdir) {
+            return Path::new(&image).display().to_string();
+        }
+    }
+    exe.display().to_string()
+}
+
 impl Helper {
     /// The helper the program at `exe` would be
     pub fn of(exe: &Path, api: bool) -> Helper {
         Helper {
-            exe: exe.display().to_string(),
+            exe: identity_path(exe),
             version: env!("CARGO_PKG_VERSION").into(),
             api,
             build: build_id(exe).unwrap_or_default(),

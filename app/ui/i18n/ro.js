@@ -558,7 +558,8 @@ I18N.add("ro", {
   "send": "Trimite ascultările mele la Last.fm",
   "text": {
    "mac": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din bara de meniuri arată asta.",
-   "windows": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din zona de notificare arată asta."
+   "windows": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din zona de notificare arată asta.",
+   "linux": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din tava de sistem arată asta."
   },
   "signingIn": "Permite RockWheel pe pagina Last.fm din browser, apoi revino aici.",
   "openPage": "Deschide din nou pagina",

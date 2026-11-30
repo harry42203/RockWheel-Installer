@@ -33,6 +33,12 @@ libc = "0.2"
 [target.'cfg(target_os = "macos")'.dependencies]
 security-framework = "3"
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# The desktop's keyring over the session bus, with libdbus as rw-core's
+# udisks2 code; the secret encrypted on the bus in Rust (aes, cbc, hkdf),
+# not OpenSSL
+dbus-secret-service = { version = "4.2", features = ["crypto-rust"] }
+
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.60", features = [
     "Win32_Foundation",

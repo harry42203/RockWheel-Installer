@@ -558,7 +558,8 @@ I18N.add("hu", {
   "send": "Hallgatásaim küldése a Last.fm-re",
   "text": {
    "mac": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi a menüsorban.",
-   "windows": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi az értesítési területen."
+   "windows": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi az értesítési területen.",
+   "linux": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi a rendszertálcán."
   },
   "signingIn": "Engedélyezze a RockWheelt a Last.fm oldalán a böngészőben, majd jöjjön vissza ide.",
   "openPage": "Oldal újbóli megnyitása",

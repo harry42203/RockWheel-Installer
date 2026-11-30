@@ -723,10 +723,8 @@ function renderOptions() {
   show("games-hint", !st || noGames);
   setText("games-hint", !st ? o.games.noIpod : noGames ? o.games.noGames : "");
 
-  // Linux has neither Music nor iTunes to read folders from, nor the
-  // Last.fm helper
+  // Linux has neither Music nor iTunes to read folders from
   show("folders-opt", platform !== "linux");
-  show("lastfm-opt", platform !== "linux");
 
   const f = o.folders;
   setText("folders-title", f.title);

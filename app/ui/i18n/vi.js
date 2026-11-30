@@ -558,7 +558,8 @@ I18N.add("vi", {
   "send": "Gửi các bài tôi đã nghe lên Last.fm",
   "text": {
    "mac": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trên thanh menu sẽ cho biết.",
-   "windows": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trong vùng thông báo sẽ cho biết."
+   "windows": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trong vùng thông báo sẽ cho biết.",
+   "linux": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trong khay hệ thống sẽ cho biết."
   },
   "signingIn": "Cho phép RockWheel trên trang Last.fm trong trình duyệt, rồi quay lại đây.",
   "openPage": "Mở lại trang",

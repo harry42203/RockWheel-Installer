@@ -558,7 +558,8 @@ I18N.add("ko", {
   "send": "내 재생 기록을 Last.fm으로 보내기",
   "text": {
    "mac": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 메뉴 막대의 아이콘이 이를 보여 줍니다.",
-   "windows": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 알림 영역의 아이콘이 이를 보여 줍니다."
+   "windows": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 알림 영역의 아이콘이 이를 보여 줍니다.",
+   "linux": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 시스템 트레이의 아이콘이 이를 보여 줍니다."
   },
   "signingIn": "브라우저의 Last.fm 페이지에서 RockWheel을 허용한 다음 여기로 돌아오십시오.",
   "openPage": "페이지 다시 열기",

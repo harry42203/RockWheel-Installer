@@ -16,9 +16,9 @@ without syncing for the iPod to take at its next Updating Library. On a Mac
 it converts a Mac-formatted iPod to FAT32 after the person types ERASE, as
 install.sh does, then installs; on Windows such an iPod is refused with what
 to do (restore it in iTunes on that PC), and on Linux too (restore it in
-iTunes on a Windows PC). On Linux, Bring Over and Last.fm aren't offered: there
-is no Music or iTunes to read, and no Last.fm helper. `rockwheel-cli` does the
-same install and update in a terminal on Linux ("Linux" below).
+iTunes on a Windows PC). On Linux, Bring Over isn't offered: there is no Music
+or iTunes to read. `rockwheel-cli` does the same install and update in a
+terminal on Linux ("Linux" below).
 
 The app is called RockWheel wherever a person sees it. Its bundle identifier
 stays `io.github.ssarkisy.rockwheel-installer`, so its data folder, the
@@ -46,12 +46,12 @@ This README is for developers.
 | `core/src/report.rs` | "Copy Report": the text for an issue, without the serial number, the computer's name or home paths. |
 | `core/src/bin/rw-core-cli.rs` | A test CLI: `state`, `volume <folder>`, `latest`, `parse-list <file>`, `read-image <file>`, `fetch <tag>`, `plan`/`install`/`check --volume <folder> (--tag <tag> \| --from <path>) [--games keep\|add\|remove]`, `mark <folder>`, `folders <saved answer> [--hex] [--volume <folder>]`, `covers --volume <folder> [--dry-run] [--free <bytes>]`, `covers-tags <file>...`. It runs on folders only and refuses anything under /Volumes. |
 | `helper/` | `rw-helper`, the only part that runs with administrator rights. It takes an action and a disk number (`inspect PhysicalDrive2`; `add-bootloader PhysicalDrive2 <volume serial>`; on a Mac `convert disk4 <identity>`), nothing else, and writes into the empty launch folder it is started in, every file created new. `inspect` reads (the bundled ipodpatcher's `--list`, and the directory directly); `add-bootloader` writes the bootloader built into it with `rw_core::bootwrite` on its own descriptor, on a first install (Windows, and a Mac where authopen can't write), and returns its plan as the backup. `convert` (a Mac where authopen can't write) converts a Mac-formatted iPod with `rw_core::convert`, only the disk whose plan has the identity the app read. On a Mac root runs only a private copy of the helper, checked against a SHA-256 built into the app. |
-| `lastfm/` | `rw-lastfm`: the Last.fm helper's core. It reads the iPod's `.scrobbler.log`, signs in through the browser (desktop auth, the session in the Keychain or Credential Manager), sends the plays in batches with a ledger so nothing goes twice, and empties the log (to zero bytes: the firmware starts it again with its header). `rw-lastfm` is its test CLI. |
-| `agent/` | `rw-lastfm-agent`, the Last.fm helper. It is a small native program with no WebView and an icon in the menu bar (Mac) or the notification area (Windows) while "Send my plays to Last.fm" is on. When a RockWheel iPod is mounted (DiskArbitration, `WM_DEVICECHANGE`), it sends its log with `rw-lastfm`; plays left unanswered go again 10 minutes later while it stays connected. Its menu has the last send, Send Now (which always answers, with a notification or, where they aren't shown, an alert), Open RockWheel…, Start at Login and Quit. Start at login is SMAppService on macOS 13 and later, a LaunchAgent on 11 and 12, and the user's Run key on Windows, always read back from the system. On a Mac it is its own app, `RockWheel.app/Contents/Library/LoginItems/RockWheel Last.fm.app`; on Windows `rw-lastfm-agent.exe` sits beside the app. The window runs its commands (`sign-in`, `sign-out`, `login-item`, `send-now`, `info`) and shares its files in rw-lastfm's data folder (`agent/src/files.rs`), so only the helper's own program touches the session. Its menu and notifications use the window's catalog messages `lastfm.agent`, which the window writes into its settings. The helper formats them itself (`message.rs`, `plural.rs`, checked against `Intl.PluralRules`); without them it uses English. On a Mac it logs what macOS answers about its notifications and writes their state (`notifications.json`); when they are on in Options and off in System Settings, Options says so beside a button to the helper's own page there. |
+| `lastfm/` | `rw-lastfm`: the Last.fm helper's core. It reads the iPod's `.scrobbler.log`, signs in through the browser (desktop auth, the session in the Keychain, Credential Manager or the Linux desktop's keyring), sends the plays in batches with a ledger so nothing goes twice, and empties the log (to zero bytes: the firmware starts it again with its header). `rw-lastfm` is its test CLI. |
+| `agent/` | `rw-lastfm-agent`, the Last.fm helper. It is a small native program with no WebView and an icon in the menu bar (Mac), the notification area (Windows) or the panel's system tray (Linux) while "Send my plays to Last.fm" is on. When a RockWheel iPod is mounted (DiskArbitration, `WM_DEVICECHANGE`, udisks2's signals), it sends its log with `rw-lastfm`; plays left unanswered go again 10 minutes later while it stays connected. Its menu has the last send, Send Now (which always answers, with a notification or, where they aren't shown, an alert), Open RockWheel…, Start at Login and Quit. Start at login is SMAppService on macOS 13 and later, a LaunchAgent on 11 and 12, the user's Run key on Windows and an XDG autostart entry on Linux, always read back from the system. On a Mac it is its own app, `RockWheel.app/Contents/Library/LoginItems/RockWheel Last.fm.app`; on Windows `rw-lastfm-agent.exe` sits beside the app, and on Linux `rw-lastfm-agent` beside `RockWheel` ("Linux" below). The window runs its commands (`sign-in`, `sign-out`, `login-item`, `send-now`, `info`) and shares its files in rw-lastfm's data folder (`agent/src/files.rs`), so only the helper's own program touches the session. Its menu and notifications use the window's catalog messages `lastfm.agent`, which the window writes into its settings. The helper formats them itself (`message.rs`, `plural.rs`, checked against `Intl.PluralRules`); without them it uses English. On a Mac it logs what macOS answers about its notifications and writes their state (`notifications.json`); when they are on in Options and off in System Settings, Options says so beside a button to the helper's own page there. |
 | `app/ui/i18n.js`, `app/ui/i18n/` | The window's languages. A catalog per language (`<tag>.js`: strict JSON inside `I18N.add`) with ICU-style messages (`{name}`, `{n, plural, …}` with each CLDR category of the language, `{x, select, …}`), English (UK) as the source and fallback; `args.js` names the arguments of the messages the window calls as functions. The language follows the system's preferred languages (asked from Rust) unless one is chosen in Options. Apostrophes are literal: there is no ICU quoting. `app/tests/i18n.rs` checks every catalog against English (keys, arguments, plural categories, selects, the file's exact template) and that each one is in the bundles; with deno installed it also runs `app/tests/i18n-check.js`, which formats every message with i18n.js itself and checks the language matching. To add a language: add its catalog, its line in `i18n.js`'s `LANGS`, its CLDR categories in the test, and its entry in `app/i18n-bundle.json` (its NSIS language or null, and its `.lproj` if that isn't its tag); for an NSIS language Tauri doesn't wire, add `app/nsis/<Language>.nsh` with Tauri's 27 strings. Then run `python3 -I scripts/make-infoplist-strings.py`, which writes the `InfoPlist.strings` and `tauri.conf.json`'s lists of them and of the setup's languages. |
 | `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
 | `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the app's own updates (`updater.rs`, "Updates" below), the run of the covers for songs added without syncing (`covers.rs`: no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
-| `app/tauri.linux.conf.json` | Linux's bundles (deb, rpm, AppImage), which need udisks2. |
+| `app/tauri.linux.conf.json` | Linux's bundles (deb, rpm, AppImage), which need udisks2. `app/tauri.bundle.linux.json` adds the Last.fm helper beside the app for a bundle build, as `app/tauri.bundle.json` adds the Mac's and Windows' sidecars. |
 | `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling, and on a Mac the Last.fm helper's app in `Contents/Library/LoginItems`. `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` and `rw-lastfm-agent.exe` to the resources, so that the setup puts them beside the app. It also adds `app/nsis/hooks.nsh`, which closes the running helper before an install or uninstall. Its start at login is left as it is on an uninstall: a manual upgrade runs the old uninstaller first, and must not turn it off. `app/tauri.test.json` names a test build ("A test build with a local release"). |
 | `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon), `build` (the release build), `updater-archive`, `updater-sign` and `latest-json` ("Updates"). |
 | `app/icons/`, `scripts/make-icons.py` | The app's icons and their SVG sources: the 1024 px master on macOS's icon grid, a Windows master, and the 16 and 32 px icons drawn on their own pixel grid. The script makes `icon.icns`, `icon.ico` and Tauri's PNGs from them (rsvg-convert, and iconutil on a Mac). |
@@ -66,7 +66,7 @@ This README is for developers.
 - Mac: Xcode's Command Line Tools; for a universal build, `rustup target add x86_64-apple-darwin`.
 - Windows: Rust with the MSVC toolchain (Visual Studio Build Tools, "Desktop development with C++"). WebView2 is part of Windows 11; the setup installs it on Windows 10 when it's missing.
 - Windows setup made on a Mac (experimental in Tauri): `rustup target add x86_64-pc-windows-gnu`, and `brew install mingw-w64 nsis`.
-- Linux: Tauri's packages (on Debian and Ubuntu `libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libxdo-dev libssl-dev`, on Arch `webkit2gtk-4.1 gtk3 librsvg libayatana-appindicator xdotool openssl`), libdbus's headers and pkg-config (`libdbus-1-dev pkg-config`, Arch's `dbus` has them). To run: udisks2 and a polkit authentication agent, which every desktop has.
+- Linux: Tauri's packages (on Debian and Ubuntu `libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libxdo-dev libssl-dev`, on Arch `webkit2gtk-4.1 gtk3 librsvg libayatana-appindicator xdotool openssl`), libdbus's headers and pkg-config (`libdbus-1-dev pkg-config`, Arch's `dbus` has them). To run: udisks2 and a polkit authentication agent, which every desktop has, and for Last.fm a keyring (Secret Service) and a notification service, which desktops have too.
 
 Node isn't needed: the window is static files.
 
@@ -151,12 +151,14 @@ build can't send.
 
 The Linux bundles, on Linux:
 
-    cargo xtask build --bundles deb,rpm,appimage
+    cargo xtask build --config app/tauri.bundle.linux.json --bundles deb,rpm,appimage
 
-without `app/tauri.bundle.json`: nothing goes beside the app on Linux.
-`app/tauri.linux.conf.json` adds udisks2 to the packages' dependencies. They
-are in `target/release/bundle/{deb,rpm,appimage}/`. The command line, on its
-own:
+`--config app/tauri.bundle.linux.json` runs `cargo xtask prepare` first, which
+builds the Last.fm helper (with `RW_LASTFM_CONFIG`, as above) and puts it in
+`app/binaries/` for Tauri to install beside the app: the only program that goes
+with it, as udisks2 opens the disk. `app/tauri.linux.conf.json` adds udisks2 to
+the packages' dependencies. They are in
+`target/release/bundle/{deb,rpm,appimage}/`. The command line, on its own:
 
     cargo build --release -p rockwheel-cli
 
@@ -187,11 +189,42 @@ udisks2, the service the file manager uses for disks:
   the iPod when /proc shows it.
 - The app updates itself only as an AppImage; a package is updated by the
   system's package manager.
+- The window is one: started again (from the menu, or by the Last.fm
+  helper's Open RockWheel…), it brings the open one forward
+  (tauri-plugin-single-instance, over the session bus).
+
+The Last.fm helper on Linux:
+
+- Its icon is a StatusNotifierItem, which KDE Plasma, Xfce, Cinnamon, MATE,
+  LXQt and GNOME with the AppIndicator extension (Ubuntu's default) show in
+  the panel's system tray. tray-icon's ksni backend speaks it over the session
+  bus itself, so the helper needs neither GTK nor an appindicator library.
+  Where no panel shows it, the helper still sends, and the window's Options do
+  what its menu does.
+- It hears of iPods connected and mounted from udisks2's signals
+  (`rw_core::udisks::watch`), and sends a notification through the desktop's
+  notification service. Its times are in the computer's own formats (LC_TIME).
+- The Last.fm session is kept in the desktop's keyring through the Secret
+  Service (GNOME Keyring, KWallet, KeePassXC), encrypted on the bus.
+- Start at login is an entry in `~/.config/autostart`, which GNOME's and KDE's
+  settings list. From a package it starts `/usr/bin/rw-lastfm-agent`. From an
+  AppImage, whose files are mounted somewhere new at every start, it starts
+  `RockWheel.AppImage --lastfm-helper`, which runs the helper in the
+  AppImage's place; the window starts the helper the same way, so it stays
+  when the window closes. The window and the helper know each other by the
+  AppImage's own path.
 
 The ignored tests run a first install through the running udisks2, as root,
 on loop devices:
 
     sudo -E cargo test -p rw-core --lib linux_prepare -- --ignored --test-threads 1
+
+Two more take the desktop's own services: udisks2's signals (plug in or mount
+a disk while it runs), and the keyring, which keeps, replaces and forgets a
+session:
+
+    cargo test -p rw-core --lib udisks::live -- --ignored --nocapture
+    cargo test -p rw-lastfm --lib store -- --ignored
 
 ## A test build with a local release
 

@@ -558,7 +558,8 @@ I18N.add("nn", {
   "send": "Send avspelingane mine til Last.fm",
   "text": {
    "mac": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser eit symbol i menylinja det.",
-   "windows": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser eit ikon i systemstatusfeltet det."
+   "windows": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser eit ikon i systemstatusfeltet det.",
+   "linux": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser eit ikon i systemkorga det."
   },
   "signingIn": "Tillat RockWheel på Last.fm-sida i nettlesaren, og kom så tilbake hit.",
   "openPage": "Opne sida igjen",

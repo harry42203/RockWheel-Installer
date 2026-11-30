@@ -558,7 +558,8 @@ I18N.add("et", {
   "send": "Saada minu kuulamised Last.fm-i",
   "text": {
    "mac": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon menüüribal.",
-   "windows": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon teavitusalal."
+   "windows": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon teavitusalal.",
+   "linux": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon süsteemisalves."
   },
   "signingIn": "Luba RockWheel brauseris Last.fm-i lehel ja tule siis siia tagasi.",
   "openPage": "Ava leht uuesti",

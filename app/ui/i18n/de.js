@@ -558,7 +558,8 @@ I18N.add("de", {
   "send": "Meine Wiedergaben an Last.fm senden",
   "text": {
    "mac": "Wenn Sie einen iPod mit RockWheel verbinden, gehen die darauf gespielten Titel an Ihr Last.fm-Konto. Solange das aktiv ist, zeigt es ein Symbol in der Menüleiste.",
-   "windows": "Wenn Sie einen iPod mit RockWheel verbinden, gehen die darauf gespielten Titel an Ihr Last.fm-Konto. Solange das aktiv ist, zeigt es ein Symbol im Infobereich."
+   "windows": "Wenn Sie einen iPod mit RockWheel verbinden, gehen die darauf gespielten Titel an Ihr Last.fm-Konto. Solange das aktiv ist, zeigt es ein Symbol im Infobereich.",
+   "linux": "Wenn Sie einen iPod mit RockWheel verbinden, gehen die darauf gespielten Titel an Ihr Last.fm-Konto. Solange das aktiv ist, zeigt es ein Symbol im Systemabschnitt der Kontrollleiste."
   },
   "signingIn": "Erlauben Sie RockWheel auf der Seite von Last.fm in Ihrem Browser und kommen Sie dann hierher zurück.",
   "openPage": "Seite erneut öffnen",

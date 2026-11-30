@@ -558,7 +558,8 @@ I18N.add("ja", {
   "send": "再生した曲をLast.fmに送信",
   "text": {
    "mac": "RockWheelを入れたiPodを接続すると、iPodで再生した曲がLast.fmアカウントに送られます。オンのあいだは、メニューバーのアイコンで分かります。",
-   "windows": "RockWheelを入れたiPodを接続すると、iPodで再生した曲がLast.fmアカウントに送られます。オンのあいだは、通知領域のアイコンで分かります。"
+   "windows": "RockWheelを入れたiPodを接続すると、iPodで再生した曲がLast.fmアカウントに送られます。オンのあいだは、通知領域のアイコンで分かります。",
+   "linux": "RockWheelを入れたiPodを接続すると、iPodで再生した曲がLast.fmアカウントに送られます。オンのあいだは、システムトレイのアイコンで分かります。"
   },
   "signingIn": "ブラウザのLast.fmのページでRockWheelを許可してから、ここに戻ってください。",
   "openPage": "ページをもう一度開く",

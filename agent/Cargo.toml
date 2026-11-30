@@ -1,6 +1,6 @@
 [package]
 name = "rw-lastfm-agent"
-description = "RockWheel Installer's Last.fm helper: a menu bar (Mac) or notification-area (Windows) icon that sends a RockWheel iPod's plays when it is connected"
+description = "RockWheel Installer's Last.fm helper: a menu bar (Mac), notification-area (Windows) or panel (Linux) icon that sends a RockWheel iPod's plays when it is connected"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -38,6 +38,15 @@ objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSDate", "NSDateFormatter", "NSLocale", "NSFormatter", "NSError", "NSObject", "NSBundle"] }
 objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "UNUserNotificationCenter", "UNNotificationContent", "UNNotificationRequest", "UNNotificationTrigger", "UNNotificationSettings"] }
 block2 = "0.6"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The panel's icon and its menu as a StatusNotifierItem over the session bus
+# (ksni, in a thread of its own): no GTK and no appindicator library, so the
+# AppImage's helper runs on any desktop
+tray-icon = { version = "0.25", default-features = false, features = ["ksni"] }
+# Notifications (org.freedesktop.Notifications), with libdbus as rw-core's
+# udisks2 code
+dbus = "0.9"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.60", features = [

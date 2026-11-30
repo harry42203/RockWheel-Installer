@@ -8,6 +8,11 @@
 //! - macOS 11 and 12: a LaunchAgent in ~/Library/LaunchAgents.
 //! - Windows: a value in the user's Run key (Task Manager › Startup); one
 //!   that Task Manager has disabled counts as off.
+//! - Linux: a desktop entry in the user's autostart folder
+//!   (`~/.config/autostart`, XDG Autostart), which GNOME's and KDE's
+//!   settings list and switch; one they have turned off (`Hidden=true`,
+//!   `X-GNOME-Autostart-enabled=false`) counts as off, and so does one that
+//!   starts another copy of the helper.
 
 /// The helper's identifier: its bundle's, and the LaunchAgent's label
 pub const ID: &str = "io.github.ssarkisy.rockwheel-installer.lastfm";
@@ -236,7 +241,62 @@ mod imp {
     }
 }
 
-#[cfg(not(any(target_os = "macos", windows)))]
+#[cfg(target_os = "linux")]
+mod imp {
+    use super::{entry, entry_starts, ID};
+    use std::path::PathBuf;
+
+    /// `$XDG_CONFIG_HOME/autostart`, `~/.config/autostart` by default
+    fn folder() -> Option<PathBuf> {
+        let config = std::env::var_os("XDG_CONFIG_HOME")
+            .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
+            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
+        Some(config.join("autostart"))
+    }
+
+    fn file() -> Option<PathBuf> {
+        folder().map(|f| f.join(format!("{ID}.desktop")))
+    }
+
+    /// What starts this helper at login: the AppImage it came in, which
+    /// starts it again with `--lastfm-helper` (its own files are mounted
+    /// somewhere new each time), or the installed program itself
+    fn command() -> Result<Vec<String>, String> {
+        if let Some(image) = std::env::var_os("APPIMAGE").map(PathBuf::from).filter(|p| p.is_file()) {
+            return Ok(vec![image.display().to_string(), "--lastfm-helper".into()]);
+        }
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        Ok(vec![exe.display().to_string()])
+    }
+
+    pub fn migrate() {}
+
+    pub fn status() -> Result<bool, String> {
+        let Some(f) = file() else { return Ok(false) };
+        match std::fs::read_to_string(f) {
+            Ok(text) => Ok(entry_starts(&text, &command()?)),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Err(e) => Err(e.to_string()),
+        }
+    }
+
+    pub fn set(on: bool, _ask: bool) -> Result<(), String> {
+        let f = file().ok_or("no home folder")?;
+        if !on {
+            return match std::fs::remove_file(&f) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+                _ => Ok(()),
+            };
+        }
+        if let Some(dir) = f.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        }
+        rw_lastfm::fsutil::replace_file(&f, entry(&command()?).as_bytes()).map_err(|e| e.to_string())
+    }
+}
+
+#[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
 mod imp {
     pub fn migrate() {}
     pub fn status() -> Result<bool, String> {
@@ -245,6 +305,57 @@ mod imp {
     pub fn set(_: bool, _: bool) -> Result<(), String> {
         Err("not on this system".into())
     }
+}
+
+/// One argument of a desktop entry's `Exec`, as the Desktop Entry
+/// Specification has it: quoted, with `"`, `` ` ``, `$` and `\` escaped
+/// inside the quotes, then `\` escaped again as the file's strings are
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+fn exec_arg(s: &str) -> String {
+    let mut quoted = String::from("\"");
+    for c in s.chars() {
+        if matches!(c, '"' | '`' | '$' | '\\') {
+            quoted.push('\\');
+        }
+        quoted.push(c);
+    }
+    quoted.push('"');
+    quoted.replace('\\', "\\\\")
+}
+
+/// The autostart entry that runs `command`: the helper's name as the
+/// desktop's settings list it, and the command
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+fn entry(command: &[String]) -> String {
+    let exec: Vec<String> = command.iter().map(|a| exec_arg(a)).collect();
+    format!(
+        "[Desktop Entry]\nType=Application\nName={RUN_NAME}\nComment=Sends a RockWheel iPod's plays to Last.fm when it's connected\nExec={}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
+        exec.join(" ")
+    )
+}
+
+/// An autostart entry that runs `command` at login: its main group's
+/// `Exec` is exactly that, and the desktop hasn't turned it off
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+fn entry_starts(text: &str, command: &[String]) -> bool {
+    let want: Vec<String> = command.iter().map(|a| exec_arg(a)).collect();
+    let (mut main, mut exec, mut off) = (false, false, false);
+    for line in text.lines().map(str::trim) {
+        if line.starts_with('[') {
+            main = line == "[Desktop Entry]";
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else { continue };
+        if !main {
+            continue;
+        }
+        match (key.trim(), value.trim()) {
+            ("Exec", v) => exec = v == want.join(" "),
+            ("Hidden", "true") | ("X-GNOME-Autostart-enabled", "false") => off = true,
+            _ => {}
+        }
+    }
+    exec && !off
 }
 
 /// Whether the helper starts at login, as the system has it
@@ -261,4 +372,52 @@ pub fn set(on: bool, ask: bool) -> Result<(), String> {
 /// A start at login kept the old way (macOS 11–12) moves to the new
 pub fn migrate() {
     imp::migrate()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cmd(args: &[&str]) -> Vec<String> {
+        args.iter().map(|a| a.to_string()).collect()
+    }
+
+    /// A path with spaces, quotes, a dollar sign and a backslash comes back
+    /// as the Desktop Entry Specification's quoting and escaping make it
+    #[test]
+    fn exec_quoting() {
+        assert_eq!(exec_arg("/usr/bin/rw-lastfm-agent"), r#""/usr/bin/rw-lastfm-agent""#);
+        assert_eq!(exec_arg("/home/a b/RockWheel.AppImage"), r#""/home/a b/RockWheel.AppImage""#);
+        // escaped in the quotes, and that backslash again in the file
+        assert_eq!(exec_arg(r#"/x/"$`"#), r#""/x/\\"\\$\\`""#);
+        // a backslash: four, as the specification says
+        assert_eq!(exec_arg(r"/x\y"), r#""/x\\\\y""#);
+    }
+
+    #[test]
+    fn our_entry_starts_us() {
+        let c = cmd(&["/home/a b/Apps/RockWheel.AppImage", "--lastfm-helper"]);
+        let e = entry(&c);
+        assert!(e.starts_with("[Desktop Entry]\n"));
+        assert!(e.contains("\nName=RockWheel Last.fm\n"));
+        assert!(e.contains("\nExec=\"/home/a b/Apps/RockWheel.AppImage\" \"--lastfm-helper\"\n"));
+        assert!(entry_starts(&e, &c));
+        // another copy of the helper, or the same one moved
+        assert!(!entry_starts(&e, &cmd(&["/usr/bin/rw-lastfm-agent"])));
+        assert!(!entry_starts(&e, &cmd(&["/home/a b/RockWheel.AppImage", "--lastfm-helper"])));
+    }
+
+    /// Turned off in GNOME's or KDE's settings: the entry stays, marked
+    #[test]
+    fn turned_off_by_the_desktop() {
+        let c = cmd(&["/usr/bin/rw-lastfm-agent"]);
+        let e = entry(&c);
+        assert!(!entry_starts(&format!("{e}Hidden=true\n"), &c));
+        assert!(!entry_starts(&e.replace("X-GNOME-Autostart-enabled=true", "X-GNOME-Autostart-enabled=false"), &c));
+        assert!(entry_starts(&format!("{e}Hidden=false\n"), &c));
+        // keys of another group don't count, nor an entry with no Exec
+        assert!(entry_starts(&format!("{e}[Desktop Action x]\nHidden=true\n"), &c));
+        assert!(!entry_starts("[Desktop Entry]\nName=RockWheel Last.fm\n", &c));
+        assert!(!entry_starts("", &c));
+    }
 }

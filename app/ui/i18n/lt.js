@@ -558,7 +558,8 @@ I18N.add("lt", {
   "send": "Siųsti mano klausymus į Last.fm",
   "text": {
    "mac": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma meniu juostoje.",
-   "windows": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma pranešimų srityje."
+   "windows": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma pranešimų srityje.",
+   "linux": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma sistemos dėklėje."
   },
   "signingIn": "Leiskite RockWheel Last.fm puslapyje naršyklėje, tada grįžkite čia.",
   "openPage": "Atverti puslapį dar kartą",

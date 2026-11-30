@@ -558,7 +558,8 @@ I18N.add("en-US", {
   "send": "Send my plays to Last.fm",
   "text": {
    "mac": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, an icon in the menu bar shows it.",
-   "windows": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, an icon in the notification area shows it."
+   "windows": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, an icon in the notification area shows it.",
+   "linux": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, an icon in the panel’s system tray shows it."
   },
   "signingIn": "Allow RockWheel on Last.fm’s page in your browser, then come back here.",
   "openPage": "Open the Page Again",

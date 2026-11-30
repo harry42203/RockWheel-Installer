@@ -558,7 +558,8 @@ I18N.add("it", {
   "send": "Invia i miei ascolti a Last.fm",
   "text": {
    "mac": "Quando colleghi un iPod con RockWheel, i brani che ha riprodotto vanno sul tuo account Last.fm. Finché è attivo, lo mostra un’icona nella barra dei menu.",
-   "windows": "Quando colleghi un iPod con RockWheel, i brani che ha riprodotto vanno sul tuo account Last.fm. Finché è attivo, lo mostra un’icona nell’area di notifica."
+   "windows": "Quando colleghi un iPod con RockWheel, i brani che ha riprodotto vanno sul tuo account Last.fm. Finché è attivo, lo mostra un’icona nell’area di notifica.",
+   "linux": "Quando colleghi un iPod con RockWheel, i brani che ha riprodotto vanno sul tuo account Last.fm. Finché è attivo, lo mostra un’icona nel vassoio di sistema."
   },
   "signingIn": "Consenti RockWheel nella pagina di Last.fm nel browser, poi torna qui.",
   "openPage": "Riapri la pagina",

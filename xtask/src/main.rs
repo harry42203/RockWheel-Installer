@@ -321,10 +321,10 @@ fn prepare(triple: &str) {
         fs::create_dir_all(bin.join("agent")).unwrap_or_else(|e| die(&e.to_string()));
         copy_exec(&agent, &bin.join("agent/rw-lastfm-agent.exe"));
     } else if triple.contains("linux") {
-        // nothing beside the app: udisks2 opens the disk, and there is no
-        // Last.fm helper on Linux
-        eprintln!("xtask: no sidecars for {triple}: build without app/tauri.bundle.json");
-        return;
+        // the Last.fm helper alone beside the app (tauri.bundle.linux.json's
+        // externalBin): udisks2 opens the disk, so no rw-helper or ipodpatcher
+        let agent = build_agent(triple);
+        copy_exec(&agent, &bin.join(format!("rw-lastfm-agent-{triple}")));
     } else {
         die(&format!("no bundle for {triple}"));
     }
@@ -504,8 +504,9 @@ fn bundle_refusals(bin: &[u8], local: bool) -> Vec<String> {
 }
 
 /// The built bundle, checked: the Mac app's identifier and main binary, the
-/// Windows and Linux main binaries. `target`: the build's --target (else this
-/// computer's, built into target/release)
+/// Windows main binary, and the Linux main binary with its Last.fm helper.
+/// `target`: the build's --target (else this computer's, built into
+/// target/release)
 fn check_built(target: Option<&str>, local: bool) {
     let triple = target.map(str::to_string).unwrap_or_else(host_triple);
     let rel = match target {
@@ -521,6 +522,7 @@ fn check_built(target: Option<&str>, local: bool) {
     }
     if triple.contains("linux") {
         paths.push(rel.join("RockWheel"));
+        paths.push(rel.join("rw-lastfm-agent"));
     }
     for p in &paths {
         check_artifact(p, local);

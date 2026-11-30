@@ -558,7 +558,8 @@ I18N.add("lv", {
   "send": "Sūtīt manas klausīšanās uz Last.fm",
   "text": {
    "mac": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona izvēļņu joslā.",
-   "windows": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona paziņojumu apgabalā."
+   "windows": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona paziņojumu apgabalā.",
+   "linux": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona sistēmas ikonjoslā."
   },
   "signingIn": "Atļaujiet RockWheel Last.fm lapā pārlūkā un tad atgriezieties šeit.",
   "openPage": "Atvērt lapu vēlreiz",

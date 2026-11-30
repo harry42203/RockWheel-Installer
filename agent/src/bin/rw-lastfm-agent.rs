@@ -33,6 +33,9 @@ mod ui;
 #[cfg(windows)]
 #[path = "../ui_windows.rs"]
 mod ui;
+#[cfg(target_os = "linux")]
+#[path = "../ui_linux.rs"]
+mod ui;
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -128,7 +131,10 @@ pub fn open(target: &str) {
         // CREATE_NO_WINDOW: no console flashes up
         let _ = std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", target]).creation_flags(0x0800_0000).status();
     }
-    #[cfg(not(any(target_os = "macos", windows)))]
+    // the desktop's own choice (xdg-utils)
+    #[cfg(target_os = "linux")]
+    let _ = std::process::Command::new("xdg-open").arg(target).status();
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     let _ = target;
 }
 
@@ -164,11 +170,11 @@ fn helper() -> ExitCode {
     }
     // a LaunchAgent left from macOS 11 or 12, now a login item
     login::migrate();
-    #[cfg(any(target_os = "macos", windows))]
+    #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
     {
         ui::run(dir, alive);
     }
-    #[cfg(not(any(target_os = "macos", windows)))]
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     drop(alive);
     ExitCode::SUCCESS
 }
@@ -207,7 +213,9 @@ pub enum Action {
 }
 
 /// The window, started from the helper: the app that contains it on a Mac,
-/// RockWheel.exe beside it on Windows
+/// RockWheel.exe beside it on Windows, and on Linux the AppImage the helper
+/// came in or RockWheel beside it (a package's /usr/bin), which brings an
+/// open window forward instead of opening a second (its single instance)
 pub fn open_window() {
     let Ok(exe) = std::env::current_exe() else { return };
     #[cfg(target_os = "macos")]
@@ -238,6 +246,17 @@ pub fn open_window() {
             }
             return;
         }
+        let _ = std::process::Command::new(main).spawn();
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let main = match std::env::var_os("APPIMAGE").map(PathBuf::from).filter(|p| p.is_file()) {
+            Some(image) => image,
+            None => match exe.parent() {
+                Some(dir) => dir.join("RockWheel"),
+                None => return,
+            },
+        };
         let _ = std::process::Command::new(main).spawn();
     }
 }

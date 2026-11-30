@@ -558,7 +558,8 @@ I18N.add("zh-Hans", {
   "send": "将我的播放记录发送到 Last.fm",
   "text": {
    "mac": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 Last.fm 账户。开启期间，菜单栏中会显示一个图标。",
-   "windows": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 Last.fm 账户。开启期间，通知区域中会显示一个图标。"
+   "windows": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 Last.fm 账户。开启期间，通知区域中会显示一个图标。",
+   "linux": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 Last.fm 账户。开启期间，系统托盘中会显示一个图标。"
   },
   "signingIn": "请在浏览器中的 Last.fm 页面上允许 RockWheel，然后回到这里。",
   "openPage": "再次打开页面",

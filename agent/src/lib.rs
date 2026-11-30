@@ -9,6 +9,7 @@
 //! commands, run by the window), so that one program owns the session.
 
 pub mod files;
+pub mod glyph;
 pub mod login;
 pub mod message;
 pub mod plural;

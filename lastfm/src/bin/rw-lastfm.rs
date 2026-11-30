@@ -86,8 +86,13 @@ fn open_browser(url: &str) {
     let r = std::process::Command::new("open").arg(url).status();
     #[cfg(windows)]
     let r = std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", url]).status();
-    #[cfg(not(any(target_os = "macos", windows)))]
-    let r: std::io::Result<std::process::ExitStatus> = Err(std::io::Error::other("no browser"));
+    #[cfg(target_os = "linux")]
+    let r = std::process::Command::new("xdg-open").arg(url).status();
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
+    let r: std::io::Result<std::process::ExitStatus> = {
+        let _ = url;
+        Err(std::io::Error::other("no browser"))
+    };
     if r.map(|s| !s.success()).unwrap_or(true) {
         println!("(Open the link yourself.)");
     }

@@ -558,7 +558,8 @@ I18N.add("fi", {
   "send": "Lähetä kuuntelemani kappaleet Last.fm:ään",
   "text": {
    "mac": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, valikkorivin kuvake näyttää sen.",
-   "windows": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, ilmaisinalueen kuvake näyttää sen."
+   "windows": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, ilmaisinalueen kuvake näyttää sen.",
+   "linux": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, ilmoitusalueen kuvake näyttää sen."
   },
   "signingIn": "Salli RockWheel Last.fm:n sivulla selaimessasi ja palaa sitten tänne.",
   "openPage": "Avaa sivu uudelleen",

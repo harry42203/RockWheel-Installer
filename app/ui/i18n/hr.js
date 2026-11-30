@@ -558,7 +558,8 @@ I18N.add("hr", {
   "send": "Šalji moja slušanja na Last.fm",
   "text": {
    "mac": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, to pokazuje ikona na traci izbornika.",
-   "windows": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, to pokazuje ikona u području obavijesti."
+   "windows": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, to pokazuje ikona u području obavijesti.",
+   "linux": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, to pokazuje ikona u sistemskoj traci."
   },
   "signingIn": "Dopustite RockWheel na stranici Last.fm u pregledniku, a zatim se vratite ovamo.",
   "openPage": "Ponovno otvori stranicu",

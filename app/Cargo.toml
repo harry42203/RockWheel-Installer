@@ -37,6 +37,11 @@ core-foundation-sys = "0.8"
 # there (Put Back, the right volume's Trash)
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSError", "NSString"] }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# One window: a second start brings the open one forward (over the session
+# bus), as a Mac's Launch Services does
+tauri-plugin-single-instance = "2"
+
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.60", features = [
     "Win32_Foundation",

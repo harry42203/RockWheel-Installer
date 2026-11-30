@@ -558,7 +558,8 @@ I18N.add("eu", {
   "send": "Bidali nire erreprodukzioak Last.fm-ra",
   "text": {
    "mac": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, menu-barrako ikono batek erakusten du.",
-   "windows": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, jakinarazpen-eremuko ikono batek erakusten du."
+   "windows": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, jakinarazpen-eremuko ikono batek erakusten du.",
+   "linux": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, sistemaren erretiluko ikono batek erakusten du."
   },
   "signingIn": "Baimendu RockWheel Last.fm-ren orrian, nabigatzailean, eta itzuli hona.",
   "openPage": "Ireki orria berriro",

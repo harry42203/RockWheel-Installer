@@ -558,7 +558,8 @@ I18N.add("eo", {
   "send": "Sendi miajn aŭskultojn al Last.fm",
   "text": {
    "mac": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la menubreto montras ĝin.",
-   "windows": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la sciiga areo montras ĝin."
+   "windows": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la sciiga areo montras ĝin.",
+   "linux": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la sistempleto montras ĝin."
   },
   "signingIn": "Permesu RockWheel ĉe la paĝo de Last.fm en via retumilo, poste revenu ĉi tien.",
   "openPage": "Remalfermi la paĝon",

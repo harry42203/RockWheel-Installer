@@ -1,11 +1,13 @@
 //! Where the Last.fm session is kept: the macOS Keychain, the Windows
-//! Credential Manager, or memory (tests). The session key never goes into a
-//! file of ours, a log or a report.
+//! Credential Manager, the Linux desktop's keyring (the Secret Service:
+//! GNOME Keyring, KWallet), or memory (tests). The session key never goes
+//! into a file of ours, a log or a report.
 
 use crate::api::Session;
 use std::sync::Mutex;
 
-/// The Keychain service and the Credential Manager target
+/// The Keychain service, the Credential Manager target and the keyring
+/// item's `service` attribute
 pub const SERVICE: &str = "io.github.ssarkisy.rockwheel-installer.lastfm";
 
 pub trait SessionStore {
@@ -14,12 +16,12 @@ pub trait SessionStore {
     fn clear(&self) -> Result<(), String>;
 }
 
-#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "macos", windows, target_os = "linux")), allow(dead_code))]
 fn to_blob(s: &Session) -> Vec<u8> {
     serde_json::to_vec(s).expect("a session serialises")
 }
 
-#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "macos", windows, target_os = "linux")), allow(dead_code))]
 fn from_blob(b: &[u8]) -> Result<Session, String> {
     serde_json::from_slice(b).map_err(|_| "the stored Last.fm session is unreadable".to_string())
 }
@@ -48,14 +50,16 @@ pub fn system_store() -> Box<dyn SessionStore> {
     return Box::new(keychain::Keychain);
     #[cfg(windows)]
     return Box::new(credman::CredentialManager);
-    #[cfg(not(any(target_os = "macos", windows)))]
+    #[cfg(target_os = "linux")]
+    return Box::new(keyring::Keyring);
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     return Box::new(Unsupported);
 }
 
-#[cfg(not(any(target_os = "macos", windows)))]
+#[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
 struct Unsupported;
 
-#[cfg(not(any(target_os = "macos", windows)))]
+#[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
 impl SessionStore for Unsupported {
     fn load(&self) -> Result<Option<Session>, String> {
         Err("no session store on this system".into())
@@ -185,6 +189,82 @@ pub mod credman {
     }
 }
 
+#[cfg(target_os = "linux")]
+pub mod keyring {
+    //! An item in the desktop's keyring through the Secret Service, over the
+    //! session bus: GNOME Keyring, KWallet, KeePassXC, whichever the desktop
+    //! runs. Attributes `service` [`SERVICE`] and `account` "session", as the
+    //! Keychain item's; its label is the name keyring apps show; the
+    //! session as JSON, sent encrypted on the bus (Diffie-Hellman, in Rust).
+    //! A locked keyring is unlocked first: the desktop asks for its password
+    //! in its own dialog.
+    use super::*;
+    use dbus_secret_service::{EncryptionType, Error, SecretService};
+    use std::collections::HashMap;
+
+    const ACCOUNT: &str = "session";
+    /// What keyring apps (Passwords and Keys, KWalletManager) list it as
+    pub const LABEL: &str = "RockWheel Last.fm";
+    /// The Secret Service's own type for text: KWallet keeps nothing else
+    const CONTENT_TYPE: &str = "text/plain";
+
+    pub struct Keyring;
+
+    fn attributes() -> HashMap<&'static str, &'static str> {
+        HashMap::from([("service", SERVICE), ("account", ACCOUNT)])
+    }
+
+    fn said(e: Error) -> String {
+        match e {
+            Error::Unavailable => "the desktop has no keyring (Secret Service) to keep the Last.fm session in".into(),
+            Error::Prompt => "the keyring stayed locked: its password wasn't given".into(),
+            e => format!("Secret Service: {e}"),
+        }
+    }
+
+    fn connect() -> Result<SecretService, String> {
+        SecretService::connect(EncryptionType::Dh).map_err(said)
+    }
+
+    impl SessionStore for Keyring {
+        fn load(&self) -> Result<Option<Session>, String> {
+            let ss = connect()?;
+            let found = ss.search_items(attributes()).map_err(said)?;
+            let Some(item) = found.unlocked.first().or(found.locked.first()) else { return Ok(None) };
+            item.ensure_unlocked().map_err(said)?;
+            from_blob(&item.get_secret().map_err(said)?).map(Some)
+        }
+
+        fn save(&self, s: &Session) -> Result<(), String> {
+            let ss = connect()?;
+            // the default keyring ("login"), else the first there is
+            let c = match ss.get_default_collection() {
+                Ok(c) => c,
+                Err(Error::NoResult) => ss.get_any_collection().map_err(said)?,
+                Err(e) => return Err(said(e)),
+            };
+            c.ensure_unlocked().map_err(said)?;
+            // replace: one item, whatever was signed in before
+            c.create_item(LABEL, attributes(), &to_blob(s), true, CONTENT_TYPE).map_err(said)?;
+            Ok(())
+        }
+
+        fn clear(&self) -> Result<(), String> {
+            let ss = match connect() {
+                Ok(ss) => ss,
+                // no keyring, nothing kept in one
+                Err(_) => return Ok(()),
+            };
+            let found = ss.search_items(attributes()).map_err(said)?;
+            for item in found.unlocked.iter().chain(found.locked.iter()) {
+                item.ensure_unlocked().map_err(said)?;
+                item.delete().map_err(said)?;
+            }
+            Ok(())
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -205,5 +285,27 @@ mod tests {
         let s = Session { name: "Ä".into(), key: "k\"".into() };
         assert_eq!(from_blob(&to_blob(&s)).unwrap(), s);
         assert!(from_blob(b"garbage").is_err());
+    }
+
+    /// The desktop's keyring keeps, gives back, replaces and forgets the
+    /// session. Takes the running Secret Service (a desktop session, or
+    /// gnome-keyring-daemon in `dbus-run-session`); it may ask to unlock it.
+    /// `cargo test -p rw-lastfm --lib store -- --ignored`
+    #[cfg(target_os = "linux")]
+    #[test]
+    #[ignore = "needs a Secret Service on the session bus"]
+    fn keyring_round_trip() {
+        let k = keyring::Keyring;
+        k.clear().unwrap();
+        assert_eq!(k.load().unwrap(), None);
+        let s = Session { name: "someone".into(), key: "k\"Ä".into() };
+        k.save(&s).unwrap();
+        assert_eq!(k.load().unwrap(), Some(s));
+        let t = Session { name: "someone else".into(), key: "k2".into() };
+        k.save(&t).unwrap();
+        assert_eq!(k.load().unwrap(), Some(t));
+        k.clear().unwrap();
+        assert_eq!(k.load().unwrap(), None);
+        k.clear().unwrap();
     }
 }

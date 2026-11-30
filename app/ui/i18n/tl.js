@@ -558,7 +558,8 @@ I18N.add("tl", {
   "send": "Ipadala sa Last.fm ang mga pinatugtog ko",
   "text": {
    "mac": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa menu bar na nagpapakita nito.",
-   "windows": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa notification area na nagpapakita nito."
+   "windows": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa notification area na nagpapakita nito.",
+   "linux": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa system tray na nagpapakita nito."
   },
   "signingIn": "Payagan ang RockWheel sa page ng Last.fm sa iyong browser, saka bumalik dito.",
   "openPage": "Buksan Ulit ang Page",

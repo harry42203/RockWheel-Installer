@@ -19,7 +19,8 @@ use tauri::{AppHandle, Emitter, State};
 pub struct SigningIn(pub Mutex<Option<Child>>);
 
 /// The helper's program: inside its own app on a Mac
-/// (Contents/Library/LoginItems), beside RockWheel.exe on Windows, and
+/// (Contents/Library/LoginItems), beside RockWheel.exe on Windows, beside
+/// RockWheel on Linux (a package's /usr/bin, an AppImage's usr/bin), and
 /// beside the window's program in a development build
 pub fn agent_exe() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
@@ -284,6 +285,7 @@ pub fn start_agent() -> Result<(), String> {
             return Command::new("/usr/bin/open").arg("-g").arg(app).status().map(|_| ()).map_err(|e| e.to_string());
         }
     }
+    #[allow(unused_mut)]
     let mut c = command(&exe);
     #[cfg(windows)]
     {
@@ -291,7 +293,32 @@ pub fn start_agent() -> Result<(), String> {
         // its own: it stays when the window closes
         c.creation_flags(0x0800_0000 | 0x0000_0008 | 0x0000_0200); // NO_WINDOW, DETACHED, NEW_PROCESS_GROUP
     }
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::unix::process::CommandExt;
+        // From an AppImage, through the AppImage itself: the program in its
+        // files would go when they're unmounted, as the window closes
+        if let Some(image) = std::env::var_os("APPIMAGE").filter(|i| std::path::Path::new(i).is_file()) {
+            c = Command::new(image);
+            c.arg("--lastfm-helper");
+        }
+        // its own: it stays when the window closes, and a terminal's Ctrl+C
+        // for the window doesn't reach it
+        c.process_group(0);
+    }
     c.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// Linux: `RockWheel --lastfm-helper`, which an AppImage's autostart entry
+/// and [`start_agent`] run: the helper beside this program, in this one's
+/// place. Returns only if it can't be started.
+#[cfg(target_os = "linux")]
+pub fn become_agent() -> String {
+    use std::os::unix::process::CommandExt;
+    match agent_exe() {
+        Some(exe) => command(&exe).exec().to_string(),
+        None => "the Last.fm helper isn't in this build".into(),
+    }
 }
 
 /// When the window opens: the helper again if sending is on and it isn't
