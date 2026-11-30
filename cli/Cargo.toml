@@ -1,0 +1,20 @@
+[package]
+name = "rockwheel-cli"
+description = "RockWheel Installer on the command line, for Linux: the window's install and update, the disk check and the eject, in a terminal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rockwheel-cli"
+path = "src/main.rs"
+
+[dependencies]
+# the engine, as the window uses it: the release's files, the disk through
+# udisks2, the copy and its check, covers
+rw-core = { path = "../core" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

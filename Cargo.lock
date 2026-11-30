@@ -2854,6 +2854,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rockwheel-cli"
+version = "1.0.2"
+dependencies = [
+ "libc",
+ "rw-core",
+]
+
+[[package]]
 name = "rockwheel-installer"
 version = "1.0.2"
 dependencies = [
